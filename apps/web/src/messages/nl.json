@@ -917,7 +917,17 @@
     "title": "Gegevensexport",
     "p0": "Download de volledige dataset met politieke donaties voor {country} die op deze site wordt gebruikt. De export bevat genormaliseerde donornamen, bedragen, datums en ontvangende partijen.",
     "p1": "Belangrijk: Dit zijn niet de ruwe gegevens van {source}. Deze dataset bevat alleen donaties die door ons team zijn genormaliseerd en gefilterd. Bekijk onze {methodology}.",
-    "license": "Licentie: {license}"
+    "license": "Licentie: {license}",
+    "community": {
+      "title": "Gebruikt u deze dataset?",
+      "share": "Of het nu gaat om een artikel, onderzoek, scriptie of visualisatie: als u iets maakt of publiceert met deze gegevens, horen wij graag van u via {email}.",
+      "support": "DonationWatch is een onafhankelijk, reclamevrij open-sourceproject. Als deze datasets u tijd besparen, kunt u helpen de lopende server- en onderhoudskosten te dekken.",
+      "email_cta": "Deel uw project",
+      "enterprise": "Geautomatiseerde toegang over meerdere landen nodig? Bekijk onze {link}."
+    },
+    "sections": {
+      "download": "Downloaden en citeren"
+    }
   },
   "bar_chart_race": {
     "title": "Balkengrafiek-race",

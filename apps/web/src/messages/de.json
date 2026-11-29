@@ -917,7 +917,17 @@
     "title": "Datenexport",
     "p0": "Erhalten Sie den vollständigen Datensatz politischer Spenden für {country}, der auf dieser Website verwendet wird. Der Export enthält normalisierte Spendernamen, Beträge, Daten und Empfängerparteien.",
     "p1": "Wichtig: Dies sind nicht die Rohdaten aus {source}. Dieser Datensatz enthält nur Spenden, die von unserem Team normalisiert und gefiltert wurden. Bitte lesen Sie unsere {methodology}.",
-    "license": "Lizenz: {license}"
+    "license": "Lizenz: {license}",
+    "community": {
+      "title": "Sie nutzen diesen Datensatz?",
+      "share": "Ob Artikel, Recherche, Abschlussarbeit oder Visualisierung: Wenn Sie etwas mit diesen Daten erstellen oder veröffentlichen, freuen wir uns über eine kurze Nachricht an {email}.",
+      "support": "DonationWatch ist ein unabhängiges, werbefreies Open-Source-Projekt. Wenn Ihnen diese Datensätze Zeit sparen, können Sie helfen, die laufenden Server- und Wartungskosten zu decken.",
+      "email_cta": "Projekt per E-Mail teilen",
+      "enterprise": "Sie benötigen automatisierten Zugriff über mehrere Länder? Sehen Sie sich unsere {link} an."
+    },
+    "sections": {
+      "download": "Download & Zitierhinweis"
+    }
   },
   "bar_chart_race": {
     "title": "Balkendiagramm-Rennen",

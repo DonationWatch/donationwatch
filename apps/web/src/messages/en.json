@@ -901,7 +901,17 @@
     "title": "Data export",
     "p0": "Get the complete dataset of political donations for {country} used on this site. The export includes normalized donor names, amounts, dates, and recipient parties.",
     "p1": "Important: This is not the raw data from the {source}. This dataset contains only donations that have been normalized and filtered by our team. Please review our {methodology} section.",
-    "license": "License: {license}"
+    "license": "License: {license}",
+    "community": {
+      "title": "Using this dataset?",
+      "share": "Whether it is an article, research paper, thesis, or visualization: if you build or publish something with this data, feel free to send a short note to {email}.",
+      "support": "DonationWatch is an independent, ad-free open-source project. If these datasets save you time, you can help cover ongoing hosting and maintenance costs.",
+      "email_cta": "Share your project",
+      "enterprise": "Need automated multi-country access? See our {link}."
+    },
+    "sections": {
+      "download": "Download & Citation"
+    }
   },
   "bar_chart_race": {
     "title": "Bar Chart Race",

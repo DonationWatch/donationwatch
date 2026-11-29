@@ -917,7 +917,17 @@
     "title": "Datu eksports",
     "p0": "Iegūstiet pilnu politisko ziedojumu datu kopu par {country}, kas tiek izmantota šajā vietnē. Eksports ietver normalizētus ziedotāju vārdus, summas, datumus un saņēmējpartijas.",
     "p1": "Svarīgi: Tie nav neapstrādātie dati no {source}. Šajā datu kopā ir tikai tie ziedojumi, kurus mūsu komanda ir normalizējusi un filtrējusi. Lūdzu, iepazīstieties ar mūsu {methodology}.",
-    "license": "Licence: {license}"
+    "license": "Licence: {license}",
+    "community": {
+      "title": "Izmantojat šo datu kopu?",
+      "share": "Neatkarīgi no tā, vai tas ir raksts, pētījums, noslēguma darbs vai vizualizācija: ja izveidojat vai publicējat ko balstītu uz šiem datiem, priecāsimies saņemt īsu ziņu uz {email}.",
+      "support": "DonationWatch ir neatkarīgs atvērtā pirmkoda projekts bez reklāmām. Ja šīs datu kopas ietaupa jūsu laiku, varat palīdzēt segt ikdienas servera un uzturēšanas izmaksas.",
+      "email_cta": "Dalīties ar projektu",
+      "enterprise": "Nepieciešama automatizēta piekļuve vairāku valstu datiem? Skatiet mūsu {link}."
+    },
+    "sections": {
+      "download": "Lejupielāde un atsaukšanās"
+    }
   },
   "bar_chart_race": {
     "title": "Stabiņu diagrammas sacensība",

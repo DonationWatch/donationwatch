@@ -917,7 +917,17 @@
     "title": "Andmete eksport",
     "p0": "Hankige sellel saidil kasutatav täielik poliitiliste annetuste andmestik riigi {country} kohta. Eksport sisaldab normaliseeritud annetajate nimesid, summasid, kuupäevi ja saajaparteisid.",
     "p1": "Oluline: Need ei ole {source} toorandmed. See andmestik sisaldab ainult annetusi, mille meie meeskond on normaliseerinud ja filtreerinud. Vaadake palun meie {methodology}.",
-    "license": "Litsents: {license}"
+    "license": "Litsents: {license}",
+    "community": {
+      "title": "Kasutate seda andmestikku?",
+      "share": "Olgu selleks artikkel, uurimistöö, lõputöö või visualiseering: kui loote või avaldate nende andmetega midagi, saatke meile julgelt lühike teade aadressile {email}.",
+      "support": "DonationWatch on sõltumatu, reklaamivaba avatud lähtekoodiga projekt. Kui need andmestikud säästavad teie aega, saate aidata katta jooksvaid serveri- ja hoolduskulusid.",
+      "email_cta": "Jaga oma projekti",
+      "enterprise": "Vajate automatiseeritud juurdepääsu mitme riigi andmetele? Vaadake meie {link}."
+    },
+    "sections": {
+      "download": "Allalaadimine ja viitamine"
+    }
   },
   "bar_chart_race": {
     "title": "Tulpdiagrammi võidusõit",

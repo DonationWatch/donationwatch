@@ -917,7 +917,17 @@
     "title": "Izvoz podataka",
     "p0": "Preuzmite cjeloviti skup podataka o političkim donacijama za {country} koji se koristi na ovoj stranici. Izvoz uključuje normalizirana imena donatora, iznose, datume i stranke primateljice.",
     "p1": "Važno: Ovo nisu sirovi podaci iz {source}. Ovaj skup podataka sadrži samo donacije koje je naš tim normalizirao i filtrirao. Molimo pogledajte našu {methodology}.",
-    "license": "Licenca: {license}"
+    "license": "Licenca: {license}",
+    "community": {
+      "title": "Koristite ovaj skup podataka?",
+      "share": "Bilo da se radi o članku, istraživanju, završnom radu ili vizualizaciji: ako izradite ili objavite nešto koristeći ove podatke, slobodno nam se javite kratkom porukom na {email}.",
+      "support": "DonationWatch je neovisan open-source projekt bez oglasa. Ako vam ovi skupovi podataka štede vrijeme, možete pomoći pokriti tekuće troškove poslužitelja i održavanja.",
+      "email_cta": "Podijelite svoj projekt",
+      "enterprise": "Trebate automatizirani pristup za više zemalja? Pogledajte naš {link}."
+    },
+    "sections": {
+      "download": "Preuzimanje i citiranje"
+    }
   },
   "bar_chart_race": {
     "title": "Utrka stupčastog grafikona",

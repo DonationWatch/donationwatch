@@ -917,7 +917,17 @@
     "title": "Dataeksport",
     "p0": "Få hele datasettet med politiske donasjoner for {country} som brukes på dette nettstedet. Eksporten inkluderer normaliserte donornavn, beløp, datoer og mottakerpartier.",
     "p1": "Viktig: Dette er ikke rådataene fra {source}. Dette datasettet inneholder kun donasjoner som er normalisert og filtrert av teamet vårt. Se vår {methodology}.",
-    "license": "Lisens: {license}"
+    "license": "Lisens: {license}",
+    "community": {
+      "title": "Bruker du dette datasettet?",
+      "share": "Enten det er en artikkel, forskning, oppgave eller visualisering: hvis du lager eller publiserer noe med disse dataene, send gjerne en kort melding til {email}.",
+      "support": "DonationWatch er et uavhengig, reklamefritt åpen kildekode-prosjekt. Hvis disse datasettene sparer deg for tid, kan du bidra til å dekke løpende server- og vedlikeholdskostnader.",
+      "email_cta": "Del prosjektet ditt",
+      "enterprise": "Trenger du automatisert tilgang på tvers av flere land? Se vår {link}."
+    },
+    "sections": {
+      "download": "Nedlasting og sitering"
+    }
   },
   "bar_chart_race": {
     "title": "Søylediagram-kappløp",

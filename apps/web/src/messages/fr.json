@@ -901,7 +901,17 @@
     "title": "Exportation de données",
     "p0": "Obtenez le jeu de données complet des dons politiques pour {country}. L'export inclut les noms normalisés, montants, dates et partis bénéficiaires.",
     "p1": "Important : Il ne s'agit pas des données brutes de {source}, mais des données normalisées et filtrées par notre équipe. Voir la {methodology}.",
-    "license": "Licence : {license}"
+    "license": "Licence : {license}",
+    "community": {
+      "title": "Vous utilisez ce jeu de données ?",
+      "share": "Qu’il s’agisse d’un article, d’une étude, d’un mémoire ou d’une visualisation : si vous réalisez ou publiez quelque chose à partir de ces données, n’hésitez pas à nous écrire à {email}.",
+      "support": "DonationWatch est un projet open-source indépendant et sans publicité. Si ces jeux de données vous font gagner du temps, vous pouvez contribuer aux frais d’hébergement et de maintenance.",
+      "email_cta": "Partager votre projet",
+      "enterprise": "Besoin d’un accès automatisé couvrant plusieurs pays ? Découvrez notre {link}."
+    },
+    "sections": {
+      "download": "Téléchargement et citation"
+    }
   },
   "bar_chart_race": {
     "title": "Course de graphiques (Bar Chart Race)",
