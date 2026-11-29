@@ -6,8 +6,6 @@ import type {
 } from "@donationwatch/core/utils/types";
 import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
 import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
-import type { JSX } from "react";
-import type { SatoriOptions } from "satori";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { makeBrand } from "@donationwatch/core/utils/brand";
@@ -21,86 +19,22 @@ import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import cp from "child_process";
 import fs from "fs/promises";
-import { createTranslator } from "next-intl";
 import path from "path";
-import satori from "satori";
-import { fileURLToPath } from "url";
 import { afterAll, beforeAll, describe, it } from "vitest";
 
 import type { CreateTranslator } from "./utils";
 
 import { hash } from "../load-data/util";
 import { getDonations } from "../load-donations";
-import { WEB_MESSAGES_DIR, WEB_PUBLIC_DIR } from "../paths";
+import { WEB_PUBLIC_DIR } from "../paths";
 import { CountryPageImage } from "./images/country-page-image";
 import { CountryYearsPageImage } from "./images/country-years-page-image";
 import { DonorImage } from "./images/donor-image";
 import { PartyPageImage } from "./images/party-page-image";
 import { RootPageImage } from "./images/root-page-image";
-import { THUMBNAIL_SIZE, toImage } from "./utils";
+import { createLocaleTranslator, renderOgImage } from "./utils";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.join(WEB_PUBLIC_DIR, "thumbnails");
-
-const satoriOptions: SatoriOptions = {
-  ...THUMBNAIL_SIZE,
-  fonts: [
-    {
-      name: "NotoSans",
-      data: await fs.readFile(
-        path.join(__dirname, "./fonts/NotoSans-Regular.ttf"),
-      ),
-      style: "normal",
-      weight: 400,
-    },
-    {
-      name: "NotoSans",
-      data: await fs.readFile(
-        path.join(__dirname, "./fonts/NotoSans-Medium.ttf"),
-      ),
-      style: "normal",
-      weight: 500,
-    },
-    {
-      name: "NotoSans",
-      data: await fs.readFile(
-        path.join(__dirname, "./fonts/NotoSans-SemiBold.ttf"),
-      ),
-      style: "normal",
-      weight: 600,
-    },
-    {
-      name: "NotoSans",
-      data: await fs.readFile(
-        path.join(__dirname, "./fonts/NotoSans-Bold.ttf"),
-      ),
-      style: "normal",
-      weight: 700,
-    },
-    {
-      name: "NotoSansGeorgian",
-      data: await fs.readFile(
-        path.join(__dirname, "./fonts/NotoSansGeorgian-SemiBold.ttf"),
-      ),
-      style: "normal",
-      weight: 400,
-    },
-    {
-      name: "NotoSansMath",
-      data: await fs.readFile(
-        path.join(__dirname, "./fonts/NotoSansMath-Regular.ttf"),
-      ),
-      style: "normal",
-      weight: 400,
-    },
-  ],
-};
-
-const renderComponent = async (component: JSX.Element) => {
-  const svg = await satori(component, satoriOptions);
-
-  return toImage(svg);
-};
 
 const getDonorsForImages = async (
   countryConfig: CountryConfig,
@@ -149,17 +83,7 @@ describe.each(
 
   beforeAll(async () => {
     await fs.mkdir(LOCALE_OUT_DIR, { recursive: true });
-
-    const messages = JSON.parse(
-      await fs.readFile(path.join(WEB_MESSAGES_DIR, `${locale}.json`), "utf8"),
-    );
-
-    getTranslations = (namespace?: string) =>
-      createTranslator({
-        locale,
-        namespace,
-        messages,
-      });
+    getTranslations = await createLocaleTranslator(locale);
   });
 
   afterAll(async () => {
@@ -183,7 +107,7 @@ describe.each(
       ),
     );
 
-    const png = await renderComponent(
+    const png = await renderOgImage(
       await RootPageImage(locale, getTranslations, countryDatas),
     );
 
@@ -227,7 +151,7 @@ describe.each(
       });
 
       it(`renders country page image`, async () => {
-        const png = await renderComponent(
+        const png = await renderOgImage(
           await CountryPageImage(
             locale,
             getTranslations,
@@ -250,7 +174,7 @@ describe.each(
         );
 
         for (const donor of donors) {
-          const png = await renderComponent(
+          const png = await renderOgImage(
             await DonorImage(
               locale,
               getTranslations,
@@ -265,7 +189,7 @@ describe.each(
       });
       it(`renders country party pages image`, async () => {
         for (const party of await getParties(countryConfig.id)) {
-          const png = await renderComponent(
+          const png = await renderOgImage(
             await PartyPageImage(
               locale,
               getTranslations,
@@ -287,7 +211,7 @@ describe.each(
 
         // year ranges
         for (const years of countryConfig.legislativeYears ?? []) {
-          const png = await renderComponent(
+          const png = await renderOgImage(
             await CountryYearsPageImage(
               locale,
               getTranslations,
@@ -311,7 +235,7 @@ describe.each(
             continue;
           }
 
-          const png = await renderComponent(
+          const png = await renderOgImage(
             await CountryYearsPageImage(
               locale,
               getTranslations,

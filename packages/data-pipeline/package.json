@@ -17,6 +17,7 @@
     "interests:report": "tsx src/interests/report-donor-interests.ts",
     "og-images": "vitest run ./src/social-images/generate-images.test.tsx",
     "og-images:countries": "tsx src/social-images/cli-generate-images.ts",
+    "og-images:preview": "tsx src/social-images/preview-og-images.ts",
     "test:unit": "vitest run ./tests/",
     "typecheck": "tsc --noEmit",
     "upload:images": "tsx src/social-images/upload.ts",
