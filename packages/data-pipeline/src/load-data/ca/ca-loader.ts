@@ -271,6 +271,13 @@ export class CaLoader extends DataLoader {
       code: "REFORGE",
       color: "#156275",
     },
+    "Canadian Future Party": {
+      name: "Canadian Future Party",
+      short: "Canadian Future Party",
+      code: "CFP",
+      color: "#ffcf62",
+      wiki: 74873890,
+    },
   };
 
   donorMeta = donorMeta;
