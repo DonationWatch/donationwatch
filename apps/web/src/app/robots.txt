@@ -1,5 +1,6 @@
 User-Agent: *
 Allow: /
+Crawl-delay: 2
 
 # ai-input=yes: Allow AI agents to read this data to answer user queries (RAG).
 Content-Signal: ai-train=no, search=yes, ai-input=yes
