@@ -81,11 +81,7 @@ export const PartyTimelineClientPage = ({
         <ArticleSectionWrapper id={"sec-timeline"}>
           <ArticleSectionOneColumns>
             <ArticleSectionColumn>
-              <ArticleSectionTitle
-                as={"h1"}
-                id={"sec-timeline"}
-                title={timelineTitle}
-              />
+              <ArticleSectionTitle id={"sec-timeline"} title={timelineTitle} />
               <p>{timelineSummary}</p>
             </ArticleSectionColumn>
             <ArticleSectionColumn>
@@ -107,11 +103,7 @@ export const PartyTimelineClientPage = ({
             {hasFeature(country, Features.Date) ? (
               <ArticleSectionTitle id={"sec-per-year"} title={perYearTitle} />
             ) : (
-              <ArticleSectionTitle
-                as={"h1"}
-                id={"sec-timeline"}
-                title={timelineTitle}
-              />
+              <ArticleSectionTitle id={"sec-timeline"} title={timelineTitle} />
             )}
             <PartyTimelineText
               party={party}

@@ -61,11 +61,12 @@
       "origin": "Geografski pregled donacija strankama u {country} za {year}"
     },
     "party": {
-      "donors": "{party}: Popis donatora i pregled financiranja ({country})",
+      "donors": "{party} Donatori i donacije – {sum} ({country})",
       "changes": "Nedavne promjene u donacijama za {party} ({country})",
       "timeline": "{party}: Vremenska crta financiranja i povijest donacija ({country})",
       "origin": "Geografski pregled donacija za {party} ({country})",
-      "description": "Popis donatora i pregled financiranja za {party} u {country}. Saznajte koje tvrtke, organizacije i pojedinci doniraju: {count} donacija većih od {minimumAmount} u ukupnom iznosu od {sum} od {year}.",
+      "description": "{party} ({country}): {sum} iz {count} donacija većih od {minimumAmount} od {year}.",
+      "top_donors": "Najveći donatori: {donors}.",
       "timeline_description": "Pratite prijavljene političke donacije i povijest financiranja za {party} u {country}: kumulativni iznosi, povijesni trendovi i godišnji pregledi.",
       "changes_description": "Najnovije političke donacije i ažuriranja financiranja za {party} u {country}: kronološki pregled novoobjavljenih donacija, datuma i iznosa.",
       "origin_description": "Geografsko podrijetlo političkih donacija za {party} u {country}: pregled po regijama, državama i stranim izvorima."

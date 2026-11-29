@@ -61,11 +61,12 @@
       "origin": "Geograafiline ülevaade parteiannetustest {country} aastal {year}"
     },
     "party": {
-      "donors": "{party}: Annetajate nimekiri ja rahastamise ülevaade ({country})",
+      "donors": "{party} Annetajate nimekiri – {sum} ({country})",
       "changes": "{party} annetuste viimased muudatused ({country})",
       "timeline": "{party}: Rahastamise ajajoon ja annetuste ajalugu ({country})",
       "origin": "{party} annetuste geograafiline ülevaade ({country})",
-      "description": "Annetajate nimekiri ja rahastuse ülevaade erakonnale {party} {country}. Vaadake, millised ettevõtted, organisatsioonid ja eraisikud annetavad: {count} annetust üle {minimumAmount}, kokku {sum} alates {year}. aastast.",
+      "description": "{party} ({country}): {sum} ({count} annetust üle {minimumAmount} alates {year}).",
+      "top_donors": "Suurimad annetajad: {donors}.",
       "timeline_description": "Jälgige erakonnale {party} deklareeritud poliitilisi annetusi ja rahastamise ajalugu {country}: kumulatiivsed summad, ajaloolised suundumused ja aastased verstapostid.",
       "changes_description": "Viimased poliitilised annetused ja rahastamise uuendused erakonnale {party} {country}: äsja teatatud toetuste, kuupäevade ja summade kronoloogiline ülevaade.",
       "origin_description": "Erakonnale {party} tehtud poliitiliste annetuste geograafiline päritolu {country}: jaotus osariikide, piirkondade ja välismaiste allikate järgi."

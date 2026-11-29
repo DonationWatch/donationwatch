@@ -61,11 +61,12 @@
       "origin": "Geographical overview of party donations in {country} for {year}"
     },
     "party": {
-      "donors": "{party} Donors List & Funding Breakdown ({country})",
+      "donors": "{party} Donors List & Funding – {sum} ({country})",
       "changes": "Recent changes in {party} donations ({country})",
       "timeline": "{party} Funding Timeline & Donation History ({country})",
       "origin": "Geographical overview of {party} donations ({country})",
-      "description": "Donors list and funding breakdown for {party} in {country}. See which companies, organizations, and individuals contribute: {count} donations over {minimumAmount} totaling {sum} since {year}.",
+      "description": "{party} ({country}): {sum} from {count} donations over {minimumAmount} since {year}.",
+      "top_donors": "Top donors: {donors}.",
       "timeline_description": "Track declared political donations and funding history for {party} in {country}. Explore cumulative revenue milestones, trends over time, and annual totals.",
       "changes_description": "Latest declared political donations and funding updates for {party} in {country}. Chronological feed of newly reported contributions, transaction dates, and disclosure amounts.",
       "origin_description": "Geographical origin of political donations to {party} in {country}. Transparent breakdown of regional, state, and foreign contributions."

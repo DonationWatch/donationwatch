@@ -46,8 +46,7 @@ export class Meta extends PageObject {
   }
 
   // TODO: use RegExp.escape once node@24 is used
-  public async expectConfigured(name: string, image: string) {
-    await this.expectAlternates();
+  private async expectBaseMeta(name: string, image: string) {
     await expect(this.page.locator("html[lang]")).toHaveAttribute(
       "lang",
       this.locale,
@@ -71,6 +70,17 @@ export class Meta extends PageObject {
     await this.expectHasProperty("og:image", new RegExp(image));
   }
 
+  public async expectConfigured(name: string, image: string) {
+    await this.expectAlternates();
+    await this.expectBaseMeta(name, image);
+  }
+
+  public async expectConfiguredNoIndex(name: string, image: string) {
+    await this.expectBaseMeta(name, image);
+    await this.expectNoAlternates();
+    await this.expectNoIndex();
+  }
+
   public async expectIndexed() {
     await expect(this.getByName("robots")).toHaveCount(0);
   }
@@ -80,5 +90,12 @@ export class Meta extends PageObject {
       "content",
       /noindex/,
     );
+  }
+
+  public async expectNoAlternates() {
+    await expect(this.page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(
+      this.page.locator('link[rel="alternate"][hreflang]'),
+    ).toHaveCount(0);
   }
 }

@@ -10,21 +10,10 @@ import {
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { generateAlternates } from "@/utils/meta";
-
 import { PartyOriginClientPage } from "./_components/party-origin-client-page";
 
-export async function generateMetadata(
-  props: PageProps<"/[locale]/[country]/party/[partyId]/origin/overview">,
-): Promise<Metadata> {
-  const params = await props.params;
-
-  const { country, partyId } = params;
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    alternates: generateAlternates(
-      `${country}/party/${partyId}/origin/overview`,
-    ),
     robots: {
       index: false,
       follow: true,

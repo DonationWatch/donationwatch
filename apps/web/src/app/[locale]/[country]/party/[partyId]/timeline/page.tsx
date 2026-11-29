@@ -16,6 +16,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Article } from "@/components/layout/article";
+import { PartyStructuredData } from "@/components/schema";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -53,7 +54,6 @@ export async function generateMetadata(
       party: partyDisplayName,
       country: countryName,
     }),
-    alternates: generateAlternates(`${country}/party/${partyId}/timeline`),
     ...(hasFeature(countryConfig, Features.Donors)
       ? {
           robots: {
@@ -61,7 +61,11 @@ export async function generateMetadata(
             follow: true,
           },
         }
-      : {}),
+      : {
+          alternates: generateAlternates(
+            `${country}/party/${partyId}/timeline`,
+          ),
+        }),
   };
 }
 export default async function TimelinePage(
@@ -89,31 +93,41 @@ export default async function TimelinePage(
   }
 
   return (
-    <Article>
-      <PartyTimelineClientPage
-        party={party}
-        timelineTitle={t("party.timeline.detail.title", {
-          party: party[PartyField.Short],
-        })}
-        timelineSummary={t("party.timeline.detail.summary", {
-          party: party[PartyField.Short],
-        })}
-        chartTitle={t("party.timeline.chart_title", {
-          party: party[PartyField.Short],
-        })}
-        chartSubtitle={t("party.timeline.subtitle", {
-          party: party[PartyField.Short],
-          country: getCountryName(countryConfig, tCountries),
-        })}
-        perYearTitle={t("per_year_party.title", {
-          party: party[PartyField.Short],
-        })}
-        perYearSubtitle={t("per_year_party.subtitle", {
-          country: getCountryName(countryConfig, tCountries),
-          years: formatYearsRange(countryConfig.years),
-          party: party[PartyField.Short],
-        })}
-      />
-    </Article>
+    <>
+      {!hasFeature(countryConfig, Features.Donors) ? (
+        <PartyStructuredData
+          party={party}
+          countryConfig={countryConfig}
+          locale={locale}
+          countryName={getCountryName(countryConfig, tCountries)}
+        />
+      ) : null}
+      <Article>
+        <PartyTimelineClientPage
+          party={party}
+          timelineTitle={t("party.timeline.detail.title", {
+            party: party[PartyField.Short],
+          })}
+          timelineSummary={t("party.timeline.detail.summary", {
+            party: party[PartyField.Short],
+          })}
+          chartTitle={t("party.timeline.chart_title", {
+            party: party[PartyField.Short],
+          })}
+          chartSubtitle={t("party.timeline.subtitle", {
+            party: party[PartyField.Short],
+            country: getCountryName(countryConfig, tCountries),
+          })}
+          perYearTitle={t("per_year_party.title", {
+            party: party[PartyField.Short],
+          })}
+          perYearSubtitle={t("per_year_party.subtitle", {
+            country: getCountryName(countryConfig, tCountries),
+            years: formatYearsRange(countryConfig.years),
+            party: party[PartyField.Short],
+          })}
+        />
+      </Article>
+    </>
   );
 }

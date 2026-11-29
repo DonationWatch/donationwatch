@@ -61,11 +61,12 @@
       "origin": "Geografische Übersicht der Parteispenden in {country} für {year}"
     },
     "party": {
-      "donors": "{party}: Spenderliste & Finanzierungsübersicht ({country})",
+      "donors": "{party} Spenderliste – {sum} ({country})",
       "changes": "Aktuelle Änderungen der {party}-Spenden ({country})",
       "timeline": "{party}: Spendenentwicklung & Finanzierungshistorie ({country})",
       "origin": "Geografische Übersicht der {party}-Spenden ({country})",
-      "description": "Spenderliste und Finanzierungsübersicht für {party} in {country}: Erfahren Sie, welche Unternehmen, Verbände und Einzelpersonen spenden. {count} Spenden über {minimumAmount} mit insgesamt {sum} seit {year}.",
+      "description": "{party} ({country}): {sum} aus {count} Spenden über {minimumAmount} seit {year}.",
+      "top_donors": "Top-Spender: {donors}.",
       "timeline_description": "Verfolgen Sie gemeldete Parteispenden und die Finanzierungshistorie von {party} in {country}: Jährliche Einnahmen, Entwicklungstrends und historische Spendenspitzen.",
       "changes_description": "Neueste Parteispenden und Finanzierungs-Updates für {party} in {country}: Chronologische Übersicht aller aktuell gemeldeten Großspenden, Buchungsdaten und Beträge.",
       "origin_description": "Geografische Herkunft der Parteispenden an {party} in {country}: Transparente Aufschlüsselung nach Bundesländern, Regionen und ausländischen Quellen."

@@ -71,11 +71,7 @@ export const PartyChangesClientPage = ({
         <ArticleSectionColumn>
           {!showTable ? (
             <>
-              <ArticleSectionTitle
-                as={"h1"}
-                id={"sec-party-changes"}
-                title={title}
-              />
+              <ArticleSectionTitle id={"sec-party-changes"} title={title} />
               <p className="mb-6">{summary}</p>
             </>
           ) : null}
@@ -92,7 +88,6 @@ export const PartyChangesClientPage = ({
               title={title}
               description={summary}
               titleId={"sec-party-changes"}
-              titleAs={"h1"}
             />
           )}
         </ArticleSectionColumn>

@@ -99,13 +99,13 @@ export const PartyClientPageHead = ({
           party[PartyField.Short] !== longName ? longName : undefined
         }
       >
-        <h2 className="mb-2 text-zinc-500 dark:text-zinc-300">
+        <p className="mb-2 text-zinc-500 dark:text-zinc-300">
           {t("years.title")}
-        </h2>
+        </p>
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="text-3xl font-semibold sm:text-4xl" id="hero-label">
+          <h1 className="text-3xl font-semibold sm:text-4xl" id="hero-label">
             {party[PartyField.Short]}
-          </h3>
+          </h1>
           {party[PartyField.Abbr] &&
           party[PartyField.Abbr] !== party[PartyField.Short] ? (
             <span className="inline-block rounded-md bg-zinc-100 px-2.5 py-0.5 align-middle text-base font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
@@ -114,7 +114,7 @@ export const PartyClientPageHead = ({
           ) : null}
         </div>
         {party[PartyField.Short] !== getLongName(party) ? (
-          <h4 className="mt-1 text-lg">{getLongName(party)}</h4>
+          <p className="mt-1 text-lg">{getLongName(party)}</p>
         ) : null}
       </div>
       <div className="mb-3">

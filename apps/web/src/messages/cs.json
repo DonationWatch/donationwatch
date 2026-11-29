@@ -61,11 +61,12 @@
       "origin": "Geografický přehled darů stran v {country} pro rok {year}"
     },
     "party": {
-      "donors": "{party}: Seznam dárců a přehled financování ({country})",
+      "donors": "{party} Seznam dárců – {sum} ({country})",
       "changes": "Nedávné změny v darech pro {party} ({country})",
       "timeline": "{party}: Časová osa financování a historie darů ({country})",
       "origin": "Geografický přehled darů pro {party} ({country})",
-      "description": "Seznam dárců a přehled financování pro {party} v {country}. Zjistěte, které firmy, organizace a jednotlivci přispívají: {count} darů nad {minimumAmount} v celkové výši {sum} od roku {year}.",
+      "description": "{party} ({country}): {sum} z {count} darů nad {minimumAmount} od roku {year}.",
+      "top_donors": "Největší dárci: {donors}.",
       "timeline_description": "Sledujte přiznané politické dary a historii financování pro {party} v {country}: kumulativní součty, historické trendy a roční přehledy.",
       "changes_description": "Poslední politické dary a novinky ve financování pro {party} v {country}: chronologický přehled nově nahlášených příspěvků, dat a částek.",
       "origin_description": "Geografický původ politických darů pro {party} v {country}: transparentní rozdělení podle států, regionů a zahraničních zdrojů."

@@ -61,11 +61,12 @@
       "origin": "Aperçu géographique des dons aux partis en {country} pour {year}"
     },
     "party": {
-      "donors": "{party} : Liste des donateurs et détail du financement ({country})",
+      "donors": "{party} Financement & Donateurs – {sum} ({country})",
       "changes": "Changements récents dans les dons pour {party} ({country})",
       "timeline": "{party} : Chronologie et historique du financement ({country})",
       "origin": "Aperçu géographique des dons pour {party} ({country})",
-      "description": "Liste des donateurs et détail du financement pour {party} en {country}. Découvrez quelles entreprises, organisations et personnes financent le parti : {count} dons supérieurs à {minimumAmount} totalisant {sum} depuis {year}.",
+      "description": "{party} ({country}) : {sum} sur {count} dons supérieurs à {minimumAmount} depuis {year}.",
+      "top_donors": "Principaux donateurs : {donors}.",
       "timeline_description": "Suivez les dons politiques déclarés et l'historique du financement de {party} en {country} : totaux cumulés, tendances historiques et jalons annuels.",
       "changes_description": "Derniers dons politiques et mises à jour du financement pour {party} en {country} : flux chronologique des déclarations récentes, dates et montants.",
       "origin_description": "Origine géographique des dons politiques pour {party} en {country} : répartition transparente par région, État et sources étrangères."

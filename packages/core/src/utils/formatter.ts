@@ -169,10 +169,11 @@ export const formatAnd = (
 };
 
 const numberFormatter = createIntlCache(
-  (locale: BrowserBasedLocale | ImageLocale) => new Intl.NumberFormat(locale),
+  (locale: BrowserBasedLocale | ImageLocale | MetadataLocale) =>
+    new Intl.NumberFormat(locale),
 );
 export const formatNumber = (
-  locale: BrowserBasedLocale | ImageLocale,
+  locale: BrowserBasedLocale | ImageLocale | MetadataLocale,
   value: number,
 ): string => {
   return numberFormatter(locale).format(value);

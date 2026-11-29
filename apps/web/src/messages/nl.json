@@ -61,11 +61,12 @@
       "origin": "Geografisch overzicht van partijdonaties in {country} voor {year}"
     },
     "party": {
-      "donors": "{party}: Donorenlijst & financieringsoverzicht ({country})",
+      "donors": "{party} Donorenlijst – {sum} ({country})",
       "changes": "Recente wijzigingen in {party}-donaties ({country})",
       "timeline": "{party}: Tijdlijn en financieringsgeschiedenis ({country})",
       "origin": "Geografisch overzicht van {party}-donaties ({country})",
-      "description": "Donorenlijst en financieringsoverzicht voor {party} in {country}. Bekijk welke bedrijven, organisaties en individuen doneren: {count} donaties van meer dan {minimumAmount} met een totaal van {sum} sinds {year}.",
+      "description": "{party} ({country}): {sum} uit {count} donaties boven {minimumAmount} sinds {year}.",
+      "top_donors": "Grootste donoren: {donors}.",
       "timeline_description": "Volg aangegeven politieke donaties en de financieringsgeschiedenis van {party} in {country}: cumulatieve totalen, historische trends en jaarlijkse mijlpalen.",
       "changes_description": "Laatste politieke donaties en financieringsupdates voor {party} in {country}: chronologisch overzicht van recent gemelde bijdragen, datums en bedragen.",
       "origin_description": "Geografische herkomst van politieke donaties aan {party} in {country}: uitsplitsing per staat, regio en buitenlandse bronnen."

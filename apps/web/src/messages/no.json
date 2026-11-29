@@ -61,11 +61,12 @@
       "origin": "Geografisk oversikt over partidonasjoner i {country} for {year}"
     },
     "party": {
-      "donors": "{party}: Giverliste og finansieringsoversikt ({country})",
+      "donors": "{party} Giverliste – {sum} ({country})",
       "changes": "Siste endringer i donasjoner til {party} ({country})",
       "timeline": "{party}: Tidslinje for finansiering og donasjonshistorikk ({country})",
       "origin": "Geografisk oversikt over donasjoner til {party} ({country})",
-      "description": "Giverliste og finansieringsoversikt for {party} i {country}. Se hvilke bedrifter, organisasjoner og privatpersoner som bidrar: {count} donasjoner over {minimumAmount} på til sammen {sum} siden {year}.",
+      "description": "{party} ({country}): {sum} fra {count} donasjoner over {minimumAmount} siden {year}.",
+      "top_donors": "Største givere: {donors}.",
       "timeline_description": "Følg innrapporterte politiske donasjoner og finansieringshistorikk for {party} i {country}: kumulative totaler, historiske trender og årlige milepæler.",
       "changes_description": "Siste politiske donasjoner og finansieringsoppdateringer for {party} i {country}: kronologisk oversikt over nylig innrapporterte bidrag, datoer og beløp.",
       "origin_description": "Geografisk opprinnelse for politiske donasjoner til {party} i {country}: oversikt over delstater, regioner og utenlandske kilder."

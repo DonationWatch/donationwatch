@@ -10,6 +10,25 @@ import { Features, hasFeature } from "./features";
 export const getLongName = (party: Party): string =>
   party[PartyField.Name] ?? party[PartyField.Short];
 
+export const getPrimaryPartySubPage = (
+  countryConfig: Pick<CountryConfig, "features">,
+): "donors" | "timeline" =>
+  hasFeature(countryConfig, Features.Donors) ? "donors" : "timeline";
+
+export const getPartyAlternateNames = (party: Party): string[] => {
+  const longName = getLongName(party);
+  return Array.from(
+    new Set(
+      [party[PartyField.Short], party[PartyField.Abbr]].filter(
+        (name): name is string => Boolean(name && name !== longName),
+      ),
+    ),
+  );
+};
+
+const escapeRegExp = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export const getPartyFullAndShortName = (party: Party): string => {
   const name = party[PartyField.Name] ?? party[PartyField.Short];
   const abbr =
@@ -17,7 +36,13 @@ export const getPartyFullAndShortName = (party: Party): string => {
     (party[PartyField.Name] ? party[PartyField.Short] : undefined);
 
   if (abbr && abbr !== name) {
-    return `${name} (${abbr})`;
+    const abbrPattern = new RegExp(
+      `(^|[^\\p{L}\\p{N}])${escapeRegExp(abbr)}([^\\p{L}\\p{N}]|$)`,
+      "iu",
+    );
+    if (!abbrPattern.test(name)) {
+      return `${name} (${abbr})`;
+    }
   }
 
   return name;

@@ -61,11 +61,12 @@
       "origin": "Ģeogrāfiskais politisko partiju ziedojumu pārskats {country} gadā {year}"
     },
     "party": {
-      "donors": "{party}: Ziedotāju saraksts un finansējuma pārskats ({country})",
+      "donors": "{party} Ziedotāju saraksts – {sum} ({country})",
       "changes": "Jaunākās izmaiņas {party} ziedojumos ({country})",
       "timeline": "{party}: Finansējuma laika grafiks un ziedojumu vēsture ({country})",
       "origin": "{party} ziedojumu ģeogrāfiskais pārskats ({country})",
-      "description": "Ziedotāju saraksts un finansējuma pārskats {party} {country}. Uzziniet, kuri uzņēmumi, organizācijas un privātpersonas ziedo: {count} ziedojumi virs {minimumAmount} ar kopējo summu {sum} kopš {year}. gada.",
+      "description": "{party} ({country}): {sum} no {count} ziedojumiem virs {minimumAmount} kopš {year}.",
+      "top_donors": "Lielākie ziedotāji: {donors}.",
       "timeline_description": "Sekojiet deklarētajiem politiskajiem ziedojumiem un {party} finansējuma vēsturei {country}: kopējās summas, vēsturiskās tendences un gada pārskati.",
       "changes_description": "Jaunākie politiskie ziedojumi un finansējuma atjauninājumi {party} {country}: hronoloģisks jaunāko iemaksu, datumu un summu pārskats.",
       "origin_description": "Ģeogrāfiskā izcelsme politiskajiem ziedojumiem {party} {country}: sadalījums pa štatiem, reģioniem un ārvalstu avotiem."

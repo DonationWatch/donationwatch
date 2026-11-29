@@ -14,13 +14,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Article } from "@/components/layout/article";
-import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 import { PartyChangesClientPage } from "./_components/party-changes-client-page";
 
 export async function generateMetadata(
-  props: PageProps<"/[locale]/[country]/party/[partyId]/timeline">,
+  props: PageProps<"/[locale]/[country]/party/[partyId]/changes">,
 ): Promise<Metadata> {
   const params = await props.params;
 
@@ -51,7 +50,6 @@ export async function generateMetadata(
       party: partyDisplayName,
       country: countryName,
     }),
-    alternates: generateAlternates(`${country}/party/${partyId}/changes`),
     robots: {
       index: false,
       follow: true,
@@ -60,7 +58,7 @@ export async function generateMetadata(
 }
 
 export default async function ChangesPage(
-  props: PageProps<"/[locale]/[country]/party/[partyId]/timeline">,
+  props: PageProps<"/[locale]/[country]/party/[partyId]/changes">,
 ) {
   const params = await props.params;
 

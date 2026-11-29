@@ -1,4 +1,4 @@
-import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import { getPrimaryPartySubPage } from "@donationwatch/core/utils/party";
 import { isValidCountry } from "@donationwatch/core/utils/validate";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { notFound, redirect } from "next/navigation";
@@ -10,9 +10,7 @@ export default async function PartyPage(
   if (!isValidCountry(params.country)) return notFound();
 
   const countryConfig = await getCountryConfig(params.country);
-  const subPage = hasFeature(countryConfig, Features.Donors)
-    ? "donors"
-    : "timeline";
+  const subPage = getPrimaryPartySubPage(countryConfig);
 
   redirect(
     `/${params.locale}/${params.country}/party/${params.partyId}/${subPage}`,

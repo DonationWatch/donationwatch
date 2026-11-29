@@ -2,9 +2,12 @@ import type { Party } from "@donationwatch/core/types/party";
 import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
+import { Features } from "@donationwatch/core/utils/features";
 import {
   getLongName,
+  getPartyAlternateNames,
   getPartyFullAndShortName,
+  getPrimaryPartySubPage,
 } from "@donationwatch/core/utils/party";
 import { describe, expect, it } from "vitest";
 
@@ -64,6 +67,73 @@ describe("getPartyFullAndShortName", () => {
 
     expect(getPartyFullAndShortName(party)).toBe("GOOD");
   });
+
+  it("does not duplicate when Abbr already appears as a word in Name", () => {
+    const reclaim: Party = {
+      [PartyField.Id]: "RECLAIM" as ReceiverId,
+      [PartyField.Name]: "The Reclaim Party",
+      [PartyField.Short]: "Reclaim Party",
+      [PartyField.Abbr]: "Reclaim",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#101010",
+      [PartyField.Years]: ["2019", "2026"],
+    };
+
+    expect(getPartyFullAndShortName(reclaim)).toBe("The Reclaim Party");
+
+    const labour: Party = {
+      [PartyField.Id]: "LABOUR" as ReceiverId,
+      [PartyField.Name]: "Labour Party",
+      [PartyField.Short]: "Labour",
+      [PartyField.Abbr]: "Labour",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#E4003B",
+      [PartyField.Years]: ["2010", "2026"],
+    };
+
+    expect(getPartyFullAndShortName(labour)).toBe("Labour Party");
+
+    const mnr: Party = {
+      [PartyField.Id]: "305" as ReceiverId,
+      [PartyField.Name]: "Mouvement national républicain (MNR)",
+      [PartyField.Short]: "Mouvement national républicain",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#000000",
+      [PartyField.Years]: ["2010", "2024"],
+    };
+
+    expect(getPartyFullAndShortName(mnr)).toBe(
+      "Mouvement national républicain (MNR)",
+    );
+
+    const most: Party = {
+      [PartyField.Id]: "MOST" as ReceiverId,
+      [PartyField.Name]: "MOST",
+      [PartyField.Short]: "Most",
+      [PartyField.Abbr]: "Most",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#000000",
+      [PartyField.Years]: ["2019", "2024"],
+    };
+
+    expect(getPartyFullAndShortName(most)).toBe("MOST");
+  });
+
+  it("still appends Abbr when Name does not contain it", () => {
+    const tories: Party = {
+      [PartyField.Id]: "TORIES" as ReceiverId,
+      [PartyField.Name]: "Conservative and Unionist Party",
+      [PartyField.Short]: "Conservative Party",
+      [PartyField.Abbr]: "Tories",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#00aeef",
+      [PartyField.Years]: ["2010", "2026"],
+    };
+
+    expect(getPartyFullAndShortName(tories)).toBe(
+      "Conservative and Unionist Party (Tories)",
+    );
+  });
 });
 
 describe("getLongName", () => {
@@ -92,5 +162,58 @@ describe("getLongName", () => {
     };
 
     expect(getLongName(party)).toBe("GOOD");
+  });
+});
+
+describe("getPrimaryPartySubPage", () => {
+  it("returns donors when Features.Donors is enabled", () => {
+    expect(getPrimaryPartySubPage({ features: Features.Donors })).toBe(
+      "donors",
+    );
+  });
+
+  it("returns timeline when Features.Donors is disabled", () => {
+    expect(getPrimaryPartySubPage({ features: Features.None })).toBe(
+      "timeline",
+    );
+  });
+});
+
+describe("getPartyAlternateNames", () => {
+  it("deduplicates Short and Abbr and excludes the long name", () => {
+    const party: Party = {
+      [PartyField.Id]: "RECLAIM" as ReceiverId,
+      [PartyField.Name]: "The Reclaim Party",
+      [PartyField.Short]: "Reclaim Party",
+      [PartyField.Abbr]: "Reclaim",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#101010",
+      [PartyField.Years]: ["2019", "2026"],
+    };
+
+    expect(getPartyAlternateNames(party)).toEqual(["Reclaim Party", "Reclaim"]);
+
+    const deduped: Party = {
+      [PartyField.Id]: "LABOUR" as ReceiverId,
+      [PartyField.Name]: "Labour Party",
+      [PartyField.Short]: "Labour",
+      [PartyField.Abbr]: "Labour",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#E4003B",
+      [PartyField.Years]: ["2010", "2026"],
+    };
+
+    expect(getPartyAlternateNames(deduped)).toEqual(["Labour"]);
+
+    const sameAsLong: Party = {
+      [PartyField.Id]: "GOOD" as ReceiverId,
+      [PartyField.Short]: "GOOD",
+      [PartyField.Abbr]: "GOOD",
+      [PartyField.Sum]: 100,
+      [PartyField.Color]: "#ec690d",
+      [PartyField.Years]: ["2021", "2024"],
+    };
+
+    expect(getPartyAlternateNames(sameAsLong)).toEqual([]);
   });
 });

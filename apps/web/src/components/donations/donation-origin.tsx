@@ -283,6 +283,7 @@ export const DonationPartyOrigin = ({
       years={years}
       parties={[party]}
       donations={donations}
+      headingAs="h2"
       subtitle={t("origin.party.subtitle", {
         party: party[PartyField.Short],
         country: getCountryName(country, tCountries),
@@ -296,11 +297,13 @@ const DonationOrigin = ({
   parties,
   donations,
   subtitle,
+  headingAs = "h1",
 }: {
   years: string[];
   parties: Party[];
   donations: Donation[];
   subtitle: string;
+  headingAs?: "h1" | "h2";
 }) => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
@@ -344,7 +347,7 @@ const DonationOrigin = ({
         <ArticleSectionOneColumns>
           <ArticleSectionColumn>
             <ArticleSectionTitle
-              as={"h1"}
+              as={headingAs}
               id={"sec-origin"}
               title={t("origin.detail.title")}
             />

@@ -4,15 +4,10 @@ import { YearsHeader } from "./components/years-header";
 
 export class PartyPage extends PageObject {
   public readonly yearsHeader = new YearsHeader(
-    this.page.locator("section", {
-      has: this.page.getByRole("heading", {
-        name: this.translations("years.title"),
-        exact: true,
-      }),
-    }),
+    this.page.locator('section[aria-labelledby="hero-label"]'),
     this.props,
   );
-  public readonly partyName = this.yearsHeader.locator.locator("h3");
+  public readonly partyName = this.yearsHeader.locator.locator("#hero-label");
   public readonly wikiQuote = this.yearsHeader.locator.locator("blockquote p");
   public readonly pageTitle = this.page.getByRole("heading", { level: 1 });
   public readonly donorTypeSection = new DonorTypeSection(

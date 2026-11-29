@@ -136,11 +136,10 @@ test.describe("Party page", () => {
       });
 
       await test.step("has correct meta", async () => {
-        await meta.expectConfigured(
+        await meta.expectConfiguredNoIndex(
           CHECK_PARTY,
           `/${locale}/germany/parties/${CHECK_PARTY}.png`,
         );
-        await meta.expectNoIndex();
       });
 
       await test.step("can search for donors", async () => {
@@ -196,11 +195,10 @@ test.describe("Party page", () => {
       });
 
       await test.step("has correct meta", async () => {
-        await meta.expectConfigured(
+        await meta.expectConfiguredNoIndex(
           CHECK_PARTY,
           `/${locale}/germany/parties/${CHECK_PARTY}.png`,
         );
-        await meta.expectNoIndex();
       });
     });
 
@@ -211,6 +209,29 @@ test.describe("Party page", () => {
     }) => {
       await page.goto(`${baseURL}/australia/party/ALP/timeline`);
       await timelinePage.timelineChart.expectHasFeature();
+    });
+
+    test("keeps /timeline indexed with alternates and noindexes /donors for countries without Features.Donors", async ({
+      page,
+      baseURL,
+      meta,
+      locale,
+      partyPage,
+    }) => {
+      await page.goto(`${baseURL}/sweden/party/2/timeline`);
+      await expect(partyPage.pageTitle).toBeVisible();
+      await meta.expectConfigured(
+        "Socialdemokraterna",
+        `/${locale}/sweden/parties/2.png`,
+      );
+      await meta.expectIndexed();
+
+      await page.goto(`${baseURL}/sweden/party/2/donors`);
+      await expect(partyPage.pageTitle).toBeVisible();
+      await meta.expectConfiguredNoIndex(
+        "Socialdemokraterna",
+        `/${locale}/sweden/parties/2.png`,
+      );
     });
   });
 
@@ -231,11 +252,10 @@ test.describe("Party page", () => {
       });
 
       await test.step("has correct meta", async () => {
-        await meta.expectConfigured(
+        await meta.expectConfiguredNoIndex(
           CHECK_PARTY,
           `/${locale}/germany/parties/${CHECK_PARTY}.png`,
         );
-        await meta.expectNoIndex();
       });
 
       await test.step("state expandable elements expand", async () => {

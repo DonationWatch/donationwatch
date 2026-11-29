@@ -172,7 +172,6 @@ export const PartyDonorPageText = ({
   return (
     <>
       <ArticleSectionTitle
-        as={"h1"}
         id={"sec-party-donors"}
         title={t("party.donors.title", { party: party[PartyField.Short] })}
       />

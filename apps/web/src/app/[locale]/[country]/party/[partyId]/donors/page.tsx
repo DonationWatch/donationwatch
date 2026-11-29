@@ -5,7 +5,10 @@ import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
+import {
+  formatCompactCountryCurrency,
+  formatNumber,
+} from "@donationwatch/core/utils/formatter";
 import { getPartyFullAndShortName } from "@donationwatch/core/utils/party";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats";
@@ -22,6 +25,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Article } from "@/components/layout/article";
+import { PartyStructuredData } from "@/components/schema";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -39,7 +43,6 @@ export async function generateMetadata(
   const { locale, country, partyId } = params;
 
   const [
-    t,
     tCommon,
     tCountries,
     tPageTitle,
@@ -47,7 +50,6 @@ export async function generateMetadata(
     partySums,
     partyDonorStats,
   ] = await Promise.all([
-    getTranslations({ locale }),
     getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "countries" }),
     getTranslations({ locale, namespace: "page_title" }),
@@ -73,44 +75,61 @@ export async function generateMetadata(
     }
   }
 
+  const formattedSum = formatCompactCountryCurrency(locale, sum, countryConfig);
+  const firstYear = party[PartyField.Years]?.[0] ?? countryConfig.minYear;
+  const countryName = getCountryName(countryConfig, tCountries);
+
   const baseDescription = tPageTitle("party.description", {
-    year: countryConfig.minYear,
+    year: firstYear,
     party: partyDisplayName,
-    count,
+    count: formatNumber(locale, count),
     minimumAmount: formatCompactCountryCurrency(
       locale,
       countryConfig.minPublicDonationAmount,
       countryConfig,
     ),
-    sum: formatCompactCountryCurrency(locale, sum, countryConfig),
-    country: getCountryName(countryConfig, tCountries),
+    sum: formattedSum,
+    country: countryName,
   });
 
-  const topDonors = hasFeature(countryConfig, Features.Donors)
-    ? (partyDonorStats[partyId]?.topDonors.slice(0, 3) ?? [])
+  const isIndexed = hasFeature(countryConfig, Features.Donors);
+  const formattedTopDonors = isIndexed
+    ? (partyDonorStats[partyId]?.topDonors.slice(0, 3) ?? []).map(
+        (d) =>
+          `${getDonorName(d.name, tCommon)} (${formatCompactCountryCurrency(locale, d.sum, countryConfig)})`,
+      )
     : [];
-  const topDonorsSentence =
-    topDonors.length > 0
-      ? ` ${t("party.qa.top_donors.a", {
-          party: party[PartyField.Short],
-          donors: topDonors
-            .map(
-              (d) =>
-                `${getDonorName(d.name, tCommon)} (${formatCompactCountryCurrency(locale, d.sum, countryConfig)})`,
-            )
-            .join(", "),
-        })}`
-      : "";
+
+  let topDonorsSentence = "";
+  for (let i = formattedTopDonors.length; i >= 1; i--) {
+    const candidate = tPageTitle("party.top_donors", {
+      donors: formattedTopDonors.slice(0, i).join(", "),
+    });
+    if (`${baseDescription} ${candidate}`.length <= 160 || i === 1) {
+      topDonorsSentence = ` ${candidate}`;
+      break;
+    }
+  }
 
   const description = `${baseDescription}${topDonorsSentence}`;
 
   return {
     title: tPageTitle("party.donors", {
       party: partyDisplayName,
-      country: getCountryName(countryConfig, tCountries),
+      sum: formattedSum,
+      country: countryName,
     }),
     description,
-    alternates: generateAlternates(`${country}/party/${partyId}/donors`),
+    ...(isIndexed
+      ? {
+          alternates: generateAlternates(`${country}/party/${partyId}/donors`),
+        }
+      : {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }),
   };
 }
 
@@ -139,45 +158,58 @@ export default async function DonorPage(
     : undefined;
 
   return (
-    <Article>
-      <PartyDonorsClientPage
-        party={party}
-        ssrStats={partyDonorStats[partyId] ?? null}
-        donorInterests={donorInterests}
-        treemapTitle={t("party.donors.title", {
-          party: party[PartyField.Short],
-        })}
-        treemapSubtitle={t("party.donors.subtitle", {
-          party: party[PartyField.Short],
-          country: getCountryName(countryConfig, tCountries),
-        })}
-        donorTypesTitle={t("party.donor_types.title")}
-        donorTypesTreemapTitle={t("party.donor_types.treemap.title", {
-          party: party[PartyField.Short],
-        })}
-        donorTypesTreemapSubtitle={t("party.donor_types.treemap.description", {
-          party: party[PartyField.Short],
-          country: getCountryName(countryConfig, tCountries),
-        })}
-        donationTypesTitle={t("party.donation_types.title")}
-        donationTypesTreemapTitle={t("party.donation_types.treemap.title", {
-          party: party[PartyField.Short],
-        })}
-        donationTypesTreemapSubtitle={t(
-          "party.donation_types.treemap.description",
-          {
+    <>
+      {hasFeature(countryConfig, Features.Donors) ? (
+        <PartyStructuredData
+          party={party}
+          countryConfig={countryConfig}
+          locale={params.locale}
+          countryName={getCountryName(countryConfig, tCountries)}
+        />
+      ) : null}
+      <Article>
+        <PartyDonorsClientPage
+          party={party}
+          ssrStats={partyDonorStats[partyId] ?? null}
+          donorInterests={donorInterests}
+          treemapTitle={t("party.donors.title", {
+            party: party[PartyField.Short],
+          })}
+          treemapSubtitle={t("party.donors.subtitle", {
             party: party[PartyField.Short],
             country: getCountryName(countryConfig, tCountries),
-          },
-        )}
-        listTitle={t("party.donor_list.title", {
-          party: party[PartyField.Short],
-        })}
-        listP0={t("party.donor_list.p0", {
-          party: party[PartyField.Short],
-          country: getCountryName(countryConfig, tCountries),
-        })}
-      />
-    </Article>
+          })}
+          donorTypesTitle={t("party.donor_types.title")}
+          donorTypesTreemapTitle={t("party.donor_types.treemap.title", {
+            party: party[PartyField.Short],
+          })}
+          donorTypesTreemapSubtitle={t(
+            "party.donor_types.treemap.description",
+            {
+              party: party[PartyField.Short],
+              country: getCountryName(countryConfig, tCountries),
+            },
+          )}
+          donationTypesTitle={t("party.donation_types.title")}
+          donationTypesTreemapTitle={t("party.donation_types.treemap.title", {
+            party: party[PartyField.Short],
+          })}
+          donationTypesTreemapSubtitle={t(
+            "party.donation_types.treemap.description",
+            {
+              party: party[PartyField.Short],
+              country: getCountryName(countryConfig, tCountries),
+            },
+          )}
+          listTitle={t("party.donor_list.title", {
+            party: party[PartyField.Short],
+          })}
+          listP0={t("party.donor_list.p0", {
+            party: party[PartyField.Short],
+            country: getCountryName(countryConfig, tCountries),
+          })}
+        />
+      </Article>
+    </>
   );
 }

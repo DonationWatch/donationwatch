@@ -10,12 +10,23 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@donationwatch/ui/components/dropdown-menu";
-import { toast } from "@donationwatch/ui/components/toast";
 import { ChevronDownIcon, Quote } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
 
+import type { CitationToastEvent } from "@/components/citation/citation-toast";
 import type { StrictNamespacedTranslator } from "@/utils/translator";
 
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+
+const prefetchCitationToast = () => {
+  void import("./citation-toast");
+};
+
+const DynamicCitationToast = dynamic(
+  () => import("./citation-toast").then((mod) => mod.CitationToast),
+  { ssr: false },
+);
 
 type CitationStyle = "apa" | "biblatex";
 
@@ -82,18 +93,19 @@ export function CitationGenerator({
   locale: ConstLocale;
 }) {
   const tCitation = useTranslations("citation");
+  const [toastEvent, setToastEvent] = useState<CitationToastEvent | null>(null);
+  const nextToastIdRef = useRef(0);
 
   const generateAndCopy = async (citation: CitationStyleOption) => {
     try {
       const text = generateCitation(citation.id, locale, title, url, tCitation);
 
       await navigator.clipboard.writeText(text.trim());
-      toast.add({
-        type: "success",
-        title: tCitation("success", {
+      setToastEvent({
+        id: ++nextToastIdRef.current,
+        message: tCitation("success", {
           style: citation.label,
         }),
-        timeout: 3000,
       });
     } catch (e) {
       console.error("Failed to generate and copy citation", e);
@@ -101,30 +113,36 @@ export function CitationGenerator({
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        disabled={disabled}
-        className={buttonVariants({
-          variant: "outline",
-        })}
-      >
-        <Quote size={16} className="mr-2" />
-        {tCitation("action")}
-        <ChevronDownIcon size={16} className="ml-2 opacity-50" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {STYLES.map((s) => (
-          <DropdownMenuItem
-            key={s.id}
-            onClick={() => generateAndCopy(s)}
-            className="cursor-pointer"
-          >
-            <div className="flex w-full items-center justify-between gap-4">
-              <span>{s.label}</span>
-            </div>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          disabled={disabled}
+          onMouseEnter={prefetchCitationToast}
+          onFocus={prefetchCitationToast}
+          onClick={prefetchCitationToast}
+          className={buttonVariants({
+            variant: "outline",
+          })}
+        >
+          <Quote size={16} className="mr-2" />
+          {tCitation("action")}
+          <ChevronDownIcon size={16} className="ml-2 opacity-50" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          {STYLES.map((s) => (
+            <DropdownMenuItem
+              key={s.id}
+              onClick={() => generateAndCopy(s)}
+              className="cursor-pointer"
+            >
+              <div className="flex w-full items-center justify-between gap-4">
+                <span>{s.label}</span>
+              </div>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {toastEvent && <DynamicCitationToast toastEvent={toastEvent} />}
+    </>
   );
 }
