@@ -241,6 +241,18 @@ export const PAC_AFFILIATIONS: Record<string, PacAffiliationConfig> = {
     party: "DEM",
     expectedNames: ["49TH STATE PAC"],
   },
+  C00919373: {
+    party: "DEM",
+    expectedNames: ["FIGHTING FOR MICHIGAN PAC"],
+  },
+  C00740225: {
+    party: "DEM",
+    expectedNames: ["NRDC ACTION VOTES"],
+  },
+  C00962696: {
+    party: "DEM",
+    expectedNames: ["NEW DEAL FOR ALL, INC."],
+  },
 
   // Democratic Joint Fundraising Committees (Type J)
   C00744946: {
