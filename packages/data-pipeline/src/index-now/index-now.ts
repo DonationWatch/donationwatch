@@ -1,7 +1,7 @@
 import { select } from "@inquirer/prompts";
 
 const INDEXNOW_KEY = "b505b06a6ef745df9fb702d2c8ab9fee";
-const SITEMAP_URL = "https://donation.watch/sitemap.xml";
+const SITEMAP_URL = "https://donation.watch/sitemap_index.xml";
 const MAX_URLS_PER_REQUEST = 10_000;
 
 const promptIndexAfter = async (): Promise<string> =>
@@ -136,7 +136,7 @@ const main = async () => {
   }
 
   const totalBatches = Math.ceil(urlList.length / MAX_URLS_PER_REQUEST);
-  const origin = new URL(SITEMAP_URL).origin;
+  const { host, origin } = new URL(SITEMAP_URL);
   const keyLocation = `${origin}/${INDEXNOW_KEY}.txt`;
 
   console.log(
@@ -158,7 +158,7 @@ const main = async () => {
         Accept: "application/json",
       },
       body: JSON.stringify({
-        host: origin,
+        host,
         key: INDEXNOW_KEY,
         keyLocation,
         urlList: batch,
