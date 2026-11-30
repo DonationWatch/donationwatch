@@ -148,7 +148,7 @@ export const CountryPageImage = async (
             flexDirection: "column",
             flex: 1,
             position: "relative",
-            justifyContent: "space-between",
+            justifyContent: "flex-start",
           }}
         >
           <OgVerticalGridlines layout={axisLayout} />
@@ -165,6 +165,7 @@ export const CountryPageImage = async (
                   display: "flex",
                   alignItems: "center",
                   flex: 1,
+                  maxHeight: "46px",
                 }}
               >
                 <div

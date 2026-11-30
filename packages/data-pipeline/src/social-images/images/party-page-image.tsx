@@ -17,7 +17,7 @@ import { getParty } from "@donationwatch/data/config/parties";
 
 import type { CreateTranslator } from "../utils";
 
-import { OgFrame, OgRankingRow } from "../components/og-frame";
+import { OgFrame, OgRankingList, OgRankingRow } from "../components/og-frame";
 import {
   buildCountryHeaderStats,
   buildLocalizedCountryFooter,
@@ -98,13 +98,7 @@ export const PartyPageImage = async (
       footerSecondary={footerSecondary}
     >
       {top5.length > 0 ? (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            flex: 1,
-          }}
-        >
+        <OgRankingList>
           {top5.map((entry, idx) => (
             <OgRankingRow
               key={entry.name}
@@ -121,7 +115,7 @@ export const PartyPageImage = async (
               showDivider={idx < top5.length - 1}
             />
           ))}
-        </div>
+        </OgRankingList>
       ) : null}
     </OgFrame>
   );

@@ -79,6 +79,8 @@ export const OgRankBadge = ({ rank }: { rank: number }) => {
   );
 };
 
+export const OG_RANKING_ROW_MAX_HEIGHT = 46;
+
 export const OgRankingRow = ({
   rank,
   label,
@@ -104,6 +106,7 @@ export const OgRankingRow = ({
       alignItems: "center",
       justifyContent: "space-between",
       flex: 1,
+      maxHeight: `${OG_RANKING_ROW_MAX_HEIGHT}px`,
       borderBottom: showDivider ? `1px solid ${OG_THEME.rowDivider}` : "none",
     }}
   >
@@ -179,6 +182,19 @@ export const OgRankingRow = ({
   </div>
 );
 
+export const OgRankingList = ({ children }: PropsWithChildren) => (
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      flex: 1,
+      justifyContent: "flex-start",
+    }}
+  >
+    {children}
+  </div>
+);
+
 export const OgPartyRankingList = ({
   countryConfig,
   locale,
@@ -190,13 +206,7 @@ export const OgPartyRankingList = ({
   items: Array<[ReceiverId, { sum: number }]>;
   totalSum: number;
 }) => (
-  <div
-    style={{
-      display: "flex",
-      flexDirection: "column",
-      flex: 1,
-    }}
-  >
+  <OgRankingList>
     {items.map(([partyId, data], idx) => {
       const party = getParty(countryConfig.id, partyId);
       const partyColor = resolvePartyColor(party?.[PartyField.Color]);
@@ -216,7 +226,7 @@ export const OgPartyRankingList = ({
         />
       );
     })}
-  </div>
+  </OgRankingList>
 );
 
 export const OgVerticalGridlines = ({ layout }: { layout: OgAxisLayout }) => (

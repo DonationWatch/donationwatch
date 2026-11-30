@@ -6,6 +6,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { makeBrand } from "@donationwatch/core/utils/brand";
 import { PROD_URL } from "@donationwatch/core/utils/config";
 import { COUNTRIES, Country } from "@donationwatch/core/utils/countries";
+import { DonationField } from "@donationwatch/core/utils/types";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
@@ -67,6 +68,52 @@ const renderCountrySample = async (
   const topParty = parties[0]!;
   const topDonor = biggestDonors[0]!;
 
+  const partyDonorSets = new Map<string, Set<string>>();
+  const donorPartySets = new Map<string, Set<string>>();
+  for (const d of donations) {
+    const pid = d[DonationField.Receiver];
+    const dname = d[DonationField.DonorName];
+    let pSet = partyDonorSets.get(pid);
+    if (!pSet) {
+      pSet = new Set();
+      partyDonorSets.set(pid, pSet);
+    }
+    pSet.add(dname);
+
+    let dSet = donorPartySets.get(dname);
+    if (!dSet) {
+      dSet = new Set();
+      donorPartySets.set(dname, dSet);
+    }
+    dSet.add(pid);
+  }
+
+  const findSparse = <T>(
+    list: T[],
+    getCount: (item: T) => number,
+  ): { item: T; count: number } | null => {
+    let fallback: { item: T; count: number } | null = null;
+    for (const item of list) {
+      const count = getCount(item);
+      if (count >= 2 && count <= 4) {
+        return { item, count };
+      }
+      if (!fallback && count >= 1 && count < 5) {
+        fallback = { item, count };
+      }
+    }
+    return fallback;
+  };
+
+  const sparseParty = findSparse(
+    parties,
+    (p) => partyDonorSets.get(p[PartyField.Id])?.size ?? 0,
+  );
+  const sparseDonor = findSparse(
+    biggestDonors,
+    (d) => donorPartySets.get(d.name)?.size ?? 0,
+  );
+
   const items: Array<{
     file: string;
     label: string;
@@ -122,6 +169,34 @@ const renderCountrySample = async (
       ),
     },
   ];
+
+  if (sparseParty) {
+    const p = sparseParty.item;
+    items.push({
+      file: `${prefix}-party-sparse-${p[PartyField.Id].toLowerCase()}.png`,
+      label: `Party page sparse (${localeCode.toUpperCase()} · ${p[PartyField.Short]} · ${sparseParty.count} ${sparseParty.count === 1 ? "donor" : "donors"})`,
+      route: `/${localeCode}/${country}/party/${p[PartyField.Id]}`,
+      prodUrl: `${PROD_THUMBNAIL_PREFIX}/${localeCode}/${country}/parties/${encodeURIComponent(p[PartyField.Id])}.png`,
+      el: PartyPageImage(
+        locale,
+        getTranslations,
+        countryConfig,
+        p[PartyField.Id],
+        donations,
+      ),
+    });
+  }
+
+  if (sparseDonor) {
+    const d = sparseDonor.item;
+    items.push({
+      file: `${prefix}-donor-sparse.png`,
+      label: `Donor page sparse (${localeCode.toUpperCase()} · ${d.name} · ${sparseDonor.count} ${sparseDonor.count === 1 ? "party" : "parties"})`,
+      route: `/${localeCode}/${country}/donor/${d.id}`,
+      prodUrl: `${PROD_THUMBNAIL_PREFIX}/${localeCode}/${country}/donors/${encodeURIComponent(d.id)}.png`,
+      el: DonorImage(locale, getTranslations, countryConfig, d, donations),
+    });
+  }
 
   await Promise.all(
     items.map(async (item) => {
