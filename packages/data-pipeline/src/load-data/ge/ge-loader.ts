@@ -655,13 +655,11 @@ export class GeLoader extends DataLoader {
     return items
       .map((item, idx) => {
         // we only care about #10 - Monetary donations and #16 - Monetary donations made by legal entities
-        if (
-          !(
-            item.form_id === "#10 - ფულადი შემოწირულებები" ||
-            item.form_id ===
-              "#16 - იურიდიული პირის მიერ განხორციელებული ფულადი შემოწირულებები"
-          )
-        )
+        if (!(
+          item.form_id === "#10 - ფულადი შემოწირულებები" ||
+          item.form_id ===
+            "#16 - იურიდიული პირის მიერ განხორციელებული ფულადი შემოწირულებები"
+        ))
           return;
 
         const date = toIsoDate(item.date);
