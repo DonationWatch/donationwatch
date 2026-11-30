@@ -41,10 +41,6 @@ const FONT_SPECS = [
   },
 ];
 
-const RESVG_FONT_FILES = Array.from(
-  new Set(FONT_SPECS.map((spec) => path.join(FONTS_DIR, spec.file))),
-);
-
 let cachedFonts: SatoriOptions["fonts"] | null = null;
 
 const loadOgFonts = async (): Promise<SatoriOptions["fonts"]> => {
@@ -60,29 +56,30 @@ const loadOgFonts = async (): Promise<SatoriOptions["fonts"]> => {
   return cachedFonts;
 };
 
-export function toImage(svg: string) {
+export function toImage(svg: string): Buffer {
   const resvg = new Resvg(svg, {
     fitTo: {
       mode: "width",
       value: THUMBNAIL_SIZE.width,
     },
     font: {
-      fontFiles: RESVG_FONT_FILES,
       loadSystemFonts: false,
-      defaultFontFamily: "NotoSans",
     },
   });
   const pngData = resvg.render();
   return pngData.asPng();
 }
 
-export async function renderOgImage(element: JSX.Element): Promise<Buffer> {
+export async function renderOgSvg(element: JSX.Element): Promise<string> {
   const fonts = await loadOgFonts();
-  const svg = await satori(element, {
+  return satori(element, {
     ...THUMBNAIL_SIZE,
     fonts,
   });
-  return toImage(svg);
+}
+
+export async function renderOgImage(element: JSX.Element): Promise<Buffer> {
+  return toImage(await renderOgSvg(element));
 }
 
 export type CreateTranslator = <

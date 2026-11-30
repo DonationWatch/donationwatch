@@ -2,7 +2,6 @@
 
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
 
 import { getCountryName } from "@donationwatch/core/utils/countries";
@@ -24,7 +23,6 @@ export const CountryYearsPageImage = async (
   locale: ImageLocale,
   getTranslations: CreateTranslator,
   countryConfig: CountryConfig,
-  _donations: Donation[],
   years: string[],
   partyYearSums: PartyYearsSums,
 ) => {

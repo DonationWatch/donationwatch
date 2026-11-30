@@ -15,7 +15,7 @@
     "icons:generate": "tsx src/icons/generate-icons-sprite.ts",
     "index-now": "tsx src/index-now/index-now.ts",
     "interests:report": "tsx src/interests/report-donor-interests.ts",
-    "og-images": "vitest run ./src/social-images/generate-images.test.tsx",
+    "og-images": "tsx src/social-images/generate-images.ts",
     "og-images:countries": "tsx src/social-images/cli-generate-images.ts",
     "og-images:preview": "tsx src/social-images/preview-og-images.ts",
     "test:unit": "vitest run ./tests/",

@@ -12,9 +12,9 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { getLongName } from "@donationwatch/core/utils/party";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { getParty } from "@donationwatch/data/config/parties";
 
+import type { PrecomputedPartyData } from "../donation-index";
 import type { CreateTranslator } from "../utils";
 
 import { OgFrame, OgRankingList, OgRankingRow } from "../components/og-frame";
@@ -25,13 +25,14 @@ import {
   resolvePartyColor,
   truncateText,
 } from "../components/og-helpers";
+import { computePartyData } from "../donation-index";
 
 export const PartyPageImage = async (
   locale: ImageLocale,
   getTranslations: CreateTranslator,
   countryConfig: CountryConfig,
   partyId: ReceiverId,
-  donations: Donation[],
+  donationsOrData: Donation[] | PrecomputedPartyData,
 ) => {
   const t = getTranslations();
   const tCommon = getTranslations("common");
@@ -40,32 +41,13 @@ export const PartyPageImage = async (
   const party = getParty(countryConfig.id, partyId)!;
   const partyColor = resolvePartyColor(party[PartyField.Color]);
 
-  const partyDonations = donations.filter(
-    (d) => d[DonationField.Receiver] === party[PartyField.Id],
-  );
+  const data = Array.isArray(donationsOrData)
+    ? computePartyData(donationsOrData, party[PartyField.Id])
+    : donationsOrData;
 
-  const donorAgg = new Map<
-    string,
-    { name: string; sum: number; count: number }
-  >();
-  let partyDonationsSum = 0;
-
-  for (const d of partyDonations) {
-    const name = d[DonationField.DonorName];
-    const amt = d[DonationField.Amount];
-    partyDonationsSum += amt;
-    const prev = donorAgg.get(name) ?? { name, sum: 0, count: 0 };
-    prev.sum += amt;
-    prev.count += 1;
-    donorAgg.set(name, prev);
-  }
-
-  const sortedDonors = Array.from(donorAgg.values()).toSorted(
-    (a, b) => b.sum - a.sum,
-  );
-  const top5 = sortedDonors.slice(0, 5);
+  const top5 = data.top5Donors;
   const totalPartySum =
-    party[PartyField.Sum] > 0 ? party[PartyField.Sum] : partyDonationsSum;
+    party[PartyField.Sum] > 0 ? party[PartyField.Sum] : data.partyDonationsSum;
 
   const { footerPrimary, footerSecondary } = buildLocalizedCountryFooter(
     locale,
@@ -92,7 +74,7 @@ export const PartyPageImage = async (
         t,
         countryConfig,
         totalPartySum,
-        partyDonations.length,
+        data.donationCount,
       )}
       footerPrimary={footerPrimary}
       footerSecondary={footerSecondary}

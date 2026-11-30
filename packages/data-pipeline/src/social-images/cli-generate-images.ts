@@ -1,12 +1,6 @@
-import cp from "child_process";
-
 import { promptCountries } from "../utils";
+import { generateOgImages } from "./generate-images";
 
 const countries = await promptCountries("What country to generate images for?");
 
-const runCommand = `pnpm og-images --hideSkippedTests --testNamePattern "(${countries.join("|")}|renders root page image)"`;
-
-cp.spawn(runCommand, {
-  shell: true,
-  stdio: "inherit",
-});
+await generateOgImages({ countries });

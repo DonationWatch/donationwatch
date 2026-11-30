@@ -440,7 +440,6 @@ export const OgFrame = ({
           backgroundColor: OG_THEME.bgSurface,
           borderRadius: "10px",
           border: `1px solid ${OG_THEME.border}`,
-          boxShadow: "0 1px 2px rgba(15, 23, 42, 0.05)",
           overflow: "hidden",
           position: "relative",
           minHeight: 0,

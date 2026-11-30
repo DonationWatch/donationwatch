@@ -137,7 +137,6 @@ const renderCountrySample = async (
         locale,
         getTranslations,
         countryConfig,
-        donations,
         [latestYear],
         yearSums,
       ),
