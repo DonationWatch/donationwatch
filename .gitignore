@@ -32,6 +32,7 @@ node_modules
 
 # Cloudflare
 .dev.vars
+/apps/web/cloudflare-env.d.ts
 
 # debug
 npm-debug.log*
