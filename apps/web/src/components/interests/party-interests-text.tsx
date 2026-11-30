@@ -452,6 +452,7 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
           : t("note.share_years", { years: yearsLabel })}{" "}
         <Link
           href={`/${routeLocale}/${country.id}/methodology#sec-policy-domains`}
+          prefetch={false}
           className="underline"
         >
           {t("note.methodology_link")}
