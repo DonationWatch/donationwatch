@@ -1,3 +1,4 @@
 pnpm run fmt:check
 pnpm run lint
+pnpm run test:i18n
 pnpm run typecheck

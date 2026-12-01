@@ -12,13 +12,14 @@ When you open your first Pull Request, the `@cla-assistant` bot will automatical
 
 TL;DR: You still own your code. You're just giving us permission to use it, including in our premium services, so we can pay the Cloudflare bills.
 
-## implementing Fixes & Features in the App
+## Implementing Fixes & Features in the App
 
 The main application is a [Next.js](https://nextjs.org/) app located in `apps/web/`.
 
 1.  **Setup**: Follow the [README](./README.md) to install dependencies.
 2.  **Run**: Use `pnpm dev:turbo` to start the development server.
 3.  **Data**: The app relies on generated modules in `packages/data/src/countries/` and JSON files in `apps/web/public/data/`. Running `pnpm data:fake && pnpm data:postprocess` gives you sample data to work with immediately.
+4.  **Standards**: Follow [CODING_STANDARDS.md](./CODING_STANDARDS.md) for UI copy, page layout, and PR review conventions.
 
 ## Adding a New Country
 
