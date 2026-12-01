@@ -787,7 +787,19 @@
       "p3": "Ja jums ir kādi ieteikumi vai atsauksmes, lūdzu,",
       "mail": "sazinieties ar mums."
     },
-    "source": "Visa vizualizētā informācija nāk tikai no publiski pieejamiem valdības avotiem un nesatur nekādus iepriekš nepublicētus datus vai privātus ierakstus. Caurspīdība ir mūsu pamats."
+    "source": "Visa vizualizētā informācija nāk tikai no publiski pieejamiem valdības avotiem un nesatur nekādus iepriekš nepublicētus datus vai privātus ierakstus. Caurspīdība ir mūsu pamats.",
+    "sections": {
+      "mission": "Fons un avoti",
+      "contact": "Kontakti"
+    },
+    "citations": {
+      "title": "Izvēlētās atsauces",
+      "intro": "DonationWatch dati un vizualizācijas ir citēti žurnālistikā, parlamenta dokumentos un akadēmiskajos pētījumos. Publikācijas minēšana nenozīmē apstiprinājumu vai partnerību.",
+      "groups": {
+        "institutions": "Valsts iestādes un pētniecība",
+        "media": "Izvēlētie mediji un pārraides"
+      }
+    }
   },
   "imprint": {
     "title": "Imprint"
@@ -1035,7 +1047,8 @@
       "financial": "Finanšu iestādes",
       "government": "Valsts nodokļu iestādes",
       "universities": "Vadošās universitātes",
-      "newsrooms": "Pētnieciskās žurnālistikas redakcijas"
+      "newsrooms": "Pētnieciskās žurnālistikas redakcijas",
+      "citations_link": "Skatīt izvēlētās atsauces"
     },
     "register": {
       "title": "Privātās beta versijas reģistrācija",

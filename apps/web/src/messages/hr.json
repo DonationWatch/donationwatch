@@ -787,7 +787,19 @@
       "p3": "Ako imate bilo kakve prijedloge ili povratne informacije, slobodno",
       "mail": "kontaktirajte nas"
     },
-    "source": "Sve vizualizirane informacije dolaze isključivo iz javno dostupnih vladinih izvora, ne uključujući prethodno neobjavljene podatke ili privatne evidencije. Transparentnost je naš temelj"
+    "source": "Sve vizualizirane informacije dolaze isključivo iz javno dostupnih vladinih izvora, ne uključujući prethodno neobjavljene podatke ili privatne evidencije. Transparentnost je naš temelj",
+    "sections": {
+      "mission": "Pozadina i izvori",
+      "contact": "Kontakt"
+    },
+    "citations": {
+      "title": "Odabrani citati",
+      "intro": "Podaci i vizualizacije s DonationWatcha citirani su u novinarstvu, parlamentarnim dokumentima i akademskim istraživanjima. Navođenje publikacije ne podrazumijeva podršku ni partnerstvo.",
+      "groups": {
+        "institutions": "Javna tijela i akademska zajednica",
+        "media": "Odabrani mediji i emisije"
+      }
+    }
   },
   "imprint": {
     "title": "Impressum"
@@ -1035,7 +1047,8 @@
       "financial": "Financijske institucije",
       "government": "Državna porezna tijela",
       "universities": "Vrhunska sveučilišta",
-      "newsrooms": "Istraživačke redakcije"
+      "newsrooms": "Istraživačke redakcije",
+      "citations_link": "Pogledajte odabrane citate"
     },
     "register": {
       "title": "Registracija za privatnu betu",

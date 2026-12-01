@@ -787,7 +787,19 @@
       "p3": "Hvis du har forslag eller tilbakemeldinger, ta gjerne",
       "mail": "kontakt med oss"
     },
-    "source": "All visualisert informasjon kommer utelukkende fra offentlig tilgjengelige myndighetskilder, og inkluderer ingen tidligere upubliserte data eller private registre. Åpenhet er fundamentet vårt"
+    "source": "All visualisert informasjon kommer utelukkende fra offentlig tilgjengelige myndighetskilder, og inkluderer ingen tidligere upubliserte data eller private registre. Åpenhet er fundamentet vårt",
+    "sections": {
+      "mission": "Bakgrunn og kilder",
+      "contact": "Kontakt"
+    },
+    "citations": {
+      "title": "Utvalgte siteringer",
+      "intro": "Data og visualiseringer fra DonationWatch har blitt sitert i journalistikk, parlamentariske dokumenter og akademisk forskning. Oppføring av en publikasjon innebærer ikke godkjenning eller partnerskap.",
+      "groups": {
+        "institutions": "Offentlige organer og akademia",
+        "media": "Utvalgte medier og sendinger"
+      }
+    }
   },
   "imprint": {
     "title": "Impressum"
@@ -1035,7 +1047,8 @@
       "financial": "Finansinstitusjoner",
       "government": "Statlige skattemyndigheter",
       "universities": "Ledende universiteter",
-      "newsrooms": "Undersøkende redaksjoner"
+      "newsrooms": "Undersøkende redaksjoner",
+      "citations_link": "Se utvalgte siteringer"
     },
     "register": {
       "title": "Registrering for privat beta",

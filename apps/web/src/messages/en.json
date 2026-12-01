@@ -777,7 +777,19 @@
       "p3": "If you have any suggestions or feedback, please feel free to",
       "mail": "contact us"
     },
-    "source": "All visualized information comes exclusively from publicly available government sources, incorporating no previously unreleased data or private records. Transparency is our foundation"
+    "source": "All visualized information comes exclusively from publicly available government sources, incorporating no previously unreleased data or private records. Transparency is our foundation",
+    "sections": {
+      "mission": "Background & Sources",
+      "contact": "Contact"
+    },
+    "citations": {
+      "title": "Selected Citations",
+      "intro": "DonationWatch data and visualizations have been cited in journalism, parliamentary records, and academic research. Listing a publication does not imply endorsement or partnership.",
+      "groups": {
+        "institutions": "Public Bodies & Academia",
+        "media": "Selected Media & Broadcasts"
+      }
+    }
   },
   "imprint": {
     "title": "Imprint"
@@ -1019,7 +1031,8 @@
       "financial": "Financial institutions",
       "government": "Government tax authorities",
       "universities": "Top-tier universities",
-      "newsrooms": "Investigative newsrooms"
+      "newsrooms": "Investigative newsrooms",
+      "citations_link": "See selected citations"
     },
     "register": {
       "title": "Private Beta Registration",

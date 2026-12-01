@@ -787,7 +787,19 @@
       "p3": "Wenn Sie Anregungen oder Feedback haben, zögern Sie bitte nicht, uns",
       "mail": "zu kontaktieren"
     },
-    "source": "Alle visualisierten Informationen stammen ausschließlich aus öffentlich zugänglichen Regierungsquellen und enthalten keine bisher unveröffentlichten Daten oder privaten Aufzeichnungen. Transparenz ist unsere Grundlage."
+    "source": "Alle visualisierten Informationen stammen ausschließlich aus öffentlich zugänglichen Regierungsquellen und enthalten keine bisher unveröffentlichten Daten oder privaten Aufzeichnungen. Transparenz ist unsere Grundlage.",
+    "sections": {
+      "mission": "Hintergrund & Quellen",
+      "contact": "Kontakt"
+    },
+    "citations": {
+      "title": "Ausgewählte Zitate",
+      "intro": "Daten und Visualisierungen von DonationWatch wurden in Medienberichten, parlamentarischen Dokumenten und wissenschaftlicher Forschung zitiert. Die Nennung einer Publikation bedeutet keine Empfehlung oder Partnerschaft.",
+      "groups": {
+        "institutions": "Öffentliche Stellen & Wissenschaft",
+        "media": "Ausgewählte Medien & Sendungen"
+      }
+    }
   },
   "imprint": {
     "title": "Impressum"
@@ -1035,7 +1047,8 @@
       "financial": "Finanzinstitute",
       "government": "Staatliche Steuerbehörden",
       "universities": "Führende Universitäten",
-      "newsrooms": "Investigative Redaktionen"
+      "newsrooms": "Investigative Redaktionen",
+      "citations_link": "Ausgewählte Zitate ansehen"
     },
     "register": {
       "title": "Registrierung für die private Beta",

@@ -5,6 +5,7 @@ import { Badge } from "@donationwatch/ui/components/badge";
 import { Card } from "@donationwatch/ui/components/card";
 import { Code2, Database, ShieldCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
 
@@ -314,6 +315,13 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
                 {tEnterprise("monitoring.newsrooms")}
               </Badge>
             </div>
+            <Link
+              href={`/${locale}/about#sec-citations`}
+              prefetch={false}
+              className="text-primary-700 dark:text-primary-400 text-sm underline hover:no-underline"
+            >
+              {tEnterprise("monitoring.citations_link")}
+            </Link>
           </div>
 
           {/* 4. Private Beta Waitlist Section */}

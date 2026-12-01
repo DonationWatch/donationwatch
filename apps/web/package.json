@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "next build",
+    "build": "pnpm run cf:typegen && next build",
     "build:analyze": "pnpm next experimental-analyze",
     "cf:build": "opennextjs-cloudflare build",
     "cf:deploy": "opennextjs-cloudflare build && rm -rf .next && opennextjs-cloudflare deploy",

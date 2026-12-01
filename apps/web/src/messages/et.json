@@ -787,7 +787,19 @@
       "p3": "Kui teil on ettepanekuid või tagasisidet, võtke meiega",
       "mail": "julgelt ühendust"
     },
-    "source": "Kõik visualiseeritud andmed pärinevad üksnes avalikult kättesaadavatest valitsusallikatest ega sisalda varasematel aegadel avaldamata andmeid või eraarhiive. Läbipaistvus on meie aluspõhimõte."
+    "source": "Kõik visualiseeritud andmed pärinevad üksnes avalikult kättesaadavatest valitsusallikatest ega sisalda varasematel aegadel avaldamata andmeid või eraarhiive. Läbipaistvus on meie aluspõhimõte.",
+    "sections": {
+      "mission": "Taust ja allikad",
+      "contact": "Kontakt"
+    },
+    "citations": {
+      "title": "Valitud viited",
+      "intro": "DonationWatchi andmeid ja visualiseeringuid on tsiteeritud ajakirjanduses, parlamendidokumentides ja teadusuuringutes. Väljaande mainimine ei tähenda heakskiitu ega partnerlust.",
+      "groups": {
+        "institutions": "Avalikud asutused ja teadusasutused",
+        "media": "Valitud meedia ja saated"
+      }
+    }
   },
   "imprint": {
     "title": "Jälg"
@@ -1035,7 +1047,8 @@
       "financial": "Finantsasutused",
       "government": "Riiklikud maksuametid",
       "universities": "Tipptasemel ülikoolid",
-      "newsrooms": "Uurivad toimetused"
+      "newsrooms": "Uurivad toimetused",
+      "citations_link": "Vaata valitud viiteid"
     },
     "register": {
       "title": "Privaatse beetaversiooni registreerimine",

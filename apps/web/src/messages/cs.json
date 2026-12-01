@@ -787,7 +787,19 @@
       "p3": "Pokud máte návrhy nebo zpětnou vazbu, neváhejte nás",
       "mail": "kontaktovat"
     },
-    "source": "Všechny zobrazené informace pocházejí výhradně z veřejně dostupných vládních zdrojů a neobsahují žádné dříve nezveřejněné údaje nebo soukromé záznamy. Transparentnost je naším základem."
+    "source": "Všechny zobrazené informace pocházejí výhradně z veřejně dostupných vládních zdrojů a neobsahují žádné dříve nezveřejněné údaje nebo soukromé záznamy. Transparentnost je naším základem.",
+    "sections": {
+      "mission": "Pozadí a zdroje",
+      "contact": "Kontakt"
+    },
+    "citations": {
+      "title": "Vybrané citace",
+      "intro": "Data a vizualizace z DonationWatch byly citovány v žurnalistice, parlamentních dokumentech a akademickém výzkumu. Uvedení publikace neznamená doporučení ani partnerství.",
+      "groups": {
+        "institutions": "Veřejné instituce a akademická sféra",
+        "media": "Vybraná média a vysílání"
+      }
+    }
   },
   "imprint": {
     "title": "Otisk"
@@ -1035,7 +1047,8 @@
       "financial": "Finanční instituce",
       "government": "Vládní daňové úřady",
       "universities": "Přední univerzity",
-      "newsrooms": "Investigativní redakce"
+      "newsrooms": "Investigativní redakce",
+      "citations_link": "Zobrazit vybrané citace"
     },
     "register": {
       "title": "Registrace do soukromé bety",

@@ -787,7 +787,19 @@
       "p3": "Als je suggesties of feedback hebt, aarzel dan niet om",
       "mail": "contact met ons op te nemen"
     },
-    "source": "Alle gevisualiseerde informatie komt uitsluitend uit openbaar beschikbare overheidsbronnen en bevat geen voorheen niet vrijgegeven gegevens of privéregistraties. Transparantie is onze basis."
+    "source": "Alle gevisualiseerde informatie komt uitsluitend uit openbaar beschikbare overheidsbronnen en bevat geen voorheen niet vrijgegeven gegevens of privéregistraties. Transparantie is onze basis.",
+    "sections": {
+      "mission": "Achtergrond & bronnen",
+      "contact": "Contact"
+    },
+    "citations": {
+      "title": "Geselecteerde vermeldingen",
+      "intro": "Gegevens en visualisaties van DonationWatch zijn geciteerd in journalistiek, parlementaire stukken en wetenschappelijk onderzoek. Vermelding van een publicatie impliceert geen goedkeuring of partnerschap.",
+      "groups": {
+        "institutions": "Publieke instellingen & wetenschap",
+        "media": "Geselecteerde media & uitzendingen"
+      }
+    }
   },
   "imprint": {
     "title": "Imprint"
@@ -1035,7 +1047,8 @@
       "financial": "Financiële instellingen",
       "government": "Overheidsbelastingdiensten",
       "universities": "Toonaangevende universiteiten",
-      "newsrooms": "Onderzoeksredacties"
+      "newsrooms": "Onderzoeksredacties",
+      "citations_link": "Bekijk geselecteerde vermeldingen"
     },
     "register": {
       "title": "Registratie voor privébèta",
