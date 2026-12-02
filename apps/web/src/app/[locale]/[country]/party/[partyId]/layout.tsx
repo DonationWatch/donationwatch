@@ -19,6 +19,7 @@ import {
 } from "@donationwatch/data/config/parties";
 import { getBuild } from "@donationwatch/data/loader/build";
 import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getSinglePartyYearsSums } from "@donationwatch/data/queries/get-parties-sum";
 import {
@@ -152,6 +153,9 @@ export default async function PartyLayout(
   );
 
   const wikiPageId = party[PartyField.Wiki];
+  const wikiExtract = wikiPageId
+    ? await getWikiArticle(countryConfig.id, wikiPageId)
+    : undefined;
   const tabItems: TabItem[] = [
     {
       icon: UserRound,
@@ -227,9 +231,13 @@ export default async function PartyLayout(
               partyYearsSums={singlePartyYearsSums}
             />
             <div className="mb-3">
-              {wikiPageId && (
+              {wikiPageId && wikiExtract && (
                 <section aria-label={tCommon("summary")} className="pt-4">
-                  <WikiQuote pageId={wikiPageId} />
+                  <WikiQuote
+                    pageId={wikiPageId}
+                    wikiCountry={countryConfig.wikiCountry}
+                    extract={wikiExtract}
+                  />
                 </section>
               )}
             </div>

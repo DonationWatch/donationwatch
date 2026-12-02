@@ -1,31 +1,16 @@
-"use client";
+import type { CountryConfig } from "@donationwatch/core/types/country-config";
 
-import { useRequiredCountryConfig } from "@/components/providers/country-provider";
-import { useWikipediaByPageId } from "@/hooks/use-api";
-import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-
-const WikiQuoteSkeleton = () => (
-  <div className="mb-4 animate-pulse border-l-4 border-gray-300 py-2 pl-4 dark:border-gray-700">
-    <div className="mb-2 h-4.25 w-full rounded bg-gray-200 dark:bg-gray-700"></div>
-    <div className="mb-2 h-4.25 w-11/12 rounded bg-gray-200 dark:bg-gray-700"></div>
-    <div className="mb-2 h-4.25 w-4/5 rounded bg-gray-200 dark:bg-gray-700"></div>
-    <div className="mb-2 h-4.25 w-3/4 rounded bg-gray-200 dark:bg-gray-700"></div>
-    <div className="mt-6 h-3 w-32 rounded bg-gray-200 dark:bg-gray-700"></div>
-  </div>
-);
-
-export const WikiQuote = ({ pageId }: { pageId: number }) => {
-  const country = useRequiredCountryConfig();
-  const t = useTranslations("data");
-  const { data, error, isLoading } = useWikipediaByPageId(country, pageId);
-
-  if (isLoading) return <WikiQuoteSkeleton />;
-  if (error) return <div>{t("error")}</div>;
-  if (!data) return null;
-
-  const wikiCountry = country.wikiCountry;
+export const WikiQuote = ({
+  pageId,
+  wikiCountry,
+  extract,
+}: {
+  pageId: number;
+  wikiCountry: CountryConfig["wikiCountry"];
+  extract: string;
+}) => {
   const url = `https://${wikiCountry}.wikipedia.org/?curid=${pageId}`;
-  const text = data.extract.split("\n")[0];
+  const text = extract.split("\n")[0];
 
   return (
     <blockquote
