@@ -15,6 +15,7 @@ import {
 } from "@donationwatch/core/utils/validate";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
+import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import {
   getDonationsByDonorId,
@@ -26,6 +27,7 @@ import { notFound } from "next/navigation";
 import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
 import { PageWithToc } from "@/components/layout/article";
 import { DonorSchema } from "@/components/schema";
+import { WikiQuote } from "@/components/wiki-quote";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter, generateAlternates } from "@/utils/meta";
@@ -167,16 +169,22 @@ export default async function DonorPageLayout(
   if (!isValidCountry(params.country)) return notFound();
   setRequestLocale(params.locale);
 
-  const [donations, donorMeta, messages, tCommon] = await Promise.all([
-    getDonationsByDonorId(params.country, params.donorId),
-    getDonorMeta(params.country, params.donorId),
-    getMessagesForLocale(params.locale),
-    getTranslations({ locale: params.locale, namespace: "common" }),
-  ]);
+  const [donations, donorMeta, countryConfig, messages, tCommon] =
+    await Promise.all([
+      getDonationsByDonorId(params.country, params.donorId),
+      getDonorMeta(params.country, params.donorId),
+      getCountryConfig(params.country),
+      getMessagesForLocale(params.locale),
+      getTranslations({ locale: params.locale, namespace: "common" }),
+    ]);
 
   if (!donations?.length) {
     return notFound();
   }
+
+  const wikiExtract = donorMeta.wiki
+    ? await getWikiArticle(params.country, donorMeta.wiki)
+    : undefined;
 
   const donorType = donations[0][DonationField.DonorType];
   const donorName = getDonationDonorName(donations[0], tCommon);
@@ -221,7 +229,17 @@ export default async function DonorPageLayout(
           country={params.country}
           donorMeta={donorMeta}
           initialDonations={donations}
-        />
+        >
+          {donorMeta.wiki && wikiExtract && (
+            <section aria-label={tCommon("summary")} className="pt-4">
+              <WikiQuote
+                pageId={donorMeta.wiki}
+                wikiCountry={countryConfig.wikiCountry}
+                extract={wikiExtract}
+              />
+            </section>
+          )}
+        </DonorPageHead>
         <DonorClientPage
           donorId={params.donorId}
           initialDonations={donations}

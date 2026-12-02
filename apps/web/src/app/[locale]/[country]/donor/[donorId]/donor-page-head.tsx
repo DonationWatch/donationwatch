@@ -7,6 +7,7 @@ import type {
   DonorMeta,
   ReceiverId,
 } from "@donationwatch/core/utils/types";
+import type { ReactNode } from "react";
 
 import {
   AttributionRole,
@@ -55,7 +56,6 @@ import {
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
 import { LastModifiedSchema } from "@/components/schema";
-import { WikiQuote } from "@/components/wiki-quote";
 import { useDonationsByDonorId } from "@/hooks/use-api";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
@@ -65,11 +65,13 @@ export const DonorPageHead = ({
   donorId,
   donorMeta,
   initialDonations,
+  children,
 }: {
   donorId: string;
   country: Country;
   donorMeta: DonorMeta;
   initialDonations?: Donation[];
+  children?: ReactNode;
 }) => {
   const countryConfig = useRequiredCountryConfig();
   const t = useTranslations("data");
@@ -93,7 +95,11 @@ export const DonorPageHead = ({
     return null;
   }
 
-  return <DonorPageHeadContent donations={data} donorMeta={donorMeta} />;
+  return (
+    <DonorPageHeadContent donations={data} donorMeta={donorMeta}>
+      {children}
+    </DonorPageHeadContent>
+  );
 };
 
 const DonorTypeTooltip = ({ donorType }: { donorType: DonorType }) => {
@@ -485,9 +491,11 @@ const DonorPageHeadSummary = (props: DonorPageHeadSummaryProps) => {
 const DonorPageHeadContent = ({
   donations,
   donorMeta,
+  children,
 }: {
   donations: Donation[];
   donorMeta: DonorMeta;
+  children?: ReactNode;
 }) => {
   const countryConfig = useRequiredCountryConfig();
   const t = useTranslations();
@@ -497,7 +505,6 @@ const DonorPageHeadContent = ({
   } = useFilterEngine();
   const partiesMap = usePartiesMap();
 
-  const wikiPageId = donorMeta.wiki;
   const activeDonations =
     isFiltered || filteredDonations.length > 0 ? filteredDonations : donations;
 
@@ -621,13 +628,7 @@ const DonorPageHeadContent = ({
             ubos={[...ubos]}
           />
 
-          <div className="mb-3">
-            {wikiPageId && (
-              <section aria-label={tCommon("summary")} className="pt-4">
-                <WikiQuote pageId={wikiPageId} />
-              </section>
-            )}
-          </div>
+          <div className="mb-3">{children}</div>
         </section>
       </PageHeader>
     </>

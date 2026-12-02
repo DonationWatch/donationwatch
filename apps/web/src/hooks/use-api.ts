@@ -141,21 +141,6 @@ export const useDonationsByDonorId = (
   });
 };
 
-export const useWikipediaByPageId = (
-  country: CountryConfig,
-  pageId: number,
-) => {
-  const build = getBuild(country.id).t;
-
-  return useQuery<{ extract: string }>({
-    queryKey: [country.id, "wikipedia", pageId],
-    queryFn: () =>
-      jsonFetcher(
-        `/data/${country.id}/wikipedia/by-pageId/${pageId}.json?${QUERY_PARAM_BUILD_TS}=${build}`,
-      ),
-  });
-};
-
 export const useDetectedCountry = () => {
   return useQuery<{ country: CountryCode | null }>({
     queryKey: ["detected-country"],
