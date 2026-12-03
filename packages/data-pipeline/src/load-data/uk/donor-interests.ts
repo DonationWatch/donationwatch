@@ -955,4 +955,110 @@ export const UK_DONOR_INTERESTS_BY_NAME: Record<
       role: AttributionRole.core,
     },
   ],
+
+  // 2026 Q1-Q3 major donors
+  "Ali Mosawi": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Navroz D Udwadia": [
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.TechTelecomPlatforms,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Cade Hill Investments": [
+    {
+      tag: PolicyInterestTag.TechTelecomPlatforms,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.partial,
+    },
+  ],
+  "David Alan Pears": [
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.core,
+    },
+  ],
+  "Kamal Pankhania": [
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.HospitalityTourism,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Renewable Energy Partnerships Ltd": [
+    {
+      tag: PolicyInterestTag.RenewablesCleantech,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Daniel Luhde-Thompson": [
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.TechTelecomPlatforms,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Danny Luhde-Thompson": [
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.TechTelecomPlatforms,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Neale A Powell-Cook": [
+    {
+      tag: PolicyInterestTag.FoodSupermarkets,
+      role: AttributionRole.core,
+    },
+  ],
+  "Simon B Ruddick": [
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Mark E Petterson": [
+    {
+      tag: PolicyInterestTag.RenewablesCleantech,
+      role: AttributionRole.core,
+    },
+  ],
+  "UK ONWARD THINKTANK LTD": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
 };
