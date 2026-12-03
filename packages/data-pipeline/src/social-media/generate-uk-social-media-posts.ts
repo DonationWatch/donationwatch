@@ -1,7 +1,6 @@
 import { Country } from "@donationwatch/core/utils/countries";
 import { DonationField } from "@donationwatch/core/utils/types";
 import { select } from "@inquirer/prompts";
-import debug from "debug";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import type { QuarterRef } from "./uk/uk-quarter-stats";
 
 import { getDonations } from "../load-donations";
+import { getCliFlag } from "../utils";
 import { getUkChartCards } from "./uk/uk-chart-cards";
 import { optimizePngBestEffort, renderChartToPng } from "./uk/uk-chart-theme";
 import { buildPreviewHtml } from "./uk/uk-preview-html";
@@ -22,8 +22,8 @@ import {
 
 type QuarterSummary = Pick<QuarterRef, "year" | "quarter" | "key">;
 
-const log = debug("generate-uk-social-media-posts");
-debug.enable("generate-uk-social-media-posts");
+const log = (...args: unknown[]) =>
+  console.log("[generate-uk-social-media-posts]", ...args);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = path.resolve(__dirname, "../..");
@@ -31,11 +31,11 @@ const PIPELINE_ROOT = path.resolve(__dirname, "../..");
 const promptQuarterSelection = async (
   availableQuarters: QuarterSummary[],
 ): Promise<{ year: number; quarter: number }> => {
-  const envQuarter = process.env["QUARTER"];
+  const flagQuarter = getCliFlag("quarter");
   const cliQuarter = process.argv
     .slice(2)
     .find((arg) => /^\d{4}-?Q[1-4]$/i.test(arg));
-  const target = envQuarter || cliQuarter;
+  const target = flagQuarter || cliQuarter;
 
   if (target) {
     const match = target.match(/^(\d{4})-?Q?([1-4])$/i);

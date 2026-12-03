@@ -1,18 +1,14 @@
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { fillYears } from "@donationwatch/core/utils/date";
-import debug from "debug";
 
-import { promptCountries, promptYears } from "../utils";
+import { hasCliFlag, promptCountries, promptYears } from "../utils";
 import { loaders } from "./loaders";
 import { timeout } from "./util";
-
-const log = debug(`data-loader:run`);
-
-debug.enable("data-loader:*");
 
 const useCountries = await promptCountries("What country to load data for?");
 
 const FETCH_FROM_REMOTE = process.env.FETCH_FROM_REMOTE === "true";
+const verbose = hasCliFlag("verbose");
 
 const main = async () => {
   const usedLoaders = useCountries.map((c) => loaders[c]);
@@ -33,9 +29,10 @@ const main = async () => {
 
   await Promise.all(
     usedLoaders.map(async (loader) => {
+      loader.resetLogs();
       try {
         if (FETCH_FROM_REMOTE) {
-          log(
+          loader.recordDebug(
             `Loading remote data for ${loader.countryCode} for years ${loadYears.join(", ")}`,
           );
 
@@ -47,15 +44,22 @@ const main = async () => {
               // add some random delay to avoid hitting rate limits
               await timeout(500 + Math.random() * 5000);
             } catch (error) {
-              log(`Error loading ${loader.countryCode} year ${year}`, error);
-              // process.exit(1);
+              loader.recordError(
+                `Error loading ${loader.countryCode} year ${year}:`,
+                error,
+              );
             }
           }
         }
 
-        await loader.run(processYears);
+        await loader.run(processYears, loadYears);
+        loader.flushLogs({ verbose });
       } catch (error) {
-        log(`Error executing loader for ${loader.countryCode}`, error);
+        loader.recordError(
+          `Error executing loader for ${loader.countryCode}:`,
+          error,
+        );
+        loader.flushLogs({ verbose, failed: true });
         errors[loader.countryCode] = error;
       }
     }),
@@ -63,16 +67,16 @@ const main = async () => {
 
   const failedCountries = Object.keys(errors);
   if (failedCountries.length > 0) {
-    log("==================================================");
-    log("Finished with errors for the following countries:");
+    console.error("==================================================");
+    console.error("Finished with errors for the following countries:");
     for (const country of failedCountries) {
       const error = errors[country];
-      log(
+      console.error(
         `- ${country}:`,
         error instanceof Error ? error.message : String(error),
       );
     }
-    log("==================================================");
+    console.error("==================================================");
     process.exitCode = 1;
   }
 };

@@ -59,10 +59,10 @@ Completion criterion: the file type-checks (all abstract members implemented) an
 
 `loadYearDataToCache` (the network call) only runs when `FETCH_FROM_REMOTE=true`; `extractYearData` (the parsing you'll actually be debugging) always reads straight from the cache file on disk instead. So fetch from the live source exactly once per country per year range, then do all further development — the `parties` map, `extractYearData` bugs, `normalizeDonor`/`normalizeReceiver` fixes — against that cache. Re-fetching on every iteration is slow and repeatedly hits a government server for files that haven't changed.
 
-`packages/data-pipeline/src/load-data/index.ts` normally prompts with checkboxes for country and years; `packages/data-pipeline/src/utils.ts` also accepts `COUNTRIES`/`YEARS` env vars that skip both prompts entirely — set **both**, since the years-checkbox still fires even when its answer goes unused (and note it only controls what gets _fetched_; `loader.run()` always processes every year from `minYear` onward regardless, so `YEARS=all` is what gets full-history party discovery in one pass). For a brand new country there's nothing cached yet, so the one live fetch looks like:
+`packages/data-pipeline/src/load-data/index.ts` normally prompts with checkboxes for country and years; `packages/data-pipeline/src/utils.ts` also accepts `--countries`/`--years` CLI flags that skip both prompts entirely — pass **both**, since the years-checkbox still fires even when its answer goes unused (and note it only controls what gets _fetched_; `loader.run()` always processes every year from `minYear` onward regardless, so `--years=all` is what gets full-history party discovery in one pass). For a brand new country there's nothing cached yet, so the one live fetch looks like:
 
 ```bash
-COUNTRIES=<CODE> YEARS=all pnpm run data:rebuild
+pnpm run data:rebuild -- --countries=<CODE> --years=all
 ```
 
 Confirm with the user before running this one — it's the only command in this workflow that's `FETCH_FROM_REMOTE=true` and reaches an external endpoint. Every rerun after this, here and in later steps, uses `data:rebuild:cached` instead — never go back to `data:rebuild` just to re-check your extraction logic.
@@ -70,7 +70,7 @@ Confirm with the user before running this one — it's the only command in this 
 With an empty `parties` map, the run throws a `N unknown parties` error containing a stub JSON entry per party (name, sum, count). This is expected — it's your worklist, not a bug. Copy each stub into the `parties` map, then re-run against the now-populated cache to check your work:
 
 ```bash
-COUNTRIES=<CODE> YEARS=all pnpm run data:rebuild:cached
+pnpm run data:rebuild:cached -- --countries=<CODE> --years=all
 ```
 
 Completion criterion: you have one `parties` entry per party named in the error, or a `knownPartyRequirements` threshold set deliberately to exclude the long tail of micro-parties.
@@ -89,10 +89,10 @@ Completion criterion: every party has a real code and short/long name reviewed b
 Run, in order:
 
 ```bash
-COUNTRIES=<CODE> YEARS=all pnpm run data:rebuild:cached  # should complete with no unknown-parties error now
-COUNTRIES=<CODE> pnpm run data:wikipedia                 # fetches article summaries for the wiki ids from step 7
-pnpm run data:postprocess                                # derives party-sums/biggest-donors/most-recent/ai-docs, reads the wiki articles
-pnpm run test:unit                                       # tests/data-integrity.test.ts and tests/countries.test.ts iterate all COUNTRIES automatically
+pnpm run data:rebuild:cached -- --countries=<CODE> --years=all  # should complete with no unknown-parties error now
+pnpm run data:wikipedia -- --countries=<CODE>                   # fetches article summaries for the wiki ids from step 7
+pnpm run data:postprocess                                       # derives party-sums/biggest-donors/most-recent/ai-docs, reads the wiki articles
+pnpm run test:unit                                              # tests/data-integrity.test.ts and tests/countries.test.ts iterate all COUNTRIES automatically
 pnpm run test:i18n
 ```
 

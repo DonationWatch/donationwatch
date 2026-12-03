@@ -99,6 +99,7 @@ const DonorOverviewListContent = ({
               return (
                 <li
                   data-index={virtualItem.index}
+                  ref={rowVirtualizer.measureElement}
                   key={virtualItem.key}
                   className="border-border hover:bg-muted/50 absolute top-0 left-0 flex w-full justify-between space-x-2 overflow-x-hidden border-b"
                   style={{

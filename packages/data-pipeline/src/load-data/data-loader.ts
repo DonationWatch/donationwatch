@@ -33,10 +33,10 @@ import {
   DonorType,
 } from "@donationwatch/core/utils/types";
 import assert from "assert";
-import debug from "debug";
 import fs, { constants } from "fs/promises";
+import { format } from "node:util";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 
 import { DATA_COUNTRIES_DIR } from "../paths";
 import {
@@ -129,7 +129,86 @@ export abstract class DataLoader {
     actionedOn?: string;
   }> = [];
 
-  protected readonly log: debug.Debugger;
+  private logBuffer: Array<{
+    level: "debug" | "warn" | "error";
+    message: string;
+  }> = [];
+  private summaryLines: string[] = [];
+  private skippedBelowThresholdCount = 0;
+
+  protected readonly log = (...args: unknown[]): void => {
+    this.logBuffer.push({ level: "debug", message: format(...args) });
+  };
+  protected readonly warn = (...args: unknown[]): void => {
+    this.logBuffer.push({ level: "warn", message: format(...args) });
+  };
+  protected readonly error = (...args: unknown[]): void => {
+    this.logBuffer.push({ level: "error", message: format(...args) });
+  };
+
+  public resetLogs(): void {
+    this.logBuffer = [];
+    this.summaryLines = [];
+    this.skippedBelowThresholdCount = 0;
+  }
+
+  public recordDebug(...args: unknown[]): void {
+    this.log(...args);
+  }
+
+  public recordError(...args: unknown[]): void {
+    this.error(...args);
+  }
+
+  public flushLogs(
+    options: { verbose?: boolean; failed?: boolean } = {},
+  ): void {
+    const { verbose = false, failed = false } = options;
+    const debugEntries = this.logBuffer.filter((e) => e.level === "debug");
+    const warnErrorEntries = this.logBuffer.filter((e) => e.level !== "debug");
+
+    const lines: string[] = [];
+    if (failed) {
+      lines.push(
+        `\n=== Rebuild Failed: ${this.countryCode} (${this.country}) ===`,
+      );
+      const tail = verbose ? debugEntries : debugEntries.slice(-10);
+      for (const entry of tail) {
+        lines.push(`  [debug] ${entry.message}`);
+      }
+      for (const entry of warnErrorEntries) {
+        lines.push(`  [${entry.level}] ${entry.message}`);
+      }
+    } else {
+      if (this.summaryLines.length > 0) {
+        lines.push(...this.summaryLines);
+      } else {
+        lines.push(`\n=== ${this.countryCode} (${this.country}) ===`);
+      }
+      for (const entry of warnErrorEntries) {
+        lines.push(`  [${entry.level}] ${entry.message}`);
+      }
+      if (verbose && debugEntries.length > 0) {
+        lines.push(`Debug log (${debugEntries.length} lines):`);
+        for (const entry of debugEntries) {
+          lines.push(`  [${this.countryCode}] ${entry.message}`);
+        }
+      } else if (debugEntries.length > 0) {
+        lines.push(
+          `(${debugEntries.length} debug lines suppressed; pass --verbose to show)`,
+        );
+      }
+    }
+
+    if (lines.length === 0) return;
+    const output = `${lines.join("\n")}\n`;
+    if (failed) {
+      console.error(output);
+    } else {
+      console.log(output);
+    }
+  }
+
   protected readonly cacheDir: string;
   protected readonly minimumProcessedYear: string;
 
@@ -147,8 +226,6 @@ export abstract class DataLoader {
     public countryCode: CountryCode,
     protected country: Country,
   ) {
-    this.log = debug(`data-loader:${countryCode}`);
-
     this.minimumProcessedYear = COUNTRY_CONFIG[country].minYear;
     this.cacheDir = path.join(
       __dirname,
@@ -293,7 +370,7 @@ export abstract class DataLoader {
     const data = await Promise.all(
       years.map((year) =>
         this.extractYearData(year).catch((error) => {
-          this.log("Error extracting data for year", year, error);
+          this.error("Error extracting data for year", year, error);
           return [];
         }),
       ),
@@ -768,22 +845,172 @@ export abstract class DataLoader {
       );
       this.anonymizedDonors = this.anonymizedDonorRecords.map((r) => r.name);
     } catch (error) {
-      this.log("Proceeding without anonymization", error);
+      const code = (error as NodeJS.ErrnoException)?.code;
+      if (code === "ENOENT") {
+        this.log(
+          "No anonymized-donors.json found; proceeding without anonymization",
+        );
+      } else {
+        this.log("Proceeding without anonymization", error);
+      }
       this.anonymizedDonors = [];
       this.anonymizedDonorRecords = [];
     }
   }
 
-  public async run(years: string[]) {
+  private async loadPreviousDonations(): Promise<Donation[] | null> {
+    try {
+      await fs.access(this.donationsDataPath, constants.R_OK);
+      const mod = (await import(
+        `${pathToFileURL(this.donationsDataPath).href}?t=${Date.now()}`
+      )) as { default: Donation[] };
+      return Array.isArray(mod.default) ? mod.default : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private printRebuildSummary(
+    processedData: ProcessedDonationData,
+    previousDonations: Donation[] | null,
+    focusYears: string[],
+  ): void {
+    const cfg = COUNTRY_CONFIG[this.country];
+    const hasInterests = hasFeature(cfg, Features.DonorInterests);
+    const fmt = (amount: number) =>
+      new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: cfg.currency,
+        maximumFractionDigits: 0,
+      }).format(Math.round(amount));
+    const fmtSigned = (amount: number) =>
+      `${amount >= 0 ? "+" : "-"}${fmt(Math.abs(amount))}`;
+    const fmtCountDelta = (delta: number) => `${delta >= 0 ? "+" : ""}${delta}`;
+
+    const totalSum = processedData.donations.reduce(
+      (acc, d) => acc + d[DonationField.Amount],
+      0,
+    );
+    const prevSum = previousDonations
+      ? previousDonations.reduce((acc, d) => acc + d[DonationField.Amount], 0)
+      : null;
+
+    const focusSet = new Set(focusYears);
+    const focusDonations = processedData.donations.filter((d) =>
+      focusSet.has(donationYear(d)),
+    );
+    const prevFocusDonations = previousDonations
+      ? previousDonations.filter((d) => focusSet.has(donationYear(d)))
+      : null;
+
+    const focusSum = focusDonations.reduce(
+      (acc, d) => acc + d[DonationField.Amount],
+      0,
+    );
+    const prevFocusSum = prevFocusDonations
+      ? prevFocusDonations.reduce((acc, d) => acc + d[DonationField.Amount], 0)
+      : null;
+
+    const byDonor = new Map<
+      string,
+      { sum: number; count: number; parties: Set<string> }
+    >();
+    let mappedInterestSum = 0;
+    let mappedWikiSum = 0;
+
+    for (const d of focusDonations) {
+      const donor = d[DonationField.DonorName];
+      const amount = d[DonationField.Amount];
+      const party = d[DonationField.Receiver];
+      const entry = byDonor.get(donor) ?? {
+        sum: 0,
+        count: 0,
+        parties: new Set<string>(),
+      };
+      entry.sum += amount;
+      entry.count++;
+      entry.parties.add(party);
+      byDonor.set(donor, entry);
+
+      const meta = processedData.donorMeta.donors[donor];
+      if (hasInterests && meta?.interests && meta.interests.length > 0) {
+        mappedInterestSum += amount;
+      }
+      if (meta?.wiki) {
+        mappedWikiSum += amount;
+      }
+    }
+
+    const deltaAll =
+      previousDonations && prevSum !== null
+        ? ` (${fmtCountDelta(processedData.donations.length - previousDonations.length)} rows, ${fmtSigned(totalSum - prevSum)})`
+        : "";
+    const deltaFocus =
+      prevFocusDonations && prevFocusSum !== null
+        ? ` (${fmtCountDelta(focusDonations.length - prevFocusDonations.length)} rows, ${fmtSigned(focusSum - prevFocusSum)})`
+        : "";
+
+    const focusLabel = [...focusSet].sort().join(", ");
+    const lines: string[] = [
+      `\n=== Rebuild Summary: ${cfg.code} (${cfg.id}) ===`,
+      `All years: ${processedData.donations.length.toLocaleString()} donations, ${fmt(totalSum)}${deltaAll}`,
+      `Year(s) ${focusLabel}: ${focusDonations.length.toLocaleString()} donations, ${fmt(focusSum)}${deltaFocus}`,
+    ];
+    if (focusSum > 0) {
+      const wikiPct = ((mappedWikiSum / focusSum) * 100).toFixed(1);
+      const interestPart = hasInterests
+        ? ` | interests: ${((mappedInterestSum / focusSum) * 100).toFixed(1)}%`
+        : "";
+      lines.push(
+        `Coverage (${focusLabel}): wiki ${wikiPct}%${interestPart} | unique donors: ${byDonor.size}`,
+      );
+    }
+    if (this.skippedBelowThresholdCount > 0) {
+      lines.push(
+        `Skipped below-threshold parties: ${this.skippedBelowThresholdCount}`,
+      );
+    }
+
+    const topDonors = [...byDonor.entries()]
+      .sort((a, b) => b[1].sum - a[1].sum)
+      .slice(0, 10);
+    if (topDonors.length > 0) {
+      lines.push(`Top ${topDonors.length} donors (${focusLabel}):`);
+      for (const [donor, info] of topDonors) {
+        const meta = processedData.donorMeta.donors[donor];
+        const wikiFlag = meta?.wiki ? "wiki:✓" : "wiki:✗";
+        const interestFlag = hasInterests
+          ? meta?.interests?.length
+            ? " int:✓"
+            : " int:✗"
+          : "";
+        lines.push(
+          `  ${fmt(info.sum).padStart(12)} | ${wikiFlag}${interestFlag} | ${[...info.parties].slice(0, 3).join(",")} | ${donor}`,
+        );
+      }
+    }
+    this.summaryLines = lines;
+  }
+
+  public async run(years: string[], focusYears?: string[]) {
     await this.loadAnonymizedDonors();
 
     years = years.filter((year) => year >= this.minimumProcessedYear);
 
     this.log("Running data loader for years", years);
+    const previousDonations = await this.loadPreviousDonations();
     const extractedData = await this.extractAllYearData(years);
     const processedData = this.processYearData(extractedData);
 
     await this.writeProcessedData(processedData);
+
+    const summaryYears =
+      focusYears && focusYears.length > 0
+        ? focusYears
+        : years.length > 0
+          ? [years[years.length - 1]!]
+          : [];
+    this.printRebuildSummary(processedData, previousDonations, summaryYears);
   }
 
   private expectNoUnknownParties(
@@ -864,6 +1091,7 @@ export abstract class DataLoader {
       );
     }
 
+    this.skippedBelowThresholdCount = droppedParties.length;
     if (droppedParties.length) {
       this.log(
         `Skipping parties due to below threshold (sum ${knownPartyRequirements.sum}, count ${knownPartyRequirements.count}):\n`,

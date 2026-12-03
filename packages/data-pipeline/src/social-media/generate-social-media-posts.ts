@@ -13,7 +13,6 @@ import { DonationField } from "@donationwatch/core/utils/types";
 import { getPartySync } from "@donationwatch/data/config/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { exec } from "child_process";
-import debug from "debug";
 import fs from "fs/promises";
 import { createTranslator } from "next-intl";
 import path from "path";
@@ -25,9 +24,8 @@ import { REPO_ROOT, WEB_MESSAGES_DIR } from "../paths";
 import { promptCountries } from "../utils";
 import { interpolate } from "./string";
 
-const log = debug(`generate-social-media-posts`);
-
-debug.enable("*");
+const log = (...args: unknown[]) =>
+  console.log("[generate-social-media-posts]", ...args);
 
 const execAsync = promisify(exec);
 

@@ -674,7 +674,7 @@ export class UsLoader extends DataLoader {
           console.warn(`   - ${id} (${formatted}): ${name}`);
         }
         console.warn(
-          `   Run 'YEAR=${cycle} pnpm run us:discover-pacs' to inspect and categorize them in pac-affiliations.ts.\n`,
+          `   Run 'pnpm -C packages/data-pipeline us:discover-pacs -- --year=${cycle}' to inspect and categorize them in pac-affiliations.ts.\n`,
         );
       }
 

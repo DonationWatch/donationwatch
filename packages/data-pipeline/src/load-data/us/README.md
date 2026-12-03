@@ -33,7 +33,7 @@ When ingesting a new election cycle or updating bulk files, newly established PA
 pnpm -C packages/data-pipeline us:discover-pacs
 
 # Or analyze a specific cycle (e.g. 2026)
-YEAR=2026 pnpm -C packages/data-pipeline us:discover-pacs
+pnpm -C packages/data-pipeline us:discover-pacs -- --year=2026
 ```
 
 The script:
@@ -81,7 +81,7 @@ During extraction (`loadYearDataToCache`), the pipeline continuously monitors co
 ```text
 ⚠️  [US Loader Audit] Found 1 unmapped committee(s) in cycle 2024 with >= $5M receipts:
    - C00834077 ($140,877,669): NEVER BACK DOWN INC.
-   Run 'YEAR=2024 pnpm -C packages/data-pipeline us:discover-pacs' to inspect and categorize them in pac-affiliations.ts.
+   Run 'pnpm -C packages/data-pipeline us:discover-pacs -- --year=2024' to inspect and categorize them in pac-affiliations.ts.
 ```
 
 This ensures newly formed megadonor vehicles are never silently overlooked in future election cycles.

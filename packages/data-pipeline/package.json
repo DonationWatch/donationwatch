@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "country:info": "tsx src/country-info.ts",
     "data:ai-documentation": "tsx src/ai-documentation/index.ts",
     "data:fake": "tsx src/fake-data/generate-fake-data.ts",
     "data:postprocess": "tsx src/load-data/postprocess.ts && pnpm run data:ai-documentation",
@@ -31,7 +32,6 @@
     "@resvg/resvg-js": "^2.6.2",
     "cheerio": "^1.2.0",
     "csv-parse": "^7.0.3",
-    "debug": "^4.4.3",
     "lucide-react": "catalog:",
     "next-intl": "catalog:",
     "node-xlsx": "^0.24.0",
@@ -43,7 +43,6 @@
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
-    "@types/debug": "^4.1.13",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
