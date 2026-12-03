@@ -508,17 +508,12 @@ export class AuLoader extends DataLoader {
       color: "#6ac2c4",
       wiki: 69003137,
     },
-    "Warringah Independent": {
-      name: "Warringah Independent",
-      short: "Warringah Independent",
+    "Zali Steggall": {
+      name: "Zali Steggall",
+      short: "Zali Steggall",
       code: "WI",
       color: "#01b4cd",
-    },
-    "Progressive Business": {
-      name: "Progressive Business",
-      short: "Progressive Business",
-      code: "PB",
-      color: "#1d4077",
+      wiki: 3342463,
     },
     "Jacqui Lambie Network": {
       name: "Jacqui Lambie Network",
@@ -541,7 +536,7 @@ export class AuLoader extends DataLoader {
       wiki: 16302378,
     },
     "It's Not A Race Limited": {
-      name: "It's Not A Race ltd",
+      name: "It's Not A Race",
       short: "It's Not A Race",
       code: "INAR",
       color: "#051bd8",
@@ -565,6 +560,192 @@ export class AuLoader extends DataLoader {
       code: "A4P",
       name: "Australians for Prosperity",
       short: "Australians for Prosperity",
+    },
+    ACTU: {
+      name: "Australian Council of Trade Unions",
+      short: "ACTU",
+      abbr: "ACTU",
+      code: "ACTU",
+      color: "#003b74",
+      wiki: 351224,
+    },
+    "HOTHOUSEMAG PTY LTD": {
+      name: "Hothousemag",
+      short: "Hothousemag",
+      code: "HOTHOUSE",
+      color: "#fdb722",
+    },
+    "JOBS FOR MINING COMMUNITIES PTY LTD": {
+      name: "Jobs for Mining Communities",
+      short: "Jobs for Mining Communities",
+      code: "JFMC",
+      color: "#0f134a",
+    },
+    "ENERGY FOR AUSTRALIANS INCORPORATED": {
+      name: "Energy for Australians",
+      short: "Energy for Australians",
+      code: "EFA",
+      color: "#1d5949",
+    },
+    "Allegra Spender": {
+      name: "Allegra Spender",
+      short: "Allegra Spender",
+      code: "SPENDER",
+      color: "#25C8CF",
+      wiki: 69317156,
+    },
+    CFMEU: {
+      name: "Construction, Forestry and Maritime Employees Union",
+      short: "CFMEU",
+      abbr: "CFMEU",
+      code: "CFMEU",
+      color: "#000000",
+      wiki: 2116960,
+    },
+    ACCI: {
+      name: "Australian Chamber of Commerce and Industry",
+      short: "ACCI",
+      abbr: "ACCI",
+      code: "ACCI",
+      color: "#012169",
+      wiki: 3229426,
+    },
+    "Clean Energy Council": {
+      name: "Clean Energy Council",
+      short: "Clean Energy Council",
+      abbr: "CEC",
+      code: "CEC",
+      color: "#f47b20",
+      wiki: 82497857,
+    },
+    "Monique Ryan": {
+      name: "Monique Ryan",
+      short: "Monique Ryan",
+      code: "RYAN",
+      color: "#00b4ce",
+      wiki: 69855447,
+    },
+    "Regional Voices Fund Pty Ltd": {
+      name: "Regional Voices Fund",
+      short: "Regional Voices Fund",
+      code: "RVF",
+      color: "#ff7c33",
+    },
+    "Francine For Fairfax": {
+      name: "Francine for Fairfax",
+      short: "Francine for Fairfax",
+      code: "FFF",
+      color: "#00b5bc",
+    },
+    "Zoe Daniel": {
+      name: "Zoe Daniel",
+      short: "Zoe Daniel",
+      code: "DANIEL",
+      color: "#FFFFAA",
+      wiki: 69460012,
+    },
+    "Glenn Lazarus Team": {
+      name: "Glenn Lazarus Team",
+      short: "Glenn Lazarus Team",
+      abbr: "GLT",
+      code: "GLT",
+      color: "#f7a700",
+      wiki: 1876887,
+    },
+    "The Local Party of Australia": {
+      name: "The Local Party of Australia",
+      short: "Local Party",
+      code: "LPA",
+      color: "#f76288",
+      wiki: 74154855,
+    },
+    "NSW Nurses & Midwives Association": {
+      name: "NSW Nurses & Midwives Association",
+      short: "NSWNMA",
+      abbr: "NSWNMA",
+      code: "NSWNMA",
+      color: "#0457aa",
+      wiki: 5672187,
+    },
+    "Kylea Tink": {
+      name: "Kylea Tink",
+      short: "Kylea Tink",
+      code: "TINK",
+      color: "#102c51",
+      wiki: 70084166,
+    },
+    "Kim for Canberra": {
+      name: "Kim for Canberra",
+      short: "Kim for Canberra",
+      code: "KIM",
+      color: "#77277c",
+      wiki: 58102837,
+    },
+    "Sophie Scamps": {
+      name: "Sophie Scamps",
+      short: "Sophie Scamps",
+      code: "SCAMPS",
+      color: "#4CA1D1",
+      wiki: 70031519,
+    },
+    "Peter Dutton": {
+      name: "Peter Dutton",
+      short: "Peter Dutton",
+      code: "DUTTON",
+      color: "#003873",
+      wiki: 559737,
+    },
+    "ANIMALS AUSTRALIA": {
+      name: "Animals Australia",
+      short: "Animals Australia",
+      code: "AA",
+      color: "#e9610c",
+      wiki: 37606330,
+    },
+    "Australian Recreational Fishers Party": {
+      name: "Australian Recreational Fishers Party",
+      short: "Recreational Fishers",
+      abbr: "ARFP",
+      code: "ARFP",
+      color: "#1f92c9",
+      wiki: 50701644,
+    },
+    "Kate Chaney": {
+      name: "Kate Chaney",
+      short: "Kate Chaney",
+      code: "CHANEY",
+      color: "#16a1b7",
+      wiki: 70834884,
+    },
+    "Australian Youth Climate Coalition": {
+      name: "Australian Youth Climate Coalition",
+      short: "AYCC",
+      abbr: "AYCC",
+      code: "AYCC",
+      color: "#1B75BC",
+      wiki: 24167906,
+    },
+    "Angus Taylor": {
+      name: "Angus Taylor",
+      short: "Angus Taylor",
+      code: "TAYLOR",
+      color: "#1373eb",
+      wiki: 40520884,
+    },
+    "Zoe McKenzie": {
+      name: "Zoe McKenzie",
+      short: "Zoe McKenzie",
+      code: "MCKENZIE",
+      color: "#00569f",
+      wiki: 70850314,
+    },
+    "Rex Patrick Team": {
+      name: "Rex Patrick Team",
+      short: "Rex Patrick Team",
+      abbr: "RPT",
+      code: "RPT",
+      color: "#16b7cd",
+      wiki: 55689697,
     },
   };
 
@@ -596,7 +777,7 @@ export class AuLoader extends DataLoader {
     if (isShortMatch("LNP", receiver)) {
       return "Liberal National Party";
     }
-    if (isShortMatch("CLP", receiver)) {
+    if (isShortMatch("CLP", receiver) || receiver === "CLPNT") {
       return "Country Liberal Party";
     }
     if (
@@ -623,11 +804,11 @@ export class AuLoader extends DataLoader {
     if (
       // https://en.wikipedia.org/wiki/Australian_Labor_Party#Country_Labor
       receiver.startsWith("Country Labor") ||
+      receiver === "CLR-NSW" ||
       receiver.startsWith("Camden State Campaign Labor NSW") ||
       receiver.startsWith("ALP National (ALP-FED)") ||
-      receiver.startsWith("Progressive Business (ALP-VIC)") ||
+      lowerReceiver.startsWith("progressive business") ||
       receiver.startsWith("Tasmanian Labor") ||
-      receiver.startsWith("Progressive Business Association (ALP Victoria)") ||
       /.*Labour Party.*/i.test(receiver) ||
       /.*Labor Party.*/i.test(receiver) ||
       receiver.startsWith("SA Progressive Business (ALP-SA)") ||
@@ -653,11 +834,11 @@ export class AuLoader extends DataLoader {
     if (lowerReceiver.match(/^climate ?200/)) {
       return "Climate 200";
     }
-    if (lowerReceiver.startsWith("warringah independ")) {
-      return "Warringah Independent";
-    }
-    if (lowerReceiver.startsWith("progressive business")) {
-      return "Progressive Business";
+    if (
+      lowerReceiver.startsWith("warringah independ") ||
+      lowerReceiver.includes("zali steggall")
+    ) {
+      return "Zali Steggall";
     }
     if (
       receiver === "ACTU" ||
@@ -670,12 +851,6 @@ export class AuLoader extends DataLoader {
       receiver.includes("Chamber of Commerce and Industry")
     ) {
       return "ACCI";
-    }
-    if (
-      receiver.includes("500 Club") ||
-      receiver.includes("Five Hundred Club")
-    ) {
-      return "500 Club";
     }
     if (receiver === "Legalise Cannabis Party") {
       return "Legalise Cannabis Australia";
@@ -714,7 +889,12 @@ export class AuLoader extends DataLoader {
     if (receiver.startsWith("Australian Federation Party")) {
       return "Australian Federation Party";
     }
-    if (receiver.startsWith("Pauline Hanson") || receiver.startsWith("ON-")) {
+    if (
+      receiver.startsWith("Pauline Hanson") ||
+      receiver.startsWith("ON-") ||
+      receiver === "ONA" ||
+      receiver === "ONA - FED"
+    ) {
       return "Pauline Hanson's One Nation";
     }
     if (receiver.startsWith("Shooters and Fishers Party")) {
@@ -745,7 +925,10 @@ export class AuLoader extends DataLoader {
       receiver.startsWith("Millenium Forum - Liberal Party of NSW") ||
       receiver.startsWith("Canning Liberal Campaign") ||
       receiver.startsWith("Liberal Pary of Australia") ||
-      receiver.startsWith("LP-")
+      receiver.startsWith("LP-") ||
+      receiver === "STURT FEC" ||
+      receiver === "Liberal Vic, Kooyong Electorate Conference" ||
+      receiver === "Enterprise 500"
     ) {
       return "Liberal Party of Australia";
     }
@@ -755,7 +938,8 @@ export class AuLoader extends DataLoader {
     if (
       receiver.startsWith("#Sustainable Population Party") ||
       receiver.startsWith("#Sustainable Australia") ||
-      lowerReceiver.startsWith("sustainable australia")
+      lowerReceiver.startsWith("sustainable australia") ||
+      receiver === "SPP"
     ) {
       return "Sustainable Australia Party";
     }
@@ -809,8 +993,69 @@ export class AuLoader extends DataLoader {
       return "David Pocock";
     }
 
-    if (lowerReceiver.includes("not a race")) {
+    if (
+      lowerReceiver.includes("not a race") ||
+      lowerReceiver.includes("note a race")
+    ) {
       return "It's Not A Race Limited";
+    }
+
+    if (
+      lowerReceiver.includes("allegra spender") ||
+      lowerReceiver.startsWith("allegra for wentworth")
+    ) {
+      return "Allegra Spender";
+    }
+
+    if (
+      lowerReceiver.includes("monique ryan") ||
+      lowerReceiver === "ryan, monique marie"
+    ) {
+      return "Monique Ryan";
+    }
+
+    if (lowerReceiver.includes("zoe daniel")) {
+      return "Zoe Daniel";
+    }
+
+    if (lowerReceiver.startsWith("kylea tink")) {
+      return "Kylea Tink";
+    }
+
+    if (lowerReceiver.includes("sophie scamps")) {
+      return "Sophie Scamps";
+    }
+
+    if (lowerReceiver.includes("kate chaney")) {
+      return "Kate Chaney";
+    }
+
+    if (lowerReceiver.includes("peter dutton")) {
+      return "Peter Dutton";
+    }
+
+    if (lowerReceiver.includes("angus taylor")) {
+      return "Angus Taylor";
+    }
+
+    if (lowerReceiver.includes("zoe mckenzie")) {
+      return "Zoe McKenzie";
+    }
+
+    if (
+      receiver === "GLT" ||
+      lowerReceiver.startsWith("glenn lazarus team") ||
+      lowerReceiver.startsWith("glen lazarus team")
+    ) {
+      return "Glenn Lazarus Team";
+    }
+
+    if (lowerReceiver.startsWith("clean energy council")) {
+      return "Clean Energy Council";
+    }
+
+    if (receiver.startsWith("CFMEU") || receiver.startsWith("CFMMEU")) {
+      return "CFMEU";
     }
 
     return receiver;
