@@ -595,6 +595,11 @@ export class DeLoader extends DataLoader {
     const trId = data.tr;
     const donation = data.columns;
 
+    if (donation.every((col) => col.every((cell) => cell.trim() === ""))) {
+      // Upstream added an empty row for whatever reason :(
+      return;
+    }
+
     const donorCell = trimRow(donation[2]);
     const donor = this.extractDonor(donorCell);
     const receiver = donation[0][0];

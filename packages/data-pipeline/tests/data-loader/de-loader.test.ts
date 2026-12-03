@@ -235,6 +235,16 @@ test.each([
       },
     },
   ],
+
+  [
+    "empty row",
+    "2026",
+    {
+      tr: 4,
+      columns: [["\u00a0"], ["\u00a0"], ["\u00a0"], ["\u00a0"], ["\u00a0"]],
+    },
+    undefined,
+  ],
 ])(`extracts %s`, (_title, year, data, expected) => {
   const extracted = loader.transformRawDonation(data, year);
   expect(extracted).toEqual(
