@@ -254,6 +254,121 @@ const manualDonors: Record<string, DonorMetaItem> = {
   "Christopher Rokos": {
     wiki: 44367493,
   },
+  // Q3 2026 sweep
+  "House of Commons": {
+    wiki: 13828,
+  },
+  "Electoral Commission": {
+    wiki: 615925,
+  },
+  "Co-operative Group Ltd": {
+    wiki: 1434174,
+  },
+  "Northern Ireland Assembly": {
+    wiki: 321991,
+  },
+  "Scottish Parliament": {
+    wiki: 61188,
+  },
+  "UK ONWARD THINKTANK LTD": {
+    wiki: 65583044,
+  },
+  "David P Ross": {
+    wiki: 20601809,
+  },
+  "Patrick Gerard McKillen": {
+    wiki: 35068171,
+  },
+  "HEATHROW AIRPORT HOLDINGS Ltd": {
+    wiki: 621759,
+  },
+  "Lord Stanley Fink": {
+    wiki: 19414187,
+  },
+  "The Spectator": {
+    wiki: 64051,
+  },
+  "Lord John A S Nash": {
+    wiki: 31488370,
+  },
+  "Graham Kirkham": {
+    wiki: 7859741,
+  },
+  "Bestway Wholesale Ltd": {
+    wiki: 24576444,
+  },
+  "Jon P Moynihan": {
+    wiki: 15683385,
+  },
+  "Kenneth E Davy OBE": {
+    wiki: 7034787,
+  },
+  "Mark E Petterson": {
+    wiki: 83710344,
+  },
+  "British American Tobacco": {
+    wiki: 361345,
+  },
+  "Trades Union Congress": {
+    wiki: 38443493,
+  },
+  "Stephen Fitzpatrick": {
+    wiki: 45590055,
+  },
+  "Tattersalls Ltd": {
+    wiki: 1458835,
+  },
+  "Regatta Ltd": {
+    wiki: 9665636,
+  },
+  "Palantir Technologies UK": {
+    wiki: 27197818,
+  },
+  "The Rt Hon Jeremy R S Hunt": {
+    wiki: 1873613,
+  },
+  "Greybull Capital": {
+    wiki: 50215801,
+  },
+  "Lubov Chernukhin": {
+    wiki: 67788954,
+  },
+  "The Westminster Foundation for Democracy Ltd": {
+    wiki: 725934,
+  },
+  "TIKTOK INFORMATION TECHNOLOGIES UK Ltd": {
+    wiki: 56822861,
+  },
+  "Lord Simon A Wolfson": {
+    wiki: 21089763,
+  },
+  "Dame Rebecca E S Harris DBE MP": {
+    wiki: 27262471,
+  },
+  "Nicolas WP Clegg": {
+    wiki: 728093,
+  },
+  "Restore Britain": {
+    wiki: 80322064,
+  },
+  "Lord Rupert B. Redesdale": {
+    wiki: 23080282,
+  },
+  "Cadent Gas Ltd": {
+    wiki: 54352930,
+  },
+  "Helen M Morgan": {
+    wiki: 69530285,
+  },
+  "Lord Michael A Spencer": {
+    wiki: 5158906,
+  },
+  "UNLOCK DEMOCRACY": {
+    wiki: 13385694,
+  },
+  "Building Societies Association": {
+    wiki: 10412543,
+  },
 };
 
 const donors: Record<string, DonorMetaItem> = {};
