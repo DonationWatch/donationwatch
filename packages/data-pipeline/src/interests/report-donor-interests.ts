@@ -3,6 +3,7 @@ import type {
   DonorInterestAttribution,
   DonorInterestMap,
 } from "@donationwatch/core/types/interests";
+import type { Country } from "@donationwatch/core/utils/countries";
 import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
 
 import {
@@ -10,38 +11,38 @@ import {
   POLICY_INTEREST_TAG_METADATA,
   POLICY_MACRO_DOMAIN_LABELS,
 } from "@donationwatch/core/types/interests";
+import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
+import { donationYear } from "@donationwatch/core/utils/date";
+import { DonationField } from "@donationwatch/core/utils/types";
 import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
 
+import { loaders } from "../load-data/loaders";
+import { getDonations } from "../load-donations";
 import { DATA_COUNTRIES_DIR } from "../paths";
-import { promptCountries } from "../utils";
+import { getCliFlag, promptCountries } from "../utils";
 
-type ReportMode = "all" | "biggest" | "mapped" | "unmapped";
+type ReportMode = "all" | "biggest" | "mapped" | "unmapped" | "missing-wiki";
 
 const DATA_DIR = DATA_COUNTRIES_DIR;
 
 const parseArgs = () => {
-  const args = process.argv.slice(2);
-  const getFlag = (name: string): string | undefined => {
-    const prefix = `--${name}=`;
-    const found = args.find((a) => a.startsWith(prefix));
-    return found ? found.slice(prefix.length) : undefined;
-  };
-
-  const country = getFlag("country") ?? process.env.COUNTRY;
-  const topRaw = getFlag("top") ?? process.env.TOP;
+  const topRaw = getCliFlag("top");
   const top = topRaw ? Math.max(1, Number.parseInt(topRaw, 10)) : undefined;
-  const modeRaw = (getFlag("mode") ?? process.env.MODE ?? "all").toLowerCase();
+  const year = getCliFlag(["year", "years"]);
+  const quarter = getCliFlag("quarter");
+  const modeRaw = (getCliFlag("mode") ?? "all").toLowerCase();
   const mode: ReportMode =
     modeRaw === "biggest" ||
     modeRaw === "mapped" ||
     modeRaw === "unmapped" ||
+    modeRaw === "missing-wiki" ||
     modeRaw === "all"
       ? modeRaw
       : "all";
 
-  return { country, top, mode };
+  return { top, mode, year, quarter };
 };
 
 const importDataModule = async <T>(filePath: string): Promise<T | null> => {
@@ -119,10 +120,148 @@ const summarizePartyYears = (
   return { years: yearRange, topParties: topParties || "n/a" };
 };
 
-const reportCountry = async (
-  countryId: string,
-  options: { top?: number; mode: ReportMode },
+const parseQuarterFilter = (
+  quarter: string,
+): { year: string; startMonth: number; endMonth: number; label: string } => {
+  const match = quarter.trim().match(/^(\d{4})-?Q([1-4])$/i);
+  if (!match) {
+    throw new Error(
+      `Invalid --quarter "${quarter}". Expected format: YYYY-Q1..Q4 (e.g. 2026-Q3).`,
+    );
+  }
+  const q = Number.parseInt(match[2]!, 10);
+  const startMonth = (q - 1) * 3 + 1;
+  return {
+    year: match[1]!,
+    startMonth,
+    endMonth: startMonth + 2,
+    label: `${match[1]}-Q${q}`,
+  };
+};
+
+const reportPeriodFromDonations = async (
+  country: Country,
+  options: { top?: number; mode: ReportMode; year?: string; quarter?: string },
 ) => {
+  const cfg = COUNTRY_CONFIG[country];
+  const donations = await getDonations(country);
+  const donorMeta = loaders[country].donorMeta;
+
+  const quarterFilter = options.quarter
+    ? parseQuarterFilter(options.quarter)
+    : null;
+  const yearSet = options.year
+    ? new Set(
+        options.year
+          .split(",")
+          .map((y) => y.trim())
+          .filter(Boolean),
+      )
+    : null;
+
+  const periodLabel = quarterFilter
+    ? quarterFilter.label
+    : yearSet
+      ? [...yearSet].sort().join(",")
+      : "all";
+
+  const byDonor = new Map<
+    string,
+    { sum: number; count: number; parties: Set<string> }
+  >();
+  let totalSum = 0;
+  let mappedInterestSum = 0;
+  let mappedWikiSum = 0;
+
+  for (const d of donations) {
+    const date = d[DonationField.Date];
+    if (quarterFilter) {
+      if (!date.startsWith(`${quarterFilter.year}-`)) continue;
+      const month = Number.parseInt(date.slice(5, 7), 10);
+      if (month < quarterFilter.startMonth || month > quarterFilter.endMonth) {
+        continue;
+      }
+    } else if (yearSet) {
+      if (!yearSet.has(donationYear(d))) continue;
+    }
+
+    const donor = d[DonationField.DonorName];
+    const amount = d[DonationField.Amount];
+    const party = d[DonationField.Receiver];
+
+    totalSum += amount;
+    const meta = donorMeta.donors[donor];
+    if (meta?.interests?.length) mappedInterestSum += amount;
+    if (meta?.wiki) mappedWikiSum += amount;
+
+    const entry = byDonor.get(donor) ?? {
+      sum: 0,
+      count: 0,
+      parties: new Set<string>(),
+    };
+    entry.sum += amount;
+    entry.count++;
+    entry.parties.add(party);
+    byDonor.set(donor, entry);
+  }
+
+  const ranked = [...byDonor.entries()].sort((a, b) => b[1].sum - a[1].sum);
+  const limit = options.top ?? 30;
+  const filtered = ranked
+    .filter(([donor]) => {
+      const meta = donorMeta.donors[donor];
+      if (options.mode === "unmapped") return !(meta?.interests?.length ?? 0);
+      if (options.mode === "mapped") return (meta?.interests?.length ?? 0) > 0;
+      if (options.mode === "missing-wiki") return !meta?.wiki;
+      return true;
+    })
+    .slice(0, limit);
+
+  const intPct =
+    totalSum > 0 ? ((mappedInterestSum / totalSum) * 100).toFixed(1) : "0.0";
+  const wikiPct =
+    totalSum > 0 ? ((mappedWikiSum / totalSum) * 100).toFixed(1) : "0.0";
+
+  console.log(
+    `# Donor Audit Report: ${cfg.code} (${cfg.id}) — ${periodLabel} [${options.mode}]`,
+  );
+  console.log("");
+  console.log("## Summary");
+  console.log(
+    `- Period total: ${formatAmount(totalSum, cfg.currency)} across ${byDonor.size} unique donors`,
+  );
+  console.log(
+    `- Interest coverage: ${formatAmount(mappedInterestSum, cfg.currency)} (${intPct}%)`,
+  );
+  console.log(
+    `- Wiki coverage: ${formatAmount(mappedWikiSum, cfg.currency)} (${wikiPct}%)`,
+  );
+  console.log("");
+  console.log(`## Top ${filtered.length} Donors (${options.mode})`);
+  console.log(
+    "Format: <rank>. <donor> | <sum> | <count> | <wiki> | <parties> | <interests>",
+  );
+  filtered.forEach(([donor, info], idx) => {
+    const meta = donorMeta.donors[donor];
+    const wikiLabel = meta?.wiki ? `wiki:${meta.wiki}` : "wiki:MISSING";
+    const intLabel = formatAttributions(meta?.interests ?? []);
+    console.log(
+      `${idx + 1}. ${donor} | ${formatAmount(info.sum, cfg.currency)} | ${info.count} | ${wikiLabel} | ${[...info.parties].slice(0, 4).join(", ")} | ${intLabel}`,
+    );
+  });
+  console.log("");
+};
+
+const reportCountry = async (
+  country: Country,
+  options: { top?: number; mode: ReportMode; year?: string; quarter?: string },
+) => {
+  if (options.year || options.quarter || options.mode === "missing-wiki") {
+    await reportPeriodFromDonations(country, options);
+    return;
+  }
+
+  const countryId = COUNTRY_CONFIG[country].id;
   const countryDir = path.join(DATA_DIR, countryId);
   const interests =
     (await importDataModule<DonorInterestMap>(
@@ -226,20 +365,20 @@ const reportCountry = async (
 };
 
 const main = async () => {
-  const { country, top, mode } = parseArgs();
-  const targets = country
-    ? [country]
-    : await promptCountries("What country to report donor interests for?");
+  const { top, mode, year, quarter } = parseArgs();
+  const targets = await promptCountries(
+    "What country to report donor interests for?",
+  );
 
   for (const target of targets) {
-    const countryDir = path.join(DATA_DIR, target);
+    const countryDir = path.join(DATA_DIR, COUNTRY_CONFIG[target].id);
     if (!fs.existsSync(countryDir)) {
       console.error(
         `No data directory found for "${target}" at ${countryDir}.`,
       );
       process.exit(1);
     }
-    await reportCountry(target, { top, mode });
+    await reportCountry(target, { top, mode, year, quarter });
   }
 };
 

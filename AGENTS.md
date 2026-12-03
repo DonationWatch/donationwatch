@@ -9,6 +9,7 @@
 - **Country Features:** Gate country-specific behavior with `Features` (`packages/core/src/utils/features.ts`) and `hasFeature(country, Features.<Flag>)` configured in `packages/core/src/utils/country-config.ts`.
 - **Server-Loaded Country Data:** Dynamically `import()` optional per-country datasets inside Server Components (`page.tsx`) gated by `hasFeature(...)`, then pass data as props so client bundles stay country-agnostic.
 - **Scoped Client Translations & Locales:** Client components calling `useClientTranslations` only receive namespaces listed in `pick(messages, [...])` in their route's `layout.tsx` or `page.tsx`. Use `useLocale()` for URL paths and `useBrowserBasedLocale()` for number, currency, and date formatting.
+- **Data Pipeline CLI Flags:** Pass per-run inputs to `packages/data-pipeline` scripts via CLI flags (`--countries`, `--country`, `--years`, `--year`, `--quarter`, `--mode`, `--top`, `--force`), reserving env vars for runtime state (`CI`, `FETCH_FROM_REMOTE`, API keys).
 
 ## Context Pointers
 

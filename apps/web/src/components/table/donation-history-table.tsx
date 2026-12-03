@@ -79,6 +79,30 @@ const columnHelper = createColumnHelper<
   HistoryEntry
 >();
 
+/** Renders the original committee/recipient badge shared by mobile and desktop cells. */
+function OriginalReceiverLabel({
+  recipient,
+  title,
+  className,
+}: {
+  recipient: string;
+  title: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400",
+        className,
+      )}
+      title={title}
+    >
+      <HandCoins className="size-3.5 shrink-0" />
+      <span className="truncate">{recipient}</span>
+    </span>
+  );
+}
+
 export const DonationHistoryTable = ({
   years,
   partiesIds,
@@ -180,83 +204,95 @@ export const DonationHistoryTable = ({
           cell: (cell) => {
             const historyEntry = cell.row.original;
 
-            return (
-              <div className="grow">
-                <div className="flex items-start justify-between gap-2 text-gray-700 dark:text-gray-400">
-                  {
-                    <div className="shrink-0 font-mono">
-                      {historyEntry.date !==
-                      donationYear({ [DonationField.Date]: historyEntry.date })
-                        ? formatTwoDigitDate(
-                            browserBasedLocale,
-                            new Date(historyEntry.date),
-                          )
-                        : historyEntry.date}
-                    </div>
-                  }
-                  <div className="flex min-w-0 flex-col items-end overflow-hidden">
-                    <PartyLink party={historyEntry.party} locale={locale}>
-                      <PartyDot
-                        className="text-sm"
-                        party={historyEntry.party}
-                      />
-                    </PartyLink>
-                    {historyEntry.originalReceiver ? (
-                      <span
-                        className="inline-flex max-w-full items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400"
-                        title={tCommon("donated_to", {
-                          recipient: historyEntry.originalReceiver,
-                        })}
-                      >
-                        <HandCoins className="size-3 shrink-0" />
-                        <span className="truncate">
-                          {historyEntry.originalReceiver}
-                        </span>
-                      </span>
-                    ) : null}
-                  </div>
+            const hasDonationType = hasFeature(country, Features.DonationType);
+            const hasFooterRow =
+              hasDonationType || Boolean(historyEntry.originalReceiver);
+            const amountAndLink = (
+              <div className="flex shrink-0 items-center gap-2">
+                <div className="font-semibold tabular-nums">
+                  {formatCountryCurrency(
+                    browserBasedLocale,
+                    historyEntry.amount,
+                    country,
+                  )}
                 </div>
-                <div className="space-y-1">
-                  <div className="space-x-1 font-semibold">
+                {hasFeature(country, Features.ExternalDonationIds) ? (
+                  <ExternalDonationLink
+                    countryConfig={country}
+                    id={historyEntry.id}
+                    className="inline-flex shrink-0 items-center text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    title={tCommon("view_source")}
+                    aria-label={tCommon("view_source")}
+                  >
+                    <ExternalLink className="size-4" />
+                  </ExternalDonationLink>
+                ) : null}
+              </div>
+            );
+
+            return (
+              <div className="flex min-w-0 grow flex-col gap-0.5 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="shrink-0 font-mono text-zinc-500 dark:text-zinc-400">
+                    {historyEntry.date !==
+                    donationYear({ [DonationField.Date]: historyEntry.date })
+                      ? formatTwoDigitDate(
+                          browserBasedLocale,
+                          new Date(historyEntry.date),
+                        )
+                      : historyEntry.date}
+                  </div>
+                  <PartyLink
+                    className="min-w-0 overflow-hidden"
+                    party={historyEntry.party}
+                    locale={locale}
+                  >
+                    <PartyDot
+                      className="text-zinc-700 dark:text-zinc-300"
+                      nameClassName="truncate"
+                      party={historyEntry.party}
+                    />
+                  </PartyLink>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="min-w-0 leading-snug font-semibold break-words">
                     {readonlyDonor ? (
                       <DonorName donor={historyEntry.donor} />
                     ) : (
                       <DonorLink donor={historyEntry.donor} />
                     )}
                   </div>
-                  {hasFeature(country, Features.DonationType) ? (
-                    <DonationTypeLabel
-                      donationType={
-                        historyEntry.donationType ?? DonationType.Money
-                      }
-                      label={t(
-                        `donation_type.${historyEntry.donationType ?? DonationType.Money}`,
-                      )}
+                  {historyEntry.originalReceiver ? (
+                    <OriginalReceiverLabel
+                      recipient={historyEntry.originalReceiver}
+                      title={tCommon("donated_to", {
+                        recipient: historyEntry.originalReceiver,
+                      })}
+                      className="max-w-[45%] shrink-0"
                     />
+                  ) : !hasFooterRow ? (
+                    amountAndLink
                   ) : null}
-                  <div className="flex items-center justify-between">
-                    <div className="shrink-0 text-sm tabular-nums">
-                      {formatCountryCurrency(
-                        browserBasedLocale,
-                        historyEntry.amount,
-                        country,
-                      )}
-                    </div>
-                    <div className="shrink-0">
-                      <ExternalDonationLink
-                        countryConfig={country}
-                        id={cell.row.original.id}
-                        className={
-                          "text-s1 flex items-center gap-1 pr-1 text-sm"
-                        }
-                        title={tCommon("view_source")}
-                      >
-                        <span>{tCommon("view_source")}</span>
-                        <ExternalLink className={"inline"} size={16} />
-                      </ExternalDonationLink>
-                    </div>
-                  </div>
                 </div>
+                {hasFooterRow ? (
+                  <div className="flex items-center justify-between gap-2">
+                    {hasDonationType ? (
+                      <div className="min-w-0 truncate text-zinc-500 dark:text-zinc-400">
+                        <DonationTypeLabel
+                          donationType={
+                            historyEntry.donationType ?? DonationType.Money
+                          }
+                          label={t(
+                            `donation_type.${historyEntry.donationType ?? DonationType.Money}`,
+                          )}
+                        />
+                      </div>
+                    ) : (
+                      <span />
+                    )}
+                    {amountAndLink}
+                  </div>
+                ) : null}
               </div>
             );
           },
@@ -297,17 +333,13 @@ export const DonationHistoryTable = ({
                 />
               </PartyLink>
               {cell.row.original.originalReceiver ? (
-                <span
-                  className="inline-flex items-center gap-1 pl-4 text-xs text-zinc-500 dark:text-zinc-400"
+                <OriginalReceiverLabel
+                  recipient={cell.row.original.originalReceiver}
                   title={tCommon("donated_to", {
                     recipient: cell.row.original.originalReceiver,
                   })}
-                >
-                  <HandCoins className="size-3 shrink-0" />
-                  <span className="truncate">
-                    {cell.row.original.originalReceiver}
-                  </span>
-                </span>
+                  className="pl-4"
+                />
               ) : null}
             </div>
           ),
@@ -391,7 +423,7 @@ export const DonationHistoryTable = ({
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 33, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => (isMobile ? 84 : 33), //estimate row height for accurate scrollbar dragging
     getScrollElement: () => tableContainer,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
@@ -527,7 +559,8 @@ export const DonationHistoryTable = ({
                       <td
                         key={cell.id}
                         className={cn(
-                          "flex items-center px-2 py-1 first:pl-4 last:pr-4",
+                          "flex min-w-0 items-center px-2 first:pl-4 last:pr-4",
+                          isMobile ? "py-2" : "py-1",
                           cell.column.columnDef.meta?.className,
                           cell.column.columnDef.meta?.fill ? "grow" : undefined,
                         )}

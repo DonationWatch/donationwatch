@@ -4,6 +4,7 @@ import readline from "readline";
 import unzipper from "unzipper";
 import { fileURLToPath } from "url";
 
+import { getCliFlag } from "../../utils";
 import {
   CONDUIT_COMMITTEES,
   EXCLUDED_COMMITTEES,
@@ -31,9 +32,9 @@ export interface UnmappedCommitteeViolation {
  * audit runs deterministic and reproducible.
  *
  * Usage:
- *   pnpm run us:discover-pacs                      # Audits all cached cycles (default >= $5M)
- *   THRESHOLD=10000000 pnpm run us:discover-pacs  # Audits with custom threshold
- *   YEAR=2026 pnpm run us:discover-pacs            # Audits a specific cycle
+ *   pnpm run us:discover-pacs                         # Audits all cached cycles (default >= $5M)
+ *   pnpm run us:discover-pacs -- --threshold=10000000 # Audits with custom threshold
+ *   pnpm run us:discover-pacs -- --year=2026          # Audits a specific cycle
  */
 async function analyzeCycle(
   cacheDir: string,
@@ -182,9 +183,10 @@ async function analyzeCycle(
 
 async function main() {
   const cacheDir = path.join(__dirname, ".donations-cache");
-  const rawTarget = process.env.YEAR || process.env.YEARS || process.env.CYCLE;
-  const threshold = process.env.THRESHOLD
-    ? parseFloat(process.env.THRESHOLD)
+  const rawTarget = getCliFlag(["year", "years", "cycle"]);
+  const rawThreshold = getCliFlag("threshold");
+  const threshold = rawThreshold
+    ? parseFloat(rawThreshold)
     : PAC_AUDIT_THRESHOLD;
 
   console.log(
@@ -228,7 +230,7 @@ async function main() {
       `❌ [PAC Audit Failed] Found ${allViolations.length} unmapped committee(s) with receipts >= $${threshold.toLocaleString("en-US")}.`,
     );
     console.error(
-      "Please categorize them in tasks/load-data/us/pac-affiliations.ts (or add to EXCLUDED_COMMITTEES / CONDUIT_COMMITTEES).\n",
+      "Please categorize them in packages/data-pipeline/src/load-data/us/pac-affiliations.ts (or add to EXCLUDED_COMMITTEES / CONDUIT_COMMITTEES).\n",
     );
     process.exit(1);
   }

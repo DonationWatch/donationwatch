@@ -50,9 +50,7 @@ export const generateOgImages = async (
 ): Promise<void> => {
   const startTime = performance.now();
   const countries = options?.countries ?? [...COUNTRIES];
-  const force =
-    options?.force ??
-    (process.env["FORCE"] === "true" || process.argv.includes("--force"));
+  const force = options?.force ?? process.argv.includes("--force");
 
   const hashCache = await loadHashCache();
   const locales = CONST_LOCALES.map((locale) => makeBrand<ImageLocale>(locale));

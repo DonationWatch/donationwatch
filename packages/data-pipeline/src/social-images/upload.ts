@@ -1,5 +1,4 @@
 import { CONST_LOCALES } from "@donationwatch/core/utils/locales";
-import debug from "debug";
 import cp from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -7,8 +6,8 @@ import path from "node:path";
 import { WEB_PUBLIC_DIR } from "../paths";
 import { promptCountries } from "../utils";
 
-debug.enable("social-images:*");
-const log = debug("social-images:upload");
+const log = (...args: unknown[]) =>
+  console.log("[social-images:upload]", ...args);
 
 const THUMBNAILS_DIR = path.join(WEB_PUBLIC_DIR, "thumbnails");
 const REMOTE = "r2-donationwatch-social-images:donationwatch-social-images";

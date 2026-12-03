@@ -14,7 +14,6 @@ import {
   DonationType,
   RelationKind,
 } from "@donationwatch/core/utils/types";
-import debug from "debug";
 
 import type { ExtractedYearData, PartyConfig } from "../load-data/data-loader";
 
@@ -29,8 +28,6 @@ import {
   DONOR_WITH_UBOs,
   DONOR_WITH_WIKIPEDIA_ARTICLE,
 } from "./config";
-
-debug.enable("data-loader:*");
 
 const FAKE_PARTY_CONFIG: PartyConfig = {
   color: "#BADA55",

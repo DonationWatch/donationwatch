@@ -1,3 +1,5 @@
+import type { Country } from "@donationwatch/core/utils/countries";
+
 import {
   COUNTRIES,
   countryCodesToCountry,
@@ -6,24 +8,80 @@ import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { checkbox } from "@inquirer/prompts";
 import assert from "assert";
 import fs from "fs/promises";
+import { parseArgs } from "node:util";
+
+const stripPnpmSeparators = (argv: string[]): string[] =>
+  argv.filter((arg) => arg !== "--");
+
+/**
+ * Reads a CLI string flag via `node:util` `parseArgs`, supporting both
+ * `--name=value` and `--name value`. Ignores bare `--` separators from pnpm.
+ */
+export const getCliFlag = (
+  names: string | string[],
+  argv: string[] = process.argv.slice(2),
+): string | undefined => {
+  const flagNames = Array.isArray(names) ? names : [names];
+  const options = Object.fromEntries(
+    flagNames.map((name) => [name, { type: "string" as const }]),
+  );
+  const { values } = parseArgs({
+    args: stripPnpmSeparators(argv),
+    options,
+    strict: false,
+    allowPositionals: true,
+  });
+
+  for (const name of flagNames) {
+    const value = values[name];
+    if (typeof value === "string") return value;
+  }
+  return undefined;
+};
+
+export const hasCliFlag = (
+  name: string,
+  argv: string[] = process.argv.slice(2),
+): boolean => {
+  const { values } = parseArgs({
+    args: stripPnpmSeparators(argv),
+    options: { [name]: { type: "boolean" } },
+    strict: false,
+    allowPositionals: true,
+  });
+  return values[name] === true;
+};
+
+/**
+ * Resolves either a 2-letter country code (`UK`, `uk`) or a country ID (`unitedkingdom`).
+ */
+export const resolveCountryInput = (raw: string): Country => {
+  const trimmed = raw.trim();
+  const byCode = countryCodesToCountry[trimmed.toUpperCase()];
+  if (byCode) return byCode;
+
+  const lower = trimmed.toLowerCase();
+  const byId = [...COUNTRIES].find((c) => c === lower);
+  assert(
+    byId,
+    `Unknown country "${raw}". Pass a 2-letter code (e.g. UK, US, DE) or country ID (e.g. unitedkingdom).`,
+  );
+  return byId;
+};
 
 // Non-interactive override for scripting/agents: skips the checkbox prompt entirely.
-// Example: COUNTRIES=ZA,SE pnpm run data:rebuild:cached
+// Example: pnpm run data:rebuild:cached -- --countries=UK,DE
 export const promptCountries = async (
   message: string,
   autoSelectAll: boolean = process.env["CI"] === "true",
 ) => {
-  const envCountries = process.env["COUNTRIES"];
-  if (envCountries) {
-    return envCountries
+  const rawCountries = getCliFlag(["countries", "country"]);
+  if (rawCountries) {
+    return rawCountries
       .split(",")
-      .map((code) => code.trim().toUpperCase())
+      .map((entry) => entry.trim())
       .filter(Boolean)
-      .map((code) => {
-        const country = countryCodesToCountry[code];
-        assert(country, `Unknown country code in COUNTRIES env var: ${code}`);
-        return country;
-      });
+      .map(resolveCountryInput);
   }
 
   return autoSelectAll
@@ -46,23 +104,26 @@ export const promptCountries = async (
 };
 
 // Non-interactive override for scripting/agents: skips the checkbox prompt entirely.
-// Example: YEARS=2024,2025 pnpm run data:rebuild:cached, or YEARS=all for the full available range.
+// Example: pnpm run data:rebuild:cached -- --years=2025,2026 (or --years=all).
 export const promptYears = async (
   message: string,
   years: string[],
   preselectedYears: string[] = [],
   autoSelectAll: boolean = process.env["CI"] === "true",
 ) => {
-  const envYears = process.env["YEARS"];
-  if (envYears) {
-    if (envYears.trim().toLowerCase() === "all") return [...years];
+  const rawYears = getCliFlag(["years", "year"]);
+  if (rawYears) {
+    if (rawYears.trim().toLowerCase() === "all") return [...years];
 
-    const selectedYears = envYears
+    const selectedYears = rawYears
       .split(",")
       .map((year) => year.trim())
       .filter(Boolean);
     selectedYears.forEach((year) =>
-      assert(years.includes(year), `Unknown year in YEARS env var: ${year}`),
+      assert(
+        years.includes(year),
+        `Unknown year "${year}". Available: ${years.join(", ")}`,
+      ),
     );
     return selectedYears;
   }
