@@ -21,7 +21,7 @@ import { promisify } from "util";
 import { transformWithOxc } from "vite";
 
 import { getDonations } from "../load-donations";
-import { WEB_MESSAGES_DIR } from "../paths";
+import { REPO_ROOT, WEB_MESSAGES_DIR } from "../paths";
 import { promptCountries } from "../utils";
 import { interpolate } from "./string";
 
@@ -160,12 +160,12 @@ const getDonationsFromLastGitRevision = async (
 ): Promise<Donation[]> => {
   log(`Fetching donations from last Git revision for ${countryConfig.code}`);
 
-  const relativePath = `tasks/data/${countryConfig.code.toLowerCase()}/donations.ts`;
+  const relativePath = `packages/data-pipeline/src/data/${countryConfig.code.toLowerCase()}/donations.ts`;
 
   // Get the file content from the previous Git revision
   const { stdout: tsContent } = await execAsync(
     `git show $(git log --format=%H --skip=1 -n 1 -- "${relativePath}"):${relativePath}`,
-    { maxBuffer: 1024 * 1024 * 1024 }, // 20 MB buffer size
+    { cwd: REPO_ROOT, maxBuffer: 1024 * 1024 * 1024 },
   );
 
   // Transpile TypeScript to JavaScript
