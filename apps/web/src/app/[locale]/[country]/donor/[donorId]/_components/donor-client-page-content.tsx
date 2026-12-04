@@ -15,7 +15,7 @@ import {
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
 
-import { LoadedDonationYearsTreemap } from "@/components/charts/loading-donation-years-treemap";
+import { DonationYearsTreemap } from "@/components/charts/donation-years-treemap";
 import { RankBadge } from "@/components/donations/ranking-item";
 import {
   ArticleSectionColumn,
@@ -166,7 +166,7 @@ export const DonorClientPageContent = ({
           </p>
           <p className="mb-6">{tDonor("biggest_amounts")}</p>
           <div className="mb-6">
-            <LoadedDonationYearsTreemap
+            <DonationYearsTreemap
               title={tDonor("tree_map", {
                 name: donorName,
               })}

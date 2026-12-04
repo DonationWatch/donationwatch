@@ -18,7 +18,7 @@ import {
   FormattedCountryCurrency,
   FormattedNumber,
 } from "@/components/browser-based-formatter";
-import { ReadonlyTopYearDonationsItem } from "@/components/loading/loading-top-year-donations-item";
+import { ReadonlyTopYearDonationsItem } from "@/components/donations/top-year-donations-item";
 import { MetaCard } from "@/components/meta-card";
 
 const HighscoreHeaderFrame = ({

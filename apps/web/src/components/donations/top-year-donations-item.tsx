@@ -12,7 +12,7 @@ import { PartyLink } from "@/components/parties/party-link";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 
-import { LoadedTopDonationsItemDetail } from "./loading-top-year-donations-item-detail";
+import { TopPartyDonationsItemDetail } from "./top-year-donations-item-detail";
 
 export const ReadonlyTopYearDonationsItem = ({
   partyId,
@@ -45,7 +45,7 @@ export const ReadonlyTopYearDonationsItem = ({
   );
 };
 
-export const LoadedTopYearDonationsItem = ({
+export const TopYearDonationsItem = ({
   partyId,
   amount,
   rank,
@@ -60,7 +60,6 @@ export const LoadedTopYearDonationsItem = ({
   amount: number;
   rank: number;
   sum: number;
-  years?: string[];
   expanded: boolean;
   onToggleExpanded: (expanded: boolean) => void;
   donations: Donation[];
@@ -86,7 +85,7 @@ export const LoadedTopYearDonationsItem = ({
         </PartyLink>
       }
       detail={
-        <LoadedTopDonationsItemDetail donations={donations} partyId={partyId} />
+        <TopPartyDonationsItemDetail donations={donations} partyId={partyId} />
       }
     >
       <PartyDot party={partyId} />

@@ -2,7 +2,8 @@
 
 import type { Party } from "@donationwatch/core/types/party";
 
-import { PartyDonationHistory } from "@/components/donations/party-donation-history";
+import { PartyField } from "@donationwatch/core/types/party";
+
 import { RouteDonationsBoundary } from "@/components/donations/route-donations-boundary";
 import {
   ArticleSectionColumn,
@@ -11,6 +12,7 @@ import {
   ArticleSectionWrapper,
 } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
+import { DonationHistoryTable } from "@/components/table/donation-history-table";
 import { usePartyRouteDonations } from "@/hooks/use-route-donations";
 
 interface PartyChangesClientPageProps {
@@ -42,8 +44,8 @@ export const PartyChangesClientPage = ({
             onResetFilters={resetFilters}
             loadingFallback={<Loading heightClass="h-[80vh]" />}
           >
-            <PartyDonationHistory
-              party={party}
+            <DonationHistoryTable
+              partiesIds={[party[PartyField.Id]]}
               donations={donations}
               title={title}
               description={summary}

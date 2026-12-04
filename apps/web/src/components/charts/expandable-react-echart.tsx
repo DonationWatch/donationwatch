@@ -1,13 +1,5 @@
 "use client";
-import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import {
-  formatCompactCountryCurrency,
-  formatTwoDigitDate,
-} from "@donationwatch/core/utils/formatter";
-import { getBuild } from "@donationwatch/data/loader/build";
-import { Card } from "@donationwatch/ui/components/card";
-import { PageLogo } from "@donationwatch/ui/components/page-logo";
-import { Expand, X, ZoomOut } from "lucide-react";
+import { ZoomOut } from "lucide-react";
 import dynamic from "next/dynamic";
 import {
   type JSX,
@@ -21,11 +13,14 @@ import {
   useState,
 } from "react";
 
+import { FilterContext } from "@/components/filter/filter-context";
+import {
+  ExpandableCard,
+  useExpandableCardContext,
+} from "@/components/layout/expandable-card";
 import Loading from "@/components/loading/loading";
-import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import { useFilterEngine } from "@/hooks/use-filter-engine";
 
 import type {
   ChartFeature,
@@ -35,24 +30,22 @@ import type {
   ReactEChartsProps,
 } from "./echart";
 
-import { DynamicEchart } from "./dynamic-echart";
-
-const ExpandedChartDialog = dynamic(
-  () =>
-    import("./expanded-chart-dialog").then((mod) => mod.ExpandedChartDialog),
-  { ssr: false },
+const DynamicEchart = dynamic(
+  () => import("./echart").then((mod) => mod.ReactECharts),
+  {
+    ssr: false,
+    loading: () => <Loading />,
+  },
 );
 
 export type ChartHeightMode = "fixed" | "screen";
 
 export interface ChartCardState {
-  isExpanded: boolean;
   isZoomed: boolean;
+  isFiltered: boolean;
 }
 
 export interface ChartCardActions {
-  setIsExpanded: (open: boolean) => void;
-  toggleExpanded: () => void;
   handleZoom: () => void;
   resetZoom: () => void;
 }
@@ -60,7 +53,6 @@ export interface ChartCardActions {
 export interface ChartCardMeta {
   echartsRef: RefObject<EChartsPublicApi | undefined>;
   years: string[];
-  title?: string;
 }
 
 export interface ChartCardContextValue {
@@ -69,7 +61,9 @@ export interface ChartCardContextValue {
   meta: ChartCardMeta;
 }
 
-const ChartCardContext = createContext<ChartCardContextValue | null>(null);
+export const ChartCardContext = createContext<ChartCardContextValue | null>(
+  null,
+);
 
 function useChartCardContext(): ChartCardContextValue {
   const ctx = use(ChartCardContext);
@@ -84,14 +78,17 @@ function useChartCardContext(): ChartCardContextValue {
 const ChartCardProvider = ({
   years,
   title,
+  isFiltered: isFilteredProp,
   children,
 }: PropsWithChildren<{
   years: string[];
   title?: string;
+  isFiltered?: boolean;
 }>) => {
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
   const echartsRef = useRef<EChartsPublicApi>(undefined);
+  const filterContext = use(FilterContext);
+  const isFiltered = isFilteredProp ?? filterContext?.state.isFiltered ?? false;
 
   const handleZoom = useCallback(() => {
     setIsZoomed(true);
@@ -102,119 +99,18 @@ const ChartCardProvider = ({
     setIsZoomed(false);
   }, []);
 
-  const toggleExpanded = useCallback(() => {
-    setIsExpanded((prev) => !prev);
-  }, []);
-
   return (
-    <ChartCardContext
-      value={{
-        state: { isExpanded, isZoomed },
-        actions: { setIsExpanded, toggleExpanded, handleZoom, resetZoom },
-        meta: { echartsRef, years, title },
-      }}
-    >
-      {children}
-    </ChartCardContext>
-  );
-};
-
-const ChartCardFrame = ({ children }: PropsWithChildren) => {
-  const {
-    state: { isExpanded },
-    actions: { setIsExpanded },
-    meta: { title },
-  } = useChartCardContext();
-  const frameRef = useRef<HTMLElement>(null);
-  const [placeholderHeight, setPlaceholderHeight] = useState<number | null>(
-    null,
-  );
-
-  useEffect(() => {
-    if (isExpanded) return;
-    const el = frameRef.current;
-    if (!el) return;
-
-    const updateHeight = () => {
-      const nextHeight = el.offsetHeight;
-      if (nextHeight > 0) {
-        setPlaceholderHeight((prev) =>
-          prev === nextHeight ? prev : nextHeight,
-        );
-      }
-    };
-
-    updateHeight();
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [isExpanded]);
-
-  return (
-    <>
-      <Card
-        padding="none"
-        style={
-          isExpanded && placeholderHeight
-            ? { height: `${placeholderHeight}px` }
-            : undefined
-        }
-        render={
-          <section
-            ref={frameRef}
-            className="flex h-full w-full flex-col items-start justify-center in-data-[toc-root]:xl:-mx-6 in-data-[toc-root]:xl:w-[calc(100%+3rem)] in-data-[toc-root]:2xl:-mx-12 in-data-[toc-root]:2xl:w-[calc(100%+6rem)]"
-          />
-        }
+    <ExpandableCard.Provider title={title}>
+      <ChartCardContext
+        value={{
+          state: { isZoomed, isFiltered },
+          actions: { handleZoom, resetZoom },
+          meta: { echartsRef, years },
+        }}
       >
-        {isExpanded ? (
-          <div
-            aria-hidden="true"
-            className="h-full w-full animate-pulse rounded-xs bg-zinc-100/60 dark:bg-zinc-800/40"
-          />
-        ) : (
-          <div className="h-full w-full p-0.5">{children}</div>
-        )}
-      </Card>
-      {isExpanded ? (
-        <ExpandedChartDialog
-          isExpanded={isExpanded}
-          setIsExpanded={setIsExpanded}
-          title={title}
-        >
-          {children}
-        </ExpandedChartDialog>
-      ) : null}
-    </>
-  );
-};
-
-const ChartCardHeader = ({
-  title,
-  subtitle,
-  children,
-}: PropsWithChildren<{
-  title?: string;
-  subtitle?: string;
-}>) => {
-  if (!title && !subtitle && !children) return null;
-
-  return (
-    <header className="flex w-full shrink-0 p-4 pt-4 pb-2">
-      {title || subtitle ? (
-        <div className="grow space-y-2">
-          {title ? (
-            <div className="text-base/5 font-semibold">{title}</div>
-          ) : null}
-          {subtitle ? (
-            <div className="text-sm opacity-80">{subtitle}</div>
-          ) : null}
-        </div>
-      ) : null}
-      <div className="flex shrink-0 items-start">{children}</div>
-    </header>
+        {children}
+      </ChartCardContext>
+    </ExpandableCard.Provider>
   );
 };
 
@@ -229,30 +125,12 @@ const ChartCardResetZoomTool = () => {
 
   return (
     <button
+      type="button"
       className="hover:text-primary-800 dark:hover:text-primary-400 cursor-pointer p-2"
       onClick={resetZoom}
       title={tChart("reset_zoom")}
     >
       <ZoomOut size={18} />
-    </button>
-  );
-};
-
-const ChartCardExpandTool = () => {
-  const {
-    state: { isExpanded },
-    actions: { toggleExpanded },
-  } = useChartCardContext();
-  const tChart = useTranslations("chart");
-  const Icon = isExpanded ? X : Expand;
-
-  return (
-    <button
-      className="hover:text-primary-800 dark:hover:text-primary-400 cursor-pointer p-2"
-      onClick={toggleExpanded}
-      title={tChart("toggle_fullscreen")}
-    >
-      <Icon size={18} />
     </button>
   );
 };
@@ -285,6 +163,8 @@ const ChartCardCanvas = ({
 }) => {
   const {
     state: { isExpanded },
+  } = useExpandableCardContext();
+  const {
     actions: { handleZoom },
     meta: { echartsRef },
   } = useChartCardContext();
@@ -349,84 +229,34 @@ const ChartCardLoadingCanvas = ({
   );
 };
 
-const ChartCardFooter = ({ extraNote }: { extraNote?: string }) => {
+const ChartCardFooter = ({
+  extraNote,
+  isFiltered: isFilteredProp,
+}: {
+  extraNote?: string;
+  isFiltered?: boolean;
+}) => {
   const {
+    state: { isFiltered: providerIsFiltered },
     meta: { years },
   } = useChartCardContext();
-  const country = useRequiredCountryConfig();
-  const t = useTranslations();
-  const tChart = useTranslations("chart");
-  const browserBasedLocale = useBrowserBasedLocale();
-  const {
-    state: { isFiltered },
-  } = useFilterEngine();
-
-  const hasPreliminaryData =
-    country.preliminaryDataSince !== undefined &&
-    Boolean(years?.some((year) => year >= country.preliminaryDataSince!));
 
   return (
-    <footer className="w-full shrink-0 items-center justify-between space-y-2 px-4 pt-2 pb-4 text-xs">
-      <div className="opacity-80">
-        {t("footer.build", {
-          date: formatTwoDigitDate(
-            browserBasedLocale,
-            new Date(getBuild(country.id).t),
-          ),
-        })}
-        <br />
-        {[
-          t("over_min_public_amount", {
-            amount: formatCompactCountryCurrency(
-              browserBasedLocale,
-              country.minPublicDonationAmount,
-              country,
-            ),
-          }),
-          country.knownPartyRequirements
-            ? t("over_threshold", {
-                type:
-                  country.knownPartyRequirements.count === -1
-                    ? "sum"
-                    : country.knownPartyRequirements.sum === -1
-                      ? "count"
-                      : "both",
-                count: country.knownPartyRequirements.count,
-                sum: formatCompactCountryCurrency(
-                  browserBasedLocale,
-                  Math.max(0, country.knownPartyRequirements.sum),
-                  country,
-                ),
-              })
-            : undefined,
-          hasPreliminaryData
-            ? t("prelim_data", {
-                year: country.preliminaryDataSince!,
-              })
-            : undefined,
-          isFiltered ? tChart("filtered") : undefined,
-          extraNote,
-        ]
-          .filter(isNotNullandNotUndefined)
-          .join(", ")}
-      </div>
-      <div
-        aria-hidden="true"
-        className="text-primary-700 dark:text-primary-400 flex items-center"
-      >
-        <PageLogo size={18} className="mr-0.5" />
-        donation.watch
-      </div>
-    </footer>
+    <ExpandableCard.Footer
+      years={years}
+      isFiltered={isFilteredProp ?? providerIsFiltered}
+      extraNote={extraNote}
+    />
   );
 };
 
 export const ChartCard = {
+  Context: ChartCardContext,
   Provider: ChartCardProvider,
-  Frame: ChartCardFrame,
-  Header: ChartCardHeader,
+  Frame: ExpandableCard.Frame,
+  Header: ExpandableCard.Header,
   ResetZoomTool: ChartCardResetZoomTool,
-  ExpandTool: ChartCardExpandTool,
+  ExpandTool: ExpandableCard.ExpandTool,
   Canvas: ChartCardCanvas,
   LoadingCanvas: ChartCardLoadingCanvas,
   Footer: ChartCardFooter,
@@ -440,6 +270,7 @@ export const LoadingChartCard = ({
   heightMode = "screen",
   feature,
   extraNote,
+  isFiltered,
   children,
 }: PropsWithChildren<{
   years?: string[];
@@ -449,11 +280,12 @@ export const LoadingChartCard = ({
   heightMode?: ChartHeightMode;
   feature?: ChartFeature;
   extraNote?: string;
+  isFiltered?: boolean;
 }>): JSX.Element => {
   return (
-    <ChartCard.Provider years={years} title={title}>
+    <ChartCard.Provider years={years} title={title} isFiltered={isFiltered}>
       <ChartCard.Frame>
-        <ChartCard.Header title={title} subtitle={subtitle} />
+        <ChartCard.Header subtitle={subtitle} />
         {children}
         <ChartCard.LoadingCanvas
           height={height}
@@ -475,6 +307,7 @@ type BaseChartVariantProps = ReactEChartsProps & {
   onClick?: OnClickFn;
   years: string[];
   heightMode?: ChartHeightMode;
+  isFiltered?: boolean;
 };
 
 export const ExpandableReactEchart = ({
@@ -489,12 +322,13 @@ export const ExpandableReactEchart = ({
   onZrClick,
   onClick,
   heightMode = "screen",
+  isFiltered,
 }: BaseChartVariantProps): JSX.Element => {
   return (
-    <ChartCard.Provider years={years} title={title}>
+    <ChartCard.Provider years={years} title={title} isFiltered={isFiltered}>
       <ChartCard.Frame>
-        <ChartCard.Header title={title} subtitle={subtitle}>
-          {feature === "treemap" ? <ChartCard.ResetZoomTool /> : null}
+        <ChartCard.Header subtitle={subtitle}>
+          <ChartCard.ResetZoomTool />
           <ChartCard.ExpandTool />
         </ChartCard.Header>
         <ChartCard.Canvas
@@ -525,12 +359,13 @@ export const StaticReactEchart = ({
   onZrClick,
   onClick,
   heightMode = "fixed",
+  isFiltered,
 }: BaseChartVariantProps): JSX.Element => {
   return (
-    <ChartCard.Provider years={years} title={title}>
+    <ChartCard.Provider years={years} title={title} isFiltered={isFiltered}>
       <ChartCard.Frame>
-        <ChartCard.Header title={title} subtitle={subtitle}>
-          {feature === "treemap" ? <ChartCard.ResetZoomTool /> : null}
+        <ChartCard.Header subtitle={subtitle}>
+          <ChartCard.ResetZoomTool />
         </ChartCard.Header>
         <ChartCard.Canvas
           height={height}
@@ -559,7 +394,7 @@ export const BareReactEchart = ({
   onClick,
 }: Omit<
   BaseChartVariantProps,
-  "title" | "subtitle" | "heightMode"
+  "title" | "subtitle" | "heightMode" | "isFiltered"
 >): JSX.Element => {
   return (
     <ChartCard.Provider years={years}>

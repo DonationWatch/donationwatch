@@ -6,7 +6,7 @@ import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
 
 import { useState } from "react";
 
-import { LoadedTopYearDonationsItem } from "@/components/loading/loading-top-year-donations-item";
+import { TopYearDonationsItem } from "@/components/donations/top-year-donations-item";
 
 export const LoadedTopPartyDonations = ({
   locale,
@@ -31,7 +31,7 @@ export const LoadedTopPartyDonations = ({
   return (
     <div className="@container space-y-1">
       {sums.map(([party, data], idx) => (
-        <LoadedTopYearDonationsItem
+        <TopYearDonationsItem
           locale={locale}
           rank={idx + 1}
           key={party}

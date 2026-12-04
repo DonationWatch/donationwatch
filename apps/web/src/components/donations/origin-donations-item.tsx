@@ -8,7 +8,7 @@ import {
 } from "@donationwatch/core/types/donation";
 
 import { CurrencyRankingItem } from "@/components/donations/ranking-item";
-import { TopDonationsItemDetailWithParty } from "@/components/loading/loading-top-year-donations-item-detail";
+import { TopDonationsItemDetailWithParty } from "@/components/donations/top-year-donations-item-detail";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 

@@ -7,10 +7,10 @@ import type { PartyDonorStats } from "@donationwatch/data/queries/get-party-dono
 import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
+import { DonationTypesTreemap } from "@/components/charts/donation-types-treemap";
+import { DonationYearsTreemap } from "@/components/charts/donation-years-treemap";
+import { DonorTypesTreemap } from "@/components/charts/donor-types-treemap";
 import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
-import { LoadingPartyDonationTypeTreemap } from "@/components/charts/loading-donation-types-treemap";
-import { LoadingDonationPartyTreemap } from "@/components/charts/loading-donation-years-treemap";
-import { LoadingPartyDonorTypeTreemap } from "@/components/charts/loading-donor-types-treemap";
 import { DonorOverviewList } from "@/components/donors/donor-overview-list";
 import { FilterEmptyState } from "@/components/filter/filter-empty-state";
 import { PartyInterestsSection } from "@/components/interests/party-interests-section";
@@ -105,8 +105,8 @@ export const PartyDonorsClientPage = ({
                     feature="treemap"
                   />
                 ) : (
-                  <LoadingDonationPartyTreemap
-                    party={party}
+                  <DonationYearsTreemap
+                    parties={[party]}
                     tooSmallAreaColor={party[PartyField.Color]}
                     title={treemapTitle}
                     subtitle={treemapSubtitle}
@@ -140,8 +140,8 @@ export const PartyDonorsClientPage = ({
                       feature="treemap"
                     />
                   ) : (
-                    <LoadingPartyDonorTypeTreemap
-                      party={party}
+                    <DonorTypesTreemap
+                      parties={[party]}
                       title={donorTypesTreemapTitle}
                       subtitle={donorTypesTreemapSubtitle}
                       donations={filteredDonations}
@@ -175,8 +175,8 @@ export const PartyDonorsClientPage = ({
                       feature="treemap"
                     />
                   ) : (
-                    <LoadingPartyDonationTypeTreemap
-                      party={party}
+                    <DonationTypesTreemap
+                      parties={[party]}
                       title={donationTypesTreemapTitle}
                       subtitle={donationTypesTreemapSubtitle}
                       donations={filteredDonations}

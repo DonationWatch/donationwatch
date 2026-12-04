@@ -1,12 +1,12 @@
 "use client";
 
-import { YearDonationHistory } from "@/components/donations/party-donation-history";
 import { RouteDonationsBoundary } from "@/components/donations/route-donations-boundary";
 import {
   ArticleSectionTitle,
   ArticleSectionWrapper,
 } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
+import { DonationHistoryTable } from "@/components/table/donation-history-table";
 import { useYearsRouteDonations } from "@/hooks/use-route-donations";
 
 interface YearsChangesClientPageProps {
@@ -40,8 +40,9 @@ export const YearsChangesClientPage = ({
         onResetFilters={resetFilters}
         loadingFallback={<Loading heightClass="h-[80vh]" />}
       >
-        <YearDonationHistory
+        <DonationHistoryTable
           years={activeYears}
+          partiesIds={[]}
           donations={donations}
           title={title}
           description={summary}

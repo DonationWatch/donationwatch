@@ -9,17 +9,15 @@ import {
   DialogTitle,
 } from "@donationwatch/ui/components/dialog";
 
-export const ExpandedChartDialog = ({
-  isExpanded,
-  setIsExpanded,
-  title,
-  children,
-}: {
-  isExpanded: boolean;
-  setIsExpanded: (open: boolean) => void;
-  title?: string;
-  children: ReactNode;
-}) => {
+import { useExpandableCardContext } from "./expandable-card";
+
+export const ExpandedCardDialog = ({ children }: { children: ReactNode }) => {
+  const {
+    state: { isExpanded },
+    actions: { setIsExpanded },
+    meta: { title },
+  } = useExpandableCardContext();
+
   return (
     <Dialog open={isExpanded} onOpenChange={setIsExpanded}>
       <DialogContent

@@ -54,13 +54,13 @@ import { DonationTypeLabel } from "@/components/donations/donation-type";
 import { ExternalDonationLink } from "@/components/donations/external-donation-link";
 import { DonorLink } from "@/components/donors/donor-link";
 import { DonorName } from "@/components/donors/donor-name";
+import { ExpandableCard } from "@/components/layout/expandable-card";
 import { PartyDot } from "@/components/parties/party-dot";
 import { PartyLink } from "@/components/parties/party-link";
 import {
   useParties,
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
-import { TableCard } from "@/components/table/expandable-table-card";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useMobile } from "@/hooks/use-media-query";
@@ -438,17 +438,16 @@ export const DonationHistoryTable = ({
   });
 
   return (
-    <TableCard.Provider title={title ?? t("changes.title")}>
-      <TableCard.Frame>
-        <TableCard.Header
-          title={title ?? t("changes.title")}
+    <ExpandableCard.Provider title={title ?? t("changes.title")}>
+      <ExpandableCard.Frame>
+        <ExpandableCard.Header
           description={description}
           titleId={titleId}
           titleAs={titleAs}
         >
-          <TableCard.ExpandTool />
-        </TableCard.Header>
-        <TableCard.Toolbar>
+          <ExpandableCard.ExpandTool />
+        </ExpandableCard.Header>
+        <ExpandableCard.Toolbar>
           <div className="relative md:max-w-sm">
             <Search
               size={16}
@@ -464,8 +463,8 @@ export const DonationHistoryTable = ({
               className="w-full rounded-md border border-zinc-200 bg-white py-1.5 pr-3 pl-8 text-sm outline-none placeholder:text-zinc-500 focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-400 dark:focus:border-zinc-500"
             />
           </div>
-        </TableCard.Toolbar>
-        <TableCard.ScrollArea
+        </ExpandableCard.Toolbar>
+        <ExpandableCard.ScrollArea
           collapsedClassName="h-[80vh] min-h-[600px]"
           expandedClassName="min-h-0 flex-1"
           style={{
@@ -580,8 +579,8 @@ export const DonationHistoryTable = ({
               })}
             </tbody>
           </table>
-        </TableCard.ScrollArea>
-      </TableCard.Frame>
-    </TableCard.Provider>
+        </ExpandableCard.ScrollArea>
+      </ExpandableCard.Frame>
+    </ExpandableCard.Provider>
   );
 };

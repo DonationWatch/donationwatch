@@ -1,6 +1,13 @@
 "use client";
 
+import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import {
+  formatCompactCountryCurrency,
+  formatTwoDigitDate,
+} from "@donationwatch/core/utils/formatter";
+import { getBuild } from "@donationwatch/data/loader/build";
 import { Card } from "@donationwatch/ui/components/card";
+import { PageLogo } from "@donationwatch/ui/components/page-logo";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { Expand, X } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -15,51 +22,51 @@ import {
   useState,
 } from "react";
 
+import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-const ExpandedChartDialog = dynamic(
-  () =>
-    import("@/components/charts/expanded-chart-dialog").then(
-      (mod) => mod.ExpandedChartDialog,
-    ),
+const ExpandedCardDialog = dynamic(
+  () => import("./expanded-card-dialog").then((mod) => mod.ExpandedCardDialog),
   { ssr: false },
 );
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-export interface TableCardState {
+export interface ExpandableCardState {
   isExpanded: boolean;
 }
 
-export interface TableCardActions {
+export interface ExpandableCardActions {
   setIsExpanded: (open: boolean) => void;
   toggleExpanded: () => void;
 }
 
-export interface TableCardMeta {
+export interface ExpandableCardMeta {
   title?: string;
   inDialog: boolean;
 }
 
-export interface TableCardContextValue {
-  state: TableCardState;
-  actions: TableCardActions;
-  meta: TableCardMeta;
+export interface ExpandableCardContextValue {
+  state: ExpandableCardState;
+  actions: ExpandableCardActions;
+  meta: ExpandableCardMeta;
 }
 
-const TableCardContext = createContext<TableCardContextValue | null>(null);
+export const ExpandableCardContext =
+  createContext<ExpandableCardContextValue | null>(null);
 
-function useTableCardContext(): TableCardContextValue {
-  const ctx = use(TableCardContext);
+export function useExpandableCardContext(): ExpandableCardContextValue {
+  const ctx = use(ExpandableCardContext);
   if (!ctx) {
     throw new Error(
-      "TableCard subcomponents must be used within TableCard.Provider",
+      "ExpandableCard subcomponents must be used within ExpandableCard.Provider",
     );
   }
   return ctx;
 }
 
-const TableCardProvider = ({
+const ExpandableCardProvider = ({
   title,
   children,
 }: PropsWithChildren<{ title?: string }>) => {
@@ -70,7 +77,7 @@ const TableCardProvider = ({
   }, []);
 
   return (
-    <TableCardContext
+    <ExpandableCardContext
       value={{
         state: { isExpanded },
         actions: { setIsExpanded, toggleExpanded },
@@ -78,19 +85,17 @@ const TableCardProvider = ({
       }}
     >
       {children}
-    </TableCardContext>
+    </ExpandableCardContext>
   );
 };
 
-const TableCardFrame = ({
+const ExpandableCardFrame = ({
   className,
   children,
 }: PropsWithChildren<{ className?: string }>) => {
-  const ctx = useTableCardContext();
+  const ctx = useExpandableCardContext();
   const {
     state: { isExpanded },
-    actions: { setIsExpanded },
-    meta: { title },
   } = ctx;
   const frameRef = useRef<HTMLElement>(null);
   const [placeholderHeight, setPlaceholderHeight] = useState<number | null>(
@@ -153,12 +158,8 @@ const TableCardFrame = ({
         )}
       </Card>
       {isExpanded ? (
-        <ExpandedChartDialog
-          isExpanded={isExpanded}
-          setIsExpanded={setIsExpanded}
-          title={title}
-        >
-          <TableCardContext
+        <ExpandedCardDialog>
+          <ExpandableCardContext
             value={{ ...ctx, meta: { ...ctx.meta, inDialog: true } }}
           >
             <div className="flex min-h-0 flex-1 flex-col p-0.5">
@@ -166,35 +167,38 @@ const TableCardFrame = ({
                 {children}
               </div>
             </div>
-          </TableCardContext>
-        </ExpandedChartDialog>
+          </ExpandableCardContext>
+        </ExpandedCardDialog>
       ) : null}
     </>
   );
 };
 
-const TableCardHeader = ({
-  title,
+const ExpandableCardHeader = ({
+  title: titleProp,
+  subtitle,
   description,
   titleId,
   titleAs = "h2",
   children,
 }: PropsWithChildren<{
   title?: string;
+  subtitle?: string;
   description?: string;
   titleId?: string;
   titleAs?: HeadingTag;
 }>) => {
   const {
-    meta: { inDialog },
-  } = useTableCardContext();
+    meta: { inDialog, title: contextTitle },
+  } = useExpandableCardContext();
+  const title = titleProp ?? contextTitle;
   const HeadingTag = titleAs;
 
-  if (!title && !description && !children) return null;
+  if (!title && !subtitle && !description && !children) return null;
 
   return (
     <header className="flex w-full shrink-0 p-4 pt-4 pb-2">
-      {title || description ? (
+      {title || subtitle || description ? (
         <div className="grow space-y-2">
           {title ? (
             !inDialog && titleId ? (
@@ -209,6 +213,9 @@ const TableCardHeader = ({
               <div className="text-base/5 font-semibold">{title}</div>
             )
           ) : null}
+          {subtitle ? (
+            <div className="text-sm opacity-80">{subtitle}</div>
+          ) : null}
           {description ? <p className="text-sm">{description}</p> : null}
         </div>
       ) : null}
@@ -217,15 +224,15 @@ const TableCardHeader = ({
   );
 };
 
-const TableCardToolbar = ({ children }: PropsWithChildren) => {
+const ExpandableCardToolbar = ({ children }: PropsWithChildren) => {
   return <div className="w-full shrink-0 px-4 pb-3">{children}</div>;
 };
 
-const TableCardExpandTool = () => {
+const ExpandableCardExpandTool = () => {
   const {
     state: { isExpanded },
     actions: { toggleExpanded },
-  } = useTableCardContext();
+  } = useExpandableCardContext();
   const tChart = useTranslations("chart");
   const Icon = isExpanded ? X : Expand;
 
@@ -242,7 +249,7 @@ const TableCardExpandTool = () => {
   );
 };
 
-const TableCardScrollArea = ({
+const ExpandableCardScrollArea = ({
   collapsedClassName,
   expandedClassName,
   className,
@@ -254,7 +261,7 @@ const TableCardScrollArea = ({
 }) => {
   const {
     state: { isExpanded },
-  } = useTableCardContext();
+  } = useExpandableCardContext();
 
   return (
     <div
@@ -270,11 +277,87 @@ const TableCardScrollArea = ({
   );
 };
 
-export const TableCard = {
-  Provider: TableCardProvider,
-  Frame: TableCardFrame,
-  Header: TableCardHeader,
-  Toolbar: TableCardToolbar,
-  ExpandTool: TableCardExpandTool,
-  ScrollArea: TableCardScrollArea,
+const ExpandableCardFooter = ({
+  years,
+  isFiltered = false,
+  extraNote,
+}: {
+  years?: string[];
+  isFiltered?: boolean;
+  extraNote?: string;
+}) => {
+  const country = useRequiredCountryConfig();
+  const t = useTranslations();
+  const tChart = useTranslations("chart");
+  const browserBasedLocale = useBrowserBasedLocale();
+
+  const hasPreliminaryData =
+    country.preliminaryDataSince !== undefined &&
+    Boolean(years?.some((year) => year >= country.preliminaryDataSince!));
+
+  return (
+    <footer className="w-full shrink-0 items-center justify-between space-y-2 px-4 pt-2 pb-4 text-xs">
+      <div className="opacity-80">
+        {t("footer.build", {
+          date: formatTwoDigitDate(
+            browserBasedLocale,
+            new Date(getBuild(country.id).t),
+          ),
+        })}
+        <br />
+        {[
+          t("over_min_public_amount", {
+            amount: formatCompactCountryCurrency(
+              browserBasedLocale,
+              country.minPublicDonationAmount,
+              country,
+            ),
+          }),
+          country.knownPartyRequirements
+            ? t("over_threshold", {
+                type:
+                  country.knownPartyRequirements.count === -1
+                    ? "sum"
+                    : country.knownPartyRequirements.sum === -1
+                      ? "count"
+                      : "both",
+                count: country.knownPartyRequirements.count,
+                sum: formatCompactCountryCurrency(
+                  browserBasedLocale,
+                  Math.max(0, country.knownPartyRequirements.sum),
+                  country,
+                ),
+              })
+            : undefined,
+          hasPreliminaryData
+            ? t("prelim_data", {
+                year: country.preliminaryDataSince!,
+              })
+            : undefined,
+          isFiltered ? tChart("filtered") : undefined,
+          extraNote,
+        ]
+          .filter(isNotNullandNotUndefined)
+          .join(", ")}
+      </div>
+      <div
+        aria-hidden="true"
+        className="text-primary-700 dark:text-primary-400 flex items-center"
+      >
+        <PageLogo size={18} className="mr-0.5" />
+        donation.watch
+      </div>
+    </footer>
+  );
+};
+
+export const ExpandableCard = {
+  Context: ExpandableCardContext,
+  Provider: ExpandableCardProvider,
+  Frame: ExpandableCardFrame,
+  Header: ExpandableCardHeader,
+  Toolbar: ExpandableCardToolbar,
+  ExpandTool: ExpandableCardExpandTool,
+  ScrollArea: ExpandableCardScrollArea,
+  Footer: ExpandableCardFooter,
 };

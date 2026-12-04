@@ -23,6 +23,7 @@ import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 import { StaticReactEchart } from "./expandable-react-echart";
+import { renderPartyDotHeader } from "./options/tooltip-html";
 
 interface Edge {
   source: string;
@@ -117,9 +118,11 @@ export const DonationStateSankey = ({
         if (params.dataType === "edge") {
           const from = (params.data as Edge).source.substring(1);
           const party = (params.data as Edge).target.substring(1) as ReceiverId;
-          const partyPart = `<div class="flex items-center font-semibold"><div class="mr-2 inline-block h-2 w-2 shrink-0 rounded-full border border-solid border-transparent dark:border-zinc-600" style="background-color: ${partiesMap[party][PartyField.Color]}"></div>
-        <div>${partiesMap[party][PartyField.Short]}</div>
-      </div></div>`;
+          const partyPart = renderPartyDotHeader(
+            partiesMap[party][PartyField.Color],
+            partiesMap[party][PartyField.Short],
+            { withBorder: true },
+          );
 
           return `<div><div>${from}</div>${partyPart}<div class="font-semibold">${formattedCurrency}</div></div>`;
         } else if (params.dataType === "node") {

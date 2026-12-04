@@ -5,7 +5,7 @@ import type { Party } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import { DonationPerMonthChart } from "@/components/charts/donation-per-month-chart";
-import { DonationPartyChart } from "@/components/charts/donation-sum-chart";
+import { DonationSumChart } from "@/components/charts/donation-sum-chart";
 import { RouteDonationsBoundary } from "@/components/donations/route-donations-boundary";
 import {
   ArticleSectionColumn,
@@ -58,11 +58,11 @@ export const PartyTimelineClientPage = ({
                 <p>{timelineSummary}</p>
               </ArticleSectionColumn>
               <ArticleSectionColumn>
-                <DonationPartyChart
+                <DonationSumChart
                   title={chartTitle}
                   subtitle={chartSubtitle}
                   years={activeYears}
-                  party={party}
+                  parties={[party]}
                   limitToFirstDateYear={true}
                   donations={filteredDonations}
                 />

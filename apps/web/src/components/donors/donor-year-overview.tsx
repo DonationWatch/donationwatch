@@ -14,8 +14,8 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
+import { DonorDonationsDetail } from "./donor-donations-detail";
 import { DonorOverviewItem } from "./donor-overview-item";
-import { DynamicDonorDonationsDetail } from "./dynamic-donor-donations-detail";
 
 const DonorYearOverviewContent = ({
   donations,
@@ -154,7 +154,7 @@ const DonorYearOverviewContent = ({
                         return prev.filter((id) => id !== donor.name);
                       });
                     }}
-                    detail={<DynamicDonorDonationsDetail donor={donor} />}
+                    detail={<DonorDonationsDetail donor={donor} />}
                   />
                 </li>
               );

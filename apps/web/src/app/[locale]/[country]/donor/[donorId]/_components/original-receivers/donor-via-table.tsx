@@ -29,8 +29,8 @@ import {
 import { ArrowDownNarrowWide, ArrowUpNarrowWide } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { ExpandableCard } from "@/components/layout/expandable-card";
 import { TextPartyLink } from "@/components/parties/text-party-link";
-import { TableCard } from "@/components/table/expandable-table-card";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useMobile } from "@/hooks/use-media-query";
 
@@ -212,12 +212,12 @@ export const DonorViaTable = ({
   });
 
   return (
-    <TableCard.Provider title={tDonor("via.title")}>
-      <TableCard.Frame className="mb-6">
-        <TableCard.Header title={tDonor("via.title")} description={description}>
-          <TableCard.ExpandTool />
-        </TableCard.Header>
-        <TableCard.ScrollArea
+    <ExpandableCard.Provider title={tDonor("via.title")}>
+      <ExpandableCard.Frame className="mb-6">
+        <ExpandableCard.Header description={description}>
+          <ExpandableCard.ExpandTool />
+        </ExpandableCard.Header>
+        <ExpandableCard.ScrollArea
           className="relative overflow-auto"
           collapsedClassName="max-h-[500px]"
           expandedClassName="min-h-0 flex-1"
@@ -335,8 +335,8 @@ export const DonorViaTable = ({
               ))}
             </tbody>
           </table>
-        </TableCard.ScrollArea>
-      </TableCard.Frame>
-    </TableCard.Provider>
+        </ExpandableCard.ScrollArea>
+      </ExpandableCard.Frame>
+    </ExpandableCard.Provider>
   );
 };

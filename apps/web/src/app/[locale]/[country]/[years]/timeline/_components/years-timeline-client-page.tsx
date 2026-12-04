@@ -13,10 +13,10 @@ import {
   ArticleSectionTwoColumns,
   ArticleSectionWrapper,
 } from "@/components/layout/article";
-import { YearBarsPageText } from "@/components/loading/loading-year-bars-page-text";
-import { YearTimelineYearText } from "@/components/loading/loading-year-timeline-year-text";
-import { YearTimeseriesText } from "@/components/loading/loading-year-timeseries-text";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { YearBarsPageText } from "@/components/years/year-bars-page-text";
+import { YearTimelineYearText } from "@/components/years/year-timeline-year-text";
+import { YearTimeseriesText } from "@/components/years/year-timeseries-text";
 import { useYearsRouteDonations } from "@/hooks/use-route-donations";
 
 interface YearsTimelineClientPageProps {

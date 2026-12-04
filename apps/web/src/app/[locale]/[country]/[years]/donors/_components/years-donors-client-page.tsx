@@ -4,8 +4,8 @@ import type { DonorInterestMap } from "@donationwatch/core/types/interests";
 
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
-import { DonationYearsTreemap } from "@/components/charts/loading-donation-years-treemap";
-import { DonorReceiverHistogram } from "@/components/charts/loading-donor-receiver-histogram";
+import { DonationYearsTreemap } from "@/components/charts/donation-years-treemap";
+import { DonorReceiverHistogram } from "@/components/charts/donor-receiver-histogram";
 import { RouteDonationsBoundary } from "@/components/donations/route-donations-boundary";
 import { DonorYearOverview } from "@/components/donors/donor-year-overview";
 import { YearsDonorHistogramText } from "@/components/donors/years-donor-histogram-text";

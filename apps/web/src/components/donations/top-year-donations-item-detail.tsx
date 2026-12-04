@@ -19,7 +19,7 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useBreakpoint } from "@/hooks/use-media-query";
 
-export const LoadedTopDonationsItemDetail = ({
+export const TopPartyDonationsItemDetail = ({
   partyId,
   donations,
 }: {
