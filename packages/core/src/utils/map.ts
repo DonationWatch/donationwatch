@@ -54,8 +54,10 @@ export function createLambertConformalConicProjection({
       const [x, y] = point;
       // Invert y-axis
       const yInverted = -y;
-      const rho = Math.sign(n) * Math.sqrt(x * x + yInverted * yInverted);
-      const theta = Math.atan2(x, yInverted);
+      const dy = rho0 - yInverted;
+      const signN = Math.sign(n);
+      const rho = signN * Math.sqrt(x * x + dy * dy);
+      const theta = Math.atan2(signN * x, signN * dy);
       const phi = 2 * Math.atan(Math.pow((R * F) / rho, 1 / n)) - Math.PI / 2;
       const lambda = lambda0Rad + theta / n;
       return [rad2deg(lambda), rad2deg(phi)];

@@ -58,11 +58,10 @@ const parseHexRgb = (hex: string): [number, number, number] | null => {
     raw.length === 3
       ? `${raw[0]}${raw[0]}${raw[1]}${raw[1]}${raw[2]}${raw[2]}`
       : raw;
-  if (clean.length !== 6) return null;
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
   const r = parseInt(clean.slice(0, 2), 16);
   const g = parseInt(clean.slice(2, 4), 16);
   const b = parseInt(clean.slice(4, 6), 16);
-  if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return null;
   return [r, g, b];
 };
 

@@ -1,0 +1,120 @@
+import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Party } from "@donationwatch/core/types/party";
+import type { ReceiverId } from "@donationwatch/core/utils/types";
+
+import { PartyField } from "@donationwatch/core/types/party";
+import { PartyStatField } from "@donationwatch/core/types/party-stats";
+import { describe, expect, test } from "vitest";
+
+import type { PartyYearsSums } from "../loader/party-years-sums";
+
+import { getPartiesSum, getSinglePartyYearsSums } from "./get-parties-sum";
+
+const makeParty = (id: string): Party => ({
+  [PartyField.Id]: id as ReceiverId,
+  [PartyField.Name]: id,
+  [PartyField.Short]: id,
+  [PartyField.Sum]: 0,
+  [PartyField.Color]: "#000000",
+  [PartyField.Years]: ["2022", "2024"],
+});
+
+const cdu = "CDU" as ReceiverId;
+const spd = "SPD" as ReceiverId;
+const fdp = "FDP" as ReceiverId;
+
+const partyYearSums: PartyYearsSums = {
+  "2022": {
+    [cdu]: {
+      [PartyStatField.Sum]: 100_000,
+      [PartyStatField.Count]: 2,
+      [PartyStatField.LastDonation]: "2022-06-01",
+    },
+    [spd]: {
+      [PartyStatField.Sum]: 40_000,
+      [PartyStatField.Count]: 1,
+      [PartyStatField.LastDonation]: "2022-04-01",
+    },
+  },
+  "2023": {
+    [cdu]: {
+      [PartyStatField.Sum]: 50_000,
+      [PartyStatField.Count]: 1,
+      [PartyStatField.LastDonation]: "2023-03-01",
+    },
+    [spd]: {
+      [PartyStatField.Sum]: 200_000,
+      [PartyStatField.Count]: 4,
+      [PartyStatField.LastDonation]: "2023-11-01",
+    },
+  },
+  "2024": {
+    [fdp]: {
+      [PartyStatField.Sum]: 75_000,
+      [PartyStatField.Count]: 3,
+      [PartyStatField.LastDonation]: "2024-08-01",
+    },
+  },
+};
+
+describe("getPartiesSum", () => {
+  test("aggregates sums and counts for selected years and parties sorted descending", () => {
+    const result = getPartiesSum(
+      {} as CountryConfig,
+      partyYearSums,
+      [makeParty("CDU"), makeParty("SPD"), makeParty("FDP")],
+      ["2022", "2023"],
+    );
+
+    expect(result.sum).toBe(390_000);
+    expect(result.count).toBe(8);
+    expect(result.sums).toEqual([
+      [spd, { sum: 240_000, count: 5 }],
+      [cdu, { sum: 150_000, count: 3 }],
+      [fdp, { sum: 0, count: 0 }],
+    ]);
+  });
+
+  test("ignores parties not in the requested party list and years not in the filter", () => {
+    const result = getPartiesSum(
+      {} as CountryConfig,
+      partyYearSums,
+      [makeParty("CDU")],
+      ["2022"],
+    );
+
+    expect(result.sum).toBe(100_000);
+    expect(result.count).toBe(2);
+    expect(result.sums).toEqual([[cdu, { sum: 100_000, count: 2 }]]);
+  });
+});
+
+describe("getSinglePartyYearsSums", () => {
+  test("extracts only years containing stats for the target party", () => {
+    expect(getSinglePartyYearsSums(partyYearSums, cdu)).toEqual({
+      "2022": {
+        [PartyStatField.Sum]: 100_000,
+        [PartyStatField.Count]: 2,
+        [PartyStatField.LastDonation]: "2022-06-01",
+      },
+      "2023": {
+        [PartyStatField.Sum]: 50_000,
+        [PartyStatField.Count]: 1,
+        [PartyStatField.LastDonation]: "2023-03-01",
+      },
+    });
+    expect(getSinglePartyYearsSums(partyYearSums, fdp)).toEqual({
+      "2024": {
+        [PartyStatField.Sum]: 75_000,
+        [PartyStatField.Count]: 3,
+        [PartyStatField.LastDonation]: "2024-08-01",
+      },
+    });
+  });
+
+  test("returns empty object when party has no entries", () => {
+    expect(
+      getSinglePartyYearsSums(partyYearSums, "UNKNOWN" as ReceiverId),
+    ).toEqual({});
+  });
+});

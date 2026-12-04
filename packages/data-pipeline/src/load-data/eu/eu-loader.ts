@@ -820,13 +820,16 @@ export class EuLoader extends DataLoader {
 
     // strip the number in quotes
     if (normalized.match(/(\d+)/)) {
-      // check each quoted block for more than 4 digits
-      normalized = normalized.replace(/(\(.*\))/g, (match) => {
-        if (match.replace(/\D/g, "").match(/\d{4}/)) {
-          return "";
-        }
-        return match;
-      });
+      // check each parenthesized block for at least 4 digits
+      normalized = normalized
+        .replace(/(\([^()]*\))/g, (match) => {
+          if (match.replace(/\D/g, "").match(/\d{4}/)) {
+            return "";
+          }
+          return match;
+        })
+        .replace(/\s+/g, " ")
+        .trim();
 
       // normalized = normalized.replace(/\( ?\w*[ \d-:.]+\w?\)/, "").trim();
     }

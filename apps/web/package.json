@@ -17,7 +17,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:i18n": "i18n-check --source en --locales src/messages",
-    "test:unit": "vitest run ./tests/",
+    "test:unit": "vitest run",
     "typecheck": "next typegen && pnpm run cf:typegen && tsc --noEmit"
   },
   "dependencies": {

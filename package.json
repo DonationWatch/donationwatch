@@ -40,7 +40,7 @@
     "fmt:check": "oxfmt --check",
     "icons:generate": "turbo run icons:generate",
     "lint": "turbo boundaries && oxlint",
-    "pre-deploy": "pnpm run data:postprocess && pnpm run icons:generate && rm -rf packages/data-pipeline apps/web/e2e apps/web/tests packages/*/tests && env && df -h",
+    "pre-deploy": "pnpm run data:postprocess && pnpm run icons:generate && rm -rf packages/data-pipeline apps/web/e2e packages/*/tests && env && df -h",
     "prepare": "husky",
     "test:e2e": "pnpm -C apps/web test:e2e",
     "test:e2e:ui": "pnpm -C apps/web test:e2e:ui",

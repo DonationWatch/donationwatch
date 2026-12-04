@@ -23,7 +23,7 @@ const provinceMap: { [key: string]: string } = {
   Y: "YT", // Yukon
 };
 
-const knownProvinces = new Set(Object.values(provinceMap));
+const knownProvinces = new Set([...Object.values(provinceMap), "NU", "NT"]);
 
 export const extractAddress = (
   zip: string,

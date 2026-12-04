@@ -10,7 +10,7 @@
     "./config/*": "./src/config/*.ts"
   },
   "scripts": {
-    "test:unit": "vitest run ./tests/",
+    "test:unit": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

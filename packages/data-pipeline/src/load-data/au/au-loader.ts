@@ -75,7 +75,7 @@ const nonCompanyInterestNamePattern =
 
 const individualInterestDonors = new Set(["Sarina Russo", "Malcolm Turnbull"]);
 
-const classifyDonorType = (donor: string): DonorType | undefined => {
+export const classifyDonorType = (donor: string): DonorType | undefined => {
   const interestAttributions = AUSTRALIAN_DONOR_INTERESTS_BY_NAME[donor];
 
   if (
