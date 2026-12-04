@@ -28,6 +28,7 @@
     "cf:preview": "pnpm -C apps/web cf:preview",
     "cf:typegen": "pnpm -C apps/web cf:typegen",
     "cf:upload": "pnpm -C apps/web cf:upload",
+    "check": "pnpm run fmt:check && pnpm run lint && pnpm run test:i18n && pnpm run typecheck && pnpm run test:unit",
     "data:fake": "pnpm -C packages/data-pipeline data:fake",
     "data:postprocess": "pnpm -C packages/data-pipeline data:postprocess",
     "data:rebuild": "pnpm -C packages/data-pipeline data:rebuild",

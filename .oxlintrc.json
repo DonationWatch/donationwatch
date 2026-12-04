@@ -105,6 +105,62 @@
       }
     },
     {
+      "files": ["apps/web/src/**/*"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "cn",
+                "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
+              },
+              {
+                "name": "@donationwatch/core/lib/api/donations-document",
+                "message": "Fetch static donation documents through apps/web/src/hooks/use-api.ts instead of importing donations-document directly."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@donationwatch/data-pipeline",
+                  "@donationwatch/data-pipeline/*",
+                  "**/data-pipeline/**"
+                ],
+                "message": "Do not import @donationwatch/data-pipeline into apps or shared packages."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/hooks/use-api.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "cn",
+                "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@donationwatch/data-pipeline",
+                  "@donationwatch/data-pipeline/*",
+                  "**/data-pipeline/**"
+                ],
+                "message": "Do not import @donationwatch/data-pipeline into apps or shared packages."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["packages/core/**/*"],
       "rules": {
         "no-restricted-imports": [

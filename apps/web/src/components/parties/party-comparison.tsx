@@ -1,15 +1,11 @@
 "use client";
 
-import type { DonationsDocumentWithoutDonorIds } from "@donationwatch/core/lib/api/donations-document";
 import type { NonEmptyArray } from "@donationwatch/core/utils/array";
 import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
-import type { UseQueryOptions } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
-import { donationDocumentToDonations } from "@donationwatch/core/lib/api/donations-document";
 import { PartyField, type Party } from "@donationwatch/core/types/party";
 import { firstItem, lastItem } from "@donationwatch/core/utils/array";
-import { QUERY_PARAM_BUILD_TS } from "@donationwatch/core/utils/config";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
@@ -20,10 +16,8 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { DonationField, DonorType } from "@donationwatch/core/utils/types";
-import { getBuild } from "@donationwatch/data/loader/build";
 import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
-import { useQueries } from "@tanstack/react-query";
 import { Trophy } from "lucide-react";
 import { parseAsArrayOf, parseAsString, useQueryState } from "nuqs";
 
@@ -38,6 +32,7 @@ import {
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
 import { YearRangeSelector } from "@/components/years/year-range-selector";
+import { useDonationsByParties } from "@/hooks/use-api";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
@@ -277,12 +272,6 @@ function findWinner(
   return best.party[PartyField.Id];
 }
 
-const jsonFetcher = <T = unknown,>(input: RequestInfo): Promise<T> =>
-  fetch(input).then((res) => {
-    if (!res.ok) throw new Error(`Network response was not ok: ${res.status}`);
-    return res.json();
-  });
-
 /** A single row definition for the comparison table */
 interface ComparisonRow {
   label: string;
@@ -320,29 +309,14 @@ export const PartyComparison = () => {
     fromYear === countryConfig.years[0] &&
     toYear === countryConfig.years[countryConfig.years.length - 1];
 
-  const build = getBuild(countryConfig.id).t;
-
   const selectedParties = parties.filter((p) =>
     selectedPartyIds.has(p[PartyField.Id]),
   );
 
-  const results = useQueries<UseQueryOptions<Donation[]>[]>({
-    queries: selectedParties.map((party) => ({
-      queryKey: [
-        countryConfig.id,
-        "donations",
-        "by-party",
-        party[PartyField.Id],
-      ],
-      queryFn: () =>
-        jsonFetcher<DonationsDocumentWithoutDonorIds>(
-          `/data/${countryConfig.id}/donations/by-party/${party[PartyField.Id]}.json?${QUERY_PARAM_BUILD_TS}=${build}`,
-        ).then((doc) => donationDocumentToDonations(doc)),
-    })),
-  });
-
-  const isLoading = results.some((r) => r.isLoading);
-  const hasError = results.some((r) => r.error);
+  const { byPartyId, isLoading, error } = useDonationsByParties(
+    countryConfig,
+    selectedParties,
+  );
 
   const toggleParty = (partyId: ReceiverId) => {
     void setPartiesParam((prev) => {
@@ -368,15 +342,11 @@ export const PartyComparison = () => {
 
   // Compute stats for loaded parties
   const allStats: PartyStats[] = [];
-  for (let i = 0; i < selectedParties.length; i++) {
-    const result = results[i];
-    if (result?.data) {
+  for (const party of selectedParties) {
+    const partyDonations = byPartyId.get(party[PartyField.Id]);
+    if (partyDonations) {
       allStats.push(
-        computePartyStats(
-          selectedParties[i],
-          filterDonationsByYear(result.data),
-          t,
-        ),
+        computePartyStats(party, filterDonationsByYear(partyDonations), t),
       );
     }
   }
@@ -587,9 +557,9 @@ export const PartyComparison = () => {
       {!canCompare && <p>{tCompareParties("min_select")}</p>}
 
       {canCompare && isLoading && <Loading />}
-      {canCompare && hasError && <p>{tData("error")}</p>}
+      {canCompare && error && <p>{tData("error")}</p>}
 
-      {canCompare && !isLoading && !hasError && allStats.length >= 2 && (
+      {canCompare && !isLoading && !error && allStats.length >= 2 && (
         <>
           {/* Sticky summary header */}
           <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-30 -mx-4 mb-4 border-b border-gray-200 px-4 py-3 backdrop-blur md:h-[72px] dark:border-gray-700">

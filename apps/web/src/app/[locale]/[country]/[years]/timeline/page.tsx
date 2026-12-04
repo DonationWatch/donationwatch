@@ -13,10 +13,8 @@ import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getParties } from "@donationwatch/data/loader/parties";
 import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
-import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
@@ -87,14 +85,12 @@ export default async function TimelinePage(
   setRequestLocale(params.locale);
 
   const years = deserializeYears(params.years);
-  const [t, tCountries, countryConfig, partyYearSums, allParties] =
-    await Promise.all([
-      getTranslations({ locale: params.locale }),
-      getTranslations({ locale: params.locale, namespace: "countries" }),
-      getCountryConfig(params.country),
-      getPartyYearsSums(params.country),
-      getParties(params.country),
-    ]);
+  const [t, tCountries, countryConfig, partyYearSums] = await Promise.all([
+    getTranslations({ locale: params.locale }),
+    getTranslations({ locale: params.locale, namespace: "countries" }),
+    getCountryConfig(params.country),
+    getPartyYearsSums(params.country),
+  ]);
 
   if (!canShowYearsTimeline(countryConfig, partyYearSums, years)) {
     return notFound();
@@ -104,8 +100,6 @@ export default async function TimelinePage(
     partyYearSums,
     years,
   );
-
-  const parties = getPartiesByYears(years, allParties);
 
   const resolution =
     !hasYearOnlyDonations && hasFeature(countryConfig, Features.Date)
@@ -128,7 +122,6 @@ export default async function TimelinePage(
     <Article>
       <YearsTimelineClientPage
         years={years}
-        parties={parties}
         resolution={resolution}
         timelineTitle={t("timeline.detail.title")}
         timelineSummary={t("timeline.detail.summary")}

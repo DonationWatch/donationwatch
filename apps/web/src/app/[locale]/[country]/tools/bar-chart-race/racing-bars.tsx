@@ -1,5 +1,4 @@
 "use client";
-import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import { Suspense } from "react";
 
 import Loading from "@/components/loading/loading";
@@ -14,17 +13,15 @@ export const RacingBars = () => {
   const t = useTranslations("data");
 
   // Always load ALL years
-  const results = useDonationsByYears(countryConfig, countryConfig.years);
-  const error = results.some((r) => r.error);
-  const isLoading = results.some((r) => r.isLoading);
+  const {
+    data: allDonations,
+    error,
+    isLoading,
+  } = useDonationsByYears(countryConfig, countryConfig.years);
 
   if (isLoading) return <Loading />;
 
   if (error) return <div>{t("error")}</div>;
-
-  const allDonations = results
-    .flatMap((r) => r.data)
-    .filter(isNotNullandNotUndefined);
 
   return (
     <Suspense fallback={<Loading />}>

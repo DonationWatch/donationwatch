@@ -174,7 +174,6 @@ export default async function OverviewPage(props: {
   return (
     <Article>
       <YearsOverviewClientPage
-        country={params.country}
         years={years}
         parties={parties}
         partyYearSums={partyYearSums}

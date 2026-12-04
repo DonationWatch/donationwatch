@@ -2,10 +2,8 @@
 
 import type { Party } from "@donationwatch/core/types/party";
 
-import { useEffect } from "react";
-
 import { PartyDonationHistory } from "@/components/donations/party-donation-history";
-import { FilterEmptyState } from "@/components/filter/filter-empty-state";
+import { RouteDonationsBoundary } from "@/components/donations/route-donations-boundary";
 import {
   ArticleSectionColumn,
   ArticleSectionOneColumns,
@@ -13,14 +11,7 @@ import {
   ArticleSectionWrapper,
 } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
-import { useRequiredCountryConfig } from "@/components/providers/country-provider";
-import { useDonationsByParty } from "@/hooks/use-api";
-import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import {
-  hasPendingFilterDonationSync,
-  useFilterEngine,
-} from "@/hooks/use-filter-engine";
-import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
+import { usePartyRouteDonations } from "@/hooks/use-route-donations";
 
 interface PartyChangesClientPageProps {
   party: Party;
@@ -33,63 +24,32 @@ export const PartyChangesClientPage = ({
   title,
   summary,
 }: PartyChangesClientPageProps) => {
-  const country = useRequiredCountryConfig();
-  const tData = useTranslations("data");
-  const { data, error, isLoading, isSuccess } = useDonationsByParty(
-    country,
-    party,
-  );
-
-  const {
-    state: { isFiltered, filteredDonations },
-    actions: { setDonations, ...controls },
-  } = useFilterEngine();
-
-  const isSyncing = hasPendingFilterDonationSync({
-    dataDonations: isSuccess ? data : undefined,
-    filterDonations: filteredDonations,
-    isFiltered,
-  });
-
-  useEffect(() => {
-    if (isSuccess && !error) {
-      setDonations(data ?? []);
-    }
-  }, [isSuccess, error, data, setDonations]);
-
-  useScrollToHash(isSuccess);
-
-  const showTable =
-    !(isLoading || isSyncing) &&
-    !error &&
-    Boolean(data) &&
-    !(isFiltered && filteredDonations.length === 0);
+  const { donations, pendingStatus, resetFilters } =
+    usePartyRouteDonations(party);
 
   return (
     <ArticleSectionWrapper id={"sec-party-changes"}>
       <ArticleSectionOneColumns>
         <ArticleSectionColumn>
-          {!showTable ? (
+          {pendingStatus !== "ready" ? (
             <>
               <ArticleSectionTitle id={"sec-party-changes"} title={title} />
               <p className="mb-6">{summary}</p>
             </>
           ) : null}
-          {isLoading || isSyncing ? (
-            <Loading heightClass="h-[80vh]" />
-          ) : error || !data ? (
-            <div>{tData("error")}</div>
-          ) : isFiltered && filteredDonations.length === 0 ? (
-            <FilterEmptyState onReset={controls.resetFilters} />
-          ) : (
+          <RouteDonationsBoundary
+            status={pendingStatus}
+            onResetFilters={resetFilters}
+            loadingFallback={<Loading heightClass="h-[80vh]" />}
+          >
             <PartyDonationHistory
               party={party}
-              donations={filteredDonations}
+              donations={donations}
               title={title}
               description={summary}
               titleId={"sec-party-changes"}
             />
-          )}
+          </RouteDonationsBoundary>
         </ArticleSectionColumn>
       </ArticleSectionOneColumns>
     </ArticleSectionWrapper>

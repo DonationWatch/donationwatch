@@ -6,7 +6,6 @@ import type { PartyDonorStats } from "@donationwatch/data/queries/get-party-dono
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { useEffect } from "react";
 
 import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
 import { LoadingPartyDonationTypeTreemap } from "@/components/charts/loading-donation-types-treemap";
@@ -26,13 +25,8 @@ import { LoadingPartyDonorTypeText } from "@/components/parties/part-donor-type-
 import { LoadingPartyDonationTypeText } from "@/components/parties/party-donation-type-text";
 import { PartyDonorPageText } from "@/components/parties/party-donor-page-text";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
-import { useDonationsByParty } from "@/hooks/use-api";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import {
-  hasPendingFilterDonationSync,
-  useFilterEngine,
-} from "@/hooks/use-filter-engine";
-import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
+import { usePartyRouteDonations } from "@/hooks/use-route-donations";
 
 import { usePartyViaSummary } from "./original-receivers/use-party-via-summary";
 import { PartyOriginalReceivers } from "./party-original-receivers";
@@ -70,48 +64,27 @@ export const PartyDonorsClientPage = ({
 }: PartyDonorsClientPageProps) => {
   const country = useRequiredCountryConfig();
   const tData = useTranslations("data");
-  const { data, error, isLoading, isSuccess } = useDonationsByParty(
-    country,
-    party,
-  );
-
   const {
-    state: { isFiltered, filteredDonations },
-    actions: { setDonations, ...controls },
-  } = useFilterEngine();
+    donations: filteredDonations,
+    hasData,
+    isPending: isPendingClientDonations,
+    error,
+    isEmptyFiltered,
+    resetFilters,
+  } = usePartyRouteDonations(party);
 
   const viaSummary = usePartyViaSummary(party, filteredDonations);
-
-  useEffect(() => {
-    if (isSuccess && !error) {
-      setDonations(data ?? []);
-    }
-  }, [isSuccess, error, data, setDonations]);
-
-  const isSyncing = hasPendingFilterDonationSync({
-    dataDonations: isSuccess ? data : undefined,
-    filterDonations: filteredDonations,
-    isFiltered,
-  });
-
-  useScrollToHash(isSuccess);
-
-  const isPendingClientDonations = isLoading || isSyncing;
 
   if (!ssrStats && isPendingClientDonations) {
     return <Loading heightClass="h-[80vh]" />;
   }
 
-  if (!isPendingClientDonations && (error || !data)) {
+  if (!isPendingClientDonations && (error || !hasData)) {
     return <div>{tData("error")}</div>;
   }
 
-  if (
-    !isPendingClientDonations &&
-    isFiltered &&
-    filteredDonations.length === 0
-  ) {
-    return <FilterEmptyState onReset={controls.resetFilters} />;
+  if (!isPendingClientDonations && isEmptyFiltered) {
+    return <FilterEmptyState onReset={resetFilters} />;
   }
 
   return (

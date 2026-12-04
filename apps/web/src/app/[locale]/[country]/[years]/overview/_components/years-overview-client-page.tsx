@@ -1,23 +1,20 @@
 "use client";
 
 import type { Party } from "@donationwatch/core/types/party";
-import type { Country } from "@donationwatch/core/utils/countries";
 import type { ReceiverId } from "@donationwatch/core/utils/types";
 import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
 import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import {
   formatAnd,
   formatCompactCountryCurrency,
   formatCountryCurrency,
 } from "@donationwatch/core/utils/formatter";
 import { DonationField } from "@donationwatch/core/utils/types";
-import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
 import { useLocale } from "next-intl";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 
 import { DonationYearScatterPlot } from "@/components/charts/donation-year-scatter-plot";
 import { DonationsPieChart } from "@/components/charts/donations-pie-chart";
@@ -31,20 +28,14 @@ import {
 } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
 import { TextPartyLink } from "@/components/parties/text-party-link";
-import {
-  useParties,
-  useRequiredCountryConfig,
-} from "@/components/providers/country-provider";
+import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { Translation } from "@/components/translation";
 import { LoadedTopPartyDonations } from "@/components/years/top-party-year-donations";
-import { useDonationsByYears } from "@/hooks/use-api";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import { useFilterEngine } from "@/hooks/use-filter-engine";
-import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
+import { useYearsRouteDonations } from "@/hooks/use-route-donations";
 
 interface YearsOverviewClientPageProps {
-  country: Country;
   years: string[];
   parties: Party[];
   partyYearSums: PartyYearsSums;
@@ -70,39 +61,17 @@ export const YearsOverviewClientPage = ({
   const tData = useTranslations("data");
   const locale = useLocale();
   const browserBasedLocale = useBrowserBasedLocale();
-  const parties = useParties();
 
   const {
-    state: { isFiltered, filteredYears, filteredDonations, activeFilters },
-    actions: { setDonations, ...controls },
-  } = useFilterEngine();
-
-  const activeYears = useMemo(() => {
-    return isFiltered ? years.filter((y) => filteredYears.includes(y)) : years;
-  }, [years, isFiltered, filteredYears]);
-
-  const activeParties = useMemo(() => {
-    return getPartiesByYears(activeYears, parties);
-  }, [activeYears, parties]);
-
-  const results = useDonationsByYears(countryConfig, years);
-  const isLoading = results.some((r) => r.isLoading);
-  const error = results.some((r) => r.error);
-  const isSuccess = results.every((r) => r.isSuccess);
-
-  useScrollToHash(isSuccess);
-
-  const rawDonations = useMemo(() => {
-    return results
-      .flatMap((r) => r.data ?? [])
-      .filter(isNotNullandNotUndefined);
-  }, [results]);
-
-  useEffect(() => {
-    if (isSuccess && !error) {
-      setDonations(rawDonations);
-    }
-  }, [isSuccess, error, rawDonations, setDonations]);
+    donations: filteredDonations,
+    activeYears,
+    activeParties,
+    activeFilters,
+    isLoading,
+    error,
+    isEmptyFiltered,
+    resetFilters,
+  } = useYearsRouteDonations(years);
 
   const ssrStats = useMemo(() => {
     return getPartiesSum(
@@ -178,8 +147,8 @@ export const YearsOverviewClientPage = ({
 
   if (error) return <div>{tData("error")}</div>;
 
-  if (!isLoading && isFiltered && filteredDonations.length === 0) {
-    return <FilterEmptyState onReset={controls.resetFilters} />;
+  if (!isLoading && isEmptyFiltered) {
+    return <FilterEmptyState onReset={resetFilters} />;
   }
 
   return (

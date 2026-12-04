@@ -5,7 +5,6 @@ import type { Donation } from "@donationwatch/core/utils/types";
 import type { Messages, createTranslator } from "next-intl";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import { PROD_URL } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonorName } from "@donationwatch/core/utils/donor";
@@ -153,13 +152,11 @@ export function DataExport({ locale }: DataExportProps) {
   const tCitation = useTranslations("citation");
   const partiesMap = usePartiesMap();
 
-  const results = useDonationsByYears(country, country.years);
-
-  const isLoading = results.some((r) => r.isLoading);
-  const hasError = results.some((r) => r.error);
-  const donations = results
-    .flatMap((r) => r.data)
-    .filter(isNotNullandNotUndefined);
+  const {
+    data: donations,
+    isLoading,
+    error,
+  } = useDonationsByYears(country, country.years);
 
   const handleDownload = (format: "csv" | "json") => {
     const extension = format === "csv" ? "csv" : "json";
@@ -176,7 +173,7 @@ export function DataExport({ locale }: DataExportProps) {
   };
 
   if (isLoading) return <Loading />;
-  if (hasError) return <div>{tData("error")}</div>;
+  if (error) return <div>{tData("error")}</div>;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">

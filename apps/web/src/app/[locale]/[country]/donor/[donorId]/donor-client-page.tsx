@@ -11,13 +11,8 @@ import { FilterEmptyState } from "@/components/filter/filter-empty-state";
 import { Article } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
-import { useDonationsByDonorId } from "@/hooks/use-api";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import {
-  hasPendingFilterDonationSync,
-  useFilterEngine,
-} from "@/hooks/use-filter-engine";
-import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
+import { useDonorRouteDonations } from "@/hooks/use-route-donations";
 
 import { DonorClientPageContent } from "./_components/donor-client-page-content";
 import { DonorDonationTable } from "./_components/donor-donation-table";
@@ -35,23 +30,23 @@ export const DonorClientPage = ({
   const countryConfig = useRequiredCountryConfig();
   const t = useTranslations("data");
   const {
-    state: { isFiltered, filteredDonations },
-    actions: { setYearStats, setAvailableRange, setDonations, ...controls },
-  } = useFilterEngine();
-  const { data, isLoading, error, isSuccess } = useDonationsByDonorId(
-    countryConfig,
-    donorId,
-    initialDonations,
-  );
-
-  useScrollToHash(isSuccess);
+    rawDonations,
+    hasData,
+    donations: filteredDonations,
+    isLoading,
+    isSyncing,
+    error,
+    isFiltered,
+    resetFilters,
+    filterActions: { setYearStats, setAvailableRange },
+  } = useDonorRouteDonations(donorId, initialDonations);
 
   // Compute year stats exactly once when data loads
   useEffect(() => {
-    if (!data || !data.length) return;
+    if (!rawDonations.length) return;
 
     const sums: Record<number, number> = {};
-    data.forEach((d) => {
+    rawDonations.forEach((d) => {
       const y = parseInt(donationYear(d), 10);
       sums[y] = (sums[y] || 0) + d[DonationField.Amount];
     });
@@ -70,31 +65,19 @@ export const DonorClientPage = ({
       setYearStats(null);
       setAvailableRange(null);
     };
-  }, [data, setYearStats, setAvailableRange]);
-
-  useEffect(() => {
-    if (isSuccess && !error) {
-      setDonations(data ?? []);
-    }
-  }, [isSuccess, error, data, setDonations]);
-
-  const isSyncing = hasPendingFilterDonationSync({
-    dataDonations: isSuccess ? data : undefined,
-    filterDonations: filteredDonations,
-    isFiltered,
-  });
+  }, [rawDonations, setYearStats, setAvailableRange]);
 
   const activeDonations = isFiltered
     ? filteredDonations
     : filteredDonations.length > 0
       ? filteredDonations
-      : (data ?? []);
+      : rawDonations;
 
-  if (!activeDonations || activeDonations.length === 0) {
+  if (activeDonations.length === 0) {
     if (isFiltered) {
       return (
         <Article>
-          <FilterEmptyState onReset={controls.resetFilters} />
+          <FilterEmptyState onReset={resetFilters} />
         </Article>
       );
     }
@@ -115,12 +98,10 @@ export const DonorClientPage = ({
         <div className="flex h-screen items-center justify-center">
           <Loading />
         </div>
-      ) : error || !data || !data.length ? (
-        error || !data ? (
-          t("error")
-        ) : (
-          notFound()
-        )
+      ) : error || !hasData ? (
+        t("error")
+      ) : !rawDonations.length ? (
+        notFound()
       ) : (
         <>
           <DonorClientPageContent donations={activeDonations} />

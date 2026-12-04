@@ -16,14 +16,28 @@ import type { UseQueryOptions } from "@tanstack/react-query";
 
 import { donationDocumentToDonations } from "@donationwatch/core/lib/api/donations-document";
 import { PartyField } from "@donationwatch/core/types/party";
-import {
-  DONOR_ID_HASH_LEN,
-  QUERY_PARAM_BUILD_TS,
-} from "@donationwatch/core/utils/config";
 import { normalizeSearch } from "@donationwatch/core/utils/string";
 import { DonationField } from "@donationwatch/core/utils/types";
 import { getBuild } from "@donationwatch/data/loader/build";
 import { useQueries, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+
+import {
+  buildDonorDonationsUrl,
+  buildDonorIdsUrl,
+  buildNormalizedUrl,
+  buildPartyDonationsUrl,
+  buildYearDonationsUrl,
+  createStableDonationQueriesCombiner,
+  createStablePartyDonationsCombiner,
+  donationQueryKeys,
+  filterValidCountryYears,
+} from "./donation-queries";
+
+export type {
+  CombinedDonationsResult,
+  CombinedPartyDonationsResult,
+} from "./donation-queries";
 
 const jsonFetcher = <T = unknown>(
   input: RequestInfo,
@@ -37,36 +51,62 @@ const jsonFetcher = <T = unknown>(
     return res.json();
   });
 
+const createPartyDonationsQueryOptions = (
+  country: CountryConfig,
+  party: Party,
+  build: number,
+): UseQueryOptions<Donation[], Error> => {
+  const partyId = party[PartyField.Id];
+  return {
+    queryKey: donationQueryKeys.byParty(country.id, partyId),
+    queryFn: () =>
+      jsonFetcher<DonationsDocumentWithoutDonorIds>(
+        buildPartyDonationsUrl(country.id, partyId, build),
+      ).then((document) => donationDocumentToDonations(document)),
+  };
+};
+
 export const useDonationsByYears = (
   country: CountryConfig,
   years: string[],
 ) => {
   const build = getBuild(country.id).t;
+  const [combine] = useState(createStableDonationQueriesCombiner);
+  const validYears = filterValidCountryYears(country.years, years);
 
-  return useQueries<UseQueryOptions<Donation[]>[]>({
-    queries: years
-      .filter((year) => country.years.includes(year))
-      .map((year) => {
-        return {
-          queryKey: [country.id, "donations", "by-year", year],
-          queryFn: () =>
-            jsonFetcher<DonationsDocumentWithoutDonorIds>(
-              `/data/${country.id}/donations/by-year/${year}.json?${QUERY_PARAM_BUILD_TS}=${build}`,
-            ).then((document) => donationDocumentToDonations(document)),
-        };
-      }),
+  return useQueries({
+    queries: validYears.map((year): UseQueryOptions<Donation[], Error> => ({
+      queryKey: donationQueryKeys.byYear(country.id, year),
+      queryFn: () =>
+        jsonFetcher<DonationsDocumentWithoutDonorIds>(
+          buildYearDonationsUrl(country.id, year, build),
+        ).then((document) => donationDocumentToDonations(document)),
+    })),
+    combine,
   });
 };
 
 export const useDonationsByParty = (country: CountryConfig, party: Party) => {
   const build = getBuild(country.id).t;
 
-  return useQuery<Donation[]>({
-    queryKey: [country.id, "donations", "by-party", party[PartyField.Id]],
-    queryFn: () =>
-      jsonFetcher<DonationsDocumentWithoutDonorIds>(
-        `/data/${country.id}/donations/by-party/${party[PartyField.Id]}.json?${QUERY_PARAM_BUILD_TS}=${build}`,
-      ).then((document) => donationDocumentToDonations(document)),
+  return useQuery<Donation[], Error>(
+    createPartyDonationsQueryOptions(country, party, build),
+  );
+};
+
+export const useDonationsByParties = (
+  country: CountryConfig,
+  parties: Party[],
+) => {
+  const build = getBuild(country.id).t;
+  const [combine] = useState(createStablePartyDonationsCombiner);
+  const partyIds = parties.map((party) => party[PartyField.Id]);
+
+  return useQueries({
+    queries: parties.map((party) =>
+      createPartyDonationsQueryOptions(country, party, build),
+    ),
+    combine: (results) => combine(partyIds, results),
   });
 };
 
@@ -84,11 +124,8 @@ export const useNormalized = (country: CountryConfig) => {
   const build = getBuild(country.id).t;
 
   return useQuery<UseNormalizedData>({
-    queryKey: [country.id, "normalized"],
-    queryFn: () =>
-      jsonFetcher(
-        `/data/${country.id}/normalized.json?${QUERY_PARAM_BUILD_TS}=${build}`,
-      ),
+    queryKey: donationQueryKeys.normalized(country.id),
+    queryFn: () => jsonFetcher(buildNormalizedUrl(country.id, build)),
   });
 };
 
@@ -96,10 +133,10 @@ export const useDonorNames = (country: CountryConfig) => {
   const build = getBuild(country.id).t;
 
   return useQuery({
-    queryKey: [country.id, "donor-ids"],
+    queryKey: donationQueryKeys.donorIds(country.id),
     queryFn: () =>
       jsonFetcher<{ donors: string[] }>(
-        `/data/${country.id}/donor-ids.json?${QUERY_PARAM_BUILD_TS}=${build}`,
+        buildDonorIdsUrl(country.id, build),
       ).then((data) =>
         data.donors.map<[name: string, search: string]>((name) => [
           name,
@@ -116,35 +153,26 @@ export const useDonationsByDonorId = (
 ) => {
   const build = getBuild(country.id).t;
 
-  return useQuery<Donation[]>({
-    queryKey: [country.id, "donations", "by-donor", donorId],
+  return useQuery<Donation[], Error>({
+    queryKey: donationQueryKeys.byDonor(country.id, donorId),
     initialData,
     queryFn: () =>
       jsonFetcher<DonationsDocument>(
-        `/data/${country.id}/donations/by-donor/${donorId.substring(0, DONOR_ID_HASH_LEN)}.json?${QUERY_PARAM_BUILD_TS}=${build}`,
-      )
-        .then((data) =>
-          // Filter donations by donor ID
-          donationDocumentToDonations(data, (donation) => {
-            const [, , /* name */ /* ubos */ donationDonorId] =
-              data.donors[donation[DonationField.DonorIndex]];
-            return donationDonorId === donorId;
-          }),
-        )
-        .catch((error) => {
-          console.error(
-            "Error fetching donations by donor id:",
-            donorId,
-            error,
-          );
-          return [];
+        buildDonorDonationsUrl(country.id, donorId, build),
+      ).then((data) =>
+        // Filter donations by donor ID
+        donationDocumentToDonations(data, (donation) => {
+          const [, , /* name */ /* ubos */ donationDonorId] =
+            data.donors[donation[DonationField.DonorIndex]];
+          return donationDonorId === donorId;
         }),
+      ),
   });
 };
 
 export const useDetectedCountry = () => {
   return useQuery<{ country: CountryCode | null }>({
-    queryKey: ["detected-country"],
+    queryKey: donationQueryKeys.detectedCountry(),
     queryFn: () =>
       jsonFetcher<{ country: CountryCode | null }>(`/api/v1/country`),
   });
