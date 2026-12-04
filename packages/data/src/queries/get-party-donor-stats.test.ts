@@ -1,11 +1,11 @@
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
 import {
   AddressField,
   DonationField,
   DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { describe, expect, test } from "vitest";
 
 import { computePartyDonorStats } from "./get-party-donor-stats";

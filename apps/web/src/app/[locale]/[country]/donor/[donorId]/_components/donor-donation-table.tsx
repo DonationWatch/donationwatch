@@ -1,9 +1,9 @@
 "use client";
 
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { getDonorName } from "@donationwatch/core/utils/donor";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 import {
   ArticleSectionColumn,

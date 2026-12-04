@@ -1,5 +1,5 @@
 "use client";
-import type { CountryCode } from "@donationwatch/core/utils/countries";
+import type { TrackedCountryCode } from "@donationwatch/core/types/country";
 
 import { countryCodesToCountry } from "@donationwatch/core/utils/countries";
 import { Card } from "@donationwatch/ui/components/card";
@@ -12,7 +12,7 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 export const DetectedCountryContent = ({
   detectedCountryCode,
 }: {
-  detectedCountryCode?: CountryCode;
+  detectedCountryCode?: TrackedCountryCode;
 }) => {
   const t = useTranslations();
   const locale = useLocale();
@@ -63,7 +63,7 @@ const DetectedCountryFallback = () => {
 export const DetectedCountry = ({
   countryCode,
 }: {
-  countryCode?: CountryCode;
+  countryCode?: TrackedCountryCode;
 }) => {
   const { data, isLoading, error } = useDetectedCountry();
 

@@ -1,13 +1,13 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { EChartsOption } from "echarts";
 import type { CallbackDataParams } from "echarts/types/dist/shared";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { formatNumber } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 import { usePartiesMap } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";

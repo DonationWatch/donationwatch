@@ -1,5 +1,5 @@
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { PartyField } from "@donationwatch/core/types/party";
-import { Country } from "@donationwatch/core/utils/countries";
 import { Features } from "@donationwatch/core/utils/features";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
@@ -128,7 +128,7 @@ describe("PartyStructuredData", () => {
           [PartyField.Wiki]: 65440101,
         }}
         countryConfig={{
-          id: Country.unitedkingdom,
+          id: TrackedCountry.unitedkingdom,
           features: Features.Donors,
           wikiCountry: "en",
         }}
@@ -188,7 +188,7 @@ describe("PartyStructuredData", () => {
           [PartyField.Years]: ["2018", "2024"],
         }}
         countryConfig={{
-          id: Country.sweden,
+          id: TrackedCountry.sweden,
           features: Features.None,
           wikiCountry: "en",
         }}

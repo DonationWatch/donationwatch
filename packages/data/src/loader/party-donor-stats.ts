@@ -1,5 +1,5 @@
 import "server-only";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 import type { CountryPartyDonorStats } from "../queries/get-party-donor-stats";
 
@@ -11,6 +11,6 @@ export type {
 } from "../queries/get-party-donor-stats";
 
 export const getPartyDonorStats = (
-  country: Country,
+  country: TrackedCountry,
 ): Promise<CountryPartyDonorStats> =>
   loadCountryData(country, "partyDonorStats");

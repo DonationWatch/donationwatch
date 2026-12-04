@@ -1,10 +1,13 @@
 import type {
   DonationAddress,
   ExtractedDonationAddress,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import assert from "assert";
 import { parse } from "csv-parse/sync";
 import fs from "fs/promises";
@@ -71,7 +74,7 @@ const urls: Record<string, { url: string; encoding?: string }> = {
 
 export class AtLoader extends DataLoader {
   constructor() {
-    super("AT", Country.austria);
+    super("AT", TrackedCountry.austria);
   }
 
   extractors: Record<

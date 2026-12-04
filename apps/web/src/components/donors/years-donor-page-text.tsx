@@ -1,7 +1,8 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import {
@@ -9,7 +10,6 @@ import {
   formatCountryCurrency,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useLocale } from "next-intl";
 
 import { DonorLink } from "@/components/donors/donor-link";

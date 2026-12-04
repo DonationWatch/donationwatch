@@ -1,9 +1,13 @@
 "use client";
 
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { EChartsOption } from "echarts";
 import type { SankeyNodeItemOption } from "echarts/types/src/chart/sankey/SankeySeries.js";
 
+import {
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { chartColorFor } from "@donationwatch/core/utils/color";
 import {
@@ -11,7 +15,6 @@ import {
   formatCountryCurrency,
 } from "@donationwatch/core/utils/formatter";
 import { capitalize, truncate } from "@donationwatch/core/utils/string";
-import { DonationField, DonationType } from "@donationwatch/core/utils/types";
 
 import { ExpandableReactEchart } from "@/components/charts/expandable-react-echart";
 import {

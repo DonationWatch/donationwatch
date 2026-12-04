@@ -1,5 +1,5 @@
 "use client";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ReactNode } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";

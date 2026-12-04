@@ -1,4 +1,4 @@
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
 
 import fsSync from "node:fs";
@@ -19,7 +19,7 @@ export const rootCoverCacheKey = (locale: ImageLocale): string =>
 
 export const countryImageCacheKey = (
   locale: ImageLocale,
-  country: Country,
+  country: TrackedCountry,
   relPath: string,
 ): string => `${locale}/${country}/${relPath}`;
 
@@ -49,7 +49,7 @@ export const saveHashCache = async (
 export const pruneStaleCountryFiles = async (
   countryDir: string,
   locale: ImageLocale,
-  country: Country,
+  country: TrackedCountry,
   expectedRelPaths: Set<string>,
   hashCache: HashCache,
 ): Promise<number> => {

@@ -1,5 +1,6 @@
-import type { PartyStats } from "@donationwatch/core/types/party-stats";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { hasYearSums } from "@donationwatch/core/utils/party";
@@ -15,7 +16,7 @@ beforeEach((context) => {
 });
 
 const hasExpectedDonations = (
-  data: Record<string, PartyStats>,
+  data: Record<string, PartyYearStats>,
   expected: [string, number][],
   skipOthers: boolean = false,
 ) => {
@@ -156,27 +157,30 @@ describe("EU", () => {
       [PartyStatField.LastDonation]: "2020-01-01",
     };
 
-    const tests: [PartyYearsSums, string[], boolean][] = [
+    const cdu = "CDU" as ReceiverId;
+    const fdp = "FDP" as ReceiverId;
+
+    const tests: [PartyYearStatsByYear, string[], boolean][] = [
       [
         {
-          "2020": { CDU: stat },
-          "2021": { FDP: stat },
+          "2020": { [cdu]: stat },
+          "2021": { [fdp]: stat },
         },
         ["2020", "2021"],
         true,
       ],
       [
         {
-          "2021": { FDP: stat },
-          "2022": { FDP: stat },
+          "2021": { [fdp]: stat },
+          "2022": { [fdp]: stat },
         },
         ["2020", "2021"],
         true,
       ],
       [
         {
-          "2020": { CDU: stat },
-          "2021": { FDP: stat },
+          "2020": { [cdu]: stat },
+          "2021": { [fdp]: stat },
         },
         ["2018", "2019"],
         false,

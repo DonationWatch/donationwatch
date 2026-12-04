@@ -1,14 +1,19 @@
 "use client";
-import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
-import type { Countries, Country } from "@donationwatch/core/utils/countries";
 import type {
-  Donation,
-  DonorMeta,
-  ReceiverId,
-} from "@donationwatch/core/utils/types";
+  AddressCountryCode,
+  TrackedCountry,
+} from "@donationwatch/core/types/country";
+import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
+import type { DonorMeta } from "@donationwatch/core/types/donor";
+import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
 import type { ReactNode } from "react";
 
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import {
   AttributionRole,
   POLICY_INTEREST_TAG_METADATA,
@@ -24,11 +29,6 @@ import {
   formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
-import {
-  AddressField,
-  DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
 import {
   Tooltip,
   TooltipContent,
@@ -68,7 +68,7 @@ export const DonorPageHead = ({
   children,
 }: {
   donorId: string;
-  country: Country;
+  country: TrackedCountry;
   donorMeta: DonorMeta;
   initialDonations?: Donation[];
   children?: ReactNode;
@@ -175,7 +175,7 @@ const UBOsTooltip = () => {
 
 interface DonorPageHeadSummaryProps {
   countryConfig: CountryConfig;
-  addresses: { country: Countries; state?: string }[];
+  addresses: { country: AddressCountryCode; state?: string }[];
   donationCount: number;
   sum: number;
   avg: number;
@@ -183,7 +183,7 @@ interface DonorPageHeadSummaryProps {
   lastYear: string;
   donorType?: DonorType;
   registrationNumber?: string;
-  registrationDonorCountry?: Countries;
+  registrationDonorCountry?: AddressCountryCode;
   donorMeta: DonorMeta;
   ubos: string[];
 }
@@ -226,7 +226,7 @@ const sortByRole = (interests: DonorInterestAttribution[]) =>
 
 const useLocationText = (
   countryConfig: CountryConfig,
-  addresses: { country: Countries; state?: string }[],
+  addresses: { country: AddressCountryCode; state?: string }[],
 ) => {
   const t = useTranslations();
   return addresses
@@ -247,7 +247,7 @@ const RegistryLink = ({
   registrationNumber,
   title,
 }: {
-  country: Countries;
+  country: AddressCountryCode;
   registrationNumber: string;
   title: string;
 }) => (
@@ -552,9 +552,11 @@ const DonorPageHeadContent = ({
     .filter(([, data]) => data > 0)
     .toSorted(([, dataA], [, dataB]) => dataB - dataA);
 
-  const addresses: { country: Countries; state?: string }[] = Object.entries(
-    donations.reduce<Partial<Record<Countries, Record<string, boolean>>>>(
-      (acc, donation) => {
+  const addresses: { country: AddressCountryCode; state?: string }[] =
+    Object.entries(
+      donations.reduce<
+        Partial<Record<AddressCountryCode, Record<string, boolean>>>
+      >((acc, donation) => {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         acc[donation[DonationField.Address][AddressField.Country]] ??= {};
@@ -566,16 +568,18 @@ const DonorPageHeadContent = ({
           ] = true;
         }
         return acc;
-      },
-      {},
-    ),
-  ).flatMap(([country, states]) => {
-    const stateKeys = Object.keys(states);
+      }, {}),
+    ).flatMap(([country, states]) => {
+      const stateKeys = Object.keys(states);
 
-    if (stateKeys.length === 0) return { country: country as Countries };
+      if (stateKeys.length === 0)
+        return { country: country as AddressCountryCode };
 
-    return stateKeys.map((state) => ({ country: country as Countries, state }));
-  });
+      return stateKeys.map((state) => ({
+        country: country as AddressCountryCode,
+        state,
+      }));
+    });
 
   return (
     <>

@@ -1,4 +1,4 @@
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 export interface ConduitDestination {
   receiver: ReceiverId;

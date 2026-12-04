@@ -1,6 +1,6 @@
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { test as base } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
@@ -46,7 +46,7 @@ type SharedFixtures = {
   tools: Tools;
 
   translations: RootTranslator;
-  country: Country;
+  country: TrackedCountry;
   accessibility: Accessibility;
   locale: ConstLocale;
   meta: Meta;
@@ -168,5 +168,5 @@ export const test = base.extend<SharedFixtures>({
   enterprisePage: async ({ props }, use) => {
     await use(new EnterprisePage(props));
   },
-  country: [Country.germany, { option: true }],
+  country: [TrackedCountry.germany, { option: true }],
 });

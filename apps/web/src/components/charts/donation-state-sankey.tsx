@@ -1,15 +1,18 @@
 "use client";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 import type { EChartsOption } from "echarts";
 import type { SankeyNodeItemOption } from "echarts/types/src/chart/sankey/SankeySeries.js";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
-import { Country } from "@donationwatch/core/utils/countries";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { sourceId, targetId } from "@donationwatch/core/utils/graph";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 
 import {
   usePartiesMap,
@@ -46,7 +49,7 @@ export const DonationStateSankey = ({
   const { backgroundColor } = useChart();
   const partiesMap = usePartiesMap();
 
-  const isEu = country.id === Country.europeanunion;
+  const isEu = country.id === TrackedCountry.europeanunion;
   const yearsSet = new Set(years);
   const partiesSet = new Set(parties.map((p) => p[PartyField.Id]));
   const foundParties = new Set<ReceiverId>();

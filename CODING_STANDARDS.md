@@ -16,6 +16,6 @@ Judgement-call standards for writing and reviewing UI copy, i18n strings, page l
 
 ## Types & Cross-File Consistency
 
-- **Domain Types:** Prefer existing enums and union types (`Country`, `ConstLocale`, `Features`, or narrow string unions for region/category codes) over unconstrained `string` in data modules.
+- **Domain Types:** Prefer existing enums and union types (`TrackedCountry`, `ConstLocale`, `Features`, or narrow string unions for region/category codes) over unconstrained `string` in data modules.
 - **Label-to-Data Parity:** When adding or removing items in curated lists (citations, methodology notes, feature tables), verify section titles and descriptions still match the actual entries.
 - **Cross-Page Anchors:** Keep deep-link fragments (e.g., `/about#sec-citations`) synchronized with their target section `id`s.

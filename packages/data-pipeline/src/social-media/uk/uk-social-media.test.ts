@@ -1,13 +1,13 @@
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
-import { PartyField } from "@donationwatch/core/types/party";
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
   DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
+import { PartyField } from "@donationwatch/core/types/party";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { describe, expect, it } from "vitest";
 
@@ -118,7 +118,7 @@ describe("UK quarterly social media analytics & thread", () => {
 
     // Party colors match the canonical UK parties config verbatim
     const configuredColors = new Map<string, string>(
-      getPartiesSync(Country.unitedkingdom).map((p) => [
+      getPartiesSync(TrackedCountry.unitedkingdom).map((p) => [
         p[PartyField.Id],
         p[PartyField.Color],
       ]),

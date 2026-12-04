@@ -1,12 +1,12 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 
-import { donationYear } from "@donationwatch/core/utils/date";
 import {
-  Donation,
+  type Donation,
   DonationField,
   DonationType,
-  ReceiverId,
-} from "@donationwatch/core/utils/types";
+  type ReceiverId,
+} from "@donationwatch/core/types/donation";
+import { donationYear } from "@donationwatch/core/utils/date";
 
 export interface HistoryEntry {
   donor: string;

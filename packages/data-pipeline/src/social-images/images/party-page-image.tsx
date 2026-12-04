@@ -1,8 +1,8 @@
 /* eslint-disable react/no-unknown-property */
 
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";

@@ -1,6 +1,7 @@
 "use client";
 
 import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
+import type { TransparencyData } from "@donationwatch/core/types/transparency";
 import type { CategorizedDonorItem } from "@donationwatch/data/queries/categorized-donors";
 
 import {
@@ -21,8 +22,6 @@ import {
   useTranslations as useNextIntlTranslations,
 } from "next-intl";
 import { useRef, useState } from "react";
-
-import type { UseNormalizedData } from "@/hooks/use-api";
 
 import { FormatAnd } from "@/components/formatter";
 import { ArticleSection } from "@/components/layout/article";
@@ -345,7 +344,7 @@ function NormalizedVariantsList({ variants }: { variants: string[] }) {
   );
 }
 
-function FilteredReceiversList({ data }: { data: UseNormalizedData }) {
+function FilteredReceiversList({ data }: { data: TransparencyData }) {
   const locale = useLocale();
   return (
     <p>
@@ -359,7 +358,7 @@ function FilteredReceiversList({ data }: { data: UseNormalizedData }) {
   );
 }
 
-function FilteredDonorsList({ data }: { data: UseNormalizedData }) {
+function FilteredDonorsList({ data }: { data: TransparencyData }) {
   const locale = useLocale();
   return (
     <p>

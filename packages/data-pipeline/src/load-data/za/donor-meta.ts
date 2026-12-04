@@ -1,8 +1,8 @@
-import type { DonorMetaDefinition } from "@donationwatch/core/utils/types";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
-import { RelationKind } from "@donationwatch/core/utils/types";
+import { RelationKind } from "@donationwatch/core/types/donor";
 
-export const donorMeta: DonorMetaDefinition = {
+export const donorMeta: DonorMetaSource = {
   donors: {
     "MARTIN PAUL MOSHAL": {
       wiki: 78629605,

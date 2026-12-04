@@ -1,4 +1,4 @@
-import type { Brand } from "./brand";
+import type { Brand } from "../types/brand";
 
 export const LOCALES = [
   "en",

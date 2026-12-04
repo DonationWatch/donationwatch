@@ -1,13 +1,13 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 
+import {
+  AddressField,
+  type Donation,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { Party, PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { numbersSum } from "@donationwatch/core/utils/math";
-import {
-  AddressField,
-  Donation,
-  DonationField,
-} from "@donationwatch/core/utils/types";
 
 export const getOriginDonations = (
   country: CountryConfig,

@@ -1,15 +1,18 @@
 "use client";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { Messages, createTranslator } from "next-intl";
 
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { PROD_URL } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { Button } from "@donationwatch/ui/components/button";
 import { DownloadIcon } from "lucide-react";
 

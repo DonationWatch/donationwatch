@@ -1,11 +1,11 @@
 "use client";
 
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { JSX } from "react";
 
+import { RelationKind } from "@donationwatch/core/types/donor";
 import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { sumPartySums } from "@donationwatch/core/utils/math";
-import { RelationKind } from "@donationwatch/core/utils/types";
 import { BriefcaseBusiness, Building2, Landmark } from "lucide-react";
 
 import { DonorLink } from "@/components/donors/donor-link";
@@ -27,7 +27,7 @@ export const RelatedDonorChip = ({
 }: {
   name: string;
   kind: RelationKind;
-  sums?: PartyYearsSums;
+  sums?: PartyYearStatsByYear;
 }) => {
   const country = useRequiredCountryConfig();
   const browserBasedLocale = useBrowserBasedLocale();

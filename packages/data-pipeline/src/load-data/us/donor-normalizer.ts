@@ -1,4 +1,4 @@
-import { DonationField } from "@donationwatch/core/utils/types";
+import { DonationField } from "@donationwatch/core/types/donation";
 
 import type { ExtractedYearData } from "../data-loader";
 

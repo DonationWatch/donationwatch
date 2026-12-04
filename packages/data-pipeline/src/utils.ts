@@ -1,4 +1,4 @@
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 import {
   COUNTRIES,
@@ -55,7 +55,7 @@ export const hasCliFlag = (
 /**
  * Resolves either a 2-letter country code (`UK`, `uk`) or a country ID (`unitedkingdom`).
  */
-export const resolveCountryInput = (raw: string): Country => {
+export const resolveCountryInput = (raw: string): TrackedCountry => {
   const trimmed = raw.trim();
   const byCode = countryCodesToCountry[trimmed.toUpperCase()];
   if (byCode) return byCode;

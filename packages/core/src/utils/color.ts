@@ -1,4 +1,5 @@
-import type { DonationType, DonorType } from "./types";
+import type { DonationType } from "../types/donation";
+import type { DonorType } from "../types/donor";
 
 import {
   interestColorFor,

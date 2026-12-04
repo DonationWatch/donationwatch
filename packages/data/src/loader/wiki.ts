@@ -1,15 +1,15 @@
 import "server-only";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 export const getWikiArticles = (
-  country: Country,
+  country: TrackedCountry,
 ): Promise<{ articles: Record<number, string> }> =>
   import(`../countries/${country}/wikipedia-articles.ts`).then(
     (module) => module.default,
   );
 
 export const getWikiArticle = async (
-  country: Country,
+  country: TrackedCountry,
   pageId: number,
 ): Promise<string | undefined> => {
   try {

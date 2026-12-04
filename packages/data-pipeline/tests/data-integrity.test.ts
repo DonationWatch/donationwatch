@@ -1,8 +1,8 @@
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getWikiArticles } from "@donationwatch/data/loader/wiki";
 import fs from "node:fs/promises";

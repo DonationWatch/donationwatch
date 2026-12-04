@@ -1,17 +1,17 @@
 "use client";
 
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
   formatCompactCountryCurrency,
   formatCountryCurrency,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
 import { useLocale } from "next-intl";
 import { useMemo } from "react";
@@ -38,7 +38,7 @@ import { useYearsRouteDonations } from "@/hooks/use-route-donations";
 interface YearsOverviewClientPageProps {
   years: string[];
   parties: Party[];
-  partyYearSums: PartyYearsSums;
+  partyYearSums: PartyYearStatsByYear;
   sectionTitle: string;
   summary: string;
   scatterTitle: string;

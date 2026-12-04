@@ -1,7 +1,7 @@
 "use client";
 
 import type { Party } from "@donationwatch/core/types/party";
-import type { PartyStats } from "@donationwatch/core/types/party-stats";
+import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
@@ -24,7 +24,7 @@ export const PartyClientPageHead = ({
   partyYearsSums,
 }: {
   party: Party;
-  partyYearsSums: Record<string, PartyStats>;
+  partyYearsSums: Record<string, PartyYearStats>;
 }) => {
   const countryConfig = useRequiredCountryConfig();
   const locale = useBrowserBasedLocale();

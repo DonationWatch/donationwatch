@@ -1,11 +1,11 @@
 "use client";
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { getDonationDonorName } from "@donationwatch/core/utils/donor";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useLocale } from "next-intl";
 
 import { DonorLink } from "@/components/donors/donor-link";

@@ -1,13 +1,14 @@
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Metadata } from "next";
 
+import { DonationField } from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { BASE_URL, THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonationDonorName } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
-import { DonationField, DonorType } from "@donationwatch/core/utils/types";
 import {
   isValidCountry,
   isValidLocale,

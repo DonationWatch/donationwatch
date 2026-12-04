@@ -1,4 +1,4 @@
-import type { DonationType } from "@donationwatch/core/utils/types";
+import type { DonationType } from "@donationwatch/core/types/donation";
 
 export const DonationTypeLabel = ({
   label,

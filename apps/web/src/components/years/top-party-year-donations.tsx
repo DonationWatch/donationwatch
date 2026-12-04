@@ -1,7 +1,7 @@
 "use client";
 
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
 
 import { useState } from "react";

@@ -1,9 +1,9 @@
 /* eslint-disable react/no-unknown-property */
 
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { formatNumber } from "@donationwatch/core/utils/formatter";
@@ -17,7 +17,7 @@ import { OG_THEME, truncateText } from "../components/og-helpers";
 export const RootPageImage = async (
   locale: ImageLocale,
   getTranslations: CreateTranslator,
-  countryDatas: [Country, CountryConfig, PartyYearsSums][],
+  countryDatas: [TrackedCountry, CountryConfig, PartyYearStatsByYear][],
 ) => {
   const t = getTranslations();
   let trackedParties = 0;

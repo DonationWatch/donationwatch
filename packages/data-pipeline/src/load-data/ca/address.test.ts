@@ -1,4 +1,4 @@
-import { AddressField } from "@donationwatch/core/utils/types";
+import { AddressField } from "@donationwatch/core/types/donation";
 import { describe, expect, test, vi } from "vitest";
 
 import { extractAddress } from "./address";

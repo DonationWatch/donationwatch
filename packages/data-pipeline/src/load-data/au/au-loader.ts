@@ -2,18 +2,18 @@ import type {
   DonationAddress,
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import {
   AttributionRole,
   PolicyInterestTag,
 } from "@donationwatch/core/types/interests";
-import { Country } from "@donationwatch/core/utils/countries";
-import {
-  AddressField,
-  DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
 import { parse } from "csv-parse";
 import fs from "fs";
 import fsPromises from "fs/promises";
@@ -157,7 +157,7 @@ export class AuLoader extends DataLoader {
   private extractedOnce = false;
 
   constructor() {
-    super("AU", Country.australia);
+    super("AU", TrackedCountry.australia);
   }
 
   parties: Record<string, PartyConfig> = {

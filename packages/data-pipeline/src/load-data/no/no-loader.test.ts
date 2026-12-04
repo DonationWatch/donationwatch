@@ -1,4 +1,4 @@
-import { DonationField } from "@donationwatch/core/utils/types";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { beforeEach, describe, expect, test } from "vitest";
 
 import type { NoDonation } from "./no-loader";

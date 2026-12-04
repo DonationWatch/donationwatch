@@ -1,7 +1,7 @@
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 export interface PrecomputedDonorData {
   totalSum: number;

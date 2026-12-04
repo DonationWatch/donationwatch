@@ -2,7 +2,7 @@
 import type { GeoJSONSourceInput } from "echarts/types/src/coord/geo/geoTypes.js";
 import type { PropsWithChildren } from "react";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { MapChart } from "echarts/charts";
 import { VisualMapComponent } from "echarts/components";
 import * as echarts from "echarts/core";
@@ -12,12 +12,12 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 
 echarts.use([VisualMapComponent, MapChart]);
 
-const GEOJSON_FILES: Partial<Record<Country, string>> = {
-  [Country.germany]: "/geojson/germany.json",
-  [Country.austria]: "/geojson/austria.json",
-  [Country.europeanunion]: "/geojson/europe.json",
-  [Country.canada]: "/geojson/canada.json",
-  [Country.unitedstates]: "/geojson/unitedstates.json",
+const GEOJSON_FILES: Partial<Record<TrackedCountry, string>> = {
+  [TrackedCountry.germany]: "/geojson/germany.json",
+  [TrackedCountry.austria]: "/geojson/austria.json",
+  [TrackedCountry.europeanunion]: "/geojson/europe.json",
+  [TrackedCountry.canada]: "/geojson/canada.json",
+  [TrackedCountry.unitedstates]: "/geojson/unitedstates.json",
 };
 
 export const GeoJsonLoader = ({ children }: PropsWithChildren) => {

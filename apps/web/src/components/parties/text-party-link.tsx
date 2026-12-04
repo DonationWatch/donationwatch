@@ -1,5 +1,5 @@
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyDot } from "@/components/parties/party-dot";
 import { PartyLink } from "@/components/parties/party-link";

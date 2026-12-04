@@ -16,7 +16,7 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 const VISIBLE_YEARS = 6;
 
 // stackedConfig is precomputed by the server caller from the full
-// PartyYearsSums so that only the small reduced per-year totals cross the
+// PartyYearStatsByYear so that only the small reduced per-year totals cross the
 // server <> client boundary here, not the raw per-party/per-year breakdown.
 export interface YearCardItem {
   year: string;

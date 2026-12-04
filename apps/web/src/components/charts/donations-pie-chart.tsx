@@ -1,6 +1,6 @@
 "use client";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
 import type { EChartsOption, TreemapSeriesOption } from "echarts";
 import type { TreemapSeriesNodeItemOption } from "echarts/types/src/chart/treemap/TreemapSeries.js";
@@ -30,7 +30,7 @@ export const DonationsPieChart = ({
   years,
   sums,
 }: {
-  partyYearsSums?: PartyYearsSums;
+  partyYearsSums?: PartyYearStatsByYear;
   years: string[];
   sums?: PartySum[];
 }) => {

@@ -1,6 +1,6 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { Map, Workflow } from "lucide-react";

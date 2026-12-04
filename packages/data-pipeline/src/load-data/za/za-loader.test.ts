@@ -2,7 +2,7 @@ import {
   AddressField,
   DonationField,
   DonationType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 import { describe, expect, test, vi } from "vitest";
 
 const mockExistsSync = vi.fn();

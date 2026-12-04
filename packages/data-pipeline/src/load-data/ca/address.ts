@@ -1,7 +1,7 @@
-import type { DonationAddress } from "@donationwatch/core/utils/types";
+import type { DonationAddress } from "@donationwatch/core/types/donation";
 
 // Map first character to province/territory
-import { AddressField } from "@donationwatch/core/utils/types";
+import { AddressField } from "@donationwatch/core/types/donation";
 
 const provinceMap: { [key: string]: string } = {
   A: "NL", // Newfoundland and Labrador

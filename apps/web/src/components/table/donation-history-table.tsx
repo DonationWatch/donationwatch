@@ -1,8 +1,12 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { HistoryEntry } from "@donationwatch/data/queries/get-history";
 
+import {
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import { donationYear } from "@donationwatch/core/utils/date";
@@ -16,7 +20,6 @@ import {
   matchesSearch,
   normalizeSearch,
 } from "@donationwatch/core/utils/string";
-import { DonationField, DonationType } from "@donationwatch/core/utils/types";
 import { getHistory } from "@donationwatch/data/queries/get-history";
 import { cn } from "@donationwatch/ui/lib/utils";
 import {

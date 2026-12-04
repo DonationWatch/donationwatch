@@ -1,4 +1,5 @@
-import { DonationField, DonorType } from "@donationwatch/core/utils/types";
+import { DonationField } from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { beforeEach, describe, expect, test } from "vitest";
 
 import { UkLoader, normalizeUkCompanyNumber, crnOverrides } from "./uk-loader";

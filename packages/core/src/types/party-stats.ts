@@ -1,3 +1,5 @@
+import type { ReceiverId } from "./donation";
+
 export const enum PartyStatField {
   Sum,
   Count,
@@ -5,12 +7,15 @@ export const enum PartyStatField {
   HasYearOnlyDonations,
 }
 
-export interface PartyStats {
+export interface PartyYearStats {
   [PartyStatField.Sum]: number;
   [PartyStatField.Count]: number;
   [PartyStatField.LastDonation]: string;
   [PartyStatField.HasYearOnlyDonations]?: boolean;
 }
 
-// [year]: { [party]: PartyStats }
-export type PartyYearsSums = Record<string, Record<string, PartyStats>>;
+// [year]: { [party]: PartyYearStats }
+export type PartyYearStatsByYear = Record<
+  string,
+  Record<ReceiverId, PartyYearStats>
+>;

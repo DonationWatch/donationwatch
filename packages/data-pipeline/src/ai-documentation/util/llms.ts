@@ -1,10 +1,10 @@
+import { DonationField } from "@donationwatch/core/types/donation";
 import {
   API_CATALOG_URL,
   DATA_LICENSE,
   DISCOVERY_INDEX_URL,
   OPENAPI_URL,
 } from "@donationwatch/core/utils/config";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 export const buildLLMsTxt = (): string => {
   return `# donation.watch

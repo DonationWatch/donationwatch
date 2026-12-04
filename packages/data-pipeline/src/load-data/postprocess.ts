@@ -1,25 +1,30 @@
+import type {
+  Currency,
+  TrackedCountry,
+} from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation } from "@donationwatch/core/types/donation";
+import type {
+  DonorMeta,
+  DonorMetaSource,
+  DonorMetaRelation,
+} from "@donationwatch/core/types/donor";
 import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
-import type { PartyStats } from "@donationwatch/core/types/party-stats";
+import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
 import type { TransparencyData } from "@donationwatch/core/types/transparency";
-import type {
-  CountryCode,
-  Currency,
-} from "@donationwatch/core/utils/countries";
-import type {
-  Donation,
-  DonorMeta,
-  DonorMetaDefinition,
-  DonorMetaRelation,
-} from "@donationwatch/core/utils/types";
 import type {
   GlobalBiggestDonation,
   GlobalBiggestDonor,
 } from "@donationwatch/data/loader/global-biggest-donations";
 import type { CountryPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
+import {
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { firstItem, lastItem } from "@donationwatch/core/utils/array";
@@ -33,17 +38,12 @@ import {
   MOST_RECENT_HISTORY_SIZE,
   REDACTED_DONOR_KEYWORD,
 } from "@donationwatch/core/utils/config";
-import { Country, COUNTRIES } from "@donationwatch/core/utils/countries";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { convertToEur } from "@donationwatch/core/utils/currency";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { sumPartySums } from "@donationwatch/core/utils/math";
 import { getLongName } from "@donationwatch/core/utils/party";
 import { donationDateSorter } from "@donationwatch/core/utils/sort";
-import {
-  DonationField,
-  DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
 import { getWikiArticles } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getHistory } from "@donationwatch/data/queries/get-history";
@@ -103,7 +103,9 @@ const buildMostRecentDonations = (
     .toReversed();
 };
 
-const getPartiesForCountry = async (country: Country): Promise<Party[]> => {
+const getPartiesForCountry = async (
+  country: TrackedCountry,
+): Promise<Party[]> => {
   const partiesModule = await import(
     `../../../../packages/data/src/countries/${country}/parties.ts`
   );
@@ -115,7 +117,7 @@ const buildPartySums = (
   parties: Party[],
   donations: Donation[],
 ) => {
-  const result: PartyYearsSums = {};
+  const result: PartyYearStatsByYear = {};
 
   const rawSums: Record<
     string,
@@ -158,7 +160,7 @@ const buildPartySums = (
   });
 
   country.years.forEach((year) => {
-    const partyStatsForYear: Record<string, PartyStats> = {};
+    const partyStatsForYear: Record<string, PartyYearStats> = {};
     const activeParties = parties.filter(
       (party: Party) =>
         firstItem(party[PartyField.Years]) <= year &&
@@ -214,7 +216,7 @@ const buildPartyDonorStats = (
 const buildBiggestDonors = (country: CountryConfig, donations: Donation[]) => {
   const result: Record<
     string,
-    { name: string; sum: number; partyYearSums: PartyYearsSums }
+    { name: string; sum: number; partyYearSums: PartyYearStatsByYear }
   > = {};
   const amount = 30;
 
@@ -258,13 +260,13 @@ const buildBiggestDonors = (country: CountryConfig, donations: Donation[]) => {
 const buildWikiDonors = (
   country: CountryConfig,
   donations: Donation[],
-  donorMeta?: DonorMetaDefinition,
+  donorMeta?: DonorMetaSource,
 ) => {
   if (!donorMeta?.donors) return [];
 
   const result: Record<
     string,
-    { name: string; sum: number; partyYearSums: PartyYearsSums }
+    { name: string; sum: number; partyYearSums: PartyYearStatsByYear }
   > = {};
 
   const wikiDonorNames = new Set(
@@ -325,7 +327,7 @@ class GlobalBiggestDataBuilder {
     {
       donor: string;
       donorId: string;
-      country: Country;
+      country: TrackedCountry;
       currency: Currency;
       sum: number;
       donationCount: number;
@@ -450,12 +452,12 @@ const prebuildWikipediaJsons = async (country: CountryConfig) => {
   }
 };
 
-const buildDataIndex = async (countries: Country[]) => {
+const buildDataIndex = async (countries: TrackedCountry[]) => {
   const dataDir = path.join(WEB_PUBLIC_DIR, "data");
 
   // load all country configs
   const configs: {
-    id: Country;
+    id: TrackedCountry;
     currency: Currency;
     years: string[];
     parties: { id: string; name: string }[];
@@ -551,7 +553,7 @@ const prebuiltDonorIds = async (
 const prebuildDonorMeta = async (
   country: CountryConfig,
   donations: Donation[],
-  donorMeta: DonorMetaDefinition,
+  donorMeta: DonorMetaSource,
 ) => {
   const donorMetaDir = path.join(
     WEB_PUBLIC_DIR,
@@ -571,7 +573,7 @@ const prebuildDonorMeta = async (
   });
 
   // [donor, sums]
-  const donorPartySums: Record<string, PartyYearsSums> = {};
+  const donorPartySums: Record<string, PartyYearStatsByYear> = {};
 
   donations.forEach((donation) => {
     const receiver = donation[DonationField.Receiver];
@@ -727,7 +729,7 @@ const prebuildStaticDonationJsons = async (
 };
 
 const buildDonorInterests = (
-  donorMeta: DonorMetaDefinition,
+  donorMeta: DonorMetaSource,
 ): Record<string, DonorInterestAttribution[]> => {
   const result: Record<string, DonorInterestAttribution[]> = {};
   for (const [donor, meta] of Object.entries(donorMeta.donors)) {
@@ -746,7 +748,7 @@ const postprocess = async (
     __dirname,
     `../data/${countryConfig.code.toLowerCase()}/donor-meta.ts`,
   );
-  const { default: donorMeta }: { default: DonorMetaDefinition } = await import(
+  const { default: donorMeta }: { default: DonorMetaSource } = await import(
     donorMetaPath
   );
   const sourceDonorMetaPath = path.join(
@@ -755,7 +757,7 @@ const postprocess = async (
   );
   let sourceDonorMeta = donorMeta;
   try {
-    const mod: { donorMeta?: DonorMetaDefinition } = await import(
+    const mod: { donorMeta?: DonorMetaSource } = await import(
       sourceDonorMetaPath
     );
     if (mod.donorMeta) {
@@ -786,9 +788,9 @@ const postprocess = async (
       jsonAsTsModuleWithType(
         JSON.stringify(buildPartySums(countryConfig, parties, donations)),
         {
-          name: "PartyYearsSums",
+          name: "PartyYearStatsByYear",
           import:
-            "import type {PartyYearsSums} from '../../loader/party-years-sums';",
+            "import type {PartyYearStatsByYear} from '../../loader/party-year-stats';",
         },
       ),
     ),
@@ -830,7 +832,7 @@ const postprocess = async (
         {
           name: "Donation[]",
           import:
-            "import type {Donation} from '@donationwatch/core/utils/types';",
+            "import type {Donation} from '@donationwatch/core/types/donation';",
         },
       ),
     ),
@@ -861,56 +863,11 @@ const postprocess = async (
   ]);
 };
 
-const countries: CountryCode[] = [
-  "AT",
-  "CH",
-  "DE",
-  "NL",
-  "EU",
-  "EE",
-  "CZ",
-  "LV",
-  "AU",
-  "UK",
-  "RS",
-  "HR",
-  "CA",
-  "GE",
-  "NO",
-  "UA",
-  "FR",
-  "SE",
-  "ZA",
-  "US",
-];
-const codeCountry: Record<CountryCode, Country> = {
-  DE: Country.germany,
-  CH: Country.switzerland,
-  AT: Country.austria,
-  NL: Country.netherlands,
-  EU: Country.europeanunion,
-  EE: Country.estonia,
-  CZ: Country.czechrepublic,
-  LV: Country.latvia,
-  AU: Country.australia,
-  UK: Country.unitedkingdom,
-  RS: Country.serbia,
-  HR: Country.croatia,
-  CA: Country.canada,
-  GE: Country.georgia,
-  NO: Country.norway,
-  UA: Country.ukraine,
-  FR: Country.france,
-  SE: Country.sweden,
-  ZA: Country.southafrica,
-  US: Country.unitedstates,
-};
 const main = async () => {
   const globalBuilder = new GlobalBiggestDataBuilder();
 
   await Promise.all(
-    countries.map(async (countryCode) => {
-      const country = codeCountry[countryCode];
+    [...COUNTRIES].map(async (country) => {
       const [countryConfig, countryDonations] = await Promise.all([
         getCountryConfig(country),
         getDonations(country),

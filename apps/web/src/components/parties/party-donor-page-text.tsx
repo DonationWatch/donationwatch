@@ -1,6 +1,6 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { PartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 import type { ReactNode } from "react";
 

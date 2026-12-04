@@ -1,18 +1,19 @@
 import type { OpenAPIV3_1 } from "openapi-types";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   CONTACT_MAIL,
   DATA_LICENSE,
   PROD_URL,
 } from "@donationwatch/core/utils/config";
-import { COUNTRIES, Country } from "@donationwatch/core/utils/countries";
-import {
-  AddressField,
-  DonationField,
-  DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
 
 const schemaConstEnum = <T>(members: [T, string][]) =>
   members.map(([value, description]) => ({ const: value, description }));
@@ -81,7 +82,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               required: true,
               schema: {
                 $ref: "#/components/schemas/Country",
-                example: Country.austria,
+                example: TrackedCountry.austria,
               },
             },
             {
@@ -118,7 +119,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               required: true,
               schema: {
                 $ref: "#/components/schemas/Country",
-                example: Country.unitedkingdom,
+                example: TrackedCountry.unitedkingdom,
               },
             },
             {
@@ -155,7 +156,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               required: true,
               schema: {
                 $ref: "#/components/schemas/Country",
-                example: Country.germany,
+                example: TrackedCountry.germany,
               },
             },
             {
@@ -197,7 +198,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               required: true,
               schema: {
                 $ref: "#/components/schemas/Country",
-                example: Country.germany,
+                example: TrackedCountry.germany,
               },
             },
           ],
@@ -218,7 +219,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
       },
       "/data/{country}/normalized.json": {
         get: {
-          summary: "Complete Country Donations Dataset",
+          summary: "Complete TrackedCountry Donations Dataset",
           description:
             "Returns the complete donations document and donor lookup table for a country in a single file.",
           parameters: [
@@ -228,7 +229,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               required: true,
               schema: {
                 $ref: "#/components/schemas/Country",
-                example: Country.germany,
+                example: TrackedCountry.germany,
               },
             },
           ],
@@ -303,7 +304,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
           },
         },
 
-        Country: { type: "string", enum: [...COUNTRIES].map((c) => c) },
+        TrackedCountry: { type: "string", enum: [...COUNTRIES].map((c) => c) },
 
         Party: {
           type: "object",

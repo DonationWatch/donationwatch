@@ -1,10 +1,14 @@
 "use client";
 
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { EChartsOption, TreemapSeriesOption } from "echarts";
 import type { TreemapSeriesNodeItemOption } from "echarts/types/src/chart/treemap/TreemapSeries.js";
 
+import {
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationTypeColor } from "@donationwatch/core/utils/color";
 import { donationYear } from "@donationwatch/core/utils/date";
@@ -12,7 +16,6 @@ import { getDonorName } from "@donationwatch/core/utils/donor";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { clientSha1 } from "@donationwatch/core/utils/hash";
 import { capitalize } from "@donationwatch/core/utils/string";
-import { DonationField, DonationType } from "@donationwatch/core/utils/types";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 

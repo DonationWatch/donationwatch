@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import type { Donation, ReceiverId } from "./types";
+import type { Donation, ReceiverId } from "../types/donation";
 
+import { AddressField, DonationField } from "../types/donation";
 import {
   ANONYMIZED_DONOR_KEYWORD,
   DONOR_TO_PARTY_BY_YEAR,
@@ -13,7 +14,6 @@ import {
   isDonorToPartyByYear,
   isRedactedDonor,
 } from "./donor";
-import { AddressField, DonationField } from "./types";
 
 const mockT = (
   key: "anonymizedDonor" | "redactedDonor" | "donorToPartyByYear",

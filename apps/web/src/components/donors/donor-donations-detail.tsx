@@ -1,8 +1,8 @@
 "use client";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useLocale } from "next-intl";
 import { useEffect } from "react";
 

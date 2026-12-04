@@ -1,10 +1,13 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import { DONOR_TO_PARTY_BY_YEAR } from "@donationwatch/core/utils/config";
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { parse as parseCsv } from "csv-parse/sync";
 import fs from "fs/promises";
 import { parse as parseXlsx } from "node-xlsx";
@@ -26,7 +29,7 @@ interface ReportRow {
 
 export class FrLoader extends DataLoader {
   constructor() {
-    super("FR", Country.france);
+    super("FR", TrackedCountry.france);
   }
 
   donorMeta = donorMeta;
@@ -667,7 +670,7 @@ export class FrLoader extends DataLoader {
           [DonationField.Amount]: parseNumber(row["amount"]),
           [DonationField.DonorName]: `${DONOR_TO_PARTY_BY_YEAR}_${year}_${party.code}`,
           [DonationField.Address]: {
-            [AddressField.Country]: "FR" as Countries,
+            [AddressField.Country]: "FR" as AddressCountryCode,
           },
         };
       })

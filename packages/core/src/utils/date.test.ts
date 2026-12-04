@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import type { IsoDate } from "./types";
+import type { IsoDate } from "../types/brand";
 
 import { adjustDays } from "./date";
 

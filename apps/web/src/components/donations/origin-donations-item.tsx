@@ -1,8 +1,11 @@
 "use client";
 
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 
 import { CurrencyRankingItem } from "@/components/donations/ranking-item";
 import { TopDonationsItemDetailWithParty } from "@/components/loading/loading-top-year-donations-item-detail";

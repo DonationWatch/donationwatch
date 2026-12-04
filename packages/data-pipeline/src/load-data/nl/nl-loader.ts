@@ -1,11 +1,14 @@
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import assert from "assert";
 import { parse } from "csv-parse/sync";
@@ -232,7 +235,7 @@ export class NlLoader extends DataLoader {
   };
 
   constructor() {
-    super("NL", Country.netherlands);
+    super("NL", TrackedCountry.netherlands);
   }
 
   donorMeta = donorMeta;

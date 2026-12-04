@@ -1,5 +1,5 @@
 "use client";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import Link from "next/link";
@@ -11,7 +11,7 @@ export const NotFoundButton = () => {
   const [lang, country] = pathname.substring(1).split("/");
 
   const url =
-    lang && COUNTRIES.has(country as Country)
+    lang && COUNTRIES.has(country as TrackedCountry)
       ? `/${lang}/${country}`
       : lang
         ? `/${lang}`

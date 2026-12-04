@@ -1,5 +1,5 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { formatDate } from "@donationwatch/core/utils/formatter";
@@ -10,7 +10,7 @@ import Link from "next/link";
 
 export interface CountryFooterProps {
   locale: ConstLocale;
-  country: Country;
+  country: TrackedCountry;
   source: CountryConfig["source"];
 }
 

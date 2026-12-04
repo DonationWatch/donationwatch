@@ -1,10 +1,10 @@
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
 import {
   DonationField,
   DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 
 const TOP_DONORS_TO_SHOW = 5;
 

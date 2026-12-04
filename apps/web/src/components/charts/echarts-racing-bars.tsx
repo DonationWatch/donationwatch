@@ -1,15 +1,15 @@
 "use client";
-import type { Currency } from "@donationwatch/core/utils/countries";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Currency } from "@donationwatch/core/types/country";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { BarSeriesOption, EChartsOption } from "echarts";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatCompactCurrency,
   formatPercentFormat,
   formatTwoDigitDate,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { Button } from "@donationwatch/ui/components/button";
 import { Download, Pause, Play, RotateCcw } from "lucide-react";
 import { useLocale } from "next-intl";

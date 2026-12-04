@@ -1,13 +1,13 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
-import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
+import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import fs from "fs/promises";
 import path from "path";
 
@@ -77,7 +77,7 @@ interface GeJsonResponse {
 
 export class GeLoader extends DataLoader {
   constructor() {
-    super("GE", Country.georgia);
+    super("GE", TrackedCountry.georgia);
   }
 
   parties: Record<string, PartyConfig> = {
@@ -673,7 +673,7 @@ export class GeLoader extends DataLoader {
           [DonationField.Amount]: amount,
           [DonationField.DonorName]: item.donor.name.trim(),
           [DonationField.Address]: {
-            [AddressField.Country]: "GE" as Countries,
+            [AddressField.Country]: "GE" as AddressCountryCode,
           },
           [DonationField.Receiver]: item.politician.name.trim() as ReceiverId,
           [DonationField.DonorType]: legalFormMappings[item.donor.legal_form],

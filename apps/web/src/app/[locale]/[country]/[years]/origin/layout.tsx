@@ -9,7 +9,7 @@ import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
@@ -65,7 +65,7 @@ export default async function OriginLayout(
 
   const [countryConfig, partySums] = await Promise.all([
     getCountryConfig(country),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
   ]);
 
   if (!hasFeature(countryConfig, Features.Origin)) {

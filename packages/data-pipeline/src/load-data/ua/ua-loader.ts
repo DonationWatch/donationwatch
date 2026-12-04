@@ -1,9 +1,12 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import fs, { constants } from "fs/promises";
 import path from "path";
 
@@ -270,7 +273,7 @@ export class UaLoader extends DataLoader {
   donorMeta = donorMeta;
 
   constructor() {
-    super("UA", Country.ukraine);
+    super("UA", TrackedCountry.ukraine);
   }
 
   cacheFile() {
@@ -474,7 +477,7 @@ export class UaLoader extends DataLoader {
               [DonationField.Amount]: report.payment_amount,
               [DonationField.DonorName]: report.payer_name,
               [DonationField.Address]: {
-                [AddressField.Country]: "UA" as Countries,
+                [AddressField.Country]: "UA" as AddressCountryCode,
               },
             };
           })

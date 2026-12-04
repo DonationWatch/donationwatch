@@ -1,5 +1,8 @@
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { REDACTED_DONOR_KEYWORD } from "@donationwatch/core/utils/config";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { describe, expect, test, vi } from "vitest";
 
 import type * as UtilModule from "../util";

@@ -1,6 +1,6 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
 import { getParty } from "../config/parties";
 
@@ -12,7 +12,7 @@ export {
 
 export const isValidParty = (
   partyId: string,
-  countryConfig: CountryConfig | Country,
+  countryConfig: CountryConfig | TrackedCountry,
 ): partyId is ReceiverId => {
   const countryId =
     typeof countryConfig === "string" ? countryConfig : countryConfig.id;

@@ -1,3 +1,4 @@
+import type { Donation } from "@donationwatch/core/types/donation";
 import type {
   DonorInterestAttribution,
   DonorInterestMap,
@@ -8,8 +9,8 @@ import type {
   PolicyMacroDomain,
   TagExposureStats,
 } from "@donationwatch/core/types/interests";
-import type { Donation } from "@donationwatch/core/utils/types";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import {
   ALL_POLICY_INTEREST_TAGS,
   ALL_POLICY_MACRO_DOMAINS,
@@ -21,7 +22,6 @@ import {
   POLICY_MACRO_DOMAIN_SLUGS,
 } from "@donationwatch/core/types/interests";
 import { sha1Sync } from "@donationwatch/core/utils/hash";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 /**
  * Expands a name-keyed donor interest map so every donor can also be looked up

@@ -1,4 +1,4 @@
-import { DonationField } from "./types";
+import { DonationField } from "../types/donation";
 
 export const donationDateSorter = (
   a: {

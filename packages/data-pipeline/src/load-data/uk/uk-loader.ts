@@ -1,15 +1,15 @@
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
   DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import assert from "assert";
 import { parse } from "csv-parse/sync";
@@ -62,7 +62,7 @@ const ecDonationTypeToDonationType: Record<string, DonationType> = {
 
 export class UkLoader extends DataLoader {
   constructor() {
-    super("UK", Country.unitedkingdom);
+    super("UK", TrackedCountry.unitedkingdom);
   }
 
   parties: Record<string, PartyConfig> = {

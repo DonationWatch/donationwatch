@@ -1,4 +1,4 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
 
 import {
   isValidBelgianKbo,
@@ -26,7 +26,7 @@ export {
   normalizeCzechIco,
 };
 
-export const SUPPORTED_EU_REGISTRY_COUNTRIES = new Set<Countries>([
+export const SUPPORTED_EU_REGISTRY_COUNTRIES = new Set<AddressCountryCode>([
   "BE",
   "BG",
   "CZ",
@@ -44,18 +44,18 @@ export type EuRegistrationExtractionResult =
       status: "unsupported_country";
       rawNumber: string;
       cleanDonorName: string;
-      country: Countries;
+      country: AddressCountryCode;
     }
   | {
       status: "invalid";
       rawNumber: string;
       cleanDonorName: string;
-      country: Countries;
+      country: AddressCountryCode;
     };
 
 export const inspectEuDonorRegistrationNumber = (
   donorName: string,
-  country: Countries,
+  country: AddressCountryCode,
 ): EuRegistrationExtractionResult => {
   if (/Minor Donations? \(\d+\) from Natural Persons/i.test(donorName)) {
     return { status: "none" };
@@ -196,7 +196,7 @@ export const inspectEuDonorRegistrationNumber = (
 
 export const extractEuDonorRegistrationNumber = (
   donorName: string,
-  country: Countries,
+  country: AddressCountryCode,
 ): string | undefined => {
   const result = inspectEuDonorRegistrationNumber(donorName, country);
   return result.status === "extracted" ? result.registrationNumber : undefined;

@@ -1,5 +1,5 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
 
 import { Party, PartyField } from "@donationwatch/core/types/party";
 import { firstItem, lastItem } from "@donationwatch/core/utils/array";

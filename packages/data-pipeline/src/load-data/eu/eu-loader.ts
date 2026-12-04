@@ -1,11 +1,14 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 /* eslint-disable @typescript-eslint/no-unused-vars,@typescript-eslint/no-explicit-any */
 import fs from "fs/promises";
 import { parse } from "node-xlsx";
@@ -24,12 +27,15 @@ const FETCH_HEADERS = {
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3",
 };
 
-const mapCountry = (year: string, country: string | undefined): Countries => {
+const mapCountry = (
+  year: string,
+  country: string | undefined,
+): AddressCountryCode => {
   if (country === "EL") return "GR";
   if (year === "2021") {
     // some unicode madness
     if (country === "ΒΕ") return "BE";
-    return (country as Countries) || "??";
+    return (country as AddressCountryCode) || "??";
   }
   if (country === undefined) return "??";
 
@@ -40,7 +46,7 @@ const mapCountry = (year: string, country: string | undefined): Countries => {
 
   if (country === "") return "??";
 
-  const mappings: Record<string, Countries> = {
+  const mappings: Record<string, AddressCountryCode> = {
     Latvia: "LV",
     Spain: "ES",
     Finland: "FI",
@@ -131,7 +137,7 @@ const partyIdAlias: Record<string, string> = {
 
 export class EuLoader extends DataLoader {
   constructor() {
-    super("EU", Country.europeanunion);
+    super("EU", TrackedCountry.europeanunion);
   }
 
   parties: Record<string, PartyConfig> = {
@@ -644,7 +650,10 @@ export class EuLoader extends DataLoader {
           })
         : [{ name: "", data: [] }];
 
-      const unsupportedCountryNumbers = new Map<Countries, Set<string>>();
+      const unsupportedCountryNumbers = new Map<
+        AddressCountryCode,
+        Set<string>
+      >();
       const invalidRegistrationNumbers = new Map<string, Set<string>>();
 
       const enrichDonation = (d: ExtractedYearData): ExtractedYearData => {

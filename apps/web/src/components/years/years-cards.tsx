@@ -1,6 +1,6 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 
@@ -14,7 +14,7 @@ export const YearsCards = ({
 }: {
   country: CountryConfig;
   locale: ConstLocale;
-  partyYearsSums: PartyYearsSums;
+  partyYearsSums: PartyYearStatsByYear;
 }) => {
   const years = country.years
     .toReversed()

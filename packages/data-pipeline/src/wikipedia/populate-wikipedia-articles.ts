@@ -1,6 +1,6 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
-import type { DonorMetaDefinition } from "@donationwatch/core/utils/types";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { getParties } from "@donationwatch/data/loader/parties";
@@ -16,7 +16,7 @@ import {
 
 const populateDonationWikipediaData = async (
   country: CountryConfig,
-  donorMeta: DonorMetaDefinition,
+  donorMeta: DonorMetaSource,
   forceRefresh: boolean,
 ) => {
   const wikiCountry = country.wikiCountry;
@@ -84,7 +84,7 @@ const useCountries = await promptCountries(
 );
 
 const main = async () => {
-  const targets = useCountries.map<[Country, DonorMetaDefinition]>((c) => [
+  const targets = useCountries.map<[TrackedCountry, DonorMetaSource]>((c) => [
     c,
     loaders[c].donorMeta,
   ]);

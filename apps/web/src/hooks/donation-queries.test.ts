@@ -1,10 +1,10 @@
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   DONOR_ID_HASH_LEN,
   QUERY_PARAM_BUILD_TS,
 } from "@donationwatch/core/utils/config";
-import { Country } from "@donationwatch/core/utils/countries";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -27,26 +27,23 @@ const makeDonation = (id: string, amount: number): Donation =>
 
 describe("donationQueryKeys", () => {
   it("builds stable keys for all donation endpoints", () => {
-    expect(donationQueryKeys.byYear(Country.germany, "2024")).toEqual([
+    expect(donationQueryKeys.byYear(TrackedCountry.germany, "2024")).toEqual([
       "germany",
       "donations",
       "by-year",
       "2024",
     ]);
     expect(
-      donationQueryKeys.byParty(Country.germany, "cdu" as ReceiverId),
+      donationQueryKeys.byParty(TrackedCountry.germany, "cdu" as ReceiverId),
     ).toEqual(["germany", "donations", "by-party", "cdu"]);
-    expect(donationQueryKeys.byDonor(Country.germany, "abcdef123456")).toEqual([
-      "germany",
-      "donations",
-      "by-donor",
-      "abcdef123456",
-    ]);
-    expect(donationQueryKeys.normalized(Country.germany)).toEqual([
+    expect(
+      donationQueryKeys.byDonor(TrackedCountry.germany, "abcdef123456"),
+    ).toEqual(["germany", "donations", "by-donor", "abcdef123456"]);
+    expect(donationQueryKeys.normalized(TrackedCountry.germany)).toEqual([
       "germany",
       "normalized",
     ]);
-    expect(donationQueryKeys.donorIds(Country.germany)).toEqual([
+    expect(donationQueryKeys.donorIds(TrackedCountry.germany)).toEqual([
       "germany",
       "donor-ids",
     ]);
@@ -58,22 +55,22 @@ describe("URL builders", () => {
   const buildTs = 1700000000;
 
   it("builds year, party, normalized, and donor-ids URLs with build timestamp", () => {
-    expect(buildYearDonationsUrl(Country.germany, "2024", buildTs)).toBe(
+    expect(buildYearDonationsUrl(TrackedCountry.germany, "2024", buildTs)).toBe(
       `/data/germany/donations/by-year/2024.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
     );
     expect(
       buildPartyDonationsUrl(
-        Country.unitedstates,
+        TrackedCountry.unitedstates,
         "dem" as ReceiverId,
         buildTs,
       ),
     ).toBe(
       `/data/unitedstates/donations/by-party/dem.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
     );
-    expect(buildNormalizedUrl(Country.unitedkingdom, buildTs)).toBe(
+    expect(buildNormalizedUrl(TrackedCountry.unitedkingdom, buildTs)).toBe(
       `/data/unitedkingdom/normalized.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
     );
-    expect(buildDonorIdsUrl(Country.australia, buildTs)).toBe(
+    expect(buildDonorIdsUrl(TrackedCountry.australia, buildTs)).toBe(
       `/data/australia/donor-ids.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
     );
   });
@@ -82,7 +79,9 @@ describe("URL builders", () => {
     const donorId = "abcdef1234567890";
     const expectedPrefix = donorId.substring(0, DONOR_ID_HASH_LEN);
 
-    expect(buildDonorDonationsUrl(Country.germany, donorId, buildTs)).toBe(
+    expect(
+      buildDonorDonationsUrl(TrackedCountry.germany, donorId, buildTs),
+    ).toBe(
       `/data/germany/donations/by-donor/${expectedPrefix}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
     );
   });

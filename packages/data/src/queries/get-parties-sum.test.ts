@@ -1,12 +1,12 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { describe, expect, test } from "vitest";
 
-import type { PartyYearsSums } from "../loader/party-years-sums";
+import type { PartyYearStatsByYear } from "../loader/party-year-stats";
 
 import { getPartiesSum, getSinglePartyYearsSums } from "./get-parties-sum";
 
@@ -23,7 +23,7 @@ const cdu = "CDU" as ReceiverId;
 const spd = "SPD" as ReceiverId;
 const fdp = "FDP" as ReceiverId;
 
-const partyYearSums: PartyYearsSums = {
+const partyYearSums: PartyYearStatsByYear = {
   "2022": {
     [cdu]: {
       [PartyStatField.Sum]: 100_000,

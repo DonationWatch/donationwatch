@@ -1,19 +1,20 @@
-import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country, CountryCode } from "@donationwatch/core/utils/countries";
 import type {
-  DonorMetaDefinition,
-  ExtractedDonationAddress,
-} from "@donationwatch/core/utils/types";
+  TrackedCountry,
+  TrackedCountryCode,
+} from "@donationwatch/core/types/country";
+import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { ExtractedDonationAddress } from "@donationwatch/core/types/donation";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
-import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { fillYears } from "@donationwatch/core/utils/date";
-import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   AddressField,
   DonationField,
   DonationType,
-  RelationKind,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { RelationKind } from "@donationwatch/core/types/donor";
+import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
+import { fillYears } from "@donationwatch/core/utils/date";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import type { ExtractedYearData, PartyConfig } from "../load-data/data-loader";
 
@@ -42,8 +43,8 @@ class FakeDataLoader extends DataLoader {
   };
 
   constructor(
-    countryCode: CountryCode,
-    country: Country,
+    countryCode: TrackedCountryCode,
+    country: TrackedCountry,
     originalDataLoader: DataLoader,
   ) {
     super(countryCode, country);
@@ -51,7 +52,7 @@ class FakeDataLoader extends DataLoader {
   }
 
   // Fake donorMeta with the test donor as they need a Wikipedia article
-  public readonly donorMeta: DonorMetaDefinition = hasFeature(
+  public readonly donorMeta: DonorMetaSource = hasFeature(
     COUNTRY_CONFIG[this.country],
     Features.Donors,
   )
@@ -198,7 +199,7 @@ const useCountries = await promptCountries(
 
 const generateFakeWikipediaArticles = async (
   countryConfig: Pick<CountryConfig, "id" | "code" | "minYear">,
-  donorMeta: DonorMetaDefinition,
+  donorMeta: DonorMetaSource,
 ) => {
   const fakeText = "This is a fake Wikipedia article for testing purposes.";
   const wikipediaArticles: Record<number, string> = {};

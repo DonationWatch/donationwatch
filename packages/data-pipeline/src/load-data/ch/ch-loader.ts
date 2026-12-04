@@ -1,11 +1,14 @@
 import type {
   DonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import fs from "fs/promises";
 import { parse } from "node-xlsx";
@@ -18,7 +21,7 @@ import { donorMeta } from "./donor-meta";
 
 export class ChLoader extends DataLoader {
   constructor() {
-    super("CH", Country.switzerland);
+    super("CH", TrackedCountry.switzerland);
   }
 
   parties: Record<string, PartyConfig> = {

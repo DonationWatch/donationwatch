@@ -12,7 +12,7 @@ import {
   isValidLocale,
   isValidMetadataLocale,
 } from "@donationwatch/core/utils/validate";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
@@ -86,7 +86,7 @@ export default async function ChangesPage(
 
   const [t, partySums] = await Promise.all([
     getTranslations({ locale }),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
   ]);
 
   if (!hasYearSums(partySums, years)) {

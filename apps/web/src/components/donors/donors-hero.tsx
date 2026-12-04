@@ -15,7 +15,7 @@ import { DonorName } from "@/components/donors/donor-name";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 
 // Only the fields BigDonorPill needs to render, with the heavy per-year
-// PartyYearsSums already reduced to StackedPartiesConfig by the caller -
+// PartyYearStatsByYear already reduced to StackedPartiesConfig by the caller -
 // keeps the unused Count/LastDonation/HasYearOnlyDonations breakdown off
 // the server <> client boundary entirely.
 export interface DonorHeroItem {

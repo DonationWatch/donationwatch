@@ -1,7 +1,7 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import {
@@ -146,7 +146,7 @@ export const buildGradientSlices = (
 };
 
 export const buildPartyGradientSlices = (
-  countryId: Country,
+  countryId: TrackedCountry,
   sums: Array<[ReceiverId, { sum: number }]>,
 ): OgGradientSlice[] => {
   return buildGradientSlices(

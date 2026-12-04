@@ -4,10 +4,10 @@ import type {
   DonationsDocument,
   DonationsDocumentWithoutDonorIds,
 } from "@donationwatch/core/lib/api/donations-document";
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Page } from "@playwright/test";
 
-import { DonationField } from "@donationwatch/core/utils/types";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { chromium } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { access } from "node:fs/promises";

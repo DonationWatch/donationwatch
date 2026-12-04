@@ -1,17 +1,26 @@
+import type {
+  TrackedCountry,
+  TrackedCountryCode,
+} from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type {
+  Donation,
+  ExtractedDonationAddress,
+  ReceiverId,
+} from "@donationwatch/core/types/donation";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 import type { Party } from "@donationwatch/core/types/party";
 import type {
   AnonymizedDonorEntry,
   TransparencyData,
 } from "@donationwatch/core/types/transparency";
-import type { Country, CountryCode } from "@donationwatch/core/utils/countries";
-import type {
-  Donation,
-  DonorMetaDefinition,
-  ExtractedDonationAddress,
-  ReceiverId,
-} from "@donationwatch/core/utils/types";
 
+import {
+  DonationType,
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   assertNonEmptyArray,
@@ -26,12 +35,6 @@ import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { donationYear, fillYears } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { donationDateSorter } from "@donationwatch/core/utils/sort";
-import {
-  DonationType,
-  AddressField,
-  DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
 import assert from "assert";
 import fs, { constants } from "fs/promises";
 import { format } from "node:util";
@@ -78,7 +81,7 @@ export interface ProcessedDonationData {
   parties: Party[];
   countryConfig: CountryConfig;
   transparencyData: TransparencyData;
-  donorMeta: DonorMetaDefinition;
+  donorMeta: DonorMetaSource;
 }
 
 const applyDonorReceiverFilters = (
@@ -104,7 +107,7 @@ export abstract class DataLoader {
    * Define any donor metadata such as relations between donors that should be included in the final data.
    * This is optional but can be useful for enriching the data with additional information that is not directly available in the extracted year data.
    */
-  public abstract donorMeta: DonorMetaDefinition;
+  public abstract donorMeta: DonorMetaSource;
 
   /**
    * Return the path to the cache file for a given year.
@@ -223,8 +226,8 @@ export abstract class DataLoader {
   protected readonly anonymizedDonorsPath: string;
 
   protected constructor(
-    public countryCode: CountryCode,
-    protected country: Country,
+    public countryCode: TrackedCountryCode,
+    protected country: TrackedCountry,
   ) {
     this.minimumProcessedYear = COUNTRY_CONFIG[country].minYear;
     this.cacheDir = path.join(
@@ -384,19 +387,16 @@ export abstract class DataLoader {
   public processYearData(
     extractedData: ExtractedYearData[],
   ): ProcessedDonationData {
-    const rawUnloadedCountryConfig = COUNTRY_CONFIG[this.country];
+    const countrySourceConfig = COUNTRY_CONFIG[this.country];
     const parties = new Set<string>([]);
     const partySums: Record<string, number> = {};
     const partyYears: Record<string, Set<string>> = {};
 
     const hasDonationType = hasFeature(
-      rawUnloadedCountryConfig,
+      countrySourceConfig,
       Features.DonationType,
     );
-    const hasDonorType = hasFeature(
-      rawUnloadedCountryConfig,
-      Features.DonorType,
-    );
+    const hasDonorType = hasFeature(countrySourceConfig, Features.DonorType);
 
     let extractedDonations = extractedData
       .filter((d) => {
@@ -408,7 +408,7 @@ export abstract class DataLoader {
         // Uses absolute value to also filter out negative donations below the threshold
         if (
           Math.abs(d[DonationField.Amount]) <
-          rawUnloadedCountryConfig.minPublicDonationAmount
+          countrySourceConfig.minPublicDonationAmount
         ) {
           return false;
         }
@@ -419,12 +419,12 @@ export abstract class DataLoader {
 
     const filteredOutDonors = new Set<string>();
     const filteredOutReceivers = new Set<string>();
-    const donorFiltersRegex = (rawUnloadedCountryConfig.donorFilters ?? []).map(
+    const donorFiltersRegex = (countrySourceConfig.donorFilters ?? []).map(
       (filter) => new RegExp(filter, "i"),
     );
-    const receiverFilterRegex = (
-      rawUnloadedCountryConfig.receiverFilters ?? []
-    ).map((filter) => new RegExp(filter, "i"));
+    const receiverFilterRegex = (countrySourceConfig.receiverFilters ?? []).map(
+      (filter) => new RegExp(filter, "i"),
+    );
 
     const normalizedReceivers: Record<string, Set<string>> = {};
 
@@ -717,7 +717,7 @@ export abstract class DataLoader {
     }, undefined);
 
     const { donorFilters, receiverFilters, ...countryConfig } =
-      rawUnloadedCountryConfig;
+      countrySourceConfig;
 
     return {
       donations,
@@ -781,16 +781,16 @@ export abstract class DataLoader {
           name: "Donation[]",
           as: "Donation[]",
           import:
-            'import type { Donation } from "@donationwatch/core/utils/types";',
+            'import type { Donation } from "@donationwatch/core/types/donation";',
         }),
       ),
       writeIfChanged(
         this.donorMetaPath,
         jsonAsTsModuleWithType(JSON.stringify(processedData.donorMeta), {
-          name: "DonorMetaDefinition",
-          as: "DonorMetaDefinition",
+          name: "DonorMetaSource",
+          as: "DonorMetaSource",
           import:
-            'import type { DonorMetaDefinition } from "@donationwatch/core/utils/types";',
+            'import type { DonorMetaSource } from "@donationwatch/core/types/donor";',
         }),
       ),
       writeIfChanged(

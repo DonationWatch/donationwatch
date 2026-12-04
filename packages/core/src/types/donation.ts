@@ -1,6 +1,6 @@
-import type { PartyYearsSums } from "../types/party-stats";
 import type { Brand } from "./brand";
-import type { Countries } from "./countries";
+import type { AddressCountryCode } from "./country";
+import type { DonorType } from "./donor";
 
 export type ReceiverId = Brand<string, "ReceiverId">;
 
@@ -11,28 +11,12 @@ export const enum AddressField {
 }
 
 export interface DonationAddress {
-  [AddressField.Country]: Countries;
+  [AddressField.Country]: AddressCountryCode;
   [AddressField.State]?: string;
 }
 
 export interface ExtractedDonationAddress extends DonationAddress {
   [AddressField.Zip]?: string;
-}
-
-export const enum DonorType {
-  Other,
-  Individual,
-  Company,
-  TradeUnion,
-  PublicFund,
-  UnincorporatedAssociation,
-  RegisteredPoliticalParty,
-  Trust,
-  FriendlySociety,
-  LimitedLiabilityPartnership,
-  BuildingSociety,
-  NonProfitLegalEntity,
-  AnonymizedDonor,
 }
 
 export const enum DonationType {
@@ -79,49 +63,8 @@ export interface Donation {
   [DonationField.Receiver]: ReceiverId;
   [DonationField.DonorType]?: DonorType;
   [DonationField.UBOs]?: string[];
-  // being unset = DonationTypes.Money
+  // being unset = DonationType.Money
   [DonationField.DonationType]?: DonationType;
   [DonationField.DonorRegistrationNumber]?: string;
   [DonationField.OriginalReceiver]?: string;
 }
-
-export type IsoDate = `${number}-${number}-${number}`;
-
-import type { DonorInterestAttribution } from "../types/interests";
-
-// Type for defining that's later post processed into the DonorMeta
-// This won't reach the next app
-export interface DonorMetaItem {
-  wiki?: number;
-  interests?: DonorInterestAttribution[];
-}
-
-export interface DonorMetaDefinition {
-  donors: Record<string, DonorMetaItem>;
-  relations?: [donor: string, kind: RelationKind][][];
-}
-
-export type DonorMetaRelation = [
-  donor: string,
-  kind: RelationKind,
-  partySum: PartyYearsSums,
-];
-
-export interface DonorMeta {
-  wiki?: number;
-  relations?: DonorMetaRelation[];
-  interests?: DonorInterestAttribution[];
-}
-
-export const enum RelationKind {
-  family,
-  company,
-  owner,
-  organization,
-}
-
-// To be used as RegExp
-export type DonorFilter = string;
-
-// To be used as RegExp
-export type ReceiverFilter = string;

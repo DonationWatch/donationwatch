@@ -1,15 +1,15 @@
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 import type { ReadableStream } from "stream/web";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import fs, { createReadStream, createWriteStream } from "fs";
 import fsPromises from "fs/promises";
 import path from "path";
@@ -322,7 +322,7 @@ export function validatePacAffiliationEntry(
 
 export class UsLoader extends DataLoader {
   constructor() {
-    super("US", Country.unitedstates);
+    super("US", TrackedCountry.unitedstates);
     for (const config of Object.values(PAC_AFFILIATIONS)) {
       if (config.expectedNames) {
         for (const expectedName of config.expectedNames) {

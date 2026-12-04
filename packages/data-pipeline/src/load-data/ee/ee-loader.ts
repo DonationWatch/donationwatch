@@ -1,12 +1,12 @@
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
-import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
   DonationType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import assert from "assert";
 import fs from "fs/promises";
 import path from "path";
@@ -57,7 +57,7 @@ const receiptCategoryMapping: Partial<Record<EeReceiptCategory, DonationType>> =
 
 export class EeLoader extends DataLoader {
   constructor() {
-    super("EE", Country.estonia);
+    super("EE", TrackedCountry.estonia);
   }
 
   parties: Record<string, PartyConfig> = {

@@ -1,20 +1,18 @@
-import type { CountryCode } from "@donationwatch/core/utils/countries";
-import type {
-  DonorMetaDefinition,
-  ReceiverId,
-} from "@donationwatch/core/utils/types";
+import type { TrackedCountryCode } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   ANONYMIZED_DONOR_KEYWORD,
   REDACTED_DONOR_KEYWORD,
 } from "@donationwatch/core/utils/config";
-import { Country } from "@donationwatch/core/utils/countries";
-import {
-  AddressField,
-  DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
 import fs from "fs/promises";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -39,7 +37,7 @@ const TEST_PARTIES: Record<string, PartyConfig> = {
 
 class TestDataLoader extends DataLoader {
   parties = TEST_PARTIES;
-  donorMeta: DonorMetaDefinition = { donors: {} };
+  donorMeta: DonorMetaSource = { donors: {} };
 
   cacheFile(_year: string): string {
     return `/tmp/test-cache-${_year}.json`;
@@ -54,7 +52,7 @@ class TestDataLoader extends DataLoader {
   }
 
   constructor() {
-    super("DE" as CountryCode, Country.germany);
+    super("DE" as TrackedCountryCode, TrackedCountry.germany);
   }
 
   /**

@@ -1,17 +1,17 @@
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { TagExposureStats } from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 
-import { ALL_POLICY_INTEREST_TAGS } from "@donationwatch/core/types/interests";
-import { PartyField } from "@donationwatch/core/types/party";
-import { Country } from "@donationwatch/core/utils/countries";
-import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { sha1Sync } from "@donationwatch/core/utils/hash";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   DonationField,
   DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
+import { ALL_POLICY_INTEREST_TAGS } from "@donationwatch/core/types/interests";
+import { PartyField } from "@donationwatch/core/types/party";
+import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
+import { sha1Sync } from "@donationwatch/core/utils/hash";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getBuild } from "@donationwatch/data/loader/build";
 import {
@@ -23,7 +23,7 @@ import {
 
 import { UK_DONOR_INTERESTS_BY_NAME } from "../../load-data/uk/donor-interests";
 
-const ukCountryConfig = COUNTRY_CONFIG[Country.unitedkingdom];
+const ukCountryConfig = COUNTRY_CONFIG[TrackedCountry.unitedkingdom];
 
 export const QUARTER_MONTHS: Record<number, string> = {
   1: "January to March",
@@ -425,7 +425,7 @@ export const resolvePartyColor = (partyColor?: string): string => {
 
 const getPartyLookup = (): Map<string, Party> => {
   const map = new Map<string, Party>();
-  for (const p of getPartiesSync(Country.unitedkingdom)) {
+  for (const p of getPartiesSync(TrackedCountry.unitedkingdom)) {
     map.set(p[PartyField.Id], p);
   }
   return map;
@@ -535,7 +535,7 @@ const buildUkFooterMeta = (
   year: number,
   buildTimestamp?: number,
 ): UkChartFooterMeta => {
-  const ts = buildTimestamp ?? getBuild(Country.unitedkingdom).t;
+  const ts = buildTimestamp ?? getBuild(TrackedCountry.unitedkingdom).t;
   const asOfDate = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "short",

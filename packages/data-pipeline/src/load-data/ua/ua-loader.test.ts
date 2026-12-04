@@ -1,4 +1,7 @@
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { describe, expect, test } from "vitest";
 
 import { UaLoader } from "./ua-loader";

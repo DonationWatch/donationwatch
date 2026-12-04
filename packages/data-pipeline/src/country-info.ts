@@ -1,4 +1,5 @@
-import { COUNTRIES, Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import fs from "node:fs";
@@ -52,8 +53,8 @@ const rows = targets.map((country) => {
     features: getFeatureNames(cfg.features),
     branches: {
       donorInterests: hasDonorInterests,
-      pacDiscovery: country === Country.unitedstates,
-      ukQuarterSocial: country === Country.unitedkingdom,
+      pacDiscovery: country === TrackedCountry.unitedstates,
+      ukQuarterSocial: country === TrackedCountry.unitedkingdom,
     },
     files: {
       loaderDir,

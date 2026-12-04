@@ -1,9 +1,12 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { describe, expect, test } from "vitest";
 
 import { getOriginDonations } from "./get-origin-donations";

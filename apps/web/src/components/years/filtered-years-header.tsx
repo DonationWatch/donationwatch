@@ -1,8 +1,8 @@
 "use client";
 
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { PropsWithChildren } from "react";
 
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
@@ -17,7 +17,10 @@ import {
 import { HighscoreHeader } from "@/components/years/years-header";
 import { useFilterEngine } from "@/hooks/use-filter-engine";
 
-function useFilteredYearsStats(years: string[], partySums: PartyYearsSums) {
+function useFilteredYearsStats(
+  years: string[],
+  partySums: PartyYearStatsByYear,
+) {
   const country = useRequiredCountryConfig();
   const {
     state: { isFiltered, stats },
@@ -67,7 +70,7 @@ export const FilteredYearsCard = ({
   locale: ConstLocale;
   years: string[];
   title?: string;
-  partySums: PartyYearsSums;
+  partySums: PartyYearStatsByYear;
   className?: string;
 }>) => {
   const { country, count, sum, sums } = useFilteredYearsStats(years, partySums);
@@ -96,7 +99,7 @@ export const FilteredYearsHeroHeader = ({
 }: PropsWithChildren<{
   years: string[];
   title?: string;
-  partySums: PartyYearsSums;
+  partySums: PartyYearStatsByYear;
   className?: string;
 }>) => {
   const { country, count, sum, avg } = useFilteredYearsStats(years, partySums);

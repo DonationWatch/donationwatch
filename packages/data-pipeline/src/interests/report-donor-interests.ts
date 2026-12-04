@@ -1,11 +1,12 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type {
   DonorInterestAttribution,
   DonorInterestMap,
 } from "@donationwatch/core/types/interests";
-import type { Country } from "@donationwatch/core/utils/countries";
 import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import {
   AttributionRole,
   POLICY_INTEREST_TAG_METADATA,
@@ -13,7 +14,6 @@ import {
 } from "@donationwatch/core/types/interests";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { donationYear } from "@donationwatch/core/utils/date";
-import { DonationField } from "@donationwatch/core/utils/types";
 import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
@@ -140,7 +140,7 @@ const parseQuarterFilter = (
 };
 
 const reportPeriodFromDonations = async (
-  country: Country,
+  country: TrackedCountry,
   options: { top?: number; mode: ReportMode; year?: string; quarter?: string },
 ) => {
   const cfg = COUNTRY_CONFIG[country];
@@ -253,7 +253,7 @@ const reportPeriodFromDonations = async (
 };
 
 const reportCountry = async (
-  country: Country,
+  country: TrackedCountry,
   options: { top?: number; mode: ReportMode; year?: string; quarter?: string },
 ) => {
   if (options.year || options.quarter || options.mode === "missing-wiki") {

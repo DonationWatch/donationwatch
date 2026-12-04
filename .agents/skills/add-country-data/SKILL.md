@@ -22,17 +22,19 @@ Completion criterion: you have a real flag file path and the facts above confirm
 
 ### 2. Register the country
 
-1. In [`packages/core/src/utils/countries.ts`](../../../packages/core/src/utils/countries.ts):
-   - Add the lowercase full name to the `Country` const enum and the `COUNTRIES` set.
-   - Add the 2-letter code to `CountryCode`, the currency to `Currency` if it's new, and the mapping to `COUNTRY_CODES`.
-2. In [`packages/core/src/utils/country-config.ts`](../../../packages/core/src/utils/country-config.ts):
-   - Add a `COUNTRY_CONFIG[Country.x]` entry (`id`, `minYear`, `legislativeYears`, `features`, `minPublicDonationAmount`, `currency`, `source`, `code`, `wikiCountry`, `markers`, `states`; `donorFilters`/`receiverFilters`/`knownPartyRequirements`/`projection` as needed — see the reference doc).
+1. In [`packages/core/src/types/country.ts`](../../../packages/core/src/types/country.ts):
+   - Add the lowercase full name to the `TrackedCountry` const enum.
+   - Add the 2-letter code to `TrackedCountryCode` (and `AddressCountryCode` if missing), and the currency to `Currency` if it's new.
+2. In [`packages/core/src/utils/countries.ts`](../../../packages/core/src/utils/countries.ts):
+   - Add the entry to `COUNTRIES` and its mapping to `COUNTRY_CODES`.
+3. In [`packages/core/src/utils/country-config.ts`](../../../packages/core/src/utils/country-config.ts):
+   - Add a `COUNTRY_CONFIG[TrackedCountry.x]` entry (`id`, `minYear`, `legislativeYears`, `features`, `minPublicDonationAmount`, `currency`, `source`, `code`, `wikiCountry`, `markers`, `states`; `donorFilters`/`receiverFilters`/`knownPartyRequirements`/`projection` as needed — see the reference doc).
 
 Completion criterion: `pnpm run lint` reports no errors touching `countries.ts` or `country-config.ts`, and every field above holds a real value, not a placeholder.
 
 ### 3. Wire the flag
 
-In [`apps/web/src/utils/country-flags.ts`](../../../apps/web/src/utils/country-flags.ts), import the SVG from step 1 and add it to the `countryFlags` map under the new `Country` key.
+In [`apps/web/src/utils/country-flags.ts`](../../../apps/web/src/utils/country-flags.ts), import the SVG from step 1 and add it to the `countryFlags` map under the new `TrackedCountry` key.
 
 Completion criterion: the import resolves (the file from step 1 exists at that path) and the map has the new entry.
 
@@ -41,7 +43,7 @@ Completion criterion: the import resolves (the file from step 1 exists at that p
 `pnpm run test:i18n` enforces identical key sets across every file in `apps/web/src/messages/*.json`. For the new country add, to **every** locale file:
 
 - `countries.<CODE>` and `ref_countries.<CODE>` (the country's own name).
-- `home.what.source.<country>` — the paragraph(s) describing the data source, keyed by the `Country` enum value (not the code).
+- `home.what.source.<country>` — the paragraph(s) describing the data source, keyed by the `TrackedCountry` enum value (not the code).
 
 English prose in the non-`en` files is an acceptable placeholder for a first pass (existing entries do this); the key must exist everywhere regardless.
 
@@ -51,7 +53,7 @@ Completion criterion: `pnpm run test:i18n` passes.
 
 ### 5. Scaffold the loader shell
 
-Create `packages/data-pipeline/src/load-data/<code>/<code>-loader.ts` (lowercase code) extending `DataLoader`, plus `packages/data-pipeline/src/load-data/<code>/donor-meta.ts` (usually just `export const donorMeta: DonorMetaDefinition = { donors: {} };`). Implement `cacheFile`, `loadYearDataToCache`, and `extractYearData`; start `parties` as `{}` — the next step fills it in. Register the class in [`packages/data-pipeline/src/load-data/loaders.ts`](../../../packages/data-pipeline/src/load-data/loaders.ts).
+Create `packages/data-pipeline/src/load-data/<code>/<code>-loader.ts` (lowercase code) extending `DataLoader`, plus `packages/data-pipeline/src/load-data/<code>/donor-meta.ts` (usually just `export const donorMeta: DonorMetaSource = { donors: {} };`). Implement `cacheFile`, `loadYearDataToCache`, and `extractYearData`; start `parties` as `{}` — the next step fills it in. Register the class in [`packages/data-pipeline/src/load-data/loaders.ts`](../../../packages/data-pipeline/src/load-data/loaders.ts).
 
 Completion criterion: the file type-checks (all abstract members implemented) and appears in `loaders.ts`.
 

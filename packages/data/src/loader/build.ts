@@ -1,4 +1,4 @@
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 
 import BuildAustralia from "../countries/australia/build";
 import BuildAustria from "../countries/austria/build";
@@ -26,29 +26,29 @@ export interface BuildMeta {
   t: number;
 }
 
-const countryDonation: Record<Country, BuildMeta> = {
-  [Country.germany]: BuildGermany,
-  [Country.austria]: BuildAustria,
-  [Country.switzerland]: BuildSwitzerland,
-  [Country.netherlands]: BuildNetherlands,
-  [Country.europeanunion]: BuildEuropeanUnion,
-  [Country.estonia]: BuildEstonia,
-  [Country.czechrepublic]: BuildCzechRepublic,
-  [Country.latvia]: BuildLatvia,
-  [Country.australia]: BuildAustralia,
-  [Country.unitedkingdom]: BuildUnitedKingdom,
-  [Country.serbia]: BuildSerbia,
-  [Country.croatia]: BuildCroatia,
-  [Country.canada]: BuildCanada,
-  [Country.georgia]: BuildGeorgia,
-  [Country.norway]: BuildNorway,
-  [Country.ukraine]: BuildUkraine,
-  [Country.france]: BuildFrance,
-  [Country.sweden]: BuildSweden,
-  [Country.southafrica]: BuildSouthAfrica,
-  [Country.unitedstates]: BuildUnitedStates,
+const countryDonation: Record<TrackedCountry, BuildMeta> = {
+  [TrackedCountry.germany]: BuildGermany,
+  [TrackedCountry.austria]: BuildAustria,
+  [TrackedCountry.switzerland]: BuildSwitzerland,
+  [TrackedCountry.netherlands]: BuildNetherlands,
+  [TrackedCountry.europeanunion]: BuildEuropeanUnion,
+  [TrackedCountry.estonia]: BuildEstonia,
+  [TrackedCountry.czechrepublic]: BuildCzechRepublic,
+  [TrackedCountry.latvia]: BuildLatvia,
+  [TrackedCountry.australia]: BuildAustralia,
+  [TrackedCountry.unitedkingdom]: BuildUnitedKingdom,
+  [TrackedCountry.serbia]: BuildSerbia,
+  [TrackedCountry.croatia]: BuildCroatia,
+  [TrackedCountry.canada]: BuildCanada,
+  [TrackedCountry.georgia]: BuildGeorgia,
+  [TrackedCountry.norway]: BuildNorway,
+  [TrackedCountry.ukraine]: BuildUkraine,
+  [TrackedCountry.france]: BuildFrance,
+  [TrackedCountry.sweden]: BuildSweden,
+  [TrackedCountry.southafrica]: BuildSouthAfrica,
+  [TrackedCountry.unitedstates]: BuildUnitedStates,
 };
 
-export const getBuild = (country: Country): BuildMeta => {
+export const getBuild = (country: TrackedCountry): BuildMeta => {
   return countryDonation[country];
 };

@@ -1,18 +1,14 @@
 import type { NonEmptyArray } from "../utils/array";
-import type { Country, CountryCode, Currency } from "../utils/countries";
 import type { LambertConformalConicParams } from "../utils/map";
-import type {
-  DonationType,
-  DonorFilter,
-  DonorType,
-  IsoDate,
-  ReceiverFilter,
-} from "../utils/types";
+import type { IsoDate, RegexPattern } from "./brand";
+import type { Currency, TrackedCountry, TrackedCountryCode } from "./country";
+import type { DonationType } from "./donation";
+import type { DonorType } from "./donor";
 
 // This is the raw country config containing everything relevant to the country.
 // This will get stripped down before being available to the next app.
-export interface UnloadedCountryConfig {
-  readonly id: Country;
+export interface CountrySourceConfig {
+  readonly id: TrackedCountry;
   readonly legislativeYears?: NonEmptyArray<NonEmptyArray<string>>;
 
   // minimum year from which the data isn't complete yet
@@ -21,7 +17,7 @@ export interface UnloadedCountryConfig {
   readonly minPublicDonationAmount: number;
   readonly source: { name: string; url: string };
   readonly currency: Currency;
-  readonly code: CountryCode;
+  readonly code: TrackedCountryCode;
 
   // Minimum year that this country has data for.
   // Is used to e.g. skip scraping for years that are not available for a country
@@ -56,10 +52,10 @@ export interface UnloadedCountryConfig {
   readonly projection?: LambertConformalConicParams;
 
   // filter out donations by donor
-  readonly donorFilters?: DonorFilter[];
+  readonly donorFilters?: RegexPattern[];
 
   // filtered out donation receivers
-  readonly receiverFilters?: ReceiverFilter[];
+  readonly receiverFilters?: RegexPattern[];
 
   // bitmask of the donor types that are used in the country
   readonly usedDonorTypes?: DonorType[];
@@ -69,7 +65,7 @@ export interface UnloadedCountryConfig {
 
 // This is the config type that's available to the next app
 export type CountryConfig = Omit<
-  UnloadedCountryConfig,
+  CountrySourceConfig,
   "donorFilters" | "receiverFilters"
 > & {
   readonly years: string[];

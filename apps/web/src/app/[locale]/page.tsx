@@ -1,4 +1,7 @@
-import type { Country, Currency } from "@donationwatch/core/utils/countries";
+import type {
+  TrackedCountry,
+  Currency,
+} from "@donationwatch/core/types/country";
 import type { Metadata } from "next";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
@@ -12,7 +15,7 @@ import {
   getGlobalBiggestDonations,
   getGlobalBiggestDonors,
 } from "@donationwatch/data/loader/global-biggest-donations";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
@@ -105,13 +108,13 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
           Promise.all([
             country,
             getCountryConfig(country),
-            getPartyYearsSums(country),
+            getPartyYearStatsByYear(country),
           ]),
         ),
       ),
     ]);
 
-  const sumPerCountry: Partial<Record<Country, number>> = {};
+  const sumPerCountry: Partial<Record<TrackedCountry, number>> = {};
   const currencyTotals: Partial<Record<Currency, number>> = {};
   const trackedCountries = countryDatas.length;
   let trackedParties = 0;

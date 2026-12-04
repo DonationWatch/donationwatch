@@ -4,16 +4,18 @@ import type {
   DonorInterestMap,
 } from "@donationwatch/core/types/interests";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 
 export type CategorizedDonorItem = [string, DonorInterestAttribution[]];
 
 const COUNTRY_DONOR_INTEREST_LOADERS: Partial<
-  Record<Country, () => Promise<{ default: DonorInterestMap }>>
+  Record<TrackedCountry, () => Promise<{ default: DonorInterestMap }>>
 > = {
-  [Country.australia]: () => import("../countries/australia/donor-interests"),
-  [Country.germany]: () => import("../countries/germany/donor-interests"),
-  [Country.unitedkingdom]: () =>
+  [TrackedCountry.australia]: () =>
+    import("../countries/australia/donor-interests"),
+  [TrackedCountry.germany]: () =>
+    import("../countries/germany/donor-interests"),
+  [TrackedCountry.unitedkingdom]: () =>
     import("../countries/unitedkingdom/donor-interests"),
 };
 
@@ -22,9 +24,9 @@ const COUNTRY_DONOR_INTEREST_LOADERS: Partial<
  * or returns an empty map when the country has no donor-interest metadata registered.
  */
 export const getCountryDonorInterests = async (
-  countryId: Country,
+  countryId: TrackedCountry,
 ): Promise<DonorInterestMap> => {
-  const loader = COUNTRY_DONOR_INTEREST_LOADERS[countryId as Country];
+  const loader = COUNTRY_DONOR_INTEREST_LOADERS[countryId as TrackedCountry];
   if (!loader) {
     return {};
   }
@@ -37,7 +39,7 @@ export const getCountryDonorInterests = async (
  * sorted alphabetically by donor name.
  */
 export const getCountryCategorizedDonors = async (
-  countryId: Country,
+  countryId: TrackedCountry,
 ): Promise<CategorizedDonorItem[]> => {
   const interests = await getCountryDonorInterests(countryId);
   return Object.entries(interests).sort(([a], [b]) => a.localeCompare(b));

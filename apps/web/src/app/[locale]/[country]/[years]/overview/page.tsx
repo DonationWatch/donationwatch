@@ -1,4 +1,4 @@
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import type { Metadata } from "next";
 
@@ -15,7 +15,7 @@ import {
   isValidMetadataLocale,
 } from "@donationwatch/core/utils/validate";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
@@ -54,7 +54,7 @@ export async function generateMetadata(
       getTranslations({ locale, namespace: "countries" }),
       getTranslations({ locale, namespace: "page_title" }),
       getCountryConfig(country),
-      getPartyYearsSums(country),
+      getPartyYearStatsByYear(country),
     ]);
 
   const countryName = getCountryName(countryConfig, tCountries);
@@ -106,7 +106,7 @@ export default async function OverviewPage(props: {
   params: Promise<{
     locale: ConstLocale;
     years: string;
-    country: Country;
+    country: TrackedCountry;
   }>;
 }) {
   const params = await props.params;
@@ -121,7 +121,7 @@ export default async function OverviewPage(props: {
     getTranslations({ locale }),
     getTranslations({ locale, namespace: "countries" }),
     getCountryConfig(params.country),
-    getPartyYearsSums(params.country),
+    getPartyYearStatsByYear(params.country),
   ]);
 
   if (!hasYearSums(partyYearSums, years)) {

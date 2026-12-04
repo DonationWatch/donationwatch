@@ -1,12 +1,12 @@
 "use client";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
 import {
   matchesSearch,
   normalizeSearch,
 } from "@donationwatch/core/utils/string";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { Search } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";

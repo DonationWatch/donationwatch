@@ -1,7 +1,7 @@
 "use client";
 
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 
 import { ArrowRight } from "lucide-react";
 

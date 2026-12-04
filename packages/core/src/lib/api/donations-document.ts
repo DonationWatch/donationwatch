@@ -1,6 +1,6 @@
-import type { Donation } from "../../utils/types";
+import type { Donation } from "../../types/donation";
 
-import { DonationField } from "../../utils/types";
+import { DonationField } from "../../types/donation";
 
 type DocumentDonation = Omit<
   Donation,

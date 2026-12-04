@@ -1,49 +1,50 @@
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 
-const countryDonation: Record<Country, () => Promise<Donation[]>> = {
-  [Country.germany]: () =>
+const countryDonation: Record<TrackedCountry, () => Promise<Donation[]>> = {
+  [TrackedCountry.germany]: () =>
     import("./data/de/donations").then((module) => module.default),
-  [Country.austria]: () =>
+  [TrackedCountry.austria]: () =>
     import("./data/at/donations").then((module) => module.default),
-  [Country.switzerland]: () =>
+  [TrackedCountry.switzerland]: () =>
     import("./data/ch/donations").then((module) => module.default),
-  [Country.netherlands]: () =>
+  [TrackedCountry.netherlands]: () =>
     import("./data/nl/donations").then((module) => module.default),
-  [Country.europeanunion]: () =>
+  [TrackedCountry.europeanunion]: () =>
     import("./data/eu/donations").then((module) => module.default),
-  [Country.estonia]: () =>
+  [TrackedCountry.estonia]: () =>
     import("./data/ee/donations").then((module) => module.default),
-  [Country.czechrepublic]: () =>
+  [TrackedCountry.czechrepublic]: () =>
     import("./data/cz/donations").then((module) => module.default),
-  [Country.latvia]: () =>
+  [TrackedCountry.latvia]: () =>
     import("./data/lv/donations").then((module) => module.default),
-  [Country.australia]: () =>
+  [TrackedCountry.australia]: () =>
     import("./data/au/donations").then((module) => module.default),
-  [Country.unitedkingdom]: () =>
+  [TrackedCountry.unitedkingdom]: () =>
     import("./data/uk/donations").then((module) => module.default),
-  [Country.serbia]: () =>
+  [TrackedCountry.serbia]: () =>
     import("./data/rs/donations").then((module) => module.default),
-  [Country.croatia]: () =>
+  [TrackedCountry.croatia]: () =>
     import("./data/hr/donations").then((module) => module.default),
-  [Country.canada]: () =>
+  [TrackedCountry.canada]: () =>
     import("./data/ca/donations").then((module) => module.default),
-  [Country.georgia]: () =>
+  [TrackedCountry.georgia]: () =>
     import("./data/ge/donations").then((module) => module.default),
-  [Country.norway]: () =>
+  [TrackedCountry.norway]: () =>
     import("./data/no/donations").then((module) => module.default),
-  [Country.ukraine]: () =>
+  [TrackedCountry.ukraine]: () =>
     import("./data/ua/donations").then((module) => module.default),
-  [Country.france]: () =>
+  [TrackedCountry.france]: () =>
     import("./data/fr/donations").then((module) => module.default),
-  [Country.sweden]: () =>
+  [TrackedCountry.sweden]: () =>
     import("./data/se/donations").then((module) => module.default),
-  [Country.southafrica]: () =>
+  [TrackedCountry.southafrica]: () =>
     import("./data/za/donations").then((module) => module.default),
-  [Country.unitedstates]: () =>
+  [TrackedCountry.unitedstates]: () =>
     import("./data/us/donations").then((module) => module.default),
 };
 
-export const getDonations = async (country: Country): Promise<Donation[]> =>
-  countryDonation[country]();
+export const getDonations = async (
+  country: TrackedCountry,
+): Promise<Donation[]> => countryDonation[country]();

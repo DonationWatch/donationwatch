@@ -1,8 +1,9 @@
 "use client";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 import type { BarSeriesOption, EChartsOption } from "echarts";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { buildElectionTimelineMarkArea } from "@donationwatch/core/utils/election-marker";
@@ -13,7 +14,6 @@ import {
   formatTwoDigitDate,
   formatYear,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 import {
   usePartiesMap,

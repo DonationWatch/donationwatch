@@ -1,17 +1,18 @@
 import "server-only";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
-import type { PartyYearsSums } from "./party-years-sums";
+import type { PartyYearStatsByYear } from "./party-year-stats";
 
 import { loadCountryData } from "./country-data-loaders";
 
-// [year]: { [party]: PartyStats }
+// [year]: { [party]: PartyYearStats }
 export interface BigDonor {
   id: string;
   sum: number;
   name: string;
-  partyYearSums: PartyYearsSums;
+  partyYearSums: PartyYearStatsByYear;
 }
 
-export const getBiggestDonors = async (country: Country): Promise<BigDonor[]> =>
-  loadCountryData(country, "biggestDonors");
+export const getBiggestDonors = async (
+  country: TrackedCountry,
+): Promise<BigDonor[]> => loadCountryData(country, "biggestDonors");

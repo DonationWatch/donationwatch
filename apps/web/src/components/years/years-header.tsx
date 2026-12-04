@@ -1,8 +1,8 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { PropsWithChildren } from "react";
 
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
@@ -192,7 +192,7 @@ export const UnfilteredYearsHeader = ({
   years: string[];
   country: CountryConfig;
   title?: string;
-  partySums: PartyYearsSums;
+  partySums: PartyYearStatsByYear;
   className?: string;
   parties: Party[];
 }>) => {

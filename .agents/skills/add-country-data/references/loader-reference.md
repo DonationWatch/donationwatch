@@ -7,7 +7,7 @@ Disclosed reference for [`add-country-data`](../SKILL.md). Consult this from ste
 | Path                                                                                                                       | Written by                  | Contents                                                         |
 | -------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------- |
 | `packages/data-pipeline/src/load-data/<code>/<code>-loader.ts`                                                             | you                         | the `DataLoader` subclass                                        |
-| `packages/data-pipeline/src/load-data/<code>/donor-meta.ts`                                                                | you                         | `DonorMetaDefinition` — usually `{ donors: {} }`                 |
+| `packages/data-pipeline/src/load-data/<code>/donor-meta.ts`                                                                | you                         | `DonorMetaSource` — usually `{ donors: {} }`                     |
 | `packages/data-pipeline/src/load-data/<code>/.donations-cache/`                                                            | loader, at runtime          | raw fetched files, one per year                                  |
 | `packages/data-pipeline/src/load-data/<code>/anonymized-donors.json`                                                       | you, optional               | array of donor names to redact — loaded automatically if present |
 | `packages/data-pipeline/src/data/<code>/donations.ts`, `donor-meta.ts`, `transparency.ts`                                  | `DataLoader.run()`          | generated, don't hand-edit                                       |
@@ -20,7 +20,7 @@ Disclosed reference for [`add-country-data`](../SKILL.md). Consult this from ste
 Abstract members you implement (`packages/data-pipeline/src/load-data/data-loader.ts`):
 
 - `parties: Record<string, PartyConfig>` — keyed by whatever string identifies the party in _your_ extracted data (source name, numeric id, etc.) — this key does not need to match the final `code`.
-- `donorMeta: DonorMetaDefinition`.
+- `donorMeta: DonorMetaSource`.
 - `cacheFile(year): string` — where the raw file for a year lives under `this.cacheDir`.
 - `loadYearDataToCache(year): Promise<void>` — fetch/write the raw file. Only called when `FETCH_FROM_REMOTE=true` (see SKILL.md step 6 for the fetch-once-iterate-on-cache workflow this implies).
 - `extractYearData(year): Promise<ExtractedYearData[]>` — parse the cached file into rows.

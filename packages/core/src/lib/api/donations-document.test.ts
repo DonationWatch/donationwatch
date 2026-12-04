@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import type { ReceiverId } from "../../utils/types";
+import type { ReceiverId } from "../../types/donation";
 import type {
   DonationsDocument,
   DonationsDocumentWithoutDonorIds,
@@ -10,8 +10,8 @@ import {
   AddressField,
   DonationField,
   DonationType,
-  DonorType,
-} from "../../utils/types";
+} from "../../types/donation";
+import { DonorType } from "../../types/donor";
 import {
   donationDocumentDonationToDonation,
   donationDocumentToDonations,

@@ -1,11 +1,15 @@
-import type { Country, Currency } from "@donationwatch/core/utils/countries";
-import type { DonorType, ReceiverId } from "@donationwatch/core/utils/types";
+import type {
+  TrackedCountry,
+  Currency,
+} from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { DonorType } from "@donationwatch/core/types/donor";
 
 export interface GlobalBiggestDonation {
   id: string;
   donor: string;
   donorId: string;
-  country: Country;
+  country: TrackedCountry;
   party: ReceiverId;
   amount: number;
   currency: Currency;
@@ -17,7 +21,7 @@ export interface GlobalBiggestDonation {
 export interface GlobalBiggestDonor {
   donor: string;
   donorId: string;
-  country: Country;
+  country: TrackedCountry;
   sum: number;
   currency: Currency;
   sumInEur: number;

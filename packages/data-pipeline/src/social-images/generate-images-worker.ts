@@ -1,9 +1,9 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { JSX } from "react";
 
 import crypto from "node:crypto";
@@ -46,7 +46,7 @@ export interface RootTask {
   taskId: number;
   kind: "root";
   locale: ImageLocale;
-  countryDatas: [Country, CountryConfig, PartyYearsSums][];
+  countryDatas: [TrackedCountry, CountryConfig, PartyYearStatsByYear][];
   outPath: string;
   cachedHash?: string;
   force: boolean;
@@ -57,7 +57,7 @@ export interface CountryBatchTask {
   kind: "country-batch";
   locale: ImageLocale;
   countryConfig: CountryConfig;
-  yearSums: PartyYearsSums;
+  yearSums: PartyYearStatsByYear;
   outDir: string;
   items: CountryRenderItem[];
   cachedHashes: Record<string, string>;
@@ -112,7 +112,7 @@ const buildCountryElement = async (
   locale: ImageLocale,
   getTranslations: CreateTranslator,
   countryConfig: CountryConfig,
-  yearSums: PartyYearsSums,
+  yearSums: PartyYearStatsByYear,
 ): Promise<JSX.Element> => {
   switch (item.kind) {
     case "cover":

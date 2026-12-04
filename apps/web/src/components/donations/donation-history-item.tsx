@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { HandCoins } from "lucide-react";

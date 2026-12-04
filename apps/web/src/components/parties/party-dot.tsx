@@ -1,4 +1,4 @@
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { cn } from "@donationwatch/ui/lib/utils";

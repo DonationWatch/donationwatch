@@ -1,4 +1,4 @@
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { Metadata } from "next";
 
 import { PartyField } from "@donationwatch/core/types/party";
@@ -18,7 +18,7 @@ import {
   getParty,
 } from "@donationwatch/data/config/parties";
 import { getBuild } from "@donationwatch/data/loader/build";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getSinglePartyYearsSums } from "@donationwatch/data/queries/get-parties-sum";
@@ -63,7 +63,7 @@ export async function generateStaticParams({
   if (!isValidLocale(params.locale)) return [];
   const { country } = params;
 
-  const parties = getPartiesSync(country as Country);
+  const parties = getPartiesSync(country as TrackedCountry);
   return parties
     .toSorted((a, b) => b[PartyField.Sum] - a[PartyField.Sum])
     .slice(0, CACHED_PARTIES_COUNT)
@@ -133,7 +133,7 @@ export default async function PartyLayout(
     await Promise.all([
       getTranslations({ locale }),
       getCountryConfig(country),
-      getPartyYearsSums(country),
+      getPartyYearStatsByYear(country),
       getTranslations({ locale, namespace: "common" }),
       getMessagesForLocale(locale),
     ]);

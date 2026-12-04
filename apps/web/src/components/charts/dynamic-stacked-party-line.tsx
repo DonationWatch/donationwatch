@@ -1,4 +1,4 @@
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import {
   AbsoluteMultiplePartySumsGradient,
@@ -12,7 +12,7 @@ export const DynamicStackedPartyDonations = ({
   direction,
 }: {
   years: string[];
-  partyYearsSums: PartyYearsSums;
+  partyYearsSums: PartyYearStatsByYear;
   direction?: "horizontal" | "vertical";
 }) => {
   const data = partyYearsSumsToStackedConfig(years, partyYearsSums);
@@ -24,7 +24,7 @@ export const DynamicAbsoluteMultiplePartySumsGradient = ({
   partyYearsSums,
 }: {
   years: string[];
-  partyYearsSums: PartyYearsSums;
+  partyYearsSums: PartyYearStatsByYear;
 }) => {
   const data = partyYearsSumsToStackedConfig(years, partyYearsSums);
   return <AbsoluteMultiplePartySumsGradient data={data} />;

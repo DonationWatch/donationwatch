@@ -1,7 +1,7 @@
 "use client";
 
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { useEffect, useMemo } from "react";

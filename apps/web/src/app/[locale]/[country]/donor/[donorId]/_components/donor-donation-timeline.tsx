@@ -1,7 +1,8 @@
 "use client";
 
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { donationYear, fillYears } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
@@ -9,7 +10,6 @@ import {
   formatCountryCurrency,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 
 import { DonationStackedTimeseriesChart } from "@/components/charts/donation-sum-chart";
 import {

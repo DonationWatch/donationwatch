@@ -1,9 +1,9 @@
 "use client";
 
+import type { TransparencyData } from "@donationwatch/core/types/transparency";
+
 import { useLocale } from "next-intl";
 import dynamic from "next/dynamic";
-
-import type { UseNormalizedData } from "@/hooks/use-api";
 
 import { FormatAnd } from "@/components/formatter";
 import { ArticleSection } from "@/components/layout/article";
@@ -72,7 +72,7 @@ const TransparencyReceiverFiltersList = ({
   p0,
   p1,
 }: {
-  data: UseNormalizedData;
+  data: TransparencyData;
   title: string;
   p0: string;
   p1: string;
@@ -103,7 +103,7 @@ const TransparencyDonorFiltersList = ({
   p0,
   p1,
 }: {
-  data: UseNormalizedData;
+  data: TransparencyData;
   title: string;
   p0: string;
   p1: string;
@@ -128,7 +128,7 @@ const TransparencyDonorFiltersList = ({
   );
 };
 
-const FilteredReceiversList = ({ data }: { data: UseNormalizedData }) => {
+const FilteredReceiversList = ({ data }: { data: TransparencyData }) => {
   const locale = useLocale();
 
   return (
@@ -143,7 +143,7 @@ const FilteredReceiversList = ({ data }: { data: UseNormalizedData }) => {
   );
 };
 
-const FilteredDonorsList = ({ data }: { data: UseNormalizedData }) => {
+const FilteredDonorsList = ({ data }: { data: TransparencyData }) => {
   const locale = useLocale();
 
   return (
@@ -163,7 +163,7 @@ const NormalizedReceiversList = ({
   title,
   description,
 }: {
-  data: UseNormalizedData;
+  data: TransparencyData;
   title: string;
   description: string;
 }) => {
@@ -198,7 +198,7 @@ const NormalizedReceiversList = ({
   );
 };
 
-const AggregatedDonorsList = ({ data }: { data: UseNormalizedData }) => {
+const AggregatedDonorsList = ({ data }: { data: TransparencyData }) => {
   const locale = useLocale();
 
   return (

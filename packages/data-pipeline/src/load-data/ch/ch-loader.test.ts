@@ -1,4 +1,7 @@
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { describe, expect, test, vi } from "vitest";
 
 const mockParse = vi.fn();

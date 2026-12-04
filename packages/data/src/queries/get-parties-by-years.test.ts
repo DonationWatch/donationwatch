@@ -1,5 +1,5 @@
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { describe, expect, test } from "vitest";

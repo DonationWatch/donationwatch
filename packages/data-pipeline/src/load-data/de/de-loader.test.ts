@@ -1,7 +1,10 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { beforeEach, expect, test } from "vitest";
 
 import type { ExtractedYearData } from "../data-loader";
@@ -28,7 +31,7 @@ const extractedDonation = ({
   [DonationField.Date]: date,
   [DonationField.Receiver]: receiver as ReceiverId,
   [DonationField.Address]: {
-    [AddressField.Country]: address.country as Countries,
+    [AddressField.Country]: address.country as AddressCountryCode,
     [AddressField.State]: address.state,
     [AddressField.Zip]: address.zip,
   },

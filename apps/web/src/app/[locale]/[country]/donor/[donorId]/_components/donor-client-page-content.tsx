@@ -1,7 +1,8 @@
 "use client";
 
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { donationYear } from "@donationwatch/core/utils/date";
@@ -12,7 +13,6 @@ import {
   formatDate,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useLocale } from "next-intl";
 
 import { LoadedDonationYearsTreemap } from "@/components/charts/loading-donation-years-treemap";

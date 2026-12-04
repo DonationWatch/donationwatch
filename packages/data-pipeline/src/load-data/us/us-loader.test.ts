@@ -1,8 +1,8 @@
 import {
   AddressField,
   DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import fs from "fs";
 import path from "path";
 import { beforeEach, describe, expect, test } from "vitest";

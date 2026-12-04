@@ -1,6 +1,6 @@
 "use client";
 
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
@@ -24,7 +24,7 @@ const SearchDialog = dynamic(
 
 export const DynamicContentSearch = () => {
   const t = useTranslations("search");
-  const { country: activeCountry } = useParams<{ country: Country }>();
+  const { country: activeCountry } = useParams<{ country: TrackedCountry }>();
   const { isOpen, open, close } = useSearchDialog();
   const [hasPrefetched, setHasPrefetched] = useState(false);
   const hasEverOpened = useHasEverOpened(isOpen);

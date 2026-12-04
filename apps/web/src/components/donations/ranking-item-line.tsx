@@ -2,12 +2,12 @@ import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { BrowserBasedLocale } from "@donationwatch/core/utils/locales";
 import type { PropsWithChildren } from "react";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
   formatTwoDigitDate,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { cn } from "@donationwatch/ui/lib/utils";
 
 export const RankingItemLine = ({

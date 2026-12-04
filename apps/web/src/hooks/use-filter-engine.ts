@@ -1,4 +1,4 @@
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
 import { use } from "react";
 

@@ -1,7 +1,7 @@
 import "server-only";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Country } from "@donationwatch/core/utils/countries";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
 
@@ -26,7 +26,7 @@ import ukraine from "../countries/ukraine/parties";
 import unitedkingdom from "../countries/unitedkingdom/parties";
 import unitedstates from "../countries/unitedstates/parties";
 
-export const PARTIES: Record<Country, Party[]> = {
+export const PARTIES: Record<TrackedCountry, Party[]> = {
   australia,
   austria,
   canada,
@@ -50,20 +50,23 @@ export const PARTIES: Record<Country, Party[]> = {
 };
 
 export const PARTY_MAP: Record<
-  Country,
+  TrackedCountry,
   Record<ReceiverId, Party>
 > = Object.fromEntries(
   Object.entries(PARTIES).map(([country, parties]) => [
     country,
     Object.fromEntries(parties.map((p) => [p[PartyField.Id], p])),
   ]),
-) as Record<Country, Record<ReceiverId, Party>>;
+) as Record<TrackedCountry, Record<ReceiverId, Party>>;
 
-export const getPartiesSync = (country: Country): Party[] => {
+export const getPartiesSync = (country: TrackedCountry): Party[] => {
   return PARTIES[country] ?? [];
 };
 
-export const getPartySync = (country: Country, partyId: ReceiverId): Party => {
+export const getPartySync = (
+  country: TrackedCountry,
+  partyId: ReceiverId,
+): Party => {
   const party = PARTY_MAP[country]?.[partyId];
 
   if (!party) {
@@ -77,7 +80,7 @@ export const getPartySync = (country: Country, partyId: ReceiverId): Party => {
 export const getParty = getPartySync;
 
 export const findCorrectParty = (
-  country: Country,
+  country: TrackedCountry,
   possiblePartyId: string,
 ): Party | undefined => {
   const normalizedPartyId = possiblePartyId

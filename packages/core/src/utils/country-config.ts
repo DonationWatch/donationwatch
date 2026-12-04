@@ -1,13 +1,13 @@
-import type { UnloadedCountryConfig } from "../types/country-config";
+import type { CountrySourceConfig } from "../types/country-config";
 
-import { Country, type CountryCode } from "./countries";
+import { TrackedCountry, type TrackedCountryCode } from "../types/country";
 import { Features } from "./features";
 
 // This is the static config of each country.
 // During build in the data-loader it'll be joined with years and parties to be usable in the next app.
-export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
-  [Country.germany]: {
-    id: Country.germany,
+export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
+  [TrackedCountry.germany]: {
+    id: TrackedCountry.germany,
     minYear: "2010",
     preliminaryDataSince: "2026",
     legislativeYears: [
@@ -59,8 +59,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       lambda0: 10,
     },
   },
-  [Country.austria]: {
-    id: Country.austria,
+  [TrackedCountry.austria]: {
+    id: TrackedCountry.austria,
     minYear: "2012",
     preliminaryDataSince: "2025",
     legislativeYears: [
@@ -96,8 +96,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       "^Liste Madeleine Petrovic",
     ],
   },
-  [Country.switzerland]: {
-    id: Country.switzerland,
+  [TrackedCountry.switzerland]: {
+    id: TrackedCountry.switzerland,
     minYear: "2023",
     legislativeYears: [
       ["2020", "2021", "2022", "2023"],
@@ -118,8 +118,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.netherlands]: {
-    id: Country.netherlands,
+  [TrackedCountry.netherlands]: {
+    id: TrackedCountry.netherlands,
     minYear: "2022",
     preliminaryDataSince: "2025",
     legislativeYears: [
@@ -142,8 +142,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.estonia]: {
-    id: Country.estonia,
+  [TrackedCountry.estonia]: {
+    id: TrackedCountry.estonia,
     minYear: "2014",
     preliminaryDataSince: "2025",
     legislativeYears: [
@@ -168,8 +168,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.czechrepublic]: {
-    id: Country.czechrepublic,
+  [TrackedCountry.czechrepublic]: {
+    id: TrackedCountry.czechrepublic,
     minYear: "2018",
     preliminaryDataSince: "2024",
     legislativeYears: [
@@ -202,8 +202,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       count: 100,
     },
   },
-  [Country.latvia]: {
-    id: Country.latvia,
+  [TrackedCountry.latvia]: {
+    id: TrackedCountry.latvia,
     minYear: "2015",
     preliminaryDataSince: "2026",
     legislativeYears: [
@@ -234,8 +234,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       sum: 25_000,
     },
   },
-  [Country.europeanunion]: {
-    id: Country.europeanunion,
+  [TrackedCountry.europeanunion]: {
+    id: TrackedCountry.europeanunion,
     minYear: "2018",
     preliminaryDataSince: "2025",
     legislativeYears: [
@@ -293,8 +293,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       lambda0: 10,
     },
   },
-  [Country.unitedkingdom]: {
-    id: Country.unitedkingdom,
+  [TrackedCountry.unitedkingdom]: {
+    id: TrackedCountry.unitedkingdom,
     minYear: "2010",
     preliminaryDataSince: "2026",
     legislativeYears: [
@@ -337,8 +337,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.australia]: {
-    id: Country.australia,
+  [TrackedCountry.australia]: {
+    id: TrackedCountry.australia,
     minYear: "2014",
     preliminaryDataSince: "2025",
     legislativeYears: [
@@ -401,8 +401,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       count: -1,
     },
   },
-  [Country.serbia]: {
-    id: Country.serbia,
+  [TrackedCountry.serbia]: {
+    id: TrackedCountry.serbia,
     minYear: "2015",
     preliminaryDataSince: "2023",
     legislativeYears: [
@@ -429,8 +429,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       "^Dragan Đilas, grupa građana \\(Beograd\\)",
     ],
   },
-  [Country.croatia]: {
-    id: Country.croatia,
+  [TrackedCountry.croatia]: {
+    id: TrackedCountry.croatia,
     minYear: "2019",
     preliminaryDataSince: "2025",
     features: Features.Date | Features.Donors,
@@ -457,8 +457,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       count: 100,
     },
   },
-  [Country.canada]: {
-    id: Country.canada,
+  [TrackedCountry.canada]: {
+    id: TrackedCountry.canada,
     minYear: "2015",
     preliminaryDataSince: "2025",
     legislativeYears: [
@@ -512,8 +512,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       lambda0: -95,
     },
   },
-  [Country.georgia]: {
-    id: Country.georgia,
+  [TrackedCountry.georgia]: {
+    id: TrackedCountry.georgia,
     minYear: "2011",
     preliminaryDataSince: "2026",
     features: Features.Date | Features.Donors | Features.DonorType,
@@ -547,8 +547,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       count: 100,
     },
   },
-  [Country.norway]: {
-    id: Country.norway,
+  [TrackedCountry.norway]: {
+    id: TrackedCountry.norway,
     minYear: "2014",
     preliminaryDataSince: "2024",
     features: Features.Donors,
@@ -573,8 +573,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.ukraine]: {
-    id: Country.ukraine,
+  [TrackedCountry.ukraine]: {
+    id: TrackedCountry.ukraine,
     minYear: "2020",
     preliminaryDataSince: "2021",
     features: Features.Date | Features.Donors,
@@ -597,8 +597,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
       count: -1,
     },
   },
-  [Country.france]: {
-    id: Country.france,
+  [TrackedCountry.france]: {
+    id: TrackedCountry.france,
     minYear: "2010",
     preliminaryDataSince: "2024",
     features: Features.None,
@@ -633,8 +633,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.sweden]: {
-    id: Country.sweden,
+  [TrackedCountry.sweden]: {
+    id: TrackedCountry.sweden,
     minYear: "2018",
     preliminaryDataSince: "2024",
     features: Features.None,
@@ -656,8 +656,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.southafrica]: {
-    id: Country.southafrica,
+  [TrackedCountry.southafrica]: {
+    id: TrackedCountry.southafrica,
     minYear: "2021",
     preliminaryDataSince: "2025",
     features: Features.Date | Features.Donors | Features.DonationType,
@@ -679,8 +679,8 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
     },
     states: [],
   },
-  [Country.unitedstates]: {
-    id: Country.unitedstates,
+  [TrackedCountry.unitedstates]: {
+    id: TrackedCountry.unitedstates,
     minYear: "2016",
     preliminaryDataSince: "2026",
     features:
@@ -777,4 +777,4 @@ export const COUNTRY_CONFIG: Record<Country, UnloadedCountryConfig> = {
 
 export const COUNTRY_CONFIG_BY_CODE = Object.fromEntries(
   Object.values(COUNTRY_CONFIG).map((config) => [config.code, config]),
-) as Record<CountryCode, UnloadedCountryConfig>;
+) as Record<TrackedCountryCode, CountrySourceConfig>;

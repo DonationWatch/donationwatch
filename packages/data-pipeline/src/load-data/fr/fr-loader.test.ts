@@ -1,5 +1,8 @@
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { DONOR_TO_PARTY_BY_YEAR } from "@donationwatch/core/utils/config";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { describe, expect, test, vi } from "vitest";
 
 const mockParseXlsx = vi.fn();

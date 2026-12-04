@@ -1,8 +1,8 @@
 import {
   AddressField,
   DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PassThrough, Readable } from "stream";
 import { describe, expect, test, vi } from "vitest";
 

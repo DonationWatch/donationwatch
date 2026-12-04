@@ -1,5 +1,5 @@
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { DONOR_WITH_WIKIPEDIA_ARTICLE } from "@donationwatch/core/utils/config";
-import { Country } from "@donationwatch/core/utils/countries";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { expect } from "@playwright/test";
@@ -14,7 +14,7 @@ test.describe("Search", () => {
     partyPage,
     accessibility,
   }) => {
-    const countryConfig = await getCountryConfig(Country.germany);
+    const countryConfig = await getCountryConfig(TrackedCountry.germany);
     await page.goto(`${baseURL}/germany`);
 
     await expect(search.searchDialog.locator).toBeHidden();

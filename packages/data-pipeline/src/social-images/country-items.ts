@@ -1,14 +1,14 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
-import type { DonorMetaDefinition } from "@donationwatch/core/utils/types";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getParties } from "@donationwatch/data/loader/parties";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 
 import type { CountryDonationIndex } from "./donation-index";
@@ -24,7 +24,7 @@ import {
 
 const loadDonorMeta = async (
   countryConfig: CountryConfig,
-): Promise<DonorMetaDefinition> => {
+): Promise<DonorMetaSource> => {
   const donorMetaModule = await import(
     `../data/${countryConfig.code.toLowerCase()}/donor-meta.ts`
   ).catch(() => ({ default: { donors: {} } }));
@@ -33,7 +33,7 @@ const loadDonorMeta = async (
 
 const prepareCountryDonors = (
   biggestDonors: BigDonor[],
-  donorMeta: DonorMetaDefinition,
+  donorMeta: DonorMetaSource,
   index: CountryDonationIndex,
 ): BigDonor[] => {
   const donorsToRender: BigDonor[] = [...biggestDonors];
@@ -62,17 +62,17 @@ const prepareCountryDonors = (
 };
 
 export const buildCountryRenderItems = async (
-  country: Country,
+  country: TrackedCountry,
 ): Promise<{
   countryConfig: CountryConfig;
-  yearSums: PartyYearsSums;
+  yearSums: PartyYearStatsByYear;
   items: CountryRenderItem[];
 }> => {
   const [countryConfig, donations, yearSums, biggestDonors, parties] =
     await Promise.all([
       getCountryConfig(country),
       getDonations(country),
-      getPartyYearsSums(country),
+      getPartyYearStatsByYear(country),
       getBiggestDonors(country),
       getParties(country),
     ]);

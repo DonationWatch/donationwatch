@@ -2,10 +2,13 @@ import type {
   DonationAddress,
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import fs from "fs/promises";
 import path from "path";
 
@@ -177,7 +180,7 @@ export class NoLoader extends DataLoader {
   };
 
   constructor() {
-    super("NO", Country.norway);
+    super("NO", TrackedCountry.norway);
   }
 
   donorMeta = donorMeta;

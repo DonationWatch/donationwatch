@@ -1,10 +1,10 @@
 "use client";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { ReactNode } from "react";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { getDonationDonorName } from "@donationwatch/core/utils/donor";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef } from "react";

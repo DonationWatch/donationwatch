@@ -1,8 +1,8 @@
 /* eslint-disable react/no-unknown-property */
 
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 import type { PropsWithChildren } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";

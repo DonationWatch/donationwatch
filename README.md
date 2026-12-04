@@ -108,15 +108,15 @@ packages/
 
 ### Core Data Types
 
-The application is built around two primary data types defined in `packages/core/src/utils/types.ts` (`@donationwatch/core/utils/types`):
+The application is built around two primary data types defined under `packages/core/src/types/`:
 
-- `Donation` - Represents a single donation
-- `Party` - Represents a political party
+- `Donation` (`@donationwatch/core/types/donation`) - Represents a single donation
+- `Party` (`@donationwatch/core/types/party`) - Represents a political party
 
-There's also `packages/core/src/utils/countries.ts` and `packages/core/src/utils/country-config.ts` containing the country configurations and metadata for all supported countries:
+There's also `packages/core/src/types/country.ts`, `packages/core/src/utils/countries.ts`, and `packages/core/src/utils/country-config.ts` containing the country configurations and metadata for all supported countries:
 
-- `CountryConfig` - (in `packages/core/src/utils/country-config.ts`) Provides per-country configuration (registry URLs, regexes, data sources) that drives the data pipeline and server loaders.
-- `Country` / `COUNTRY_CODES` - (in `packages/core/src/utils/countries.ts`) Provides lightweight enums and mappings safe for client bundle consumption.
+- `CountrySourceConfig` / `CountryConfig` - (in `packages/core/src/types/country-config.ts`) Define per-country configuration: `CountrySourceConfig` (populated by `COUNTRY_CONFIG` in `packages/core/src/utils/country-config.ts`) carries pipeline-only regex filters and source metadata, while `CountryConfig` is the stripped runtime shape consumed by the web app.
+- `TrackedCountry` / `COUNTRY_CODES` - (in `packages/core/src/types/country.ts` and `packages/core/src/utils/countries.ts`) Provide lightweight enums and mappings safe for client bundle consumption.
 
 ## Data Pipeline
 

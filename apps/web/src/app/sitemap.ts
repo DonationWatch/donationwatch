@@ -1,8 +1,8 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Country } from "@donationwatch/core/utils/countries";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { MetadataRoute } from "next";
 
 import { PartyField } from "@donationwatch/core/types/party";
@@ -17,7 +17,7 @@ import {
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getBuild } from "@donationwatch/data/loader/build";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getWikiDonors } from "@donationwatch/data/loader/wiki-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 
@@ -62,7 +62,7 @@ export default async function sitemap(props: {
         Promise.all([
           country,
           getCountryConfig(country),
-          getPartyYearsSums(country),
+          getPartyYearStatsByYear(country),
           getBuild(country),
           getBiggestDonors(country),
           getWikiDonors(country),
@@ -84,10 +84,10 @@ export default async function sitemap(props: {
       },
     }),
     {} as Record<
-      Country,
+      TrackedCountry,
       {
         config: CountryConfig;
-        partyYearsSums: PartyYearsSums;
+        partyYearsSums: PartyYearStatsByYear;
         build: number;
         biggestDonors: BigDonor[];
         wikiDonors: BigDonor[];

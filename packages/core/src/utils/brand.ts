@@ -1,8 +1,3 @@
-declare const tags: unique symbol;
-export type Brand<BaseType, BrandName extends string> = BaseType & {
-  [tags]: { [K in BrandName]: never };
-};
-
 /**
  * Create a branded instance of the value
  * @param value

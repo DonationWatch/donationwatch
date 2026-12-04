@@ -1,11 +1,12 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { ReactNode } from "react";
 
+import { DonationField } from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
-import { DonationField, DonorType } from "@donationwatch/core/utils/types";
 
 import { RankBadge } from "@/components/donations/ranking-item";
 import { PercentageHint } from "@/components/percentage-hint";

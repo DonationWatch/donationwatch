@@ -16,7 +16,7 @@ import {
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { loadCountryData } from "@donationwatch/data/loader/country-data-loaders";
 import { getParties } from "@donationwatch/data/loader/parties";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { Card, cardVariants } from "@donationwatch/ui/components/card";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -101,7 +101,7 @@ export default async function YearsPage(
     getTranslations({ locale, namespace: "home" }),
     getTranslations({ locale, namespace: "countries" }),
     getCountryConfig(country),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
     getBiggestDonors(country),
     loadCountryData(country, "biggestDonations"),
     getMessagesForLocale(locale),

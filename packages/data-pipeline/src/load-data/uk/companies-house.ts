@@ -1,6 +1,6 @@
 import type { ReadableStream } from "stream/web";
 
-import { DonationField } from "@donationwatch/core/utils/types";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { parse as parseStream } from "csv-parse";
 import fsSync from "fs";
 import fs from "fs/promises";

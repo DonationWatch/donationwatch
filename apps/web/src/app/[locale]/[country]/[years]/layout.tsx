@@ -24,7 +24,7 @@ import {
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
 import { getBuild } from "@donationwatch/data/loader/build";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { ChartLine, Earth, History, List, UserRound } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -145,7 +145,7 @@ export default async function YearsLayout(
   const [t, countryConfig, partySums, messages] = await Promise.all([
     getTranslations({ locale }),
     getCountryConfig(country),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
     getMessagesForLocale(locale),
   ]);
 

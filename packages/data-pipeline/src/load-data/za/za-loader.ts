@@ -1,14 +1,14 @@
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
   DonationType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 import { existsSync } from "fs";
 import fs from "fs/promises";
 import { parse } from "node-xlsx";
@@ -43,7 +43,7 @@ function parseDate(dateStr: string): string | null {
 
 export class ZaLoader extends DataLoader {
   constructor() {
-    super("ZA", Country.southafrica);
+    super("ZA", TrackedCountry.southafrica);
   }
 
   donorMeta = donorMeta;

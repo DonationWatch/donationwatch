@@ -1,10 +1,13 @@
 import type {
   DonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import fs from "fs/promises";
 import path from "path";
 
@@ -87,7 +90,7 @@ interface HrPartyDocument {
 
 export class HrLoader extends DataLoader {
   constructor() {
-    super("HR", Country.croatia);
+    super("HR", TrackedCountry.croatia);
   }
 
   parties: Record<string, PartyConfig> = {

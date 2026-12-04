@@ -1,4 +1,4 @@
-import type { Currency } from "./countries";
+import type { Currency } from "../types/country";
 
 // EUR per 1 unit of currency.
 // Sources: ECB reference rates 2026-09-14 (inverted); RSD/GEL/UAH mid-market 2026-09-15.

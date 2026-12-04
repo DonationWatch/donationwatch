@@ -1,13 +1,13 @@
 import type {
-  DonorMetaDefinition,
-  DonorMetaItem,
-} from "@donationwatch/core/utils/types";
+  DonorMetaSource,
+  DonorMetaSourceItem,
+} from "@donationwatch/core/types/donor";
 
-import { RelationKind } from "@donationwatch/core/utils/types";
+import { RelationKind } from "@donationwatch/core/types/donor";
 
 import { AUSTRALIAN_DONOR_INTERESTS_BY_NAME } from "./donor-interests";
 
-const manualDonors: Record<string, DonorMetaItem> = {
+const manualDonors: Record<string, DonorMetaSourceItem> = {
   "Woodside Energy Group Ltd": { wiki: 1193774 },
   "Hancock Prospecting Pty Ltd": { wiki: 16692060 },
   "Mineral Resources Ltd": { wiki: 68719254 },
@@ -86,7 +86,7 @@ const manualDonors: Record<string, DonorMetaItem> = {
   },
 };
 
-const donors: Record<string, DonorMetaItem> = {};
+const donors: Record<string, DonorMetaSourceItem> = {};
 for (const [name, meta] of Object.entries(manualDonors)) {
   donors[name] = { ...meta };
 }
@@ -99,7 +99,7 @@ for (const [name, interests] of Object.entries(
   };
 }
 
-export const donorMeta: DonorMetaDefinition = {
+export const donorMeta: DonorMetaSource = {
   donors,
   relations: [
     [

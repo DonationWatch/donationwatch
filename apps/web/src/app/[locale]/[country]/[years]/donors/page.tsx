@@ -9,7 +9,7 @@ import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -82,7 +82,7 @@ export default async function YearPage(
     getTranslations({ locale: params.locale }),
     getTranslations({ locale: params.locale, namespace: "countries" }),
     getCountryConfig(country),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
   ]);
 
   if (!hasFeature(countryConfig, Features.Donors)) {

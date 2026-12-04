@@ -1,8 +1,8 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
 import type { ComponentProps, PropsWithChildren } from "react";
 
 const externalRegistryUrls: Partial<
-  Record<Countries, (registrationNumber: string) => string>
+  Record<AddressCountryCode, (registrationNumber: string) => string>
 > = {
   UK: (registrationNumber: string) =>
     `https://find-and-update.company-information.service.gov.uk/company/${registrationNumber}`,
@@ -31,7 +31,7 @@ export const ExternalRegistryLink = ({
   ...props
 }: PropsWithChildren<
   {
-    country: Countries;
+    country: AddressCountryCode;
     registrationNumber: string;
   } & ComponentProps<"a">
 >) => {

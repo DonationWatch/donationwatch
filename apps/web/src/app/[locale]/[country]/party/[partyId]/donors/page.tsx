@@ -12,7 +12,7 @@ import {
 import { getPartyFullAndShortName } from "@donationwatch/core/utils/party";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import {
@@ -54,7 +54,7 @@ export async function generateMetadata(
     getTranslations({ locale, namespace: "countries" }),
     getTranslations({ locale, namespace: "page_title" }),
     getCountryConfig(country),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
     getPartyDonorStats(country),
   ]);
 

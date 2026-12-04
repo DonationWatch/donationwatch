@@ -1,7 +1,7 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { getTranslations } from "next-intl/server";
 
 import { FormatAnd } from "@/components/formatter";
@@ -9,39 +9,39 @@ import { FormatAnd } from "@/components/formatter";
 import { Translation } from "./translation";
 
 const externalThanks: Partial<
-  Record<Country, { name: string; url: string }[]>
+  Record<TrackedCountry, { name: string; url: string }[]>
 > = {
-  [Country.serbia]: [
+  [TrackedCountry.serbia]: [
     {
       name: "CINS",
       url: "https://www.cins.rs/",
     },
   ],
-  [Country.georgia]: [
+  [TrackedCountry.georgia]: [
     {
       name: "Transparency International Georgia",
       url: "https://transparency.ge/",
     },
   ],
-  [Country.netherlands]: [
+  [TrackedCountry.netherlands]: [
     {
       name: "Open State Foundation",
       url: "https://openstate.eu/",
     },
   ],
-  [Country.australia]: [
+  [TrackedCountry.australia]: [
     {
       name: "Antipoverty Centre",
       url: "https://antipovertycentre.org/",
     },
   ],
-  [Country.germany]: [
+  [TrackedCountry.germany]: [
     {
       name: "LobbyControl",
       url: "https://www.lobbycontrol.de/",
     },
   ],
-  [Country.france]: [
+  [TrackedCountry.france]: [
     {
       name: "Europolitiko",
       url: "https://europolitiko.com",
@@ -51,7 +51,7 @@ const externalThanks: Partial<
       url: "https://www.pantheonsorbonne.fr/page-perso/francisco.roa-bastos%40",
     },
   ],
-  [Country.europeanunion]: [
+  [TrackedCountry.europeanunion]: [
     {
       name: "European Democracy Consulting Stiftung",
       url: "https://edcstiftung.eu/",

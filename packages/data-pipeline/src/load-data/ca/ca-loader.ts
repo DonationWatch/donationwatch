@@ -1,12 +1,15 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 import type { ReadableStream } from "stream/web";
 
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { parse } from "csv-parse";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import fs from "fs";
@@ -32,7 +35,7 @@ export class CaLoader extends DataLoader {
   private extractedOnce = false;
 
   constructor() {
-    super("CA", Country.canada);
+    super("CA", TrackedCountry.canada);
   }
 
   parties: Record<string, PartyConfig> = {
@@ -406,7 +409,7 @@ export class CaLoader extends DataLoader {
         }
 
         const address = !(contributorPostalCode || contributorProvince)
-          ? { [AddressField.Country]: "CA" as Countries }
+          ? { [AddressField.Country]: "CA" as AddressCountryCode }
           : extractAddress(
               contributorPostalCode,
               contributorProvince,

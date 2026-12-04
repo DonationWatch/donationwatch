@@ -1,4 +1,4 @@
-import type { ReceiverId } from "../utils/types";
+import type { ReceiverId } from "./donation";
 
 export const enum PartyField {
   Id,

@@ -1,4 +1,7 @@
-import { DonationField, DonationType } from "@donationwatch/core/utils/types";
+import {
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
 import { beforeEach, describe, expect, test } from "vitest";
 
 import type { KnabPayment } from "./lv-loader";

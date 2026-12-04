@@ -1,9 +1,11 @@
 "use client";
 
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { NonEmptyArray } from "@donationwatch/core/utils/array";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 import type { ReactNode } from "react";
 
+import { DonationField } from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField, type Party } from "@donationwatch/core/types/party";
 import { firstItem, lastItem } from "@donationwatch/core/utils/array";
 import { donationYear } from "@donationwatch/core/utils/date";
@@ -15,7 +17,6 @@ import {
   formatPercentFormat,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField, DonorType } from "@donationwatch/core/utils/types";
 import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
 import { Trophy } from "lucide-react";

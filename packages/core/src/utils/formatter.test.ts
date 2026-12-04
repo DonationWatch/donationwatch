@@ -3,8 +3,8 @@ import { expect, test } from "vitest";
 import type { CountryConfig } from "../types/country-config";
 import type { BrowserBasedLocale } from "./locales";
 
+import { TrackedCountry } from "../types/country";
 import { makeBrand } from "./brand";
-import { Country } from "./countries";
 import { COUNTRY_CONFIG } from "./country-config";
 import { dateDiffInDays } from "./date";
 import {
@@ -21,7 +21,7 @@ const EN = makeBrand<BrowserBasedLocale>("en");
 const DE = makeBrand<BrowserBasedLocale>("de");
 
 test("format EUR", () => {
-  const countryConfig = COUNTRY_CONFIG[Country.germany] as CountryConfig;
+  const countryConfig = COUNTRY_CONFIG[TrackedCountry.germany] as CountryConfig;
 
   expect(formatCountryCurrency(EN, 0, countryConfig)).toBe("€0.00");
   expect(formatCountryCurrency(EN, 100, countryConfig)).toBe("€100.00");
@@ -31,7 +31,9 @@ test("format EUR", () => {
 });
 
 test("format CHF", () => {
-  const countryConfig = COUNTRY_CONFIG[Country.switzerland] as CountryConfig;
+  const countryConfig = COUNTRY_CONFIG[
+    TrackedCountry.switzerland
+  ] as CountryConfig;
 
   expect(formatCountryCurrency(EN, 0, countryConfig)).toBe("CHF 0.00");
   expect(formatCountryCurrency(EN, 100, countryConfig)).toBe("CHF 100.00");

@@ -1,5 +1,5 @@
-import type { Country } from "@donationwatch/core/utils/countries";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { UseQueryResult } from "@tanstack/react-query";
 
 import {
@@ -29,45 +29,48 @@ export interface CombinedPartyDonationsResult extends QueryStatusSummary {
 }
 
 export const donationQueryKeys = {
-  byYear: (countryId: Country, year: string) =>
+  byYear: (countryId: TrackedCountry, year: string) =>
     [countryId, "donations", "by-year", year] as const,
-  byParty: (countryId: Country, partyId: ReceiverId) =>
+  byParty: (countryId: TrackedCountry, partyId: ReceiverId) =>
     [countryId, "donations", "by-party", partyId] as const,
-  byDonor: (countryId: Country, donorId: string) =>
+  byDonor: (countryId: TrackedCountry, donorId: string) =>
     [countryId, "donations", "by-donor", donorId] as const,
-  normalized: (countryId: Country) => [countryId, "normalized"] as const,
-  donorIds: (countryId: Country) => [countryId, "donor-ids"] as const,
+  normalized: (countryId: TrackedCountry) => [countryId, "normalized"] as const,
+  donorIds: (countryId: TrackedCountry) => [countryId, "donor-ids"] as const,
   detectedCountry: () => ["detected-country"] as const,
 };
 
 export const buildYearDonationsUrl = (
-  countryId: Country,
+  countryId: TrackedCountry,
   year: string,
   buildTs: number,
 ): string =>
   `/data/${countryId}/donations/by-year/${year}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
 
 export const buildPartyDonationsUrl = (
-  countryId: Country,
+  countryId: TrackedCountry,
   partyId: ReceiverId,
   buildTs: number,
 ): string =>
   `/data/${countryId}/donations/by-party/${partyId}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
 
 export const buildDonorDonationsUrl = (
-  countryId: Country,
+  countryId: TrackedCountry,
   donorId: string,
   buildTs: number,
 ): string =>
   `/data/${countryId}/donations/by-donor/${donorId.substring(0, DONOR_ID_HASH_LEN)}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
 
 export const buildNormalizedUrl = (
-  countryId: Country,
+  countryId: TrackedCountry,
   buildTs: number,
 ): string =>
   `/data/${countryId}/normalized.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
 
-export const buildDonorIdsUrl = (countryId: Country, buildTs: number): string =>
+export const buildDonorIdsUrl = (
+  countryId: TrackedCountry,
+  buildTs: number,
+): string =>
   `/data/${countryId}/donor-ids.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
 
 export const filterValidCountryYears = (

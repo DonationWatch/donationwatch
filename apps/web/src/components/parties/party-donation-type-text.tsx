@@ -1,9 +1,13 @@
 "use client";
 
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { ReactNode } from "react";
 
+import {
+  DonationField,
+  DonationType,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
@@ -11,7 +15,6 @@ import {
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
 import { capitalize } from "@donationwatch/core/utils/string";
-import { DonationField, DonationType } from "@donationwatch/core/utils/types";
 
 import { RankBadge } from "@/components/donations/ranking-item";
 import { PercentageHint } from "@/components/percentage-hint";

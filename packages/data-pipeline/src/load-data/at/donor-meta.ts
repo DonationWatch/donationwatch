@@ -1,6 +1,6 @@
-import type { DonorMetaDefinition } from "@donationwatch/core/utils/types";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
-export const donorMeta: DonorMetaDefinition = {
+export const donorMeta: DonorMetaSource = {
   donors: {
     "Dr. Sebastian Huber": { wiki: 10325334 },
     "Michael Katz": { wiki: 7548249 },

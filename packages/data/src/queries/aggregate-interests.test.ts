@@ -1,13 +1,16 @@
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { DonorInterestMap } from "@donationwatch/core/types/interests";
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import {
   AttributionRole,
   PolicyMacroDomain,
   PolicyInterestTag,
 } from "@donationwatch/core/types/interests";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -31,7 +34,7 @@ const createDonation = (
   [DonationField.DonorName]: donorName,
   [DonationField.Date]: "2024-01-01",
   [DonationField.Address]: {
-    [AddressField.Country]: "australia" as Countries,
+    [AddressField.Country]: "australia" as AddressCountryCode,
   },
   [DonationField.Receiver]: "ALP" as ReceiverId,
 });

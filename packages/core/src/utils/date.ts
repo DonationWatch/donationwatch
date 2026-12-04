@@ -1,6 +1,7 @@
-import type { Donation, IsoDate } from "./types";
+import type { IsoDate } from "../types/brand";
+import type { Donation } from "../types/donation";
 
-import { DonationField } from "./types";
+import { DonationField } from "../types/donation";
 
 export const dateDiffInDays = (a: Date, b: Date): number => {
   const _MS_PER_DAY = 1000 * 60 * 60 * 24;

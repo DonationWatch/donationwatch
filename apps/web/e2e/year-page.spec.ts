@@ -1,12 +1,13 @@
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { DONOR_WITH_WIKIPEDIA_ARTICLE } from "@donationwatch/core/utils/config";
-import { COUNTRIES, Country } from "@donationwatch/core/utils/countries";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   canShowYearsTimeline,
   getLongName,
 } from "@donationwatch/core/utils/party";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { expect } from "@playwright/test";
 
@@ -37,7 +38,7 @@ test.describe("Year page", () => {
   });
 
   [...COUNTRIES]
-    .filter((c) => c !== Country.croatia)
+    .filter((c) => c !== TrackedCountry.croatia)
     .forEach((country) => {
       test.describe(`for ${country}`, () => {
         test.describe("overview page", () => {
@@ -239,7 +240,7 @@ test.describe("Year page", () => {
         test.describe("timeline page", () => {
           test.beforeEach(async ({ page, baseURL }) => {
             const countryConfig = await getCountryConfig(country);
-            const partyYearSums = await getPartyYearsSums(country);
+            const partyYearSums = await getPartyYearStatsByYear(country);
 
             test.skip(
               !hasFeature(countryConfig, Features.Date),

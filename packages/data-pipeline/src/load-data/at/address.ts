@@ -1,7 +1,7 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { DonationAddress } from "@donationwatch/core/utils/types";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { DonationAddress } from "@donationwatch/core/types/donation";
 
-import { AddressField } from "@donationwatch/core/utils/types";
+import { AddressField } from "@donationwatch/core/types/donation";
 
 import { zipMappings } from "./zip-data";
 
@@ -12,7 +12,7 @@ export const extractAddress = (zip: string): DonationAddress => {
     // external donation
     const zipParts = zip.split("-");
     zip = zipParts[1];
-    address[AddressField.Country] = zipParts[0] as Countries;
+    address[AddressField.Country] = zipParts[0] as AddressCountryCode;
   }
 
   if (zip.length === 5) {

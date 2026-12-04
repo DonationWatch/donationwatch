@@ -1,4 +1,4 @@
-import type { PartyYearsSums } from "../types/party-stats";
+import type { PartyYearStatsByYear } from "../types/party-stats";
 
 import { PartyStatField } from "../types/party-stats";
 
@@ -23,7 +23,7 @@ export const numbersAvg = (
   return numbersSum(numbers) / length;
 };
 
-export const sumPartySums = (sums: PartyYearsSums) => {
+export const sumPartySums = (sums: PartyYearStatsByYear) => {
   let sum = 0;
 
   Object.values(sums ?? {}).forEach((yearSums) => {

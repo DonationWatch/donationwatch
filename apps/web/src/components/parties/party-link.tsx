@@ -1,6 +1,6 @@
 "use client";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 import type { PropsWithChildren } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";

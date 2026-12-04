@@ -1,7 +1,7 @@
 import type { CountryConfig } from "../types/country-config";
+import type { ReceiverId } from "../types/donation";
 import type { Party } from "../types/party";
-import type { PartyYearsSums } from "../types/party-stats";
-import type { ReceiverId } from "./types";
+import type { PartyYearStatsByYear } from "../types/party-stats";
 
 import { PartyField } from "../types/party";
 import { PartyStatField } from "../types/party-stats";
@@ -49,7 +49,7 @@ export const getPartyFullAndShortName = (party: Party): string => {
 };
 
 export const yearPartiesHaveYearOnlyDonations = (
-  partySums: PartyYearsSums,
+  partySums: PartyYearStatsByYear,
   years: string[],
 ): boolean => {
   return years.some((year) =>
@@ -61,7 +61,7 @@ export const yearPartiesHaveYearOnlyDonations = (
 
 export const canShowYearsTimeline = (
   countryConfig: CountryConfig,
-  partySums: PartyYearsSums,
+  partySums: PartyYearStatsByYear,
   years: string[],
 ): boolean => {
   const containsYearOnlyDonations = yearPartiesHaveYearOnlyDonations(
@@ -82,7 +82,10 @@ export const canShowYearsTimeline = (
   return true;
 };
 
-export const hasYearSums = (partySums: PartyYearsSums, years: string[]) => {
+export const hasYearSums = (
+  partySums: PartyYearStatsByYear,
+  years: string[],
+) => {
   const yearSet = new Set(years);
   for (const [year, sums] of Object.entries(partySums)) {
     if (yearSet.has(year) && Object.keys(sums).length > 0) {
@@ -94,7 +97,7 @@ export const hasYearSums = (partySums: PartyYearsSums, years: string[]) => {
 
 export const lastPartyStatsDonation = (
   buildTimestamp: number,
-  sums: PartyYearsSums,
+  sums: PartyYearStatsByYear,
   filter?: { year?: string; partyId?: ReceiverId },
 ): string | undefined => {
   let lastDonation: string | undefined = undefined;
@@ -108,12 +111,11 @@ export const lastPartyStatsDonation = (
     }
 
     const yearSums = sums[year];
-    for (const party in yearSums) {
+    for (const [party, partyStats] of Object.entries(yearSums)) {
       if (hasPartyIdFilter && party !== filter.partyId) {
         continue;
       }
 
-      const partyStats = yearSums[party];
       if (partyStats[PartyStatField.LastDonation]) {
         if (
           !lastDonation ||

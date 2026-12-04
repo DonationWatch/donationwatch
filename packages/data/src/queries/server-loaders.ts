@@ -1,20 +1,20 @@
 import "server-only";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
+import type { DonorMeta } from "@donationwatch/core/types/donor";
 
 import {
   donationDocumentToDonations,
   DonationsDocument,
 } from "@donationwatch/core/lib/api/donations-document";
 import {
+  type Donation,
+  DonationField,
+} from "@donationwatch/core/types/donation";
+import {
   BASE_URL,
   DONOR_ID_HASH_LEN,
   IS_PROD,
 } from "@donationwatch/core/utils/config";
-import {
-  Donation,
-  DonationField,
-  DonorMeta,
-} from "@donationwatch/core/utils/types";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /**
@@ -45,7 +45,7 @@ async function loadServerData<T>(path: string): Promise<T> {
 }
 
 export async function getDonationsByDonorId(
-  country: Country,
+  country: TrackedCountry,
   donorId: string,
 ): Promise<Donation[]> {
   try {
@@ -69,7 +69,7 @@ export async function getDonationsByDonorId(
 }
 
 export async function getDonorMeta(
-  country: Country,
+  country: TrackedCountry,
   donorId: string,
 ): Promise<DonorMeta> {
   try {

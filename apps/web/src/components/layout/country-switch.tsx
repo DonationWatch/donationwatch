@@ -1,5 +1,5 @@
 "use client";
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { PropsWithChildren } from "react";
 
 import {
@@ -37,7 +37,7 @@ export const RootLink = ({
   const t = useTranslations();
   const locale = useLocale();
   let { country: activeCountry } = useParams<{
-    country: Country | undefined;
+    country: TrackedCountry | undefined;
   }>();
 
   if (activeCountry && !COUNTRIES.has(activeCountry)) {
@@ -67,7 +67,7 @@ export const CountrySwitch = () => {
   const tCountries = useTranslations("countries");
   const tSidebar = useTranslations("sidebar");
   let { country: activeCountry } = useParams<{
-    country: Country | undefined;
+    country: TrackedCountry | undefined;
   }>();
 
   if (activeCountry && !COUNTRIES.has(activeCountry)) {

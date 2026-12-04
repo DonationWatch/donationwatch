@@ -1,15 +1,19 @@
 "use client";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 import type { OriginPartySum } from "@donationwatch/data/queries/get-origin-donations";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
-import { Country, getCountryName } from "@donationwatch/core/utils/countries";
+import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
   formatCountryCurrency,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { getOriginDonations } from "@donationwatch/data/queries/get-origin-donations";
 import { useState } from "react";
 
@@ -67,7 +71,7 @@ const CurrentCountryPart = ({
       largesDonationCount = sum;
   });
 
-  const isEU = country.id === Country.europeanunion;
+  const isEU = country.id === TrackedCountry.europeanunion;
 
   return (
     <ArticleSectionWrapper id={"sec-current-country"}>
@@ -311,7 +315,7 @@ const DonationOrigin = ({
   const browserBasedLocale = useBrowserBasedLocale();
   const { sum, sums } = getOriginDonations(country, donations, parties, years);
 
-  const isEu = country.id === Country.europeanunion;
+  const isEu = country.id === TrackedCountry.europeanunion;
 
   const countryDonationSums = sums.filter((sum) =>
     isEu
@@ -356,7 +360,7 @@ const DonationOrigin = ({
                 country: getCountryName(country, tCountries),
               })}
             </p>
-            {country.id === Country.austria ? (
+            {country.id === TrackedCountry.austria ? (
               <p className="mb-6">
                 {t(`origin.detail.country.${country.id}`, {
                   country: getCountryName(country, tCountries),

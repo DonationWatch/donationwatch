@@ -84,14 +84,14 @@ We maintain a metadata file for each country to link donors to Wikipedia and def
 
 ### Adding/Updating Metadata
 
-You should add entries to the `donorMeta` object, which adheres to the `DonorMetaDefinition` interface.
+You should add entries to the `donorMeta` object, which adheres to the `DonorMetaSource` interface.
 
 ```typescript
-import type { DonorMetaDefinition } from "@donationwatch/core/utils/types";
+import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
-import { RelationKind } from "@donationwatch/core/utils/types";
+import { RelationKind } from "@donationwatch/core/types/donor";
 
-export const donorMeta: DonorMetaDefinition = {
+export const donorMeta: DonorMetaSource = {
   donors: {
     "Donor Name": {
       // Wikipedia Page ID (number)

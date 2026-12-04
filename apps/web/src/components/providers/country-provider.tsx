@@ -1,8 +1,8 @@
 "use client";
 
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 import type { ReactNode } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";

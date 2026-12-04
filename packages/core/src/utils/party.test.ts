@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import type { ReceiverId } from "../types/donation";
 import type { Party } from "../types/party";
-import type { ReceiverId } from "./types";
 
 import { PartyField } from "../types/party";
 import { Features } from "./features";

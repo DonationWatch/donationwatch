@@ -1,4 +1,4 @@
-import { Country } from "./countries";
+import { TrackedCountry } from "../types/country";
 
 export const IS_PROD = process.env.NODE_ENV === "production";
 export const IS_TEST = process.env.NODE_ENV === "test";
@@ -31,7 +31,7 @@ export const GITHUB_ORG = "https://github.com/DonationWatch";
 export const GITHUB_URL = `${GITHUB_ORG}/donationwatch`;
 export const BMAC_URL = "https://buymeacoffee.com/donation.watch";
 
-export const DEFAULT_COUNTRY = Country.germany;
+export const DEFAULT_COUNTRY = TrackedCountry.germany;
 
 export const SIDENAV_YEARS_VISIBLE = 3;
 export const SIDENAV_PARTIES_VISIBLE = 5;

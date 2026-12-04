@@ -1,8 +1,8 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { makeBrand } from "@donationwatch/core/utils/brand";
-import { Country } from "@donationwatch/core/utils/countries";
 import { describe, expect, test } from "vitest";
 
 import type { CreateTranslator } from "../utils";
@@ -138,7 +138,7 @@ describe("buildLocalizedCountryFooter", () => {
       `${key}(${JSON.stringify(values ?? {})})`) as unknown as CreateTranslator;
 
   const baseCountry = {
-    id: Country.germany,
+    id: TrackedCountry.germany,
     currency: "EUR",
     minYear: "2010",
     minPublicDonationAmount: 35_000,

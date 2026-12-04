@@ -27,7 +27,7 @@ import {
 } from "@donationwatch/core/utils/validate";
 import { getBuild } from "@donationwatch/data/loader/build";
 import { getParties } from "@donationwatch/data/loader/parties";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryCategorizedDonors } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -127,7 +127,7 @@ export default async function Page(
     getTranslations({ locale, namespace: "interests" }),
     getCountryConfig(country),
     getParties(country),
-    getPartyYearsSums(country),
+    getPartyYearStatsByYear(country),
     getMessagesForLocale(locale),
   ]);
 

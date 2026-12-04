@@ -2,10 +2,13 @@
 
 import type { NonEmptyArray } from "@donationwatch/core/utils/array";
 
+import {
+  type Donation,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { firstItem, lastItem } from "@donationwatch/core/utils/array";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
-import { type Donation, DonationField } from "@donationwatch/core/utils/types";
 import { Button } from "@donationwatch/ui/components/button";
 import { parseAsString, useQueryState } from "nuqs";
 import { useMemo } from "react";

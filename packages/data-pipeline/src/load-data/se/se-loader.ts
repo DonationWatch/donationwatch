@@ -1,12 +1,15 @@
 import type {
   DonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import { DONOR_TO_PARTY_BY_YEAR } from "@donationwatch/core/utils/config";
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 // oxlint-disable no-unused-vars
 import assert from "assert";
 import { parse } from "csv-parse/sync";
@@ -295,7 +298,7 @@ export class SeLoader extends DataLoader {
   private extractedOnce = false;
 
   constructor() {
-    super("SE", Country.sweden);
+    super("SE", TrackedCountry.sweden);
   }
 
   cacheFile(): string {

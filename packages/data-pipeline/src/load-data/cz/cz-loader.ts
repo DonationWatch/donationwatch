@@ -1,11 +1,11 @@
-import type { ReceiverId } from "@donationwatch/core/utils/types";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   AddressField,
   DonationField,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
 import fs from "fs/promises";
 import path from "path";
 
@@ -583,7 +583,7 @@ export class CzLoader extends DataLoader {
   };
 
   constructor() {
-    super("CZ", Country.czechrepublic);
+    super("CZ", TrackedCountry.czechrepublic);
   }
 
   donorMeta = donorMeta;

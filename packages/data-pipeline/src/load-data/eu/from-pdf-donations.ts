@@ -1,4 +1,4 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
 
 // generated with:
 // .split('\n').map(l => l.replaceAll('\t', ' ').split(' ').reverse()).map(([value, country, ...donor]) => [donor.reverse().join(' '), country, value])
@@ -6,8 +6,8 @@ import type { Countries } from "@donationwatch/core/utils/countries";
 export const fromPdfDonations: Record<
   string,
   {
-    parties: Record<string, [string, Countries, string][]>;
-    foundations: Record<string, [string, Countries, string][]>;
+    parties: Record<string, [string, AddressCountryCode, string][]>;
+    foundations: Record<string, [string, AddressCountryCode, string][]>;
   }
 > = {
   2018: {

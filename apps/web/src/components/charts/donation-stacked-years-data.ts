@@ -1,4 +1,4 @@
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 
@@ -8,7 +8,7 @@ export interface DonationStackedYearsData {
 }
 
 export const donationStackedYearsPartySumsData = (
-  partyYearsSums: PartyYearsSums,
+  partyYearsSums: PartyYearStatsByYear,
 ): DonationStackedYearsData => {
   const years = Object.keys(partyYearsSums);
 

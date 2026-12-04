@@ -1,7 +1,10 @@
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { getLongName } from "@donationwatch/core/utils/party";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import { getParties } from "@donationwatch/data/loader/parties";
 import fs from "node:fs";
 import path from "node:path";

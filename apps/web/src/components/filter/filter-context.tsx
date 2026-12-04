@@ -1,16 +1,16 @@
 "use client";
 
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 import type { PropsWithChildren, Ref } from "react";
 
-import { PartyField } from "@donationwatch/core/types/party";
-import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   DonationField,
   DonationType,
-  DonorType,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
+import { DonorType } from "@donationwatch/core/types/donor";
+import { PartyField } from "@donationwatch/core/types/party";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { createParser, useQueryStates, parseAsInteger, throttle } from "nuqs";
 import {
   createContext,

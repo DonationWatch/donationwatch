@@ -1,4 +1,4 @@
-import type { Country } from "./countries";
+import type { TrackedCountry } from "../types/country";
 import type { ConstLocale, MetadataLocale } from "./locales";
 
 import { COUNTRIES } from "./countries";
@@ -18,6 +18,6 @@ export const isValidMetadataLocale = (
   return isValidLocale(locale);
 };
 
-export const isValidCountry = (country: string): country is Country => {
-  return COUNTRIES.has(country as Country);
+export const isValidCountry = (country: string): country is TrackedCountry => {
+  return COUNTRIES.has(country as TrackedCountry);
 };

@@ -1,15 +1,16 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type {
   BrowserBasedLocale,
   ConstLocale,
 } from "@donationwatch/core/utils/locales";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { makeBrand } from "@donationwatch/core/utils/brand";
-import { Country, getCountryName } from "@donationwatch/core/utils/countries";
+import { getCountryName } from "@donationwatch/core/utils/countries";
 import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { getPartySync } from "@donationwatch/data/config/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { exec } from "child_process";
@@ -35,50 +36,50 @@ const countries = await promptCountries(
 
 const PARTIES_TO_LIST_FULLY = 3;
 
-const countryTranslations: Record<Country, ConstLocale> = {
-  [Country.germany]: "de",
-  [Country.canada]: "en",
-  [Country.austria]: "de",
-  [Country.croatia]: "hr",
-  [Country.serbia]: "en",
-  [Country.latvia]: "lv",
-  [Country.estonia]: "et",
-  [Country.australia]: "en",
-  [Country.europeanunion]: "en",
-  [Country.czechrepublic]: "cs",
-  [Country.switzerland]: "de",
-  [Country.unitedkingdom]: "en",
-  [Country.netherlands]: "nl",
-  [Country.georgia]: "en",
-  [Country.norway]: "no",
-  [Country.ukraine]: "uk",
-  [Country.france]: "fr",
-  [Country.sweden]: "en",
-  [Country.southafrica]: "en",
-  [Country.unitedstates]: "en",
+const countryTranslations: Record<TrackedCountry, ConstLocale> = {
+  [TrackedCountry.germany]: "de",
+  [TrackedCountry.canada]: "en",
+  [TrackedCountry.austria]: "de",
+  [TrackedCountry.croatia]: "hr",
+  [TrackedCountry.serbia]: "en",
+  [TrackedCountry.latvia]: "lv",
+  [TrackedCountry.estonia]: "et",
+  [TrackedCountry.australia]: "en",
+  [TrackedCountry.europeanunion]: "en",
+  [TrackedCountry.czechrepublic]: "cs",
+  [TrackedCountry.switzerland]: "de",
+  [TrackedCountry.unitedkingdom]: "en",
+  [TrackedCountry.netherlands]: "nl",
+  [TrackedCountry.georgia]: "en",
+  [TrackedCountry.norway]: "no",
+  [TrackedCountry.ukraine]: "uk",
+  [TrackedCountry.france]: "fr",
+  [TrackedCountry.sweden]: "en",
+  [TrackedCountry.southafrica]: "en",
+  [TrackedCountry.unitedstates]: "en",
 };
 
-const countryFlags: Record<Country, string> = {
-  [Country.germany]: "🇩🇪",
-  [Country.canada]: "🇨🇦",
-  [Country.austria]: "🇦🇹",
-  [Country.croatia]: "🇭🇷",
-  [Country.serbia]: "🇷🇸",
-  [Country.latvia]: "🇱🇻",
-  [Country.estonia]: "🇪🇪",
-  [Country.australia]: "🇦🇺",
-  [Country.europeanunion]: "🇪🇺",
-  [Country.czechrepublic]: "🇨🇿",
-  [Country.switzerland]: "🇨🇭",
-  [Country.unitedkingdom]: "🇬🇧",
-  [Country.netherlands]: "🇳🇱",
-  [Country.georgia]: "🇬🇪",
-  [Country.norway]: "🇳🇴",
-  [Country.ukraine]: "🇺🇦",
-  [Country.france]: "🇫🇷",
-  [Country.sweden]: "🇸🇪",
-  [Country.southafrica]: "🇿🇦",
-  [Country.unitedstates]: "🇺🇸",
+const countryFlags: Record<TrackedCountry, string> = {
+  [TrackedCountry.germany]: "🇩🇪",
+  [TrackedCountry.canada]: "🇨🇦",
+  [TrackedCountry.austria]: "🇦🇹",
+  [TrackedCountry.croatia]: "🇭🇷",
+  [TrackedCountry.serbia]: "🇷🇸",
+  [TrackedCountry.latvia]: "🇱🇻",
+  [TrackedCountry.estonia]: "🇪🇪",
+  [TrackedCountry.australia]: "🇦🇺",
+  [TrackedCountry.europeanunion]: "🇪🇺",
+  [TrackedCountry.czechrepublic]: "🇨🇿",
+  [TrackedCountry.switzerland]: "🇨🇭",
+  [TrackedCountry.unitedkingdom]: "🇬🇧",
+  [TrackedCountry.netherlands]: "🇳🇱",
+  [TrackedCountry.georgia]: "🇬🇪",
+  [TrackedCountry.norway]: "🇳🇴",
+  [TrackedCountry.ukraine]: "🇺🇦",
+  [TrackedCountry.france]: "🇫🇷",
+  [TrackedCountry.sweden]: "🇸🇪",
+  [TrackedCountry.southafrica]: "🇿🇦",
+  [TrackedCountry.unitedstates]: "🇺🇸",
 };
 
 const deltaPrefix = (delta: number): string => (delta > 0 ? `+` : "");

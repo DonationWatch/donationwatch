@@ -1,9 +1,9 @@
 "use client";
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { Donation } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { notFound } from "next/navigation";
 import { useEffect } from "react";
 

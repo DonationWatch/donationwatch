@@ -1,4 +1,4 @@
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -10,7 +10,7 @@ describe("Features.DonorRegistrationNumber", () => {
   test("is enabled on UK country config", () => {
     expect(
       hasFeature(
-        COUNTRY_CONFIG[Country.unitedkingdom],
+        COUNTRY_CONFIG[TrackedCountry.unitedkingdom],
         Features.DonorRegistrationNumber,
       ),
     ).toBe(true);
@@ -19,7 +19,7 @@ describe("Features.DonorRegistrationNumber", () => {
   test("is enabled on Czech Republic country config", () => {
     expect(
       hasFeature(
-        COUNTRY_CONFIG[Country.czechrepublic],
+        COUNTRY_CONFIG[TrackedCountry.czechrepublic],
         Features.DonorRegistrationNumber,
       ),
     ).toBe(true);
@@ -28,7 +28,7 @@ describe("Features.DonorRegistrationNumber", () => {
   test("is enabled on European Union country config", () => {
     expect(
       hasFeature(
-        COUNTRY_CONFIG[Country.europeanunion],
+        COUNTRY_CONFIG[TrackedCountry.europeanunion],
         Features.DonorRegistrationNumber,
       ),
     ).toBe(true);

@@ -1,11 +1,14 @@
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { Country } from "@donationwatch/core/utils/countries";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 import * as cheerio from "cheerio";
 import fs from "fs/promises";
 import path from "path";
@@ -82,7 +85,7 @@ export const extractDate = (year: string, dateHtml: string[]): string => {
 
 export class DeLoader extends DataLoader {
   constructor() {
-    super("DE", Country.germany);
+    super("DE", TrackedCountry.germany);
   }
 
   parties: Record<string, PartyConfig> = {

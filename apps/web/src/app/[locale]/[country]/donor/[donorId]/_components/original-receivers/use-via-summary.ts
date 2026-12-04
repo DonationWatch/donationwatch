@@ -1,8 +1,8 @@
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useMemo } from "react";
 
 import type { ViaStat, ViaSummary } from "./types";

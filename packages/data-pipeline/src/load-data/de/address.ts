@@ -1,11 +1,11 @@
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { ExtractedDonationAddress } from "@donationwatch/core/utils/types";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { ExtractedDonationAddress } from "@donationwatch/core/types/donation";
 
-import { AddressField } from "@donationwatch/core/utils/types";
+import { AddressField } from "@donationwatch/core/types/donation";
 
 import { zipMappings } from "./zip-data";
 
-export const countryCode = (cityLine: string): Countries => {
+export const countryCode = (cityLine: string): AddressCountryCode => {
   if (cityLine.startsWith("A-")) return "AT";
   if (cityLine.startsWith("CH-")) return "CH";
   if (cityLine.startsWith("DK-")) return "DK";

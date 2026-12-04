@@ -1,10 +1,10 @@
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
 
 import { makeBrand } from "@donationwatch/core/utils/brand";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { CONST_LOCALES } from "@donationwatch/core/utils/locales";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import cp from "node:child_process";
 import fs from "node:fs/promises";
@@ -41,7 +41,7 @@ const optimizeWrittenPngs = (writtenPaths: string[]): void => {
 };
 
 export interface GenerateOgImagesOptions {
-  countries?: Country[];
+  countries?: TrackedCountry[];
   force?: boolean;
 }
 
@@ -95,7 +95,7 @@ export const generateOgImages = async (
         Promise.all([
           country,
           getCountryConfig(country),
-          getPartyYearsSums(country),
+          getPartyYearStatsByYear(country),
         ]),
       ),
     );

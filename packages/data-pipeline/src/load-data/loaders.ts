@@ -1,4 +1,4 @@
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 
 import type { DataLoader } from "./data-loader";
 
@@ -23,25 +23,25 @@ import { UkLoader } from "./uk/uk-loader";
 import { UsLoader } from "./us/us-loader";
 import { ZaLoader } from "./za/za-loader";
 
-export const loaders: Record<Country, DataLoader> = {
-  [Country.germany]: new DeLoader(),
-  [Country.europeanunion]: new EuLoader(),
-  [Country.austria]: new AtLoader(),
-  [Country.switzerland]: new ChLoader(),
-  [Country.netherlands]: new NlLoader(),
-  [Country.estonia]: new EeLoader(),
-  [Country.czechrepublic]: new CzLoader(),
-  [Country.latvia]: new LvLoader(),
-  [Country.australia]: new AuLoader(),
-  [Country.unitedkingdom]: new UkLoader(),
-  [Country.serbia]: new RsLoader(),
-  [Country.croatia]: new HrLoader(),
-  [Country.canada]: new CaLoader(),
-  [Country.georgia]: new GeLoader(),
-  [Country.norway]: new NoLoader(),
-  [Country.ukraine]: new UaLoader(),
-  [Country.france]: new FrLoader(),
-  [Country.sweden]: new SeLoader(),
-  [Country.southafrica]: new ZaLoader(),
-  [Country.unitedstates]: new UsLoader(),
+export const loaders: Record<TrackedCountry, DataLoader> = {
+  [TrackedCountry.germany]: new DeLoader(),
+  [TrackedCountry.europeanunion]: new EuLoader(),
+  [TrackedCountry.austria]: new AtLoader(),
+  [TrackedCountry.switzerland]: new ChLoader(),
+  [TrackedCountry.netherlands]: new NlLoader(),
+  [TrackedCountry.estonia]: new EeLoader(),
+  [TrackedCountry.czechrepublic]: new CzLoader(),
+  [TrackedCountry.latvia]: new LvLoader(),
+  [TrackedCountry.australia]: new AuLoader(),
+  [TrackedCountry.unitedkingdom]: new UkLoader(),
+  [TrackedCountry.serbia]: new RsLoader(),
+  [TrackedCountry.croatia]: new HrLoader(),
+  [TrackedCountry.canada]: new CaLoader(),
+  [TrackedCountry.georgia]: new GeLoader(),
+  [TrackedCountry.norway]: new NoLoader(),
+  [TrackedCountry.ukraine]: new UaLoader(),
+  [TrackedCountry.france]: new FrLoader(),
+  [TrackedCountry.sweden]: new SeLoader(),
+  [TrackedCountry.southafrica]: new ZaLoader(),
+  [TrackedCountry.unitedstates]: new UsLoader(),
 };

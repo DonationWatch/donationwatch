@@ -1,11 +1,11 @@
-import type { Donation } from "./types";
+import type { Donation } from "../types/donation";
 
+import { DonationField } from "../types/donation";
 import {
   ANONYMIZED_DONOR_KEYWORD,
   DONOR_TO_PARTY_BY_YEAR,
   REDACTED_DONOR_KEYWORD,
 } from "./config";
-import { DonationField } from "./types";
 
 export type DonorTranslator = (
   key: "anonymizedDonor" | "redactedDonor" | "donorToPartyByYear",

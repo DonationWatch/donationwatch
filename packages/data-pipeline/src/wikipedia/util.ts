@@ -1,4 +1,4 @@
-import type { Country } from "@donationwatch/core/utils/countries";
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 import { CONTACT_MAIL, PROD_URL } from "@donationwatch/core/utils/config";
 import fs from "fs/promises";
@@ -11,7 +11,7 @@ import { jsonAsTsModule } from "../utils";
 const DATA_DIR = DATA_COUNTRIES_DIR;
 
 export const readExistingWikipediaArticles = async (
-  countryId: Country,
+  countryId: TrackedCountry,
 ): Promise<Record<number, string>> => {
   const filePath = path.join(DATA_DIR, `${countryId}/wikipedia-articles.ts`);
   try {
@@ -33,7 +33,7 @@ export const readExistingWikipediaArticles = async (
 };
 
 export const writeWikipediaArticles = async (
-  countryId: Country,
+  countryId: TrackedCountry,
   articles: Record<number, string>,
 ) => {
   await fs.writeFile(

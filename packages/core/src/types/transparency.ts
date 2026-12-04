@@ -1,3 +1,5 @@
+import type { RegexPattern } from "./brand";
+
 export interface AnonymizedDonorRecord {
   name: string;
   actionedOn?: string;
@@ -11,8 +13,8 @@ export interface TransparencyAnonymisation {
 }
 
 export interface TransparencyData {
-  donorFilters?: string[];
-  receiverFilters?: string[];
+  donorFilters?: RegexPattern[];
+  receiverFilters?: RegexPattern[];
   filteredDonors: string[];
   filteredReceivers: string[];
   normalizedDonors: [string, string[]][];

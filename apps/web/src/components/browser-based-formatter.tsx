@@ -1,6 +1,6 @@
 "use client";
 
-import type { Currency } from "@donationwatch/core/utils/countries";
+import type { Currency } from "@donationwatch/core/types/country";
 
 import {
   formatCompactCountryCurrency,

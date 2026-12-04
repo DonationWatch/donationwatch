@@ -1,6 +1,6 @@
-import type { PartyStats } from "@donationwatch/core/types/party-stats";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 
@@ -11,7 +11,7 @@ export interface StackedPartiesConfig {
 
 export const partyYearsSumsToStackedConfig = (
   years: string[],
-  partyYearsSums: PartyYearsSums,
+  partyYearsSums: PartyYearStatsByYear,
 ): StackedPartiesConfig => {
   const sums: Record<ReceiverId, number> = {};
   let sum = 0;
@@ -21,7 +21,7 @@ export const partyYearsSumsToStackedConfig = (
   Object.entries(partyYearsSums).forEach(([year, yearSums]) => {
     if (!yearsSet.has(year)) return;
 
-    (Object.entries(yearSums) as [ReceiverId, PartyStats][]).forEach(
+    (Object.entries(yearSums) as [ReceiverId, PartyYearStats][]).forEach(
       ([party, partySum]) => {
         sums[party] ??= 0;
         sum += partySum[PartyStatField.Sum];

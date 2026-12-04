@@ -8,6 +8,7 @@ import type {
 import type { EChartsOption, TreemapSeriesOption } from "echarts";
 import type { TreemapSeriesNodeItemOption } from "echarts/types/src/chart/treemap/TreemapSeries.js";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import {
   AttributionRole,
   POLICY_MACRO_DOMAIN_SLUGS,
@@ -25,7 +26,6 @@ import {
   macroDomainColorFor,
 } from "@donationwatch/core/utils/interests/interest-colors";
 import { getPartyFullAndShortName } from "@donationwatch/core/utils/party";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { getDonorInterests } from "@donationwatch/data/queries/aggregate-interests";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";

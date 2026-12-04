@@ -1,15 +1,16 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
-import type { PartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { makeBrand } from "@donationwatch/core/utils/brand";
 import { PROD_URL } from "@donationwatch/core/utils/config";
-import { COUNTRIES, Country } from "@donationwatch/core/utils/countries";
-import { DonationField } from "@donationwatch/core/utils/types";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getParties } from "@donationwatch/data/loader/parties";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -46,7 +47,7 @@ interface SampleItem {
 
 const renderCountrySample = async (
   localeCode: "en" | "de",
-  country: Country,
+  country: TrackedCountry,
   prefix: string,
 ): Promise<SampleItem[]> => {
   const locale = makeBrand<ImageLocale>(localeCode);
@@ -55,7 +56,7 @@ const renderCountrySample = async (
     await Promise.all([
       getCountryConfig(country),
       getDonations(country),
-      getPartyYearsSums(country),
+      getPartyYearStatsByYear(country),
       getBiggestDonors(country),
       getParties(country),
     ]);
@@ -123,7 +124,7 @@ const renderCountrySample = async (
   }> = [
     {
       file: `${prefix}-country.png`,
-      label: `Country overview (${localeCode.toUpperCase()} · ${country})`,
+      label: `TrackedCountry overview (${localeCode.toUpperCase()} · ${country})`,
       route: `/${localeCode}/${country}`,
       prodUrl: `${PROD_THUMBNAIL_PREFIX}/${localeCode}/${country}/cover.png`,
       el: CountryPageImage(locale, getTranslations, countryConfig, yearSums),
@@ -222,10 +223,12 @@ const main = async () => {
 
   const countryDatas = await Promise.all(
     [...COUNTRIES].map(
-      async (c): Promise<[Country, CountryConfig, PartyYearsSums]> => [
+      async (
+        c,
+      ): Promise<[TrackedCountry, CountryConfig, PartyYearStatsByYear]> => [
         c,
         await getCountryConfig(c),
-        await getPartyYearsSums(c),
+        await getPartyYearStatsByYear(c),
       ],
     ),
   );
@@ -242,8 +245,12 @@ const main = async () => {
       route: "/en",
       prodUrl: `${PROD_THUMBNAIL_PREFIX}/en/cover.png`,
     },
-    ...(await renderCountrySample("en", Country.unitedkingdom, "02-uk-en")),
-    ...(await renderCountrySample("de", Country.germany, "03-de-de")),
+    ...(await renderCountrySample(
+      "en",
+      TrackedCountry.unitedkingdom,
+      "02-uk-en",
+    )),
+    ...(await renderCountrySample("de", TrackedCountry.germany, "03-de-de")),
   ];
 
   const html = `<!doctype html>

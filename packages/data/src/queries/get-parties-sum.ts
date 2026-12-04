@@ -1,19 +1,19 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { ReceiverId } from "@donationwatch/core/utils/types";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   PartyStatField,
-  PartyStats,
+  PartyYearStats,
 } from "@donationwatch/core/types/party-stats";
 import { numbersSum } from "@donationwatch/core/utils/math";
 
-import type { PartyYearsSums } from "../loader/party-years-sums";
+import type { PartyYearStatsByYear } from "../loader/party-year-stats";
 
 export const getPartiesSum = (
   country: CountryConfig,
-  partyYearSums: PartyYearsSums,
+  partyYearSums: PartyYearStatsByYear,
   parties: Party[],
   years: string[],
 ): {
@@ -35,7 +35,7 @@ export const getPartiesSum = (
   Object.entries(partyYearSums).forEach(([year, partySums]) => {
     if (!yearsSet.has(year)) return;
 
-    (Object.entries(partySums) as [ReceiverId, PartyStats][]).forEach(
+    (Object.entries(partySums) as [ReceiverId, PartyYearStats][]).forEach(
       ([party, stats]) => {
         if (!partiesSet.has(party)) return;
 
@@ -60,10 +60,10 @@ export const getPartiesSum = (
 };
 
 export const getSinglePartyYearsSums = (
-  partyYearSums: PartyYearsSums,
+  partyYearSums: PartyYearStatsByYear,
   partyId: ReceiverId,
-): Record<string, PartyStats> => {
-  const result: Record<string, PartyStats> = {};
+): Record<string, PartyYearStats> => {
+  const result: Record<string, PartyYearStats> = {};
   for (const [year, partySums] of Object.entries(partyYearSums)) {
     if (partySums[partyId]) {
       result[year] = partySums[partyId];

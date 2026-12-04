@@ -1,14 +1,14 @@
 import type {
   ExtractedDonationAddress,
   ReceiverId,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import {
   DonationType,
   AddressField,
   DonationField,
-} from "@donationwatch/core/utils/types";
+} from "@donationwatch/core/types/donation";
 import assert from "assert";
 import fs from "fs/promises";
 import path from "path";
@@ -64,7 +64,7 @@ const knabTypeMapping: Record<
 
 export class LvLoader extends DataLoader {
   constructor() {
-    super("LV", Country.latvia);
+    super("LV", TrackedCountry.latvia);
   }
 
   parties: Record<string, PartyConfig> = {

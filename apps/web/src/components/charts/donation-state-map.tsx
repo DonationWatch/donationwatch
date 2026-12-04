@@ -1,15 +1,18 @@
 "use client";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Countries } from "@donationwatch/core/utils/countries";
-import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 import type { EChartsOption } from "echarts";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
-import { Country } from "@donationwatch/core/utils/countries";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { createLambertConformalConicProjection } from "@donationwatch/core/utils/map";
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
 
 import {
   usePartiesMap,
@@ -41,7 +44,7 @@ export const DonationStateMap = ({
   const partiesMap = usePartiesMap();
 
   const countryCode = country.code;
-  const isEu = country.id === Country.europeanunion;
+  const isEu = country.id === TrackedCountry.europeanunion;
 
   const stateDonations: Record<string, number> = {};
 
@@ -138,7 +141,7 @@ export const DonationStateMap = ({
         label: {
           formatter: (params) => {
             return isEu
-              ? t(`countries.${params.name as Countries}`)
+              ? t(`countries.${params.name as AddressCountryCode}`)
               : // @ts-expect-error - The translation key is dynamic, but we ensure that it exists by checking the presence of the state and country fields.
                 t(`state.${country.id}.${params.name}`);
           },
@@ -151,7 +154,7 @@ export const DonationStateMap = ({
 
             let tooltipContent = `<div class="min-w-[200px] text-lg font-semibold leading-normal">${
               isEu
-                ? t(`countries.${state as Countries}`)
+                ? t(`countries.${state as AddressCountryCode}`)
                 : // @ts-expect-error - The translation key is dynamic, but we ensure that it exists by checking the presence of the state and country fields.
                   t(`state.${country.id}.${state}`)
             }</div>`;

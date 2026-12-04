@@ -1,5 +1,5 @@
+import type { Currency } from "../types/country";
 import type { CountryConfig } from "../types/country-config";
-import type { Currency } from "./countries";
 import type {
   BrowserBasedLocale,
   ConstLocale,

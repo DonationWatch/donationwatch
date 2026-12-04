@@ -1,9 +1,9 @@
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { Donation } from "@donationwatch/core/utils/types";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useMemo } from "react";
 
 import type { PartyViaItem, PartyViaSummary } from "./types";

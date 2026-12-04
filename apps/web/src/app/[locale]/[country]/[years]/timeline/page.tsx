@@ -13,7 +13,7 @@ import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getPartyYearsSums } from "@donationwatch/data/loader/party-years-sums";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
@@ -41,7 +41,7 @@ export async function generateMetadata(
       getTranslations({ locale: params.locale, namespace: "countries" }),
       getTranslations({ locale: params.locale, namespace: "page_title" }),
       getCountryConfig(country),
-      getPartyYearsSums(country),
+      getPartyYearStatsByYear(country),
     ]);
   const years = deserializeYears(params.years);
 
@@ -89,7 +89,7 @@ export default async function TimelinePage(
     getTranslations({ locale: params.locale }),
     getTranslations({ locale: params.locale, namespace: "countries" }),
     getCountryConfig(params.country),
-    getPartyYearsSums(params.country),
+    getPartyYearStatsByYear(params.country),
   ]);
 
   if (!canShowYearsTimeline(countryConfig, partyYearSums, years)) {

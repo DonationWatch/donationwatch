@@ -4,20 +4,17 @@ import type {
 } from "@donationwatch/core/lib/api/donations-document";
 
 import "client-only";
-import type {
-  CountryConfig,
-  UnloadedCountryConfig,
-} from "@donationwatch/core/types/country-config";
+import type { TrackedCountryCode } from "@donationwatch/core/types/country";
+import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { TransparencyAnonymisation } from "@donationwatch/core/types/transparency";
-import type { CountryCode } from "@donationwatch/core/utils/countries";
-import type { Donation } from "@donationwatch/core/utils/types";
+import type { TransparencyData } from "@donationwatch/core/types/transparency";
 import type { UseQueryOptions } from "@tanstack/react-query";
 
 import { donationDocumentToDonations } from "@donationwatch/core/lib/api/donations-document";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { normalizeSearch } from "@donationwatch/core/utils/string";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { getBuild } from "@donationwatch/data/loader/build";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -110,20 +107,10 @@ export const useDonationsByParties = (
   });
 };
 
-export interface UseNormalizedData {
-  donorFilters?: UnloadedCountryConfig["donorFilters"];
-  receiverFilters?: UnloadedCountryConfig["receiverFilters"];
-  filteredDonors: string[];
-  filteredReceivers: string[];
-  normalizedDonors: [string, string[]][];
-  normalizedReceivers: [string, string[]][];
-  anonymisation?: TransparencyAnonymisation;
-}
-
 export const useNormalized = (country: CountryConfig) => {
   const build = getBuild(country.id).t;
 
-  return useQuery<UseNormalizedData>({
+  return useQuery<TransparencyData>({
     queryKey: donationQueryKeys.normalized(country.id),
     queryFn: () => jsonFetcher(buildNormalizedUrl(country.id, build)),
   });
@@ -171,9 +158,9 @@ export const useDonationsByDonorId = (
 };
 
 export const useDetectedCountry = () => {
-  return useQuery<{ country: CountryCode | null }>({
+  return useQuery<{ country: TrackedCountryCode | null }>({
     queryKey: donationQueryKeys.detectedCountry(),
     queryFn: () =>
-      jsonFetcher<{ country: CountryCode | null }>(`/api/v1/country`),
+      jsonFetcher<{ country: TrackedCountryCode | null }>(`/api/v1/country`),
   });
 };

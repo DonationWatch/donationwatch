@@ -1,10 +1,10 @@
 "use client";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { dateDiffInDays, donationYear } from "@donationwatch/core/utils/date";
 import {
   formatDate,
   formatRelativeDate,
 } from "@donationwatch/core/utils/formatter";
-import { DonationField } from "@donationwatch/core/utils/types";
 import { useState } from "react";
 
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";

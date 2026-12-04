@@ -1,5 +1,5 @@
-import { Country } from "@donationwatch/core/utils/countries";
-import { DonationField } from "@donationwatch/core/utils/types";
+import { TrackedCountry } from "@donationwatch/core/types/country";
+import { DonationField } from "@donationwatch/core/types/donation";
 import { select } from "@inquirer/prompts";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -69,7 +69,7 @@ const promptQuarterSelection = async (
 
 const main = async () => {
   const skipImages = process.argv.includes("--no-images");
-  const allDonations = await getDonations(Country.unitedkingdom);
+  const allDonations = await getDonations(TrackedCountry.unitedkingdom);
 
   const quarterMap = new Map<string, QuarterSummary>();
   for (const d of allDonations) {

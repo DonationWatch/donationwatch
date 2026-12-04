@@ -1,5 +1,5 @@
 import { cleanupGeojson } from "./cleanup-geojson";
-import { Countries } from "@donationwatch/core/utils/countries";
+import type { AddressCountryCode } from "@donationwatch/core/types/country";
 
 const unitedstates = {"type":"FeatureCollection", "features": [
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-85.606675,34.984749],[-88.202745,34.995703],[-88.098683,34.891641],[-88.471115,31.895754],[-88.394438,30.367688],[-87.90699,30.411504],[-87.518128,30.280057],[-87.37025,30.427934],[-87.600282,30.997536],[-85.004212,31.003013],[-85.113751,31.27686],[-85.042551,31.539753],[-85.141136,31.840985],[-84.889196,32.262709],[-85.184951,32.859696],[-85.606675,34.984749]]]},"properties":{"name":"Alabama","density":94.65},"id":"01"},

@@ -1,6 +1,6 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 
-import { Country } from "@donationwatch/core/utils/countries";
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 
@@ -8,15 +8,15 @@ import { ExternalDonationLink } from "@/components/donations/external-donation-l
 
 describe("ExternalDonationLink", () => {
   const ukConfig = {
-    id: Country.unitedkingdom,
+    id: TrackedCountry.unitedkingdom,
   } as CountryConfig;
 
   const lvConfig = {
-    id: Country.latvia,
+    id: TrackedCountry.latvia,
   } as CountryConfig;
 
   const deConfig = {
-    id: Country.germany,
+    id: TrackedCountry.germany,
   } as CountryConfig;
 
   test("renders link for UK donation", () => {

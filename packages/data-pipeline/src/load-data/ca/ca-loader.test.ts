@@ -1,4 +1,7 @@
-import { AddressField, DonationField } from "@donationwatch/core/utils/types";
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PassThrough, Readable } from "stream";
 import { describe, expect, test, vi } from "vitest";
 

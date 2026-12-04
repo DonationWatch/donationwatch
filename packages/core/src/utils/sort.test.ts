@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { DonationField } from "../types/donation";
 import { donationDateSorter } from "./sort";
-import { DonationField } from "./types";
 
 describe("donationDateSorter", () => {
   test("sorts donations chronologically ascending by date", () => {
