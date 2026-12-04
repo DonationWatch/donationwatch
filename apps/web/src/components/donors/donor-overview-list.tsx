@@ -3,6 +3,10 @@ import type { Donation, ReceiverId } from "@donationwatch/core/utils/types";
 
 import { type Party, PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
+import {
+  matchesSearch,
+  normalizeSearch,
+} from "@donationwatch/core/utils/string";
 import { DonationField } from "@donationwatch/core/utils/types";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { Search } from "lucide-react";
@@ -38,9 +42,9 @@ const DonorOverviewListContent = ({
   }, [donors]);
 
   const filteredDonors = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
+    const q = normalizeSearch(searchQuery);
     if (!q) return donorsWithRank;
-    return donorsWithRank.filter((d) => d.name.toLowerCase().includes(q));
+    return donorsWithRank.filter((d) => matchesSearch(d.name, q));
   }, [donorsWithRank, searchQuery]);
 
   const parentRef = useRef<HTMLDivElement>(null);

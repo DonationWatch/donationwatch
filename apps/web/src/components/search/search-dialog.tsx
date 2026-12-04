@@ -8,6 +8,10 @@ import { clientSha1 } from "@donationwatch/core/utils/hash";
 import { getLongName } from "@donationwatch/core/utils/party";
 import { serializeYears } from "@donationwatch/core/utils/serializers";
 import {
+  matchesSearch,
+  normalizeSearch,
+} from "@donationwatch/core/utils/string";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -73,27 +77,23 @@ const GlobalSearch = ({ onClose }: { onClose: () => void }) => {
   const allLegislativeYears = countryConfig.legislativeYears ?? [];
   const { data: donorNames, isSuccess } = useDonorNames(countryConfig);
 
-  const searchLower = search.toLowerCase();
-  const searchNorm = search
-    .replace(/\W+/g, "")
-    .replace(/\./g, "")
-    .toUpperCase();
+  const searchNorm = normalizeSearch(search);
 
   const filteredParties = allParties.filter(
     (party) =>
-      party[PartyField.Id].toLowerCase().includes(searchLower) ||
-      getLongName(party).toLowerCase().includes(searchLower) ||
-      party[PartyField.Short].toLowerCase().includes(searchLower),
+      matchesSearch(party[PartyField.Id], searchNorm) ||
+      matchesSearch(getLongName(party), searchNorm) ||
+      matchesSearch(party[PartyField.Short], searchNorm),
   );
   const filteredYears = allYears.filter((year) =>
-    year.toLowerCase().includes(searchLower),
+    matchesSearch(year, searchNorm),
   );
   const filteredLegislativeYears = allLegislativeYears.filter((years) =>
-    years.some((year) => year.toLowerCase().includes(searchLower)),
+    years.some((year) => matchesSearch(year, searchNorm)),
   );
   const filteredDonors = isSuccess
     ? donorNames
-        .filter(([, s]) => s.includes(searchNorm))
+        .filter(([, s]) => !searchNorm || s.includes(searchNorm))
         .slice(0, MAX_DONOR_LEN)
     : [];
 

@@ -20,6 +20,7 @@ import {
   DONOR_ID_HASH_LEN,
   QUERY_PARAM_BUILD_TS,
 } from "@donationwatch/core/utils/config";
+import { normalizeSearch } from "@donationwatch/core/utils/string";
 import { DonationField } from "@donationwatch/core/utils/types";
 import { getBuild } from "@donationwatch/data/loader/build";
 import { useQueries, useQuery } from "@tanstack/react-query";
@@ -102,7 +103,7 @@ export const useDonorNames = (country: CountryConfig) => {
       ).then((data) =>
         data.donors.map<[name: string, search: string]>((name) => [
           name,
-          name.replace(/\W+/g, "").replace(/\./g, "").toUpperCase(),
+          normalizeSearch(name),
         ]),
       ),
   });

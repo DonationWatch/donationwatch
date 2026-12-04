@@ -12,6 +12,10 @@ import {
   formatTwoDigitDate,
 } from "@donationwatch/core/utils/formatter";
 import { getLongName } from "@donationwatch/core/utils/party";
+import {
+  matchesSearch,
+  normalizeSearch,
+} from "@donationwatch/core/utils/string";
 import { DonationField, DonationType } from "@donationwatch/core/utils/types";
 import { getHistory } from "@donationwatch/data/queries/get-history";
 import { cn } from "@donationwatch/ui/lib/utils";
@@ -140,8 +144,8 @@ export const DonationHistoryTable = ({
     const map = new Map<string, { name: string; short: string }>();
     parties.forEach((party: Party) => {
       map.set(String(party[PartyField.Id]), {
-        name: getLongName(party),
-        short: party[PartyField.Short],
+        name: normalizeSearch(getLongName(party)),
+        short: normalizeSearch(party[PartyField.Short]),
       });
     });
     return map;
@@ -151,21 +155,15 @@ export const DonationHistoryTable = ({
     FilterFn<typeof tableFeaturesConfig, HistoryEntry>
   >(
     (row, _columnId, filterValue: string) => {
-      const q = filterValue.trim().toLowerCase();
+      const q = normalizeSearch(filterValue);
       if (!q) return true;
-      const donor = row.original.donor?.toLowerCase() ?? "";
-      const originalReceiver =
-        row.original.originalReceiver?.toLowerCase() ?? "";
       const partyId = String(row.original.party);
-      const partyName = (
-        partyNameMap.get(partyId)?.name ?? partyId
-      ).toLowerCase();
-      const partyShort = (
-        partyNameMap.get(partyId)?.short ?? partyId
-      ).toLowerCase();
+      const partyInfo = partyNameMap.get(partyId);
+      const partyName = partyInfo?.name ?? normalizeSearch(partyId);
+      const partyShort = partyInfo?.short ?? normalizeSearch(partyId);
       return (
-        donor.includes(q) ||
-        originalReceiver.includes(q) ||
+        matchesSearch(row.original.donor, q) ||
+        matchesSearch(row.original.originalReceiver, q) ||
         partyName.includes(q) ||
         partyShort.includes(q)
       );
