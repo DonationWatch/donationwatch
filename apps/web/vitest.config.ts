@@ -16,6 +16,9 @@ export default defineConfig({
     },
   ],
   test: {
+    // Test files share one module graph (much faster, per `vitest doctor`), so a
+    // test must undo any global, env or module-level state it changes.
+    isolate: false,
     exclude: [...configDefaults.exclude, "e2e/**"],
     testTimeout: 30_000,
     hookTimeout: 30_000,
