@@ -7,7 +7,7 @@ catalog:
   "@cloudflare/workers-types": "^5.20261121.1"
   "@opennextjs/cloudflare": "^1.20.16"
   "@playwright/test": "^1.64.1"
-  "@types/node": "^26.6.11"
+  "@types/node": "^24.19.4"
   "@types/react": "^19.3.0"
   "@types/react-dom": "^19.3.0"
   "@vitejs/plugin-react": "^6.3.0"

@@ -70,8 +70,6 @@ export const YearBarsPageText = ({
         count: number;
       };
 
-  const partiesMonthCounts: Record<number, ReceiverId[]> = {};
-
   Object.keys(monthYearData).forEach((month) => {
     const sum = Object.values(monthYearData[month]).reduce(
       (acc, donation) => acc + donation,
@@ -100,13 +98,13 @@ export const YearBarsPageText = ({
     }
   });
 
-  (Object.keys(partyMonths) as ReceiverId[]).forEach((party) => {
-    partiesMonthCounts[partyMonths[party].size] ??= [];
-    partiesMonthCounts[partyMonths[party].size].push(party);
-  });
+  const partiesByMonthCount = Map.groupBy(
+    Object.keys(partyMonths) as ReceiverId[],
+    (party) => partyMonths[party].size,
+  );
 
-  const partiesWithMostMonths = Object.entries(partiesMonthCounts)
-    .toSorted(([a], [b]) => parseInt(b) - parseInt(a))
+  const partiesWithMostMonths = [...partiesByMonthCount]
+    .toSorted(([a], [b]) => b - a)
     .at(0);
 
   return (

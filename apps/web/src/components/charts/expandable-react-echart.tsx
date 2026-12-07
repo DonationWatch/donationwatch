@@ -141,7 +141,7 @@ const getChartCanvasHeight = (
 ): string => {
   // 200px is approximation of header and footer text height
   return heightMode === "screen"
-    ? `min(${height}px, calc(100vh - 60px - 200px))`
+    ? `min(${height}px, calc(100dvh - 60px - 200px))`
     : `${height}px`;
 };
 

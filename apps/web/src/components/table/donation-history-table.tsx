@@ -36,13 +36,7 @@ import {
   useTable,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import {
-  ArrowDownNarrowWide,
-  ArrowUpNarrowWide,
-  ExternalLink,
-  HandCoins,
-  Search,
-} from "lucide-react";
+import { ExternalLink, HandCoins, Search } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 
@@ -58,6 +52,7 @@ import {
   useParties,
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
+import { SortableHeader, toAriaSort } from "@/components/table/sortable-header";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useMobile } from "@/hooks/use-media-query";
@@ -128,7 +123,6 @@ export const DonationHistoryTable = ({
 }) => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
-  const tSort = useTranslations("sort");
   const tCommon = useTranslations("common");
   const tSearch = useTranslations("search");
   const locale = useLocale();
@@ -483,48 +477,21 @@ export const DonationHistoryTable = ({
                         style={{
                           width: header.getSize(),
                         }}
+                        aria-sort={toAriaSort(header.column)}
                       >
                         {header.isPlaceholder ? null : (
-                          <div
-                            tabIndex={0}
-                            role="button"
+                          <SortableHeader
+                            column={header.column}
                             className={cn(
+                              "px-2 py-1 group-first/th:pl-4 group-last/th:pr-4",
                               header.column.columnDef.meta?.className,
-                              "flex items-center space-x-1 px-2 py-1 group-first/th:pl-4 group-last/th:pr-4",
-                              header.column.getCanSort()
-                                ? "cursor-pointer select-none"
-                                : "",
                             )}
-                            onClick={header.column.getToggleSortingHandler()}
-                            onKeyDown={(ev) => {
-                              if (ev.key !== "Enter") return;
-
-                              // on enter trigger the click action
-                              ev.stopPropagation();
-                              header.column.getToggleSortingHandler()?.(ev);
-                            }}
-                            title={
-                              header.column.getCanSort()
-                                ? header.column.getNextSortingOrder() === "asc"
-                                  ? tSort("asc")
-                                  : header.column.getNextSortingOrder() ===
-                                      "desc"
-                                    ? tSort("desc")
-                                    : tSort("clear")
-                                : undefined
-                            }
                           >
-                            <span>
-                              {flexRender(
-                                header.column.columnDef.header,
-                                header.getContext(),
-                              )}
-                            </span>
-                            {{
-                              asc: <ArrowDownNarrowWide size={16} />,
-                              desc: <ArrowUpNarrowWide size={16} />,
-                            }[header.column.getIsSorted() as string] ?? null}
-                          </div>
+                            {flexRender(
+                              header.column.columnDef.header,
+                              header.getContext(),
+                            )}
+                          </SortableHeader>
                         )}
                       </th>
                     ))}

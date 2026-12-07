@@ -11,7 +11,7 @@ import { NotFoundEyes } from "@/components/layout/not-found-eyes";
  * no locale context.
  */
 export const NotFoundShell = ({ children }: PropsWithChildren) => (
-  <main className="relative flex min-h-screen w-full grow items-center justify-center overflow-hidden p-4 dark:text-white">
+  <main className="relative flex min-h-dvh w-full grow items-center justify-center overflow-hidden p-4 dark:text-white">
     <NotFoundEyes />
     <div className="relative z-10 flex max-w-xl flex-col">
       <div className="mb-8 flex items-center space-x-2 text-xl font-semibold">

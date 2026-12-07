@@ -16,6 +16,8 @@ node_modules
 # next.js
 **/.next/
 **/out/
+# written by `next dev` when it detects an AI coding agent (agentRules)
+apps/web/AGENTS.md
 
 # production
 /build

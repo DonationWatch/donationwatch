@@ -5,7 +5,7 @@ import { NotFoundShell } from "@/components/layout/not-found-shell";
 export default function NotFound() {
   return (
     <html lang="en">
-      <body className="@container flex min-h-screen flex-col">
+      <body className="@container flex min-h-dvh flex-col">
         <NotFoundShell>
           <h1 className="text-2xl font-bold">Page not found</h1>
           <p>{"I can't see what you're looking for."}</p>

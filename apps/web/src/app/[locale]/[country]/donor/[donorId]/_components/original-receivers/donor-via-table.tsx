@@ -26,11 +26,11 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import { ArrowDownNarrowWide, ArrowUpNarrowWide } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { ExpandableCard } from "@/components/layout/expandable-card";
 import { TextPartyLink } from "@/components/parties/text-party-link";
+import { SortableHeader, toAriaSort } from "@/components/table/sortable-header";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useMobile } from "@/hooks/use-media-query";
 
@@ -71,7 +71,6 @@ export const DonorViaTable = ({
 }: DonorViaTableProps) => {
   const tDonor = useTranslations("donor");
   const tCommon = useTranslations("common");
-  const tSort = useTranslations("sort");
   const isMobile = useMobile();
   const [sorting, setSorting] = useState<SortingState>([
     { id: "sum", desc: true },
@@ -240,66 +239,22 @@ export const DonorViaTable = ({
                             "px-2 py-1 first:pl-4 last:pr-4",
                             isRightAligned ? "text-right" : "text-left",
                           )}
+                          aria-sort={toAriaSort(header.column)}
                         >
                           {header.isPlaceholder ? null : (
-                            <div
-                              tabIndex={
-                                header.column.getCanSort() ? 0 : undefined
-                              }
-                              role={
-                                header.column.getCanSort()
-                                  ? "button"
-                                  : undefined
-                              }
-                              className={cn(
-                                "flex items-center space-x-1 select-none",
+                            <SortableHeader
+                              column={header.column}
+                              className={
                                 isRightAligned
-                                  ? "justify-end"
-                                  : "justify-start",
-                                header.column.getCanSort()
-                                  ? "hover:text-primary cursor-pointer transition-colors"
-                                  : "",
-                              )}
-                              onClick={header.column.getToggleSortingHandler()}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") {
-                                  e.preventDefault();
-                                  header.column.getToggleSortingHandler()?.(e);
-                                }
-                              }}
-                              title={
-                                header.column.getCanSort()
-                                  ? header.column.getNextSortingOrder() ===
-                                    "asc"
-                                    ? tSort("asc")
-                                    : header.column.getNextSortingOrder() ===
-                                        "desc"
-                                      ? tSort("desc")
-                                      : tSort("clear")
-                                  : undefined
+                                  ? "justify-end text-right"
+                                  : "justify-start"
                               }
                             >
-                              <span>
-                                {flexRender(
-                                  header.column.columnDef.header,
-                                  header.getContext(),
-                                )}
-                              </span>
-                              {{
-                                asc: (
-                                  <ArrowDownNarrowWide
-                                    size={16}
-                                    className="shrink-0"
-                                  />
-                                ),
-                                desc: (
-                                  <ArrowUpNarrowWide
-                                    size={16}
-                                    className="shrink-0"
-                                  />
-                                ),
-                              }[header.column.getIsSorted() as string] ?? null}
-                            </div>
+                              {flexRender(
+                                header.column.columnDef.header,
+                                header.getContext(),
+                              )}
+                            </SortableHeader>
                           )}
                         </th>
                       );

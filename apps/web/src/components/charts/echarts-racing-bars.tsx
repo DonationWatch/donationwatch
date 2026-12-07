@@ -168,22 +168,21 @@ export const EChartsRacingBars = ({
     return Math.max(35, frameIntervalMs * 0.7); // 70% of frame interval, minimum 35ms
   }, [frameIntervalMs]);
 
-  // Calculate scale for fixed-resolution chart
+  // Calculate scale for fixed-resolution chart. Observe the parent rather than
+  // the window so layout changes like toggling the sidebar also rescale it.
   useEffect(() => {
+    const parent = containerRef.current?.parentElement;
+    if (!parent) return;
+
     const updateScale = () => {
-      if (containerRef.current) {
-        const parent = containerRef.current.parentElement;
-        if (parent) {
-          const containerWidth = parent.offsetWidth;
-          const scale = containerWidth / CHART_WIDTH;
-          parent.style.setProperty("--chart-scale", scale.toString());
-        }
-      }
+      const scale = parent.offsetWidth / CHART_WIDTH;
+      parent.style.setProperty("--chart-scale", scale.toString());
     };
 
     updateScale();
-    window.addEventListener("resize", updateScale);
-    return () => window.removeEventListener("resize", updateScale);
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(parent);
+    return () => observer.disconnect();
   }, []);
 
   // Get top N groups (donors or receivers) for a specific date

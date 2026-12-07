@@ -13,7 +13,6 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 export const OriginDonationsItem = ({
-  id,
   amount,
   rank,
   sum,
@@ -21,7 +20,6 @@ export const OriginDonationsItem = ({
   expanded,
   onToggleExpanded,
 }: {
-  id: string;
   amount: number;
   rank: number;
   sum: number;
@@ -38,7 +36,6 @@ export const OriginDonationsItem = ({
   return (
     <li>
       <CurrencyRankingItem
-        id={id}
         amount={amount}
         rank={rank}
         sum={sum}

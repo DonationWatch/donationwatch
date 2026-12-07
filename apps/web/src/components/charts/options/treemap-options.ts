@@ -145,34 +145,26 @@ export function buildDonationYearsTreemapOption({
   const hasPartyLabel = scope.parties.length > 1;
   const scopedDonations = filterScopedDonations(donations, scope);
 
-  const donorDonations: Record<string, typeof scopedDonations> = {};
-  for (const donation of scopedDonations) {
-    const donor = donation[DonationField.DonorName];
-    donorDonations[donor] ??= [];
-    donorDonations[donor].push(donation);
-  }
+  const donorDonations = Map.groupBy(
+    scopedDonations,
+    (donation) => donation[DonationField.DonorName],
+  );
 
   const treemapData: TreemapSeriesNodeItemOption[] = [];
 
-  for (const [donor, donorList] of Object.entries(donorDonations)) {
-    const groupedDonations = donorList.reduce<
-      Record<string, typeof scopedDonations>
-    >((acc, donation) => {
-      const receiver = donation[DonationField.Receiver];
-      acc[receiver] ??= [];
-      acc[receiver].push(donation);
-      return acc;
-    }, {});
+  for (const [donor, donorList] of donorDonations) {
+    const groupedDonations = Map.groupBy(
+      donorList,
+      (donation) => donation[DonationField.Receiver],
+    );
 
     const children: TreemapSeriesNodeItemOption[] = [];
-    for (const [receiver, receiverDonations] of Object.entries(
-      groupedDonations,
-    )) {
+    for (const [receiver, receiverDonations] of groupedDonations) {
       const sum = receiverDonations.reduce(
         (acc, donation) => acc + donation[DonationField.Amount],
         0,
       );
-      const party = partiesMap[receiver as ReceiverId];
+      const party = partiesMap[receiver];
       const textBorderColor = `color-mix(in srgb, ${party[PartyField.Color]} 40%, black)`;
 
       children.push({
@@ -288,76 +280,66 @@ export function buildDonationTypesTreemapOption({
   const scope = resolveDonationScope(donations, partiesMap, years, parties);
   const scopedDonations = filterScopedDonations(donations, scope);
 
-  const typeDonations: Partial<Record<DonationType, typeof scopedDonations>> =
-    {};
-  for (const donation of scopedDonations) {
-    const type = donation[DonationField.DonationType] ?? DonationType.Money;
-    typeDonations[type] ??= [];
-    typeDonations[type]!.push(donation);
-  }
-
-  const sortedTypeEntries = Object.entries(typeDonations).toSorted(
-    ([, a], [, b]) => {
-      const sumA = a!.reduce((s, d) => s + d[DonationField.Amount], 0);
-      const sumB = b!.reduce((s, d) => s + d[DonationField.Amount], 0);
-      return sumB - sumA;
-    },
+  const typeDonations = Map.groupBy(
+    scopedDonations,
+    (donation) => donation[DonationField.DonationType] ?? DonationType.Money,
   );
+
+  const sortedTypeEntries = [...typeDonations].toSorted(([, a], [, b]) => {
+    const sumA = a.reduce((s, d) => s + d[DonationField.Amount], 0);
+    const sumB = b.reduce((s, d) => s + d[DonationField.Amount], 0);
+    return sumB - sumA;
+  });
 
   const treemapData: TreemapSeriesNodeItemOption[] = [];
 
-  for (const [typeStr, donationsForType] of sortedTypeEntries) {
-    const type = Number(typeStr) as DonationType;
+  for (const [type, donationsForType] of sortedTypeEntries) {
     const color = donationTypeColor(type);
     const typeLabel = formatDonationType(type);
 
-    const donationByDonor = donationsForType!.reduce<
-      Record<string, typeof scopedDonations>
-    >((acc, donation) => {
-      const donor = donation[DonationField.DonorName];
-      acc[donor] ??= [];
-      acc[donor].push(donation);
-      return acc;
-    }, {});
+    const donationByDonor = Map.groupBy(
+      donationsForType,
+      (donation) => donation[DonationField.DonorName],
+    );
 
-    const children: TreemapSeriesNodeItemOption[] = Object.entries(
-      donationByDonor,
-    ).map(([donor, donorDonations]) => {
-      const donorDisplayName = formatDonorName(donor);
-      const donorSum = donorDonations.reduce(
-        (sum, donation) => sum + donation[DonationField.Amount],
-        0,
-      );
+    const children: TreemapSeriesNodeItemOption[] = [...donationByDonor].map(
+      ([donor, donorDonations]) => {
+        const donorDisplayName = formatDonorName(donor);
+        const donorSum = donorDonations.reduce(
+          (sum, donation) => sum + donation[DonationField.Amount],
+          0,
+        );
 
-      return {
-        id: donor,
-        name: donorDisplayName,
-        value: donorSum,
-        itemStyle: {
-          color,
-          borderRadius: 2,
-        },
-        label: {
-          position: "insideTopLeft",
-          formatter(params) {
-            return `{name|${donorDisplayName}}\n{value|${formatCountryCurrency(locale, params.value as number, country)}}`;
+        return {
+          id: donor,
+          name: donorDisplayName,
+          value: donorSum,
+          itemStyle: {
+            color,
+            borderRadius: 2,
           },
-          rich: createLeafLabelRich(),
-        },
-        tooltip: {
-          show: true,
-          formatter: () =>
-            renderCategoryDonorTooltip(
-              color,
-              typeLabel,
-              donorDisplayName,
-              formatCountryCurrency(locale, donorSum, country),
-            ),
-        },
-      };
-    });
+          label: {
+            position: "insideTopLeft",
+            formatter(params) {
+              return `{name|${donorDisplayName}}\n{value|${formatCountryCurrency(locale, params.value as number, country)}}`;
+            },
+            rich: createLeafLabelRich(),
+          },
+          tooltip: {
+            show: true,
+            formatter: () =>
+              renderCategoryDonorTooltip(
+                color,
+                typeLabel,
+                donorDisplayName,
+                formatCountryCurrency(locale, donorSum, country),
+              ),
+          },
+        };
+      },
+    );
 
-    const typeTotal = donationsForType!.reduce(
+    const typeTotal = donationsForType.reduce(
       (sum, donation) => sum + donation[DonationField.Amount],
       0,
     );
@@ -452,66 +434,51 @@ export function buildDonorTypesTreemapOption({
   const hasPartyLabel = scope.parties.length > 1;
   const scopedDonations = filterScopedDonations(donations, scope);
 
-  const typeDonations: Partial<Record<DonorType, typeof scopedDonations>> = {};
-  for (const donation of scopedDonations) {
-    const type = donation[DonationField.DonorType] ?? DonorType.Other;
-    typeDonations[type] ??= [];
-    typeDonations[type]!.push(donation);
-  }
+  const typeDonations = Map.groupBy(
+    scopedDonations,
+    (donation) => donation[DonationField.DonorType] ?? DonorType.Other,
+  );
 
   const treemapData: TreemapSeriesNodeItemOption[] = [];
 
-  for (const [typeStr, donationsForType] of Object.entries(typeDonations)) {
-    const donorType = Number(typeStr) as DonorType;
+  for (const [donorType, donationsForType] of typeDonations) {
     const typeColor = donorTypeColor(donorType);
 
-    const groupedDonations = donationsForType!.reduce<
-      Record<string, typeof scopedDonations>
-    >((acc, donation) => {
-      const receiver = donation[DonationField.Receiver];
-      acc[receiver] ??= [];
-      acc[receiver].push(donation);
-      return acc;
-    }, {});
+    const groupedDonations = Map.groupBy(
+      donationsForType,
+      (donation) => donation[DonationField.Receiver],
+    );
 
     const children: TreemapSeriesNodeItemOption[] = [];
-    for (const [receiver, receiverDonations] of Object.entries(
-      groupedDonations,
-    )) {
-      const party = partiesMap[receiver as ReceiverId];
+    for (const [receiver, receiverDonations] of groupedDonations) {
+      const party = partiesMap[receiver];
 
-      const donationByDonor = receiverDonations.reduce<
-        Record<string, typeof scopedDonations>
-      >((acc, donation) => {
-        const donor = donation[DonationField.DonorName];
-        acc[donor] ??= [];
-        acc[donor].push(donation);
-        return acc;
-      }, {});
+      const donationByDonor = Map.groupBy(
+        receiverDonations,
+        (donation) => donation[DonationField.DonorName],
+      );
 
       children.push({
         id: party[PartyField.Id],
         name: party[PartyField.Short],
-        children: Object.entries(donationByDonor).map(
-          ([donor, donorDonations]) => ({
-            id: donor,
-            name: donor,
-            value: donorDonations.reduce(
-              (sum, donation) => sum + donation[DonationField.Amount],
-              0,
-            ),
-            itemStyle: {
-              color: typeColor,
+        children: [...donationByDonor].map(([donor, donorDonations]) => ({
+          id: donor,
+          name: donor,
+          value: donorDonations.reduce(
+            (sum, donation) => sum + donation[DonationField.Amount],
+            0,
+          ),
+          itemStyle: {
+            color: typeColor,
+          },
+          label: {
+            position: "insideTopLeft",
+            formatter(params) {
+              return `{name|${donor}}\n{value|${formatCountryCurrency(locale, params.value as number, country)}}`;
             },
-            label: {
-              position: "insideTopLeft",
-              formatter(params) {
-                return `{name|${donor}}\n{value|${formatCountryCurrency(locale, params.value as number, country)}}`;
-              },
-              rich: createLeafLabelRich(),
-            },
-          }),
-        ),
+            rich: createLeafLabelRich(),
+          },
+        })),
         itemStyle: {
           borderRadius: 2,
         },
@@ -543,7 +510,7 @@ export function buildDonorTypesTreemapOption({
     treemapData.push({
       id: `${donorType}`,
       name: `${donorType}`,
-      value: donationsForType!.reduce(
+      value: donationsForType.reduce(
         (sum, donation) => sum + donation[DonationField.Amount],
         0,
       ),

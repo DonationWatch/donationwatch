@@ -13,7 +13,7 @@ export class RankingItem extends LocatorObject {
   constructor(locator: Locator, props: FixtureProps) {
     super(locator, props);
 
-    this.button = locator.locator("[role=button][aria-controls]");
+    this.button = locator.locator("button[aria-controls]");
     this.detail = locator.getByTestId("ranking-item-detail");
   }
 

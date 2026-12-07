@@ -120,7 +120,6 @@ const CurrentCountryPart = ({
           <ul className="mb-6 space-y-1">
             {sums.map(([bucket, data], idx) => (
               <OriginDonationsItem
-                id={"current"}
                 rank={idx + 1}
                 key={bucket}
                 amount={data.sum}
@@ -216,7 +215,6 @@ const OtherCountryPart = ({
           <ul className="mb-6 space-y-1">
             {sums.map(([bucket, data], idx) => (
               <OriginDonationsItem
-                id={"other"}
                 rank={idx + 1}
                 key={bucket}
                 amount={data.sum}

@@ -228,6 +228,7 @@ Reach for these before writing markup. Props live in the files; this table says 
 | Chart with title, tools, fullscreen, and provenance footer       | `ExpandableReactEchart`, or compose `ChartCard.*` for custom toolbars                                                                                               | `apps/web/src/components/charts/expandable-react-echart.tsx`            |
 | Non-chart content that needs the same card chrome and fullscreen | `ExpandableCard.*`                                                                                                                                                  | `apps/web/src/components/layout/expandable-card.tsx`                    |
 | Ranked list row with amount, share, and expandable detail        | `CurrencyRankingItem`, `UnrankedRankingItem`, or `RankingItem.*`                                                                                                    | `apps/web/src/components/donations/ranking-item.tsx`                    |
+| Sortable table column header                                     | `SortableHeader`                                                                                                                                                    | `apps/web/src/components/table/sortable-header.tsx`                     |
 | Short facts as label/value pairs                                 | `KeyValueCard`, `KeyValueRow`, `KeyValueWideRow`                                                                                                                    | `apps/web/src/components/layout/key-value-card.tsx`                     |
 | Headline statistic                                               | `MetaCard`                                                                                                                                                          | `apps/web/src/components/meta-card.tsx`                                 |
 | Party mention (dot + short name, linked)                         | `TextPartyLink` in text and rows; `PartyDot` unlinked; `PartyLink` for custom children                                                                              | `apps/web/src/components/parties/`                                      |
@@ -272,6 +273,6 @@ A UI change is done when every check passes:
 - Do show each figure's scope and source: years, filters, threshold, link to the official record.
 - Do mention parties through `PartyDot` / `TextPartyLink`, so color and short name travel together.
 - Do route every string (including `title` and `aria-label`) through translations and every amount, percentage, and date through the shared formatters.
-- Do make everything clickable keyboard-reachable: a `button`, a `Link`, or `role="button"` with `tabIndex` and Enter handling as in `RankingItem.Trigger`.
+- Do make every click target a native `<button type="button">` or a `Link`.
 - Do pass `pnpm run check`.
 - Don't editorialize with visuals (red/green for "bad/good" donations, alarm icons, rankings framed as accusations). Status colors describe the data's state: stale, preliminary, filtered.

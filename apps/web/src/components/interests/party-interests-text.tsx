@@ -282,7 +282,6 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
             return (
               <li key={domainStat.domain}>
                 <CurrencyRankingItem
-                  id={`domain-${domainStat.domain}`}
                   rank={idx + 1}
                   amount={domainAmount}
                   sum={totalPartyDonations}
@@ -352,7 +351,7 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
                     ) : null
                   }
                 >
-                  <div
+                  <span
                     title={`${domainLabel}: ${domainDesc}`}
                     className="flex min-w-0 items-center overflow-x-hidden"
                   >
@@ -364,7 +363,7 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
                       aria-hidden="true"
                     />
                     <span className="truncate">{domainLabel}</span>
-                  </div>
+                  </span>
                 </CurrencyRankingItem>
               </li>
             );

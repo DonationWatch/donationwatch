@@ -11,7 +11,7 @@ export const RankBadge = ({
   className?: string;
 }) => {
   return (
-    <div
+    <span
       aria-hidden={true}
       className={
         "inline-flex min-w-9 shrink-0 items-center justify-center rounded-md bg-linear-to-r px-1 py-1 text-center leading-none tabular-nums " +
@@ -20,6 +20,6 @@ export const RankBadge = ({
       }
     >
       #{rank}
-    </div>
+    </span>
   );
 };

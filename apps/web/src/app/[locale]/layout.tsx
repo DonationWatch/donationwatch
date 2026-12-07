@@ -89,7 +89,7 @@ export default async function LangLayout(props: LayoutProps<"/[locale]">) {
           }}
         />
       </head>
-      <body className="min-h-screen w-full">
+      <body className="min-h-dvh w-full">
         <NuqsAdapter>
           <Providers locale={locale} messages={filterLayoutMessages(messages)}>
             {children}

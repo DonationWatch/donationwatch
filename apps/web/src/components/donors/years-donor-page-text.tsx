@@ -82,37 +82,30 @@ export const YearsDonorPageText = ({
     .slice(0, TOP_DONORS_TO_SHOW);
 
   Object.entries(donorDonations).forEach(([donor, donations]) => {
-    const groupedDonations = donations.reduce<Record<string, Donation[]>>(
-      (acc, donation) => {
-        acc[donation[DonationField.Receiver]] ??= [];
-        acc[donation[DonationField.Receiver]].push(donation);
-        return acc;
-      },
-      {},
+    const groupedDonations = Map.groupBy(
+      donations,
+      (donation) => donation[DonationField.Receiver],
     );
-
-    const uniqueParties = new Set(
-      donations.map((d) => d[DonationField.Receiver]),
-    );
+    const uniquePartiesCount = groupedDonations.size;
     const donorSum = donations.reduce(
       (sum, donation) => sum + donation[DonationField.Amount],
       0,
     );
 
-    if (mostUniquePartiesDonor.count < uniqueParties.size) {
+    if (mostUniquePartiesDonor.count < uniquePartiesCount) {
       mostUniquePartiesDonor.donor = donor;
-      mostUniquePartiesDonor.count = uniqueParties.size;
+      mostUniquePartiesDonor.count = uniquePartiesCount;
       mostUniquePartiesDonor.sum = donorSum;
     } else if (
-      mostUniquePartiesDonor.count === uniqueParties.size &&
+      mostUniquePartiesDonor.count === uniquePartiesCount &&
       mostUniquePartiesDonor.sum < donorSum
     ) {
       mostUniquePartiesDonor.donor = donor;
-      mostUniquePartiesDonor.count = uniqueParties.size;
+      mostUniquePartiesDonor.count = uniquePartiesCount;
       mostUniquePartiesDonor.sum = donorSum;
     }
 
-    Object.values(groupedDonations).forEach((donations) => {
+    groupedDonations.forEach((donations) => {
       const sum = donations.reduce(
         (sum, donation) => sum + donation[DonationField.Amount],
         0,

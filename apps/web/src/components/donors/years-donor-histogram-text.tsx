@@ -201,7 +201,6 @@ const DonorHistogramTextList = ({
         return (
           <li key={receiversCount}>
             <UnrankedRankingItem
-              id={receiversCount}
               rank={idx + 1}
               expanded={expandedBuckets.includes(receiversCount)}
               onToggleExpanded={() => onToggleExpanded(receiversCount)}

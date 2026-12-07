@@ -261,19 +261,9 @@ export const ReactECharts = ({
       resizeObserver.observe(chartElement);
     }
 
-    // Add chart resize listener (for window resizes, optional)
-    function resizeChart() {
-      instance?.resize();
-    }
-    window.addEventListener("resize", resizeChart);
-
     // Return cleanup function
     return () => {
-      window.removeEventListener("resize", resizeChart);
-      if (resizeObserver && chartElement) {
-        resizeObserver.unobserve(chartElement);
-        resizeObserver.disconnect();
-      }
+      resizeObserver?.disconnect();
       instance?.dispose();
       setChart(undefined);
     };

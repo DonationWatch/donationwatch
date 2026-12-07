@@ -10,9 +10,6 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "vars": {
-    "NODE_VERSION": "26"
-  },
   "secrets": {
     "required": ["TURNSTILE_SECRET_KEY"]
   },

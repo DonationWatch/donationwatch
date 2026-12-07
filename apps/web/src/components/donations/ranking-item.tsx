@@ -5,7 +5,7 @@ import type { PropsWithChildren, ReactNode } from "react";
 
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { ChevronRight } from "lucide-react";
-import { createContext, use } from "react";
+import { createContext, use, useId } from "react";
 
 import { RankBadge } from "@/components/donations/rank-badge";
 import { PercentageHint } from "@/components/percentage-hint";
@@ -41,17 +41,17 @@ function useRankingItemContext(): RankingItemContextValue {
 }
 
 const RankingItemRoot = ({
-  id = "n",
   rank,
   expanded,
   onToggleExpanded,
   children,
 }: PropsWithChildren<{
-  id?: string;
   rank: number;
   expanded: boolean;
   onToggleExpanded: (expanded: boolean) => void;
 }>) => {
+  const id = useId();
+
   return (
     <RankingItemContext
       value={{
@@ -62,7 +62,7 @@ const RankingItemRoot = ({
       <section
         className="min-w-0 grow overflow-x-hidden"
         data-testid="ranking-item"
-        aria-labelledby={`rank-head-${id}-${rank}`}
+        aria-labelledby={`${id}-head`}
       >
         {children}
       </section>
@@ -88,32 +88,24 @@ const RankingItemHeader = ({ children }: PropsWithChildren) => {
 
 const RankingItemTrigger = ({ children }: PropsWithChildren) => {
   const {
-    state: { id, rank, expanded },
+    state: { id, expanded },
     actions: { toggleExpanded },
   } = useRankingItemContext();
 
   return (
-    <div
-      id={`rank-head-${id}-${rank}`}
-      className="flex min-w-0 grow cursor-pointer items-center justify-between overflow-x-hidden"
-      role="button"
-      tabIndex={0}
+    <button
+      type="button"
+      id={`${id}-head`}
+      className="flex min-w-0 grow cursor-pointer items-center justify-between overflow-x-hidden text-left"
       aria-expanded={expanded}
-      aria-controls={`rank-detail-${rank}`}
+      aria-controls={`${id}-detail`}
       onClick={toggleExpanded}
-      onKeyDown={(ev) => {
-        if (ev.key !== "Enter") return;
-
-        // on enter trigger the click action
-        ev.stopPropagation();
-        toggleExpanded();
-      }}
     >
-      <div className="shrink-0 p-1">
+      <span className="shrink-0 p-1">
         <ChevronRight size={16} className={expanded ? "rotate-90" : ""} />
-      </div>
+      </span>
       {children}
-    </div>
+    </button>
   );
 };
 
@@ -123,23 +115,23 @@ const RankingItemRankedContent = ({ children }: PropsWithChildren) => {
   } = useRankingItemContext();
 
   return (
-    <div className="flex min-w-0 grow items-center overflow-x-hidden py-1">
+    <span className="flex min-w-0 grow items-center overflow-x-hidden py-1">
       <RankBadge rank={rank} />
       {children}
-    </div>
+    </span>
   );
 };
 
 const RankingItemUnrankedContent = ({ children }: PropsWithChildren) => {
   return (
-    <div className="flex min-w-0 grow items-center overflow-x-hidden py-1.25">
+    <span className="flex min-w-0 grow items-center overflow-x-hidden py-1.25">
       {children}
-    </div>
+    </span>
   );
 };
 
 const RankingItemRight = ({ children }: PropsWithChildren) => {
-  return <div className="ml-2 flex shrink-0 tabular-nums">{children}</div>;
+  return <span className="ml-2 flex shrink-0 tabular-nums">{children}</span>;
 };
 
 const RankingItemCurrencyRight = ({
@@ -168,13 +160,13 @@ const RankingItemCurrencyRight = ({
 
 const RankingItemDetail = ({ children }: PropsWithChildren) => {
   const {
-    state: { rank, expanded },
+    state: { id, expanded },
   } = useRankingItemContext();
 
   return (
     <div
       data-testid="ranking-item-detail"
-      id={`rank-detail-${rank}`}
+      id={`${id}-detail`}
       className={`${expanded ? "" : "hidden"} py-2 text-sm lg:pr-3 lg:pl-9`}
     >
       {expanded ? children : null}
@@ -194,7 +186,6 @@ export const RankingItem = {
 };
 
 export const CurrencyRankingItem = ({
-  id = "n",
   amount,
   country,
   rank,
@@ -205,7 +196,6 @@ export const CurrencyRankingItem = ({
   onToggleExpanded,
   openAction,
 }: PropsWithChildren<{
-  id?: string;
   amount: number;
   rank: number;
   sum: number;
@@ -217,7 +207,6 @@ export const CurrencyRankingItem = ({
 }>) => {
   return (
     <RankingItem.Root
-      id={id}
       rank={rank}
       expanded={expanded}
       onToggleExpanded={onToggleExpanded}
@@ -239,14 +228,12 @@ export const CurrencyRankingItem = ({
 };
 
 export const UnrankedRankingItem = ({
-  id = "n",
   rank,
   children,
   detail,
   expanded,
   onToggleExpanded,
 }: PropsWithChildren<{
-  id?: string;
   rank: number;
   detail?: ReactNode;
   expanded: boolean;
@@ -254,7 +241,6 @@ export const UnrankedRankingItem = ({
 }>) => {
   return (
     <RankingItem.Root
-      id={id}
       rank={rank}
       expanded={expanded}
       onToggleExpanded={onToggleExpanded}

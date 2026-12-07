@@ -85,7 +85,7 @@ export const DonorClientPage = ({
     if (isSyncing) {
       return (
         <Article>
-          <div className="flex h-screen items-center justify-center">
+          <div className="flex h-dvh items-center justify-center">
             <Loading />
           </div>
         </Article>
@@ -96,7 +96,7 @@ export const DonorClientPage = ({
   return (
     <Article>
       {isLoading ? (
-        <div className="flex h-screen items-center justify-center">
+        <div className="flex h-dvh items-center justify-center">
           <Loading />
         </div>
       ) : error || !hasData ? (

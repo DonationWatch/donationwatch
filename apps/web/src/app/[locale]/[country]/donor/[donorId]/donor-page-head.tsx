@@ -225,7 +225,7 @@ const useInterestLabels = () => {
 };
 
 const sortByRole = (interests: DonorInterestAttribution[]) =>
-  [...interests].sort((a, b) => {
+  interests.toSorted((a, b) => {
     const aCore =
       a.role === AttributionRole.core || String(a.role) === "core" ? 0 : 1;
     const bCore =

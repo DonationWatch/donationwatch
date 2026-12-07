@@ -513,7 +513,7 @@ export const PageToc = ({
           >
             {t("on_this_page")}
           </div>
-          <div className="relative max-h-[calc(100vh-6rem)] min-h-0 [scrollbar-width:none] overflow-x-clip overflow-y-auto overscroll-contain mask-[linear-gradient(to_bottom,transparent,white_8px,white_calc(100%-8px),transparent)] py-2 text-sm">
+          <div className="relative max-h-[calc(100dvh-6rem)] min-h-0 [scrollbar-width:none] overflow-x-clip overflow-y-auto overscroll-contain mask-[linear-gradient(to_bottom,transparent,white_8px,white_calc(100%-8px),transparent)] py-2 text-sm">
             <div
               ref={linksRef}
               className="relative flex flex-col"
