@@ -1,5 +1,9 @@
 import { DonationField } from "../types/donation";
 
+// Same ordering as `String#localeCompare` with no arguments, without re-resolving
+// the locale on every call (hot in large donation sorts).
+const compareStrings = new Intl.Collator().compare;
+
 export const donationDateSorter = (
   a: {
     idx: string;
@@ -18,9 +22,9 @@ export const donationDateSorter = (
 
   if (a[DonationField.Date] === b[DonationField.Date]) {
     if (a[DonationField.Id] && b[DonationField.Id])
-      return a[DonationField.Id].localeCompare(b[DonationField.Id]);
+      return compareStrings(a[DonationField.Id], b[DonationField.Id]);
 
-    return `${b.idx ?? 0}`.localeCompare(`${a.idx ?? 0}`);
+    return compareStrings(`${b.idx ?? 0}`, `${a.idx ?? 0}`);
   }
 
   return b[DonationField.Date]! > a[DonationField.Date]! ? -1 : 1;

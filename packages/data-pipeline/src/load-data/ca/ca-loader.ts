@@ -17,6 +17,7 @@ import path from "path";
 import { Readable } from "stream";
 import { finished } from "stream/promises";
 import unzipper from "unzipper";
+import { fileURLToPath } from "url";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
@@ -24,6 +25,11 @@ import { DataLoader } from "../data-loader";
 import { Deferred } from "../util";
 import { extractAddress } from "./address";
 import { donorMeta } from "./donor-meta";
+
+const ADDRESS_MODULE_PATH = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "address.ts",
+);
 
 const normalizeDonor = (donor: string): string => {
   // some donors have trailing commas and spaces, remove them, e.g. "Estate of Thomas Robinson, _"
@@ -324,6 +330,17 @@ export class CaLoader extends DataLoader {
 
     this.extractedOnce = true;
 
+    // Parsing the 3.8 GB source CSV takes minutes, so reuse the extracted rows
+    // until the download or this loader's code changes.
+    return this.cachedExtract(
+      "extracted-donations",
+      this.cacheFile(),
+      [fileURLToPath(import.meta.url), ADDRESS_MODULE_PATH],
+      () => this.extractFromSource(),
+    );
+  }
+
+  private extractFromSource(): Promise<ExtractedYearData[]> {
     const csvInZipStream = fs
       .createReadStream(this.cacheFile())
       .pipe(unzipper.ParseOne());
@@ -336,6 +353,9 @@ export class CaLoader extends DataLoader {
 
     const deferred = new Deferred<ExtractedYearData[]>();
     const records: ExtractedYearData[] = [];
+    // Counts every in-range row, including the ones dropped early below, so
+    // `idx` (the sort tie-breaker) is the same as without early dropping.
+    let rowIndex = 0;
 
     parser.on("end", function () {
       console.log("got donations", records.length);
@@ -399,6 +419,11 @@ export class CaLoader extends DataLoader {
           continue;
         }
 
+        const idx = rowIndex++;
+        // The source has millions of small contributions that processing drops
+        // anyway; keeping them all in memory exceeds the default heap.
+        if (this.isBelowPublicDonationThreshold(amount)) continue;
+
         if (!(contributorPostalCode || contributorProvince)) {
           this.log(
             "Missing contributor province|zip in record: " +
@@ -417,7 +442,7 @@ export class CaLoader extends DataLoader {
             );
 
         records.push({
-          idx: `${records.length}`,
+          idx: `${idx}`,
           [DonationField.DonorName]: normalizeDonor(contributorName),
           [DonationField.Receiver]: recipient as ReceiverId,
           [DonationField.Date]: date,

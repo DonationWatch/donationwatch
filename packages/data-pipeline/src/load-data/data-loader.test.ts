@@ -14,7 +14,9 @@ import {
   REDACTED_DONOR_KEYWORD,
 } from "@donationwatch/core/utils/config";
 import fs from "fs/promises";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import os from "os";
+import path from "path";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import type { ExtractedYearData, PartyConfig } from "./data-loader";
 
@@ -68,6 +70,19 @@ class TestDataLoader extends DataLoader {
 
   getAnonymizedDonorsPath(): string {
     return this.anonymizedDonorsPath;
+  }
+
+  /**
+   * Expose cachedExtract with the cache dir pointed at a test directory.
+   */
+  testCachedExtract(
+    cacheDir: string,
+    sourceFile: string,
+    codeFiles: string[],
+    extract: () => Promise<ExtractedYearData[]>,
+  ): Promise<ExtractedYearData[]> {
+    (this as unknown as { cacheDir: string }).cacheDir = cacheDir;
+    return this.cachedExtract("extract", sourceFile, codeFiles, extract);
   }
 
   async testLoadAnonymizedDonors(): Promise<void> {
@@ -322,5 +337,75 @@ describe("data loader", () => {
 
       expect(loader.getAnonymizedDonors()).toEqual([]);
     });
+  });
+});
+
+describe("cachedExtract", () => {
+  let dir: string;
+  let sourceFile: string;
+  let codeFile: string;
+
+  beforeEach(async () => {
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), "cached-extract-"));
+    sourceFile = path.join(dir, "source.zip");
+    codeFile = path.join(dir, "loader.ts");
+    await fs.writeFile(sourceFile, "source v1");
+    await fs.writeFile(codeFile, "code v1");
+  });
+
+  afterEach(async () => {
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+
+  const run = (extract: () => Promise<ExtractedYearData[]>) =>
+    loader.testCachedExtract(dir, sourceFile, [codeFile], extract);
+
+  test("extracts once and reuses the result while nothing changed", async () => {
+    const extract = vi.fn(async () => [createDonation()]);
+
+    expect(await run(extract)).toEqual([createDonation()]);
+    expect(await run(extract)).toEqual([createDonation()]);
+    expect(extract).toHaveBeenCalledTimes(1);
+  });
+
+  test("extracts again when the source file changes", async () => {
+    const extract = vi.fn(async () => [createDonation()]);
+    await run(extract);
+
+    await fs.writeFile(sourceFile, "source v2 with a different size");
+    await run(extract);
+
+    expect(extract).toHaveBeenCalledTimes(2);
+  });
+
+  test("extracts again when a code file changes", async () => {
+    const extract = vi.fn(async () => [createDonation()]);
+    await run(extract);
+
+    await fs.writeFile(codeFile, "code v2");
+    await run(extract);
+
+    expect(extract).toHaveBeenCalledTimes(2);
+  });
+
+  test("extracts again when the cached file is corrupt", async () => {
+    const extract = vi.fn(async () => [createDonation()]);
+    await run(extract);
+
+    await fs.writeFile(path.join(dir, "extract.json"), "{ not json");
+    expect(await run(extract)).toEqual([createDonation()]);
+
+    expect(extract).toHaveBeenCalledTimes(2);
+  });
+
+  test("restores NaN amounts, which JSON stores as null", async () => {
+    const extract = async () => [
+      createDonation({ [DonationField.Amount]: NaN }),
+    ];
+    await run(extract);
+
+    const [cached] = await run(extract);
+
+    expect(cached?.[DonationField.Amount]).toBeNaN();
   });
 });

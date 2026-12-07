@@ -37,14 +37,16 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { donationDateSorter } from "@donationwatch/core/utils/sort";
 import assert from "assert";
 import fs, { constants } from "fs/promises";
+import { createHash } from "node:crypto";
 import { format } from "node:util";
 import path from "path";
-import { fileURLToPath, pathToFileURL } from "url";
+import { fileURLToPath } from "url";
 
 import { DATA_COUNTRIES_DIR } from "../paths";
 import {
   jsonAsTsModule,
   jsonAsTsModuleWithType,
+  parseJsonTsModule,
   writeIfChanged,
 } from "../utils";
 import {
@@ -83,6 +85,52 @@ export interface ProcessedDonationData {
   transparencyData: TransparencyData;
   donorMeta: DonorMetaSource;
 }
+
+/**
+ * Wraps a pure string function with a cache. Donor, receiver and date strings
+ * repeat heavily across donations, so this skips most of the regex and
+ * unicode-normalization work in large datasets.
+ */
+const memoizeString = (
+  fn: (input: string) => string,
+): ((input: string) => string) => {
+  const cache = new Map<string, string>();
+  return (input) => {
+    const cached = cache.get(input);
+    if (cached !== undefined) return cached;
+    const value = fn(input);
+    cache.set(input, value);
+    return value;
+  };
+};
+
+interface DonationTotals {
+  count: number;
+  sum: number;
+  focusCount: number;
+  focusSum: number;
+}
+
+const donationTotals = (
+  donations: Donation[],
+  focusYears: Set<string>,
+): DonationTotals => {
+  const totals: DonationTotals = {
+    count: 0,
+    sum: 0,
+    focusCount: 0,
+    focusSum: 0,
+  };
+  for (const d of donations) {
+    totals.count++;
+    totals.sum += d[DonationField.Amount];
+    if (focusYears.has(donationYear(d))) {
+      totals.focusCount++;
+      totals.focusSum += d[DonationField.Amount];
+    }
+  }
+  return totals;
+};
 
 const applyDonorReceiverFilters = (
   name: string,
@@ -148,6 +196,19 @@ export abstract class DataLoader {
   protected readonly error = (...args: unknown[]): void => {
     this.logBuffer.push({ level: "error", message: format(...args) });
   };
+
+  /** Called whenever `stage` changes, for live progress output. */
+  public onStageChange?: (stage: string) => void;
+  private currentStage = "idle";
+
+  /** What `run` (or the CLI) is currently doing. */
+  public get stage(): string {
+    return this.currentStage;
+  }
+  public set stage(stage: string) {
+    this.currentStage = stage;
+    this.onStageChange?.(stage);
+  }
 
   public resetLogs(): void {
     this.logBuffer = [];
@@ -305,11 +366,9 @@ export abstract class DataLoader {
     );
   }
 
-  protected normalizeDonor(
-    donor: string,
-    // oxlint-disable-next-line @typescript-eslint/no-unused-vars
-    _address: ExtractedDonationAddress,
-  ): string {
+  private activeNormalizeDonor?: (donor: string) => string;
+
+  private normalizeDonorBase(donor: string): string {
     return (
       donor
         .trim()
@@ -324,8 +383,27 @@ export abstract class DataLoader {
     );
   }
 
+  protected normalizeDonor(
+    donor: string,
+    // oxlint-disable-next-line @typescript-eslint/no-unused-vars
+    _address: ExtractedDonationAddress,
+  ): string {
+    return this.activeNormalizeDonor
+      ? this.activeNormalizeDonor(donor)
+      : this.normalizeDonorBase(donor);
+  }
+
   protected normalizeReceiver(receiver: string): string {
     return receiver.normalize("NFKC").trim();
+  }
+
+  /**
+   * The receiver name to publish in the transparency data's normalized
+   * receivers. Override when a loader uses internal receiver keys that differ
+   * from the name in the source data.
+   */
+  protected publishedReceiverName(receiver: string): string {
+    return receiver;
   }
 
   protected normalizeIsoDate(isoString: string) {
@@ -336,6 +414,17 @@ export abstract class DataLoader {
       month.substring(0, 2).padStart(2, "0"),
       day.substring(0, 2).padStart(2, "0"),
     ].join("-") as `${number}-${number}-${number}`;
+  }
+
+  /**
+   * Whether `processYearData` will drop a donation of this amount. Streaming
+   * loaders with very large sources can call this to discard rows early and
+   * keep memory bounded; the result is the same either way.
+   */
+  protected isBelowPublicDonationThreshold(amount: number): boolean {
+    return (
+      Math.abs(amount) < COUNTRY_CONFIG[this.country].minPublicDonationAmount
+    );
   }
 
   protected partyId(party: string): string {
@@ -367,17 +456,85 @@ export abstract class DataLoader {
     return cached;
   }
 
+  /**
+   * Caches the result of an expensive extraction from a large raw source file
+   * in the cache dir. The cache is reused only while the source file (size and
+   * modification time), the country's year/amount thresholds and the given
+   * code files are all unchanged, so editing extraction code invalidates it.
+   *
+   * Log output produced while extracting is not replayed on a cache hit.
+   */
+  protected async cachedExtract(
+    name: string,
+    sourceFile: string,
+    codeFiles: string[],
+    extract: () => Promise<ExtractedYearData[]>,
+  ): Promise<ExtractedYearData[]> {
+    const extractFile = path.join(this.cacheDir, `${name}.json`);
+    const sourceStat = await fs.stat(sourceFile);
+    const codeHash = createHash("sha1");
+    for (const file of codeFiles) {
+      codeHash.update(await fs.readFile(file));
+    }
+    const key = JSON.stringify({
+      size: sourceStat.size,
+      mtimeMs: sourceStat.mtimeMs,
+      code: codeHash.digest("hex"),
+      minYear: this.minimumProcessedYear,
+      minAmount: COUNTRY_CONFIG[this.country].minPublicDonationAmount,
+    });
+
+    try {
+      const cached = JSON.parse(await fs.readFile(extractFile, "utf8")) as {
+        key: string;
+        records: ExtractedYearData[];
+      };
+      if (cached.key === key && Array.isArray(cached.records)) {
+        this.log(`Using cached extract ${name}.json`);
+        for (const record of cached.records) {
+          // JSON stores NaN as null; restore it so sums behave the same
+          if (record[DonationField.Amount] === null) {
+            record[DonationField.Amount] = NaN;
+          }
+        }
+        return cached.records;
+      }
+      this.log(`Cached extract ${name}.json is stale, extracting again`);
+    } catch {
+      // no usable cached extract
+    }
+
+    const records = await extract();
+    // write to a temp file first so an interrupted run can't leave a partial cache
+    const tempFile = `${extractFile}.${process.pid}.tmp`;
+    await fs.writeFile(tempFile, JSON.stringify({ key, records }));
+    await fs.rename(tempFile, extractFile);
+    return records;
+  }
+
+  /**
+   * Runs once on the extracted data of all years, before processing. Use it
+   * for cross-year checks that are too expensive to repeat for every year.
+   */
+  protected async afterExtract(
+    // oxlint-disable-next-line @typescript-eslint/no-unused-vars
+    _extractedData: ExtractedYearData[],
+  ): Promise<void> {}
+
   private async extractAllYearData(
     years: string[],
   ): Promise<ExtractedYearData[]> {
-    const data = await Promise.all(
-      years.map((year) =>
-        this.extractYearData(year).catch((error) => {
-          this.error("Error extracting data for year", year, error);
-          return [];
-        }),
-      ),
-    );
+    // One year at a time, in order: extraction is CPU-bound, so running years
+    // concurrently gains nothing, and loaders keep state across years (e.g. the
+    // redacted-donor counter) that must not depend on which year finishes first.
+    const data: ExtractedYearData[][] = [];
+    for (const year of years) {
+      try {
+        data.push(await this.extractYearData(year));
+      } catch (error) {
+        this.error("Error extracting data for year", year, error);
+      }
+    }
     return data.flat();
   }
 
@@ -406,10 +563,7 @@ export abstract class DataLoader {
 
         // Filter out lower than minPublicDonationAmount
         // Uses absolute value to also filter out negative donations below the threshold
-        if (
-          Math.abs(d[DonationField.Amount]) <
-          countrySourceConfig.minPublicDonationAmount
-        ) {
+        if (this.isBelowPublicDonationThreshold(d[DonationField.Amount])) {
           return false;
         }
 
@@ -428,17 +582,46 @@ export abstract class DataLoader {
 
     const normalizedReceivers: Record<string, Set<string>> = {};
 
+    const preNormalizeReceiver = memoizeString((receiver) =>
+      this.preNormalizeReceiver(receiver),
+    );
+    const normalizeReceiver = memoizeString((receiver) =>
+      this.normalizeReceiver(receiver),
+    );
+    const preNormalizeDonorCache = new Map<string, string>();
+    const preNormalizeDonor = (donor: string): string => {
+      const cached = preNormalizeDonorCache.get(donor);
+      if (cached !== undefined) return cached;
+      const value = this.preNormalizeDonor(donor);
+      preNormalizeDonorCache.set(donor, value);
+      // Seed already-normalized values as fixed points so `super.normalizeDonor`
+      // hits the cache on first sight without re-running regexes + NFKC.
+      if (!/^\s|\s$|^".+"$|,$|\s{2}|[^\S ]/.test(value)) {
+        preNormalizeDonorCache.set(value, value);
+      }
+      return value;
+    };
+    const generateDonorKey = memoizeString((donor) =>
+      this.generateDonorKey(donor),
+    );
+    const normalizeIsoDate = memoizeString((date) =>
+      this.normalizeIsoDate(date),
+    );
+    const validDates = new Set<string>();
+
     {
       // normalize receiver names
       extractedDonations.forEach((extracted) => {
-        const preNormalized = this.preNormalizeReceiver(
+        const preNormalized = preNormalizeReceiver(
           extracted[DonationField.Receiver],
         );
-        const normalized = this.normalizeReceiver(preNormalized);
+        const normalized = normalizeReceiver(preNormalized);
 
         normalizedReceivers[normalized] ??= new Set();
         if (preNormalized !== normalized) {
-          normalizedReceivers[normalized].add(preNormalized);
+          normalizedReceivers[normalized].add(
+            this.publishedReceiverName(preNormalized),
+          );
         }
 
         extracted[DonationField.Receiver] = normalized as ReceiverId;
@@ -537,15 +720,20 @@ export abstract class DataLoader {
     const foundDonorTypes = new Set<DonorType>();
     const foundDonationTypes = new Set<DonationType>();
 
-    this.expectNoUnknownParties(extractedDonations, donorFiltersRegex).forEach(
-      (extracted) => {
+    this.activeNormalizeDonor = preNormalizeDonor;
+    try {
+      this.expectNoUnknownParties(
+        extractedDonations,
+        donorFiltersRegex,
+      ).forEach((extracted) => {
+        // One shallow copy per row: it becomes the final donation below.
         const { idx, ...extractedDonation } = extracted;
 
         // normalize name
-        extractedDonation[DonationField.DonorName] = this.preNormalizeDonor(
+        extractedDonation[DonationField.DonorName] = preNormalizeDonor(
           extractedDonation[DonationField.DonorName],
         );
-        const normalizedDonorName = this.preNormalizeDonor(
+        const normalizedDonorName = preNormalizeDonor(
           this.normalizeDonor(
             extractedDonation[DonationField.DonorName],
             extractedDonation[DonationField.Address],
@@ -572,7 +760,7 @@ export abstract class DataLoader {
         partyYears[extracted[DonationField.Receiver]] ??= new Set();
         partyYears[extracted[DonationField.Receiver]].add(extractedYear);
 
-        const donorKey = this.generateDonorKey(donorName);
+        const donorKey = generateDonorKey(donorName);
         const knownDonorName = donorMappings[donorKey] ?? donorName;
         donorMappings[donorKey] = knownDonorName;
 
@@ -611,20 +799,21 @@ export abstract class DataLoader {
           );
         }
 
-        const donation: Donation = {
-          // we use -1 as a placeholder for the id, we will generate them later
-          [DonationField.Id]: "-1",
-          ...extractedDonation,
-          [DonationField.DonorName]: knownDonorName,
-          [DonationField.Receiver]: this.partyConfig(
-            extractedDonation[DonationField.Receiver],
-          ).code as ReceiverId,
-          [DonationField.Address]: {
-            [AddressField.Country]:
-              extractedDonation[DonationField.Address][AddressField.Country],
-            [AddressField.State]:
-              extractedDonation[DonationField.Address][AddressField.State],
-          },
+        // Reuse the rest copy instead of spreading it into a second object.
+        // Integer keys serialize in ascending order, so the output is unchanged.
+        const extractedAddress = extractedDonation[DonationField.Address];
+        const donation = extractedDonation as unknown as Donation;
+        // we use -1 as a placeholder for the id, we will generate them later
+        if (!Object.hasOwn(donation, DonationField.Id)) {
+          donation[DonationField.Id] = "-1";
+        }
+        donation[DonationField.DonorName] = knownDonorName;
+        donation[DonationField.Receiver] = this.partyConfig(
+          extractedDonation[DonationField.Receiver],
+        ).code as ReceiverId;
+        donation[DonationField.Address] = {
+          [AddressField.Country]: extractedAddress[AddressField.Country],
+          [AddressField.State]: extractedAddress[AddressField.State],
         };
 
         // if state is missing, only keep country in the address
@@ -634,23 +823,28 @@ export abstract class DataLoader {
 
         // normalize date if needed
         if (donation[DonationField.Date].length > 4) {
-          donation[DonationField.Date] = this.normalizeIsoDate(
+          donation[DonationField.Date] = normalizeIsoDate(
             donation[DonationField.Date],
           );
         }
 
         // check if date is actually a valid date
-        const date = new Date(donation[DonationField.Date]);
-        assert(
-          !isNaN(date.getTime()),
-          `Date is valid: ${donation[DonationField.Date]} (${date.getTime()})`,
-        );
+        if (!validDates.has(donation[DonationField.Date])) {
+          const date = new Date(donation[DonationField.Date]);
+          assert(
+            !isNaN(date.getTime()),
+            `Date is valid: ${donation[DonationField.Date]} (${date.getTime()})`,
+          );
+          validDates.add(donation[DonationField.Date]);
+        }
 
         yearDonations[extractedYear] ??= [];
         yearDonations[extractedYear].push(donation);
         donations.push(donation);
-      },
-    );
+      });
+    } finally {
+      this.activeNormalizeDonor = undefined;
+    }
 
     // generate ids by combining the year and index of each donations sorted by oldest -> newest
     Object.values(yearDonations).forEach((donations) => {
@@ -858,13 +1052,21 @@ export abstract class DataLoader {
     }
   }
 
-  private async loadPreviousDonations(): Promise<Donation[] | null> {
+  /**
+   * Totals of the previously written donations, for the rebuild summary deltas.
+   * Parses the generated module's embedded JSON directly instead of importing
+   * it (no TS transform, no module cache entry) and keeps only the totals, so
+   * the old donations can be garbage collected before extraction starts.
+   */
+  private async loadPreviousTotals(
+    focusYears: string[],
+  ): Promise<DonationTotals | null> {
     try {
-      await fs.access(this.donationsDataPath, constants.R_OK);
-      const mod = (await import(
-        `${pathToFileURL(this.donationsDataPath).href}?t=${Date.now()}`
-      )) as { default: Donation[] };
-      return Array.isArray(mod.default) ? mod.default : null;
+      const donations = parseJsonTsModule<unknown>(
+        await fs.readFile(this.donationsDataPath, "utf8"),
+      );
+      if (!Array.isArray(donations)) return null;
+      return donationTotals(donations as Donation[], new Set(focusYears));
     } catch {
       return null;
     }
@@ -872,7 +1074,7 @@ export abstract class DataLoader {
 
   private printRebuildSummary(
     processedData: ProcessedDonationData,
-    previousDonations: Donation[] | null,
+    previousTotals: DonationTotals | null,
     focusYears: string[],
   ): void {
     const cfg = COUNTRY_CONFIG[this.country];
@@ -887,29 +1089,13 @@ export abstract class DataLoader {
       `${amount >= 0 ? "+" : "-"}${fmt(Math.abs(amount))}`;
     const fmtCountDelta = (delta: number) => `${delta >= 0 ? "+" : ""}${delta}`;
 
-    const totalSum = processedData.donations.reduce(
-      (acc, d) => acc + d[DonationField.Amount],
-      0,
-    );
-    const prevSum = previousDonations
-      ? previousDonations.reduce((acc, d) => acc + d[DonationField.Amount], 0)
-      : null;
-
     const focusSet = new Set(focusYears);
+    const current = donationTotals(processedData.donations, focusSet);
+    const totalSum = current.sum;
+    const focusSum = current.focusSum;
     const focusDonations = processedData.donations.filter((d) =>
       focusSet.has(donationYear(d)),
     );
-    const prevFocusDonations = previousDonations
-      ? previousDonations.filter((d) => focusSet.has(donationYear(d)))
-      : null;
-
-    const focusSum = focusDonations.reduce(
-      (acc, d) => acc + d[DonationField.Amount],
-      0,
-    );
-    const prevFocusSum = prevFocusDonations
-      ? prevFocusDonations.reduce((acc, d) => acc + d[DonationField.Amount], 0)
-      : null;
 
     const byDonor = new Map<
       string,
@@ -941,14 +1127,12 @@ export abstract class DataLoader {
       }
     }
 
-    const deltaAll =
-      previousDonations && prevSum !== null
-        ? ` (${fmtCountDelta(processedData.donations.length - previousDonations.length)} rows, ${fmtSigned(totalSum - prevSum)})`
-        : "";
-    const deltaFocus =
-      prevFocusDonations && prevFocusSum !== null
-        ? ` (${fmtCountDelta(focusDonations.length - prevFocusDonations.length)} rows, ${fmtSigned(focusSum - prevFocusSum)})`
-        : "";
+    const deltaAll = previousTotals
+      ? ` (${fmtCountDelta(current.count - previousTotals.count)} rows, ${fmtSigned(totalSum - previousTotals.sum)})`
+      : "";
+    const deltaFocus = previousTotals
+      ? ` (${fmtCountDelta(current.focusCount - previousTotals.focusCount)} rows, ${fmtSigned(focusSum - previousTotals.focusSum)})`
+      : "";
 
     const focusLabel = [...focusSet].sort().join(", ");
     const lines: string[] = [
@@ -998,19 +1182,25 @@ export abstract class DataLoader {
     years = years.filter((year) => year >= this.minimumProcessedYear);
 
     this.log("Running data loader for years", years);
-    const previousDonations = await this.loadPreviousDonations();
-    const extractedData = await this.extractAllYearData(years);
-    const processedData = this.processYearData(extractedData);
-
-    await this.writeProcessedData(processedData);
-
     const summaryYears =
       focusYears && focusYears.length > 0
         ? focusYears
         : years.length > 0
           ? [years[years.length - 1]!]
           : [];
-    this.printRebuildSummary(processedData, previousDonations, summaryYears);
+    const previousTotals = await this.loadPreviousTotals(summaryYears);
+    this.stage = "extracting";
+    const extractedData = await this.extractAllYearData(years);
+    this.stage = "verifying";
+    await this.afterExtract(extractedData);
+    this.stage = `processing ${extractedData.length.toLocaleString("en-US")} rows`;
+    const processedData = this.processYearData(extractedData);
+
+    this.stage = "writing";
+    await this.writeProcessedData(processedData);
+    this.stage = "done";
+
+    this.printRebuildSummary(processedData, previousTotals, summaryYears);
   }
 
   private expectNoUnknownParties(

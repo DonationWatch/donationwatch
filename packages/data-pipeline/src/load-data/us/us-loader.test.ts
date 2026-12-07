@@ -697,4 +697,108 @@ describe("US PAC affiliations validation and safeguards", () => {
       ["REP", ["AMERICA PAC", "MAKE AMERICA GREAT AGAIN PAC"]],
     ]);
   });
+
+  test("resolves same-named committees of different parties to their own party", async () => {
+    const internals = loader as unknown as {
+      receiverKeyFor: (name: string, id: string, party: string) => string;
+      afterExtract: () => Promise<void>;
+      normalizeReceiver: (receiver: string) => string;
+    };
+
+    const republican = internals.receiverKeyFor(
+      "DIEGO FOR CONGRESS",
+      "C00652792",
+      "REP",
+    );
+    const democrat = internals.receiverKeyFor(
+      "DIEGO FOR CONGRESS",
+      "C00920546",
+      "DEM",
+    );
+    // a later cycle's committee master re-registers the name under the other party
+    loader.registerCommitteeName("DIEGO FOR CONGRESS", "DEM");
+    await internals.afterExtract();
+
+    expect(republican).not.toBe(democrat);
+    expect(internals.normalizeReceiver(republican)).toBe("REP");
+    expect(internals.normalizeReceiver(democrat)).toBe("DEM");
+  });
+
+  test("treats differently spaced spellings of a committee name as the same name", () => {
+    const internals = loader as unknown as {
+      receiverKeyFor: (name: string, id: string, party: string) => string;
+      afterExtract: () => Promise<void>;
+      normalizeReceiver: (receiver: string) => string;
+    };
+
+    const republican = internals.receiverKeyFor(
+      "DIEGO FOR CONGRESS",
+      "C00652792",
+      "REP",
+    );
+    const democrat = internals.receiverKeyFor(
+      "DIEGO  FOR CONGRESS ",
+      "C00920546",
+      "DEM",
+    );
+
+    expect(internals.normalizeReceiver(republican)).toBe("REP");
+    expect(internals.normalizeReceiver(democrat)).toBe("DEM");
+  });
+
+  test("publishes the real committee name for same-named committees, not the internal key", async () => {
+    const internals = loader as unknown as {
+      receiverKeyFor: (name: string, id: string, party: string) => string;
+    };
+    const row = (
+      idx: string,
+      receiver: string,
+      donor: string,
+    ): ExtractedYearData => ({
+      idx,
+      [DonationField.Amount]: 50000,
+      [DonationField.DonorName]: donor,
+      [DonationField.Date]: "2024-06-01",
+      [DonationField.Address]: { [AddressField.Country]: "US" },
+      [DonationField.Receiver]: receiver as never,
+      [DonationField.DonorType]: DonorType.Individual,
+      [DonationField.OriginalReceiver]: "DIEGO FOR CONGRESS",
+    });
+    // normalizedReceivers only lists parties with more than one committee name
+    loader.registerCommitteeName("BIDEN FOR PRESIDENT", "DEM");
+    loader.registerCommitteeName("AMERICA PAC", "REP");
+
+    const result = loader.processYearData([
+      row("fec-C00703975-1", "BIDEN FOR PRESIDENT", "ROE, RICHARD"),
+      row("fec-C00879510-1", "AMERICA PAC", "POE, PAULA"),
+      row(
+        "fec-C00652792-1",
+        internals.receiverKeyFor("DIEGO FOR CONGRESS", "C00652792", "REP"),
+        "SMITH, JANE",
+      ),
+      row(
+        "fec-C00920546-1",
+        internals.receiverKeyFor("DIEGO FOR CONGRESS", "C00920546", "DEM"),
+        "DOE, JOHN",
+      ),
+    ]);
+
+    expect(
+      Object.fromEntries(
+        result.donations.map((d) => [
+          d[DonationField.DonorName],
+          d[DonationField.Receiver],
+        ]),
+      ),
+    ).toEqual({
+      "SMITH, JANE": "GOP",
+      "DOE, JOHN": "DEM",
+      "ROE, RICHARD": "DEM",
+      "POE, PAULA": "GOP",
+    });
+    expect(result.transparencyData.normalizedReceivers).toEqual([
+      ["DEM", ["BIDEN FOR PRESIDENT", "DIEGO FOR CONGRESS"]],
+      ["REP", ["AMERICA PAC", "DIEGO FOR CONGRESS"]],
+    ]);
+  });
 });

@@ -1,4 +1,3 @@
-import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { DonorMetaSource } from "@donationwatch/core/types/donor";
 
@@ -6,7 +5,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 
-import { loaders } from "../load-data/loaders";
+import { getLoader } from "../load-data/loaders";
 import { hasCliFlag, promptCountries } from "../utils";
 import {
   loadWikipediaPageExtractsBatch,
@@ -84,14 +83,16 @@ const useCountries = await promptCountries(
 );
 
 const main = async () => {
-  const targets = useCountries.map<[TrackedCountry, DonorMetaSource]>((c) => [
-    c,
-    loaders[c].donorMeta,
-  ]);
-
-  for (const [country, donorIds] of targets) {
-    const countryConfig = await getCountryConfig(country);
-    await populateDonationWikipediaData(countryConfig, donorIds, forceRefresh);
+  for (const country of useCountries) {
+    const [countryConfig, loader] = await Promise.all([
+      getCountryConfig(country),
+      getLoader(country),
+    ]);
+    await populateDonationWikipediaData(
+      countryConfig,
+      loader.donorMeta,
+      forceRefresh,
+    );
   }
 };
 

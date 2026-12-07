@@ -61,7 +61,18 @@ const SUFFIX_REGEX = /(?:^|\s)(JR\.?|SR\.?|II\.?|III\.?|IV\.?|V\.?)(?:$|\s)/i;
  * - Standardizes suffixes (JR., SR., II, III, IV)
  * - Standardizes single-letter middle initials to have a dot
  */
+// Pure and called several times per donation row, so cache by raw input.
+const cleanedNameCache = new Map<string, string>();
+
 export function cleanUsDonorName(raw: string): string {
+  const cached = cleanedNameCache.get(raw);
+  if (cached !== undefined) return cached;
+  const cleaned = cleanUsDonorNameUncached(raw);
+  cleanedNameCache.set(raw, cleaned);
+  return cleaned;
+}
+
+function cleanUsDonorNameUncached(raw: string): string {
   if (!raw) return "";
   let name = raw.trim();
 

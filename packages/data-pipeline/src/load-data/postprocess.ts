@@ -50,12 +50,14 @@ import { getHistory } from "@donationwatch/data/queries/get-history";
 import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 import assert from "assert";
 import fs from "fs/promises";
+import { isMainThread } from "node:worker_threads";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { getDonations } from "../load-donations";
+import { loadDonations } from "../load-donations";
 import { DATA_COUNTRIES_DIR, WEB_PUBLIC_DIR } from "../paths";
-import { jsonAsTsModuleWithType } from "../utils";
+import { jsonAsTsModuleWithType, parseJsonTsModule } from "../utils";
+import { runCountryWorkers, serveCountryWorker } from "./country-workers";
 import {
   donationsToDonationsDocumentWithDonorIds,
   donationsToDonationsDocumentWithoutDonorIds,
@@ -64,43 +66,81 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const FILE_WRITE_CONCURRENCY = 32;
+
+const forEachConcurrent = async <T>(
+  items: readonly T[],
+  concurrency: number,
+  fn: (item: T) => Promise<void>,
+): Promise<void> => {
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+      while (next < items.length) {
+        await fn(items[next++]!);
+      }
+    }),
+  );
+};
+
+const insertTopN = <T>(
+  top: T[],
+  item: T,
+  limit: number,
+  isBetter: (candidate: T, existing: T) => boolean,
+): void => {
+  let insertAt = top.length;
+  while (insertAt > 0 && isBetter(item, top[insertAt - 1]!)) {
+    insertAt--;
+  }
+  if (insertAt < limit) {
+    top.splice(insertAt, 0, item);
+    if (top.length > limit) top.pop();
+  }
+};
+
+const compareDonationDate = (a: Donation, b: Donation): number =>
+  donationDateSorter(
+    {
+      [DonationField.Date]: a[DonationField.Date],
+      [DonationField.Id]: a[DonationField.Id],
+      idx: a[DonationField.Id],
+    },
+    {
+      [DonationField.Date]: b[DonationField.Date],
+      [DonationField.Id]: b[DonationField.Id],
+      idx: b[DonationField.Id],
+    },
+  );
+
 const buildMostRecentDonations = (
   country: CountryConfig,
   donations: Donation[],
 ) => {
-  return getHistory(country, donations)
-    .filter((entry) => entry.date)
-    .toSorted((a, b) =>
-      donationDateSorter(
-        {
-          [DonationField.Date]: a.date,
-          [DonationField.Id]: a.id,
-          idx: a.id,
-        },
-        {
-          [DonationField.Date]: b.date,
-          [DonationField.Id]: b.id,
-          idx: b.id,
-        },
-      ),
-    )
-    .toReversed()
-    .slice(0, MOST_RECENT_HISTORY_SIZE)
-    .toSorted((a, b) =>
-      donationDateSorter(
-        {
-          [DonationField.Date]: a.date,
-          [DonationField.Id]: a.id,
-          idx: a.id,
-        },
-        {
-          [DonationField.Date]: b.date,
-          [DonationField.Id]: b.id,
-          idx: b.id,
-        },
-      ),
-    )
-    .toReversed();
+  const yearsSet = new Set(country.years);
+  const top: Donation[] = [];
+
+  for (const donation of donations) {
+    const date = donation[DonationField.Date];
+    if (!date || !yearsSet.has(donationYear(donation))) continue;
+
+    // Fast-path reject: newest donations are kept in `top` (descending).
+    if (
+      top.length === MOST_RECENT_HISTORY_SIZE &&
+      date < top[top.length - 1]![DonationField.Date]
+    ) {
+      continue;
+    }
+
+    insertTopN(
+      top,
+      donation,
+      MOST_RECENT_HISTORY_SIZE,
+      (candidate, existing) => compareDonationDate(candidate, existing) > 0,
+    );
+  }
+
+  return getHistory(country, top.toReversed());
 };
 
 const getPartiesForCountry = async (
@@ -214,47 +254,51 @@ const buildPartyDonorStats = (
 };
 
 const buildBiggestDonors = (country: CountryConfig, donations: Donation[]) => {
-  const result: Record<
-    string,
-    { name: string; sum: number; partyYearSums: PartyYearStatsByYear }
-  > = {};
   const amount = 30;
 
-  donations.forEach((donation) => {
-    const year = donationYear(donation);
-    const donorId = hash(donation[DonationField.DonorName]);
-    result[donorId] ??= {
-      sum: 0,
-      name: donation[DonationField.DonorName],
-      partyYearSums: {},
-    };
-    result[donorId].sum += donation[DonationField.Amount];
+  // First find the biggest donors, then build the per-party/year breakdown
+  // only for those instead of for every donor.
+  const donorSums = new Map<string, number>();
+  for (const donation of donations) {
+    const donorName = donation[DonationField.DonorName];
+    donorSums.set(
+      donorName,
+      (donorSums.get(donorName) ?? 0) + donation[DonationField.Amount],
+    );
+  }
+  const biggest = new Map(
+    [...donorSums]
+      .toSorted(([, a], [, b]) => b - a)
+      .slice(0, amount)
+      .map(([name, sum]) => [
+        name,
+        { sum, partyYearSums: {} as PartyYearStatsByYear },
+      ]),
+  );
 
-    result[donorId].partyYearSums ??= {};
-    result[donorId].partyYearSums[year] ??= {};
-    result[donorId].partyYearSums[year][donation[DonationField.Receiver]] ??= {
+  for (const donation of donations) {
+    const donor = biggest.get(donation[DonationField.DonorName]);
+    if (!donor) continue;
+    const year = donationYear(donation);
+    const receiver = donation[DonationField.Receiver];
+
+    donor.partyYearSums[year] ??= {};
+    donor.partyYearSums[year][receiver] ??= {
       [PartyStatField.Sum]: 0,
       [PartyStatField.Count]: 0,
       [PartyStatField.LastDonation]: donation[DonationField.Date],
     };
+    donor.partyYearSums[year][receiver][PartyStatField.Sum] +=
+      donation[DonationField.Amount];
+    donor.partyYearSums[year][receiver][PartyStatField.Count]++;
+  }
 
-    result[donorId].partyYearSums[year][donation[DonationField.Receiver]][
-      PartyStatField.Sum
-    ] += donation[DonationField.Amount];
-    result[donorId].partyYearSums[year][donation[DonationField.Receiver]][
-      PartyStatField.Count
-    ]++;
-  });
-
-  return Object.entries(result)
-    .toSorted(([, a], [, b]) => b.sum - a.sum)
-    .slice(0, amount)
-    .map(([id, { name, sum, partyYearSums }]) => ({
-      id,
-      name,
-      sum,
-      partyYearSums,
-    }));
+  return [...biggest].map(([name, { sum, partyYearSums }]) => ({
+    id: hash(name),
+    name,
+    sum,
+    partyYearSums,
+  }));
 };
 
 const buildWikiDonors = (
@@ -316,125 +360,152 @@ const buildBiggestDonations = (
   country: CountryConfig,
   donations: Donation[],
 ) => {
-  return donations
-    .toSorted((a, b) => b[DonationField.Amount] - a[DonationField.Amount])
-    .slice(0, BIGGEST_DONATIONS_COUNT);
+  const top: Donation[] = [];
+  for (const donation of donations) {
+    const amount = donation[DonationField.Amount];
+    if (
+      top.length === BIGGEST_DONATIONS_COUNT &&
+      amount <= top[top.length - 1]![DonationField.Amount]
+    ) {
+      continue;
+    }
+
+    insertTopN(
+      top,
+      donation,
+      BIGGEST_DONATIONS_COUNT,
+      (candidate, existing) =>
+        candidate[DonationField.Amount] > existing[DonationField.Amount],
+    );
+  }
+  return top;
 };
 
-class GlobalBiggestDataBuilder {
-  private donorSums = new Map<
-    string,
-    {
-      donor: string;
-      donorId: string;
-      country: TrackedCountry;
-      currency: Currency;
-      sum: number;
-      donationCount: number;
+/** A country's candidates for the global "biggest" lists. */
+interface GlobalBiggestCandidates {
+  donations: GlobalBiggestDonation[];
+  donors: GlobalBiggestDonor[];
+}
+
+/**
+ * The country's biggest donation per donor and biggest donors, limited to as
+ * many as the global lists hold, since no more than that can make it into them.
+ */
+const buildGlobalBiggestCandidates = (
+  countryConfig: CountryConfig,
+  donations: Donation[],
+): GlobalBiggestCandidates => {
+  const donorSums = new Map<string, { sum: number; donationCount: number }>();
+  const donorMaxDonations = new Map<string, Donation>();
+
+  for (const donation of donations) {
+    const donorName = donation[DonationField.DonorName];
+    if (
+      !donorName ||
+      donorName.startsWith(DONOR_TO_PARTY_BY_YEAR) ||
+      donorName.startsWith(REDACTED_DONOR_KEYWORD) ||
+      donorName.startsWith(ANONYMIZED_DONOR_KEYWORD)
+    ) {
+      continue;
     }
-  >();
-  private donorMaxDonations = new Map<string, GlobalBiggestDonation>();
+    if (
+      donation[DonationField.DonationType] === DonationType.PublicFunds ||
+      donation[DonationField.DonorType] === DonorType.PublicFund
+    ) {
+      continue;
+    }
 
-  public processCountryDonations(
-    countryConfig: CountryConfig,
-    donations: Donation[],
-  ) {
-    for (const donation of donations) {
-      const donorName = donation[DonationField.DonorName];
-      if (
-        !donorName ||
-        donorName.startsWith(DONOR_TO_PARTY_BY_YEAR) ||
-        donorName.startsWith(REDACTED_DONOR_KEYWORD) ||
-        donorName.startsWith(ANONYMIZED_DONOR_KEYWORD)
-      ) {
-        continue;
-      }
-      if (
-        donation[DonationField.DonationType] === DonationType.PublicFunds ||
-        donation[DonationField.DonorType] === DonorType.PublicFund
-      ) {
-        continue;
-      }
+    const amount = donation[DonationField.Amount];
+    const currentMax = donorMaxDonations.get(donorName);
+    if (!currentMax || amount > currentMax[DonationField.Amount]) {
+      donorMaxDonations.set(donorName, donation);
+    }
 
-      const amount = donation[DonationField.Amount];
-      const amountInEur = convertToEur(amount, countryConfig.currency);
-      const donorId = hash(donorName);
-      const donorKey = `${countryConfig.id}:${donorId}`;
+    const existing = donorSums.get(donorName);
+    if (existing) {
+      existing.sum += amount;
+      existing.donationCount += 1;
+    } else {
+      donorSums.set(donorName, { sum: amount, donationCount: 1 });
+    }
+  }
 
-      const currentMax = this.donorMaxDonations.get(donorKey);
-      if (!currentMax || amountInEur > currentMax.amountInEur) {
-        this.donorMaxDonations.set(donorKey, {
+  return {
+    donations: [...donorMaxDonations.values()]
+      .toSorted((a, b) => b[DonationField.Amount] - a[DonationField.Amount])
+      .slice(0, GLOBAL_BIGGEST_DONATIONS_COUNT)
+      .map((donation): GlobalBiggestDonation => {
+        const donorName = donation[DonationField.DonorName];
+        const amount = donation[DonationField.Amount];
+        return {
           id: donation[DonationField.Id],
           donor: donorName,
-          donorId,
+          donorId: hash(donorName),
           country: countryConfig.id,
           party: donation[DonationField.Receiver],
           amount,
           currency: countryConfig.currency,
-          amountInEur,
+          amountInEur: convertToEur(amount, countryConfig.currency),
           date: donation[DonationField.Date],
           ...(donation[DonationField.DonorType] !== undefined
             ? { donorType: donation[DonationField.DonorType] }
             : {}),
-        });
-      }
-
-      const existing = this.donorSums.get(donorKey) || {
-        donor: donorName,
-        donorId,
+        };
+      }),
+    donors: [...donorSums]
+      .toSorted(([, a], [, b]) => b.sum - a.sum)
+      .slice(0, GLOBAL_BIGGEST_DONORS_COUNT)
+      .map(([donor, { sum, donationCount }]): GlobalBiggestDonor => ({
+        donor,
+        donorId: hash(donor),
         country: countryConfig.id,
         currency: countryConfig.currency,
-        sum: 0,
-        donationCount: 0,
-      };
+        sum,
+        sumInEur: convertToEur(sum, countryConfig.currency),
+        donationCount,
+      })),
+  };
+};
 
-      existing.sum += amount;
-      existing.donationCount += 1;
-      this.donorSums.set(donorKey, existing);
-    }
-  }
+/**
+ * Merges the per-country candidates (given in a fixed country order, so ties
+ * always resolve the same way) into the global lists and writes them.
+ */
+const writeGlobalBiggestFiles = async (
+  candidates: GlobalBiggestCandidates[],
+) => {
+  const topDonations = candidates
+    .flatMap((c) => c.donations)
+    .toSorted((a, b) => b.amountInEur - a.amountInEur)
+    .slice(0, GLOBAL_BIGGEST_DONATIONS_COUNT);
 
-  public async writeFiles() {
-    const topDonations = Array.from(this.donorMaxDonations.values())
-      .sort((a, b) => b.amountInEur - a.amountInEur)
-      .slice(0, GLOBAL_BIGGEST_DONATIONS_COUNT);
+  const topDonors = candidates
+    .flatMap((c) => c.donors)
+    .toSorted((a, b) => b.sumInEur - a.sumInEur)
+    .slice(0, GLOBAL_BIGGEST_DONORS_COUNT);
 
-    const topDonors: GlobalBiggestDonor[] = Array.from(this.donorSums.values())
-      .map((item) => ({
-        donor: item.donor,
-        donorId: item.donorId,
-        country: item.country,
-        currency: item.currency,
-        sum: item.sum,
-        sumInEur: convertToEur(item.sum, item.currency),
-        donationCount: item.donationCount,
-      }))
-      .sort((a, b) => b.sumInEur - a.sumInEur)
-      .slice(0, GLOBAL_BIGGEST_DONORS_COUNT);
+  const globalDataDir = path.join(DATA_COUNTRIES_DIR, "global");
+  await fs.mkdir(globalDataDir, { recursive: true });
 
-    const globalDataDir = path.join(DATA_COUNTRIES_DIR, "global");
-    await fs.mkdir(globalDataDir, { recursive: true });
-
-    await Promise.all([
-      fs.writeFile(
-        path.join(globalDataDir, "biggest-donations.ts"),
-        jsonAsTsModuleWithType(JSON.stringify(topDonations), {
-          name: "GlobalBiggestDonation[]",
-          import:
-            "import type {GlobalBiggestDonation} from '../../loader/global-biggest-donations';",
-        }),
-      ),
-      fs.writeFile(
-        path.join(globalDataDir, "biggest-donors.ts"),
-        jsonAsTsModuleWithType(JSON.stringify(topDonors), {
-          name: "GlobalBiggestDonor[]",
-          import:
-            "import type {GlobalBiggestDonor} from '../../loader/global-biggest-donations';",
-        }),
-      ),
-    ]);
-  }
-}
+  await Promise.all([
+    fs.writeFile(
+      path.join(globalDataDir, "biggest-donations.ts"),
+      jsonAsTsModuleWithType(JSON.stringify(topDonations), {
+        name: "GlobalBiggestDonation[]",
+        import:
+          "import type {GlobalBiggestDonation} from '../../loader/global-biggest-donations';",
+      }),
+    ),
+    fs.writeFile(
+      path.join(globalDataDir, "biggest-donors.ts"),
+      jsonAsTsModuleWithType(JSON.stringify(topDonors), {
+        name: "GlobalBiggestDonor[]",
+        import:
+          "import type {GlobalBiggestDonor} from '../../loader/global-biggest-donations';",
+      }),
+    ),
+  ]);
+};
 
 const prebuildWikipediaJsons = async (country: CountryConfig) => {
   const publicDataDir = path.join(WEB_PUBLIC_DIR, "data", country.id);
@@ -444,12 +515,16 @@ const prebuildWikipediaJsons = async (country: CountryConfig) => {
 
   const { articles } = await getWikiArticles(country.id);
 
-  for (const [pageId, article] of Object.entries(articles)) {
-    await fs.writeFile(
-      path.join(byPageId, `${pageId}.json`),
-      JSON.stringify({ extract: article }),
-    );
-  }
+  await forEachConcurrent(
+    Object.entries(articles),
+    FILE_WRITE_CONCURRENCY,
+    async ([pageId, article]) => {
+      await fs.writeFile(
+        path.join(byPageId, `${pageId}.json`),
+        JSON.stringify({ extract: article }),
+      );
+    },
+  );
 };
 
 const buildDataIndex = async (countries: TrackedCountry[]) => {
@@ -514,11 +589,9 @@ const prebuildStaticNormalizationJsons = async (country: CountryConfig) => {
     __dirname,
     `../data/${country.code.toLowerCase()}/transparency.ts`,
   );
-  const {
-    default: normalized,
-  }: {
-    default: TransparencyData;
-  } = await import(transparencyPath);
+  const normalized = parseJsonTsModule<TransparencyData>(
+    await fs.readFile(transparencyPath, "utf8"),
+  );
 
   await fs.writeFile(
     path.join(dataDir, "normalized.json"),
@@ -652,16 +725,20 @@ const prebuildDonorMeta = async (
     }
   });
 
-  for (const [donor, meta] of Object.entries(processedMeta)) {
-    if (Object.keys(meta).length === 0) {
-      // skip empty meta
-      continue;
-    }
+  await forEachConcurrent(
+    Object.entries(processedMeta),
+    FILE_WRITE_CONCURRENCY,
+    async ([donor, meta]) => {
+      if (Object.keys(meta).length === 0) {
+        // skip empty meta
+        return;
+      }
 
-    const fileName = path.join(donorMetaDir, `${hash(donor)}.json`);
+      const fileName = path.join(donorMetaDir, `${hash(donor)}.json`);
 
-    await fs.writeFile(fileName, JSON.stringify(meta));
-  }
+      await fs.writeFile(fileName, JSON.stringify(meta));
+    },
+  );
 };
 
 const prebuildStaticDonationJsons = async (
@@ -706,26 +783,40 @@ const prebuildStaticDonationJsons = async (
     perDonorHash[shortDonorHash].push(donation);
   }
 
-  await Promise.all([
-    ...Object.entries(perYear).map(([year, donations]) =>
-      fs.writeFile(
-        path.join(byYearDataDir, `${year}.json`),
-        JSON.stringify(donationsToDonationsDocumentWithoutDonorIds(donations)),
-      ),
-    ),
-    ...Object.entries(perParty).map(([party, donations]) =>
-      fs.writeFile(
-        path.join(byPartyDataDir, `${party}.json`),
-        JSON.stringify(donationsToDonationsDocumentWithoutDonorIds(donations)),
-      ),
-    ),
-    ...Object.entries(perDonorHash).map(([hash, donations]) =>
-      fs.writeFile(
-        path.join(byDonorHashDataDir, `${hash}.json`),
-        JSON.stringify(donationsToDonationsDocumentWithDonorIds(donations)),
-      ),
-    ),
-  ]);
+  const writeTasks: Array<{
+    filePath: string;
+    donations: Donation[];
+    withDonorIds: boolean;
+  }> = [
+    ...Object.entries(perYear).map(([year, list]) => ({
+      filePath: path.join(byYearDataDir, `${year}.json`),
+      donations: list,
+      withDonorIds: false,
+    })),
+    ...Object.entries(perParty).map(([party, list]) => ({
+      filePath: path.join(byPartyDataDir, `${party}.json`),
+      donations: list,
+      withDonorIds: false,
+    })),
+    ...Object.entries(perDonorHash).map(([shortHash, list]) => ({
+      filePath: path.join(byDonorHashDataDir, `${shortHash}.json`),
+      donations: list,
+      withDonorIds: true,
+    })),
+  ];
+
+  // Serialize and write in bounded batches so peak heap and open FDs stay low
+  // when multiple postprocess workers run in parallel.
+  await forEachConcurrent(
+    writeTasks,
+    FILE_WRITE_CONCURRENCY,
+    async ({ filePath, donations: bucket, withDonorIds }) => {
+      const document = withDonorIds
+        ? donationsToDonationsDocumentWithDonorIds(bucket)
+        : donationsToDonationsDocumentWithoutDonorIds(bucket);
+      await fs.writeFile(filePath, JSON.stringify(document));
+    },
+  );
 };
 
 const buildDonorInterests = (
@@ -832,7 +923,7 @@ const postprocess = async (
         {
           name: "Donation[]",
           import:
-            "import type {Donation} from '@donationwatch/core/types/donation';",
+            'import type { Donation } from "@donationwatch/core/types/donation";',
         },
       ),
     ),
@@ -864,23 +955,39 @@ const postprocess = async (
 };
 
 const main = async () => {
-  const globalBuilder = new GlobalBiggestDataBuilder();
+  const countries = [...COUNTRIES];
 
-  await Promise.all(
-    [...COUNTRIES].map(async (country) => {
-      const [countryConfig, countryDonations] = await Promise.all([
-        getCountryConfig(country),
-        getDonations(country),
-      ]);
-
-      globalBuilder.processCountryDonations(countryConfig, countryDonations);
-      await postprocess(countryConfig, countryDonations);
+  const [{ results: globalBiggest }] = await Promise.all([
+    runCountryWorkers<void, GlobalBiggestCandidates>({
+      countries,
+      workerUrl: new URL(import.meta.url),
+      input: undefined,
+      failFast: true,
     }),
-  );
+    postprocessGeojson(),
+  ]);
 
-  await globalBuilder.writeFiles();
-  await buildDataIndex([...COUNTRIES]);
-  await postprocessGeojson();
+  // after the workers, which create the data directory the index is written to
+  await buildDataIndex(countries);
+
+  await writeGlobalBiggestFiles(
+    countries.map((country) => globalBiggest.get(country)!),
+  );
 };
 
-void main();
+if (isMainThread) {
+  await main();
+} else {
+  await serveCountryWorker<void, GlobalBiggestCandidates>(async (country) => {
+    const [countryConfig, countryDonations] = await Promise.all([
+      getCountryConfig(country),
+      loadDonations(country),
+    ]);
+    const globalBiggest = buildGlobalBiggestCandidates(
+      countryConfig,
+      countryDonations,
+    );
+    await postprocess(countryConfig, countryDonations);
+    return globalBiggest;
+  });
+}

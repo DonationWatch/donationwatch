@@ -1,50 +1,49 @@
+import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { Donation } from "@donationwatch/core/types/donation";
 
-import { TrackedCountry } from "@donationwatch/core/types/country";
+import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
+import fs from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
 
-const countryDonation: Record<TrackedCountry, () => Promise<Donation[]>> = {
-  [TrackedCountry.germany]: () =>
-    import("./data/de/donations").then((module) => module.default),
-  [TrackedCountry.austria]: () =>
-    import("./data/at/donations").then((module) => module.default),
-  [TrackedCountry.switzerland]: () =>
-    import("./data/ch/donations").then((module) => module.default),
-  [TrackedCountry.netherlands]: () =>
-    import("./data/nl/donations").then((module) => module.default),
-  [TrackedCountry.europeanunion]: () =>
-    import("./data/eu/donations").then((module) => module.default),
-  [TrackedCountry.estonia]: () =>
-    import("./data/ee/donations").then((module) => module.default),
-  [TrackedCountry.czechrepublic]: () =>
-    import("./data/cz/donations").then((module) => module.default),
-  [TrackedCountry.latvia]: () =>
-    import("./data/lv/donations").then((module) => module.default),
-  [TrackedCountry.australia]: () =>
-    import("./data/au/donations").then((module) => module.default),
-  [TrackedCountry.unitedkingdom]: () =>
-    import("./data/uk/donations").then((module) => module.default),
-  [TrackedCountry.serbia]: () =>
-    import("./data/rs/donations").then((module) => module.default),
-  [TrackedCountry.croatia]: () =>
-    import("./data/hr/donations").then((module) => module.default),
-  [TrackedCountry.canada]: () =>
-    import("./data/ca/donations").then((module) => module.default),
-  [TrackedCountry.georgia]: () =>
-    import("./data/ge/donations").then((module) => module.default),
-  [TrackedCountry.norway]: () =>
-    import("./data/no/donations").then((module) => module.default),
-  [TrackedCountry.ukraine]: () =>
-    import("./data/ua/donations").then((module) => module.default),
-  [TrackedCountry.france]: () =>
-    import("./data/fr/donations").then((module) => module.default),
-  [TrackedCountry.sweden]: () =>
-    import("./data/se/donations").then((module) => module.default),
-  [TrackedCountry.southafrica]: () =>
-    import("./data/za/donations").then((module) => module.default),
-  [TrackedCountry.unitedstates]: () =>
-    import("./data/us/donations").then((module) => module.default),
+import { parseJsonTsModule } from "./utils";
+
+const DATA_DIR = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "data",
+);
+
+const loaded = new Map<TrackedCountry, Promise<Donation[]>>();
+
+/**
+ * Loads a country's generated donations (`data/<code>/donations.ts`) without
+ * caching the parsed array. Prefer this in sequential batch jobs (like
+ * `postprocess.ts`) so finished countries can be garbage collected.
+ */
+export const loadDonations = async (
+  country: TrackedCountry,
+): Promise<Donation[]> => {
+  const file = path.join(
+    DATA_DIR,
+    COUNTRY_CONFIG[country].code.toLowerCase(),
+    "donations.ts",
+  );
+  const source = await fs.readFile(file, "utf8");
+  return parseJsonTsModule<Donation[]>(source);
 };
 
-export const getDonations = async (
-  country: TrackedCountry,
-): Promise<Donation[]> => countryDonation[country]();
+/**
+ * Loads a country's generated donations (`data/<code>/donations.ts`).
+ *
+ * The files are up to ~30 MB, so they are read and parsed directly rather than
+ * imported, which would also transform and compile them. Repeated calls for a
+ * country return the same array.
+ */
+export const getDonations = (country: TrackedCountry): Promise<Donation[]> => {
+  let donations = loaded.get(country);
+  if (!donations) {
+    donations = loadDonations(country);
+    loaded.set(country, donations);
+  }
+  return donations;
+};

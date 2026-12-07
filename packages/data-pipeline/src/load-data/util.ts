@@ -8,7 +8,6 @@ import type { Donation } from "@donationwatch/core/types/donation";
 import type { Page } from "@playwright/test";
 
 import { DonationField } from "@donationwatch/core/types/donation";
-import { chromium } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { access } from "node:fs/promises";
 
@@ -31,12 +30,13 @@ export const assertNoDuplicateIds = (
 export const timeout = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
-const hashCache: Record<string, string> = {};
+const hashCache = new Map<string, string>();
 export const hash = (input: string): string => {
-  if (hashCache[input]) return hashCache[input];
+  const cached = hashCache.get(input);
+  if (cached) return cached;
 
   const hashed = createHash("sha1").update(input).digest("hex");
-  hashCache[input] = hashed;
+  hashCache.set(input, hashed);
   return hashed;
 };
 
@@ -63,15 +63,14 @@ export class Deferred<T> {
 }
 
 export const containsWords = (string: string, words: string): boolean => {
-  return words
-    .split(" ")
-    .every((word) => string.toLowerCase().includes(word.toLowerCase()));
+  const lower = string.toLowerCase();
+  return words.split(" ").every((word) => lower.includes(word.toLowerCase()));
 };
 
 export const donationsToDonationsDocumentWithoutDonorIds = (
   donations: Donation[],
 ): DonationsDocumentWithoutDonorIds => {
-  const document = donationsToDonationsDocument(donations);
+  const document = donationsToDonationsDocument(donations, false);
   return {
     donors: document.donors.map(([donorName, ubos]) => [donorName, ubos]),
     ...(document.originalReceivers
@@ -84,11 +83,20 @@ export const donationsToDonationsDocumentWithoutDonorIds = (
 export const donationsToDonationsDocumentWithDonorIds = (
   donations: Donation[],
 ): DonationsDocument => {
-  return donationsToDonationsDocument(donations);
+  return donationsToDonationsDocument(donations, true);
 };
+
+// Fields that move from each donation into the document's shared lists.
+const DOCUMENT_LEVEL_FIELDS = new Set<string>([
+  `${DonationField.DonorName}`,
+  `${DonationField.UBOs}`,
+  `${DonationField.OriginalReceiver}`,
+]);
 
 const donationsToDonationsDocument = (
   donations: Donation[],
+  // donor ids are hashes; skip computing them when the caller drops them
+  withDonorIds: boolean,
 ): DonationsDocument => {
   const donorIds: Record<string, string> = {};
   const donorUBOs: Record<string, Set<string>> = {};
@@ -100,7 +108,7 @@ const donationsToDonationsDocument = (
     const ubos = donation[DonationField.UBOs];
     const originalReceiver = donation[DonationField.OriginalReceiver];
 
-    donorIds[donorName] = hash(donorName);
+    donorIds[donorName] = withDonorIds ? hash(donorName) : "";
 
     if (ubos?.length) {
       donorUBOs[donorName] ??= new Set([]);
@@ -136,20 +144,24 @@ const donationsToDonationsDocument = (
       ? originalReceiverToIndex.get(originalReceiver)
       : undefined;
 
-    const {
-      [DonationField.DonorName]: _1,
-      [DonationField.UBOs]: _2,
-      [DonationField.OriginalReceiver]: _3,
-      ...donationWithStrippedFields
-    } = donation;
+    // Copy field by field: object rest/spread with computed keys is several
+    // times slower, and this runs for every donation in every document.
+    const fields = donation as unknown as Record<string, unknown>;
+    const documentDonation: Record<string, unknown> = {};
+    for (const field in fields) {
+      if (!Object.hasOwn(fields, field)) continue;
+      if (DOCUMENT_LEVEL_FIELDS.has(field)) continue;
+      documentDonation[field] = fields[field];
+    }
+    documentDonation[DonationField.DonorIndex] = donorIndex;
+    if (originalReceiverIndex !== undefined) {
+      documentDonation[DonationField.OriginalReceiverIndex] =
+        originalReceiverIndex;
+    }
 
-    document.donations.push({
-      ...donationWithStrippedFields,
-      [DonationField.DonorIndex]: donorIndex,
-      ...(originalReceiverIndex !== undefined
-        ? { [DonationField.OriginalReceiverIndex]: originalReceiverIndex }
-        : undefined),
-    });
+    document.donations.push(
+      documentDonation as DonationsDocument["donations"][number],
+    );
   });
 
   return document;
@@ -197,6 +209,9 @@ export const spawnBrowser = async <T>(
 ): Promise<T> => {
   const before = performance.now();
   try {
+    // Loaded on demand: importing Playwright costs ~1s at startup and only a
+    // few loaders scrape with a browser.
+    const { chromium } = await import("@playwright/test");
     const browser = await chromium.launch();
     const context = await browser.newContext({
       viewport: {

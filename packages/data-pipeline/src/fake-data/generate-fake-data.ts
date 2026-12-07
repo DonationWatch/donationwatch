@@ -19,7 +19,7 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import type { ExtractedYearData, PartyConfig } from "../load-data/data-loader";
 
 import { DataLoader } from "../load-data/data-loader";
-import { loaders } from "../load-data/loaders";
+import { getLoader } from "../load-data/loaders";
 import { RANDOM_COLOR_MARKER, generatePartyColor } from "../load-data/util";
 import { promptCountries } from "../utils";
 import { writeWikipediaArticles } from "../wikipedia/util";
@@ -203,7 +203,7 @@ const generateFakeWikipediaArticles = async (
 ) => {
   const fakeText = "This is a fake Wikipedia article for testing purposes.";
   const wikipediaArticles: Record<number, string> = {};
-  const originalDataLoader = loaders[countryConfig.id];
+  const originalDataLoader = await getLoader(countryConfig.id);
 
   const wikiIds = new Set<number>(
     [
@@ -225,7 +225,7 @@ const main = async () => {
   const currentYear = `${new Date().getFullYear()}`;
   for (const country of useCountries) {
     const countryConfig = COUNTRY_CONFIG[country];
-    const originalDataLoader = loaders[countryConfig.id];
+    const originalDataLoader = await getLoader(countryConfig.id);
 
     const loader = new FakeDataLoader(
       countryConfig.code,

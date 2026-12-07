@@ -152,6 +152,23 @@ export const jsonAsTsModuleWithType = (
   return `${type.import}const data: ${type.name} = JSON.parse(${JSON.stringify(jsonString)})${type.as ? ` as ${type.as}` : ""};export default data;`;
 };
 
+/**
+ * Reads the data back out of a module written by `jsonAsTsModule` /
+ * `jsonAsTsModuleWithType`, without importing it. For large files this is much
+ * faster than `import()`, which also transforms and compiles the module, and
+ * the result is not kept alive by the module cache.
+ */
+export const parseJsonTsModule = <T>(source: string): T => {
+  const start = source.indexOf("JSON.parse(");
+  const end = source.lastIndexOf('")');
+  assert(start !== -1 && end !== -1, "Not a JSON-as-TS module");
+  const json: unknown = JSON.parse(
+    source.slice(start + "JSON.parse(".length, end + 1),
+  );
+  assert(typeof json === "string", "Not a JSON-as-TS module");
+  return JSON.parse(json) as T;
+};
+
 export const writeIfChanged = async (
   file: string,
   content: string,

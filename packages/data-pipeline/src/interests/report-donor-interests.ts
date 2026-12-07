@@ -18,7 +18,7 @@ import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
 
-import { loaders } from "../load-data/loaders";
+import { getLoader } from "../load-data/loaders";
 import { getDonations } from "../load-donations";
 import { DATA_COUNTRIES_DIR } from "../paths";
 import { getCliFlag, promptCountries } from "../utils";
@@ -145,7 +145,7 @@ const reportPeriodFromDonations = async (
 ) => {
   const cfg = COUNTRY_CONFIG[country];
   const donations = await getDonations(country);
-  const donorMeta = loaders[country].donorMeta;
+  const donorMeta = (await getLoader(country)).donorMeta;
 
   const quarterFilter = options.quarter
     ? parseQuarterFilter(options.quarter)

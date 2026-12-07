@@ -765,9 +765,13 @@ export class UkLoader extends DataLoader {
       // remove empty rows
       .filter(Boolean) as ExtractedYearData[];
 
-    await verifyExtractedCompanyNumbers(extractedData, this.cacheDir, this.log);
-
     return extractedData;
+  }
+
+  protected override async afterExtract(
+    extractedData: ExtractedYearData[],
+  ): Promise<void> {
+    await verifyExtractedCompanyNumbers(extractedData, this.cacheDir, this.log);
   }
 
   cacheFile(year: string) {

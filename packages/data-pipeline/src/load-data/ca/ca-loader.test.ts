@@ -64,6 +64,20 @@ describe("CA loader extractYearData", () => {
     ].join("\n");
 
     const loader = new CaLoader();
+    // bypass the on-disk extract cache so this exercises the CSV extraction
+    vi.spyOn(
+      loader as unknown as {
+        cachedExtract: (
+          name: string,
+          sourceFile: string,
+          codeFiles: string[],
+          extract: () => Promise<unknown>,
+        ) => Promise<unknown>;
+      },
+      "cachedExtract",
+    ).mockImplementation((_name, _sourceFile, _codeFiles, extract) =>
+      extract(),
+    );
     const result = await loader.extractYearData("2023");
 
     expect(result).toHaveLength(2);

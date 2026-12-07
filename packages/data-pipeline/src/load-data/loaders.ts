@@ -2,46 +2,60 @@ import { TrackedCountry } from "@donationwatch/core/types/country";
 
 import type { DataLoader } from "./data-loader";
 
-import { AtLoader } from "./at/at-loader";
-import { AuLoader } from "./au/au-loader";
-import { CaLoader } from "./ca/ca-loader";
-import { ChLoader } from "./ch/ch-loader";
-import { CzLoader } from "./cz/cz-loader";
-import { DeLoader } from "./de/de-loader";
-import { EeLoader } from "./ee/ee-loader";
-import { EuLoader } from "./eu/eu-loader";
-import { FrLoader } from "./fr/fr-loader";
-import { GeLoader } from "./ge/ge-loader";
-import { HrLoader } from "./hr/hr-loader";
-import { LvLoader } from "./lv/lv-loader";
-import { NlLoader } from "./nl/nl-loader";
-import { NoLoader } from "./no/no-loader";
-import { RsLoader } from "./rs/rs-loader";
-import { SeLoader } from "./se/se-loader";
-import { UaLoader } from "./ua/ua-loader";
-import { UkLoader } from "./uk/uk-loader";
-import { UsLoader } from "./us/us-loader";
-import { ZaLoader } from "./za/za-loader";
+const loaderFactories: Record<TrackedCountry, () => Promise<DataLoader>> = {
+  [TrackedCountry.germany]: async () =>
+    new (await import("./de/de-loader")).DeLoader(),
+  [TrackedCountry.europeanunion]: async () =>
+    new (await import("./eu/eu-loader")).EuLoader(),
+  [TrackedCountry.austria]: async () =>
+    new (await import("./at/at-loader")).AtLoader(),
+  [TrackedCountry.switzerland]: async () =>
+    new (await import("./ch/ch-loader")).ChLoader(),
+  [TrackedCountry.netherlands]: async () =>
+    new (await import("./nl/nl-loader")).NlLoader(),
+  [TrackedCountry.estonia]: async () =>
+    new (await import("./ee/ee-loader")).EeLoader(),
+  [TrackedCountry.czechrepublic]: async () =>
+    new (await import("./cz/cz-loader")).CzLoader(),
+  [TrackedCountry.latvia]: async () =>
+    new (await import("./lv/lv-loader")).LvLoader(),
+  [TrackedCountry.australia]: async () =>
+    new (await import("./au/au-loader")).AuLoader(),
+  [TrackedCountry.unitedkingdom]: async () =>
+    new (await import("./uk/uk-loader")).UkLoader(),
+  [TrackedCountry.serbia]: async () =>
+    new (await import("./rs/rs-loader")).RsLoader(),
+  [TrackedCountry.croatia]: async () =>
+    new (await import("./hr/hr-loader")).HrLoader(),
+  [TrackedCountry.canada]: async () =>
+    new (await import("./ca/ca-loader")).CaLoader(),
+  [TrackedCountry.georgia]: async () =>
+    new (await import("./ge/ge-loader")).GeLoader(),
+  [TrackedCountry.norway]: async () =>
+    new (await import("./no/no-loader")).NoLoader(),
+  [TrackedCountry.ukraine]: async () =>
+    new (await import("./ua/ua-loader")).UaLoader(),
+  [TrackedCountry.france]: async () =>
+    new (await import("./fr/fr-loader")).FrLoader(),
+  [TrackedCountry.sweden]: async () =>
+    new (await import("./se/se-loader")).SeLoader(),
+  [TrackedCountry.southafrica]: async () =>
+    new (await import("./za/za-loader")).ZaLoader(),
+  [TrackedCountry.unitedstates]: async () =>
+    new (await import("./us/us-loader")).UsLoader(),
+};
 
-export const loaders: Record<TrackedCountry, DataLoader> = {
-  [TrackedCountry.germany]: new DeLoader(),
-  [TrackedCountry.europeanunion]: new EuLoader(),
-  [TrackedCountry.austria]: new AtLoader(),
-  [TrackedCountry.switzerland]: new ChLoader(),
-  [TrackedCountry.netherlands]: new NlLoader(),
-  [TrackedCountry.estonia]: new EeLoader(),
-  [TrackedCountry.czechrepublic]: new CzLoader(),
-  [TrackedCountry.latvia]: new LvLoader(),
-  [TrackedCountry.australia]: new AuLoader(),
-  [TrackedCountry.unitedkingdom]: new UkLoader(),
-  [TrackedCountry.serbia]: new RsLoader(),
-  [TrackedCountry.croatia]: new HrLoader(),
-  [TrackedCountry.canada]: new CaLoader(),
-  [TrackedCountry.georgia]: new GeLoader(),
-  [TrackedCountry.norway]: new NoLoader(),
-  [TrackedCountry.ukraine]: new UaLoader(),
-  [TrackedCountry.france]: new FrLoader(),
-  [TrackedCountry.sweden]: new SeLoader(),
-  [TrackedCountry.southafrica]: new ZaLoader(),
-  [TrackedCountry.unitedstates]: new UsLoader(),
+const loaded = new Map<TrackedCountry, Promise<DataLoader>>();
+
+/**
+ * Loads and instantiates a country's DataLoader on demand, so worker threads
+ * and single-country scripts only import and transpile the loaders they use.
+ */
+export const getLoader = (country: TrackedCountry): Promise<DataLoader> => {
+  let instance = loaded.get(country);
+  if (!instance) {
+    instance = loaderFactories[country]();
+    loaded.set(country, instance);
+  }
+  return instance;
 };

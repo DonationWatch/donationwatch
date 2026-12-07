@@ -383,14 +383,18 @@ export class UsLoader extends DataLoader {
   private committeeNames: Map<string, string> = new Map();
   private committeeNameToParty: Map<string, string> = new Map();
 
-  public registerCommitteeName(name: string, party: string): void {
-    const cleaned = name
+  private cleanCommitteeName(name: string): string {
+    return name
       .trim()
       .replace(/^"(.+)"$/, "$1")
       .replace(/,$/, "")
       .replace(/\s+/g, " ")
       .trim()
       .normalize("NFKC");
+  }
+
+  public registerCommitteeName(name: string, party: string): void {
+    const cleaned = this.cleanCommitteeName(name);
     if (cleaned) {
       this.committeeNameToParty.set(cleaned, party);
     }
@@ -424,10 +428,17 @@ export class UsLoader extends DataLoader {
     return set;
   }
 
+  private committeeMasterByCycle: Map<string, Map<string, string>> = new Map();
+
   private async loadCommitteeMaster(
     cycle: string,
     forceReload = false,
   ): Promise<Map<string, string>> {
+    if (!forceReload) {
+      const cached = this.committeeMasterByCycle.get(cycle);
+      if (cached) return cached;
+    }
+
     const cycle2 = getCycleShort(cycle);
     const cmCacheDir = path.join(this.cacheDir, "cm");
     await fsPromises.mkdir(cmCacheDir, { recursive: true });
@@ -518,6 +529,7 @@ export class UsLoader extends DataLoader {
       }
     }
 
+    this.committeeMasterByCycle.set(cycle, cmteNames);
     return cmteNames;
   }
 
@@ -721,13 +733,60 @@ export class UsLoader extends DataLoader {
       const party =
         this.committeePartyMap.get(cmteId) ?? row[DonationField.Receiver];
       if (cmteName && party) {
-        this.registerCommitteeName(cmteName, party);
-        row[DonationField.Receiver] = cmteName as ReceiverId;
+        row[DonationField.Receiver] = this.receiverKeyFor(
+          cmteName,
+          cmteId,
+          party,
+        ) as ReceiverId;
         row[DonationField.OriginalReceiver] = cmteName;
       }
     }
 
     return rows;
+  }
+
+  // Party of the first donation row seen for each (cleaned) committee name.
+  private committeeNamePartyFromRows = new Map<string, string>();
+  // Internal receiver keys made up by `receiverKeyFor` -> real committee name.
+  private committeeNameByInternalKey = new Map<string, string>();
+
+  /**
+   * Receivers are resolved to parties by committee name, but different
+   * committees reuse names across cycles and parties (e.g. two "DIEGO FOR
+   * CONGRESS", one REP and one DEM). The first party seen for a name keeps the
+   * plain name; rows of a same-named committee of another party get an internal
+   * key that includes the committee id, so each row resolves to its own party.
+   * The internal key is never published, see `publishedReceiverName`.
+   */
+  private receiverKeyFor(
+    cmteName: string,
+    cmteId: string,
+    party: string,
+  ): string {
+    const cleanedName = this.cleanCommitteeName(cmteName);
+    const owner = this.committeeNamePartyFromRows.get(cleanedName);
+    if (owner === undefined) {
+      this.committeeNamePartyFromRows.set(cleanedName, party);
+    } else if (owner !== party) {
+      const key = `${cleanedName} (${cmteId})`;
+      this.committeeNameByInternalKey.set(key, cleanedName);
+      this.registerCommitteeName(key, party);
+      return key;
+    }
+    this.registerCommitteeName(cmteName, party);
+    return cmteName;
+  }
+
+  protected override publishedReceiverName(receiver: string): string {
+    return this.committeeNameByInternalKey.get(receiver) ?? receiver;
+  }
+
+  protected override async afterExtract(): Promise<void> {
+    // Committee master files of later cycles may have re-registered a name
+    // under another party; restore the party its donation rows resolved to.
+    for (const [cmteName, party] of this.committeeNamePartyFromRows) {
+      this.registerCommitteeName(cmteName, party);
+    }
   }
 
   override normalizeReceiver(receiver: string): string {
