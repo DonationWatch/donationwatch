@@ -491,6 +491,56 @@
         "tooltip_share_total": "Part des dons totaux :"
       },
       "intro_years": "De nombreux donateurs politiques en {country} opèrent dans plusieurs secteurs. Cette répartition classe les dons sur {years} par domaine politique et secteur, en distinguant les entreprises individuelles des groupes multisectoriels."
+    },
+    "donor_concentration": {
+      "title": "Dans quelle mesure {party} dépend-il de quelques grands donateurs ?",
+      "chart_title": "Les {count} plus grands donateurs de {party}",
+      "chart_subtitle": "Donateurs nommés classés par montant total, avec leur part cumulée de l'ensemble des dons déclarés.",
+      "intro": "Un parti qui dépend d'une poignée de grands donateurs peut être plus vulnérable à leur influence. Ce graphique classe les {count} plus grands donateurs nommés de {party} et trace leur part cumulée de tous les dons déclarés.",
+      "top_donor": "Le plus grand donateur nommé de {party}, {donor}, a versé {amount} ({share} de tous les dons déclarés).",
+      "top_groups_5_and_10": "Les 5 plus grands donateurs représentent {top5Share}, et les 10 plus grands {top10Share}.",
+      "top_groups_5": "Les 5 plus grands donateurs représentent {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} des {formattedTotal} donateurs nommés a représenté la moitié de tous les dons déclarés.} other {{formattedHalf} des {formattedTotal} donateurs nommés ont représenté ensemble la moitié de tous les dons déclarés.}}",
+      "half_not_reached": "Aucun groupe de donateurs nommés ne représente ensemble la moitié de tous les dons déclarés.",
+      "chart": {
+        "amount": "Montant par donateur",
+        "share": "Part cumulée des dons déclarés",
+        "donor_rank": "Rang du donateur",
+        "other_donors": "{count, plural, one {{formattedCount} autre donateur nommé} other {{formattedCount} autres donateurs nommés}}",
+        "unnamed": "Dons anonymes et petits dons regroupés",
+        "share_up_to_here": "Part cumulée incluant les donateurs plus importants : {share}"
+      },
+      "chart_subtitle_without_public_funds": "Donateurs nommés classés par montant total, avec leur part cumulée de l'ensemble des dons déclarés (hors financement public).",
+      "intro_without_public_funds": "Un parti qui dépend d'une poignée de grands donateurs peut être plus vulnérable à leur influence. Ce graphique classe les {count} plus grands donateurs nommés de {party} et trace leur part cumulée de tous les dons déclarés (hors financement public)."
+    },
+    "donor_churn": {
+      "title": "{party} fidélise-t-il ses donateurs ou dépend-il de nouveaux ?",
+      "chart_title": "Donateurs nouveaux, fidèles et perdus de {party} par an",
+      "chart_subtitle": "Donateurs nommés par an, hors dons anonymes et petits dons regroupés. Une barre hachurée indique une année incomplète.",
+      "intro": "{party} attire-t-il de nouveaux donateurs chaque année ou s'appuie-t-il sur les mêmes soutiens ? Ce graphique détaille les donateurs nommés par année. Au-dessus de la ligne, de bas en haut : les donateurs déjà présents l'année précédente, ceux revenus après une pause et les nouveaux donateurs. En dessous : les donateurs de l'année précédente qui n'ont pas redonné.",
+      "needs_two_years": "La comparaison des nouveaux donateurs et des donateurs fidèles nécessite des dons déclarés à {party} sur au moins deux années.",
+      "since_first_year": "{count, plural, one {Depuis {year}, {formattedCount} donateur nommé a effectué un premier don déclaré à {party}.} other {Depuis {year}, {formattedCount} donateurs nommés ont effectué un premier don déclaré à {party}.}}",
+      "avg_retention": "En moyenne, {share} des donateurs d'une année ont donné de nouveau l'année suivante.",
+      "came_back_total": "{count, plural, one {Une fois, un donateur est revenu après une pause d'un an ou plus.} other {{formattedCount} fois, un donateur est revenu après une pause d'un an ou plus.}}",
+      "last_year_new": "{count, plural, one {En {year}, {formattedCount} donateur a donné à {party} pour la première fois, pour un total de {amount} ({share} des dons de donateurs nommés cette année-là).} other {En {year}, {formattedCount} donateurs ont donné à {party} pour la première fois, pour un total de {amount} ({share} des dons de donateurs nommés cette année-là).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} donateur avait déjà donné en {prevYear}, pour {amount}.} other {{formattedCount} donateurs avaient déjà donné en {prevYear}, pour {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} donateur est revenu après une pause, pour {amount}.} other {{formattedCount} donateurs sont revenus après une pause, pour {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} donateur de {prevYear} n'a pas redonné.} other {{formattedCount} donateurs de {prevYear} n'ont pas redonné.}}",
+      "last_year_biggest_new": "Le plus grand nouveau donateur a été {donor} avec {amount}.",
+      "most_new": "{count, plural, one {Le plus grand nombre de nouveaux donateurs a été enregistré en {year} ({formattedCount} donateur).} other {Le plus grand nombre de nouveaux donateurs a été enregistré en {year} ({formattedCount} donateurs).}}",
+      "most_lost": "{count, plural, one {Le plus grand nombre d'arrêts a eu lieu en {year}, lorsque {formattedCount} donateur de {prevYear} n'a pas redonné.} other {Le plus grand nombre d'arrêts a eu lieu en {year}, lorsque {formattedCount} donateurs de {prevYear} n'ont pas redonné.}}",
+      "most_lost_with_biggest": "{count, plural, one {Le plus grand nombre d'arrêts a eu lieu en {year}, lorsque {formattedCount} donateur de {prevYear} n'a pas redonné, dont {donor}.} other {Le plus grand nombre d'arrêts a eu lieu en {year}, lorsque {formattedCount} donateurs de {prevYear} n'ont pas redonné, dont {donor}.}}",
+      "partial_year": "{year} est encore en cours. La barre hachurée indique les donateurs de {prevYear} qui n'ont pas encore donné en {year} ; certains peuvent encore donner plus tard dans l'année.",
+      "chart": {
+        "new": "Nouveaux",
+        "stayed": "Fidèles",
+        "came_back": "De retour",
+        "lost": "Perdus",
+        "incomplete_year": "année incomplète",
+        "net_change": "Variation nette : {net} donateurs",
+        "lost_sum": "{sum} l'année précédente"
+      },
+      "chart_subtitle_without_public_funds": "Donateurs nommés par an, hors dons anonymes, petits dons regroupés et financement public. Une barre hachurée indique une année incomplète."
     }
   },
   "origin": {

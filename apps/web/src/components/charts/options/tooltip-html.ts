@@ -1,3 +1,11 @@
+export const escapeHtml = (value: string): string =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+
 export const renderTooltipCard = (content: string): string => {
   return `<div class="max-w-60 text-wrap">${content}</div>`;
 };
@@ -50,4 +58,43 @@ export const renderCategoryDonorTooltip = (
   return renderTooltipCard(
     `${header}<div class="font-medium">${donorLabel}</div><div>${formattedValue}</div>`,
   );
+};
+
+export const renderTitleLinesTooltip = (
+  title: string,
+  lines: string[],
+): string => {
+  const escapedTitle = `<div class="font-semibold">${escapeHtml(title)}</div>`;
+  const body = lines.map((line) => `<div>${escapeHtml(line)}</div>`).join("");
+  return renderTooltipCard(`${escapedTitle}${body}`);
+};
+
+export interface TooltipTableRow {
+  color: string;
+  label: string;
+  cells: string[];
+}
+
+export const renderSeriesTableTooltip = (
+  title: string,
+  rows: TooltipTableRow[],
+  footer?: string,
+): string => {
+  const header = `<div class="mb-1 font-semibold">${escapeHtml(title)}</div>`;
+  const bodyRows = rows
+    .map((row) => {
+      const dot = `<span class="mr-1.5 inline-block h-2 w-2 rounded-full" style="background-color:${row.color}"></span>`;
+      const cells = row.cells
+        .map(
+          (cell) =>
+            `<td class="pl-2.5 text-right tabular-nums">${escapeHtml(cell)}</td>`,
+        )
+        .join("");
+      return `<tr><td class="whitespace-nowrap">${dot}${escapeHtml(row.label)}</td>${cells}</tr>`;
+    })
+    .join("");
+  const footerHtml = footer
+    ? `<div class="mt-1 border-t border-zinc-200 pt-1 dark:border-zinc-700">${escapeHtml(footer)}</div>`
+    : "";
+  return renderTooltipCard(`${header}<table>${bodyRows}</table>${footerHtml}`);
 };

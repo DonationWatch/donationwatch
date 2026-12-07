@@ -501,6 +501,56 @@
         "tooltip_solid_hint": "Vienlaidus krāsojums: Pamatdarbība ir šajā nozarē.",
         "tooltip_striped_hint": "Svītrots raksts: Daudznozaru grupa vai jumta organizācija, kas darbojas vairākās jomās."
       }
+    },
+    "donor_concentration": {
+      "title": "Cik atkarīga {party} ir no dažiem lielākajiem ziedotājiem?",
+      "chart_title": "{count} lielākie {party} ziedotāji",
+      "chart_subtitle": "Vārdā nosauktie ziedotāji pēc kopējās summas un to kumulatīvā daļa no visiem publiskotajiem ziedojumiem.",
+      "intro": "Partija, kas lielāko daļu līdzekļu saņem no dažiem lieliem ziedotājiem, var būt no tiem atkarīgāka. Diagramma sarindo {count} lielākos vārdā nosauktos {party} ziedotājus un parāda to kumulatīvo daļu no visiem publiskotajiem ziedojumiem.",
+      "top_donor": "Lielākais vārdā nosauktais {party} ziedotājs {donor} ziedoja {amount} ({share} no visiem publiskotajiem ziedojumiem).",
+      "top_groups_5_and_10": "5 lielākie ziedotāji veidoja {top5Share}, bet 10 lielākie — {top10Share}.",
+      "top_groups_5": "5 lielākie ziedotāji veidoja {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} no {formattedTotal} nosauktajiem ziedotājiem veidoja pusi no visiem publiskotajiem ziedojumiem.} other {{formattedHalf} no {formattedTotal} nosauktajiem ziedotājiem kopā veidoja pusi no visiem publiskotajiem ziedojumiem.}}",
+      "half_not_reached": "Neviena vārdā nosaukto ziedotāju grupa kopā neveidoja pusi no visiem publiskotajiem ziedojumiem.",
+      "chart": {
+        "amount": "Summa uz vienu ziedotāju",
+        "share": "Kumulatīvā daļa no publiskotajiem ziedojumiem",
+        "donor_rank": "Ziedotāja vieta",
+        "other_donors": "{count, plural, one {{formattedCount} cits nosauktais ziedotājs} other {{formattedCount} citi nosauktie ziedotāji}}",
+        "unnamed": "Anonīmi un apvienoti mazie ziedojumi",
+        "share_up_to_here": "Kumulatīvā daļa ar lielākajiem ziedotājiem: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Vārdā nosauktie ziedotāji pēc kopējās summas un to kumulatīvā daļa no visiem publiskotajiem ziedojumiem (bez valsts finansējuma).",
+      "intro_without_public_funds": "Partija, kas lielāko daļu līdzekļu saņem no dažiem lieliem ziedotājiem, var būt no tiem atkarīgāka. Diagramma sarindo {count} lielākos vārdā nosauktos {party} ziedotājus un parāda to kumulatīvo daļu no visiem publiskotajiem ziedojumiem (bez valsts finansējuma)."
+    },
+    "donor_churn": {
+      "title": "Vai {party} notur savus ziedotājus vai paļaujas uz jauniem?",
+      "chart_title": "Jaunie, atgriezušies un zaudētie {party} ziedotāji pa gadiem",
+      "chart_subtitle": "Vārdā nosauktie ziedotāji gadā, neieskaitot anonīmos ziedojumus un apvienotos mazos ziedojumus. Švīkots stabiņš apzīmē nepabeigtu gadu.",
+      "intro": "Vai {party} katru gadu piesaista jaunus ziedotājus vai paļaujas uz tiem pašiem atbalstītājiem? Diagramma sadala nosauktos ziedotājus pa gadiem. Virs līnijas no apakšas uz augšu: ziedotāji, kuri ziedoja arī iepriekšējā gadā, ziedotāji, kuri atgriezās pēc pārtraukuma, un jaunie ziedotāji. Zem līnijas: iepriekšējā gada ziedotāji, kuri vairs neziedoja.",
+      "needs_two_years": "Lai salīdzinātu jaunos un atgriezušos ziedotājus, nepieciešami publiskoti ziedojumi partijai {party} vismaz divos gados.",
+      "since_first_year": "{count, plural, one {Kopš {year}. gada {formattedCount} nosauktais ziedotājs pirmo reizi veicis publiskotu ziedojumu partijai {party}.} other {Kopš {year}. gada {formattedCount} nosauktie ziedotāji pirmo reizi veikuši publiskotu ziedojumu partijai {party}.}}",
+      "avg_retention": "Vidēji {share} viena gada ziedotāju ziedoja atkārtoti arī nākamajā gadā.",
+      "came_back_total": "{count, plural, one {Vienu reizi ziedotājs atgriezās pēc viena gada vai ilgāka pārtraukuma.} other {{formattedCount} reizes ziedotājs atgriezās pēc viena gada vai ilgāka pārtraukuma.}}",
+      "last_year_new": "{count, plural, one {{year}. gadā {formattedCount} ziedotājs ziedoja {party} pirmo reizi, kopā {amount} ({share} no nosaukto ziedotāju līdzekļiem tajā gadā).} other {{year}. gadā {formattedCount} ziedotāji ziedoja {party} pirmo reizi, kopā {amount} ({share} no nosaukto ziedotāju līdzekļiem tajā gadā).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} ziedotājs ziedoja arī {prevYear}. gadā, kopā {amount}.} other {{formattedCount} ziedotāji ziedoja arī {prevYear}. gadā, kopā {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} ziedotājs atgriezās pēc pārtraukuma ar {amount}.} other {{formattedCount} ziedotāji atgriezās pēc pārtraukuma ar {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} {prevYear}. gada ziedotājs vairs neziedoja.} other {{formattedCount} {prevYear}. gada ziedotāji vairs neziedoja.}}",
+      "last_year_biggest_new": "Lielākais jaunais ziedotājs bija {donor} ar {amount}.",
+      "most_new": "{count, plural, one {Visvairāk jaunu ziedotāju bija {year}. gadā ({formattedCount} ziedotājs).} other {Visvairāk jaunu ziedotāju bija {year}. gadā ({formattedCount} ziedotāji).}}",
+      "most_lost": "{count, plural, one {Visvairāk ziedotāju pārtrauca ziedot {year}. gadā, kad {formattedCount} {prevYear}. gada ziedotājs vairs neziedoja.} other {Visvairāk ziedotāju pārtrauca ziedot {year}. gadā, kad {formattedCount} {prevYear}. gada ziedotāji vairs neziedoja.}}",
+      "most_lost_with_biggest": "{count, plural, one {Visvairāk ziedotāju pārtrauca ziedot {year}. gadā, kad {formattedCount} {prevYear}. gada ziedotājs vairs neziedoja, tostarp {donor}.} other {Visvairāk ziedotāju pārtrauca ziedot {year}. gadā, kad {formattedCount} {prevYear}. gada ziedotāji vairs neziedoja, tostarp {donor}.}}",
+      "partial_year": "{year}. gads vēl nav noslēdzies. Švīkotais stabiņš rāda {prevYear}. gada ziedotājus, kuri {year}. gadā vēl nav ziedojuši; daži var ziedot vēlāk gada gaitā.",
+      "chart": {
+        "new": "Jauni",
+        "stayed": "Palika",
+        "came_back": "Atgriezās",
+        "lost": "Zaudēti",
+        "incomplete_year": "nepabeigts gads",
+        "net_change": "Neto izmaiņas: {net} ziedotāji",
+        "lost_sum": "{sum} iepriekšējā gadā"
+      },
+      "chart_subtitle_without_public_funds": "Vārdā nosauktie ziedotāji gadā, neieskaitot anonīmos ziedojumus, apvienotos mazos ziedojumus un valsts finansējumu. Švīkots stabiņš apzīmē nepabeigtu gadu."
     }
   },
   "origin": {

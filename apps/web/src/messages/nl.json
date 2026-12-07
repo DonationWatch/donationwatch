@@ -501,6 +501,56 @@
         "tooltip_solid_hint": "Effen vulling: Hoofdactiviteit ligt in deze sector.",
         "tooltip_striped_hint": "Gestreept patroon: Multisectorgroep of koepelorganisatie actief op meerdere terreinen."
       }
+    },
+    "donor_concentration": {
+      "title": "Hoe afhankelijk is {party} van enkele grote donateurs?",
+      "chart_title": "Top {count} donateurs van {party}",
+      "chart_subtitle": "Met naam genoemde donateurs gerangschikt op totaalbedrag, met hun cumulatieve aandeel in alle openbaar gemaakte donaties.",
+      "intro": "Een partij die op een handvol grote donateurs steunt, kan sterker van hen afhankelijk zijn. Deze grafiek rangschikt de {count} grootste met naam genoemde donateurs van {party} en toont hun cumulatieve aandeel in alle openbaar gemaakte donaties.",
+      "top_donor": "De grootste met naam genoemde donateur van {party}, {donor}, doneerde {amount} ({share} van alle openbaar gemaakte donaties).",
+      "top_groups_5_and_10": "De 5 grootste donateurs waren goed voor {top5Share} en de 10 grootste voor {top10Share}.",
+      "top_groups_5": "De 5 grootste donateurs waren goed voor {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} van de {formattedTotal} genoemde donateurs was goed voor de helft van alle openbaar gemaakte donaties.} other {{formattedHalf} van de {formattedTotal} genoemde donateurs waren samen goed voor de helft van alle openbaar gemaakte donaties.}}",
+      "half_not_reached": "Geen enkele groep genoemde donateurs was samen goed voor de helft van alle openbaar gemaakte donaties.",
+      "chart": {
+        "amount": "Bedrag per donateur",
+        "share": "Cumulatief aandeel van openbare donaties",
+        "donor_rank": "Rang donateur",
+        "other_donors": "{count, plural, one {{formattedCount} andere genoemde donateur} other {{formattedCount} andere genoemde donateurs}}",
+        "unnamed": "Anonieme en gebundelde kleine donaties",
+        "share_up_to_here": "Cumulatief aandeel incl. grotere donateurs: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Met naam genoemde donateurs gerangschikt op totaalbedrag, met hun cumulatieve aandeel in alle openbaar gemaakte donaties (exclusief overheidssubsidie).",
+      "intro_without_public_funds": "Een partij die op een handvol grote donateurs steunt, kan sterker van hen afhankelijk zijn. Deze grafiek rangschikt de {count} grootste met naam genoemde donateurs van {party} en toont hun cumulatieve aandeel in alle openbaar gemaakte donaties (exclusief overheidssubsidie)."
+    },
+    "donor_churn": {
+      "title": "Behoudt {party} zijn donateurs of trekt de partij nieuwe aan?",
+      "chart_title": "Nieuwe, terugkerende en vertrokken donateurs van {party} per jaar",
+      "chart_subtitle": "Genoemde donateurs per jaar, exclusief anonieme donaties en gebundelde kleine donaties. Een gearceerde balk markeert een onvolledig jaar.",
+      "intro": "Trekt {party} elk jaar nieuwe donateurs aan of steunt de partij op dezelfde gevers? Deze grafiek splitst genoemde donateurs per jaar uit. Boven de lijn, van onder naar boven: donateurs die ook het jaar ervoor gaven, donateurs die na een pauze terugkeerden en nieuwe donateurs. Onder de lijn: donateurs uit het vorige jaar die niet opnieuw gaven.",
+      "needs_two_years": "Voor het vergelijken van nieuwe en terugkerende donateurs zijn openbaar gemaakte donaties aan {party} in minstens twee jaar nodig.",
+      "since_first_year": "{count, plural, one {Sinds {year} deed {formattedCount} genoemde donateur voor het eerst een openbaar gemaakte donatie aan {party}.} other {Sinds {year} deden {formattedCount} genoemde donateurs voor het eerst een openbaar gemaakte donatie aan {party}.}}",
+      "avg_retention": "Gemiddeld doneerde {share} van de donateurs van een jaar het volgende jaar opnieuw.",
+      "came_back_total": "{count, plural, one {Eén keer keerde een donateur terug na een pauze van een jaar of langer.} other {{formattedCount} keer keerde een donateur terug na een pauze van een jaar of langer.}}",
+      "last_year_new": "{count, plural, one {In {year} gaf {formattedCount} donateur voor het eerst aan {party}, goed voor {amount} ({share} van het geld van genoemde donateurs dat jaar).} other {In {year} gaven {formattedCount} donateurs voor het eerst aan {party}, goed voor {amount} ({share} van het geld van genoemde donateurs dat jaar).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} donateur gaf ook in {prevYear}, goed voor {amount}.} other {{formattedCount} donateurs gaven ook in {prevYear}, goed voor {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} donateur keerde terug na een pauze, goed voor {amount}.} other {{formattedCount} donateurs keerden terug na een pauze, goed voor {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} donateur uit {prevYear} doneerde niet opnieuw.} other {{formattedCount} donateurs uit {prevYear} doneerden niet opnieuw.}}",
+      "last_year_biggest_new": "De grootste nieuwe donateur was {donor} met {amount}.",
+      "most_new": "{count, plural, one {De meeste nieuwe donateurs kwamen in {year} ({formattedCount} donateur).} other {De meeste nieuwe donateurs kwamen in {year} ({formattedCount} donateurs).}}",
+      "most_lost": "{count, plural, one {De meeste donateurs stopten in {year}, toen {formattedCount} donateur uit {prevYear} niet opnieuw doneerde.} other {De meeste donateurs stopten in {year}, toen {formattedCount} donateurs uit {prevYear} niet opnieuw doneerden.}}",
+      "most_lost_with_biggest": "{count, plural, one {De meeste donateurs stopten in {year}, toen {formattedCount} donateur uit {prevYear} niet opnieuw doneerde, onder wie {donor}.} other {De meeste donateurs stopten in {year}, toen {formattedCount} donateurs uit {prevYear} niet opnieuw doneerden, onder wie {donor}.}}",
+      "partial_year": "{year} is nog niet afgerond. De gearceerde balk toont donateurs uit {prevYear} die in {year} nog niet hebben gedoneerd; sommigen kunnen later dit jaar nog doneren.",
+      "chart": {
+        "new": "Nieuw",
+        "stayed": "Gebleven",
+        "came_back": "Teruggekeerd",
+        "lost": "Vertrokken",
+        "incomplete_year": "onvolledig jaar",
+        "net_change": "Nettoverandering: {net} donateurs",
+        "lost_sum": "{sum} het jaar ervoor"
+      },
+      "chart_subtitle_without_public_funds": "Genoemde donateurs per jaar, exclusief anonieme donaties, gebundelde kleine donaties en overheidssubsidie. Een gearceerde balk markeert een onvolledig jaar."
     }
   },
   "origin": {

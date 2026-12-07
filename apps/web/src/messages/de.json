@@ -501,6 +501,56 @@
         "tooltip_share_total": "Anteil an Gesamtspenden:"
       },
       "intro_years": "Viele politische Spender in {country} sind in mehr als einer Branche aktiv. Diese Aufschlüsselung ordnet Spenden in {years} nach Politikfeldern und Branchen und unterscheidet zwischen einzelnen Unternehmen und branchenübergreifenden Verbänden."
+    },
+    "donor_concentration": {
+      "title": "Wie abhängig ist {party} von wenigen Großspendern?",
+      "chart_title": "Die {count} größten Spender von {party}",
+      "chart_subtitle": "Namentlich genannte Spender nach Spendensumme mit ihrem kumulierten Anteil an allen offengelegten Spenden.",
+      "intro": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt die {count} größten namentlich genannten Spender von {party} und ihren kumulierten Anteil an allen offengelegten Spenden.",
+      "top_donor": "Der größte namentlich genannte Spender von {party}, {donor}, spendete {amount} ({share} aller offengelegten Spenden).",
+      "top_groups_5_and_10": "Die 5 größten Spender machten {top5Share} aus, die 10 größten {top10Share}.",
+      "top_groups_5": "Die 5 größten Spender machten {top5Share} aus.",
+      "half_reached": "{half, plural, one {{formattedHalf} von {formattedTotal} namentlich genannten Spendern machte die Hälfte aller offengelegten Spenden aus.} other {{formattedHalf} von {formattedTotal} namentlich genannten Spendern machten zusammen die Hälfte aller offengelegten Spenden aus.}}",
+      "half_not_reached": "Keine Gruppe namentlich genannter Spender machte zusammen die Hälfte aller offengelegten Spenden aus.",
+      "chart": {
+        "amount": "Betrag pro Spender",
+        "share": "Kumulierter Anteil an offengelegten Spenden",
+        "donor_rank": "Spender-Rang",
+        "other_donors": "{count, plural, one {{formattedCount} weiterer namentlicher Spender} other {{formattedCount} weitere namentliche Spender}}",
+        "unnamed": "Anonyme und gebündelte Kleinspenden",
+        "share_up_to_here": "Kumulierter Anteil inkl. größerer Spender: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Namentlich genannte Spender nach Spendensumme mit ihrem kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung).",
+      "intro_without_public_funds": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt die {count} größten namentlich genannten Spender von {party} und ihren kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung)."
+    },
+    "donor_churn": {
+      "title": "Hält {party} seine Spender oder gewinnt die Partei neue?",
+      "chart_title": "Neue, wiederkehrende und verlorene Spender von {party} pro Jahr",
+      "chart_subtitle": "Namentlich genannte Spender pro Jahr, ohne anonyme Spenden und gebündelte Kleinspenden. Ein schraffierter Balken markiert ein unvollständiges Jahr.",
+      "intro": "Gewinnt {party} jedes Jahr neue Spender oder verlässt sich die Partei auf dieselben Unterstützer? Das Diagramm schlüsselt namentlich genannte Spender nach Jahren auf. Über der Linie von unten nach oben: Spender, die auch im Vorjahr gespendet haben, Rückkehrer nach einer Pause und Erstspender. Unter der Linie: Spender aus dem Vorjahr, die nicht erneut gespendet haben.",
+      "needs_two_years": "Für den Vergleich neuer und wiederkehrender Spender benötigt {party} offengelegte Spenden in mindestens zwei Jahren.",
+      "since_first_year": "{count, plural, one {Seit {year} hat {formattedCount} namentlich genannter Spender erstmals eine offengelegte Spende an {party} geleistet.} other {Seit {year} haben {formattedCount} namentlich genannte Spender erstmals eine offengelegte Spende an {party} geleistet.}}",
+      "avg_retention": "Im Durchschnitt spendeten {share} der Spender eines Jahres auch im Folgejahr erneut.",
+      "came_back_total": "{count, plural, one {Einmal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.} other {{formattedCount}-mal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.}}",
+      "last_year_new": "{count, plural, one {Im Jahr {year} spendete {formattedCount} Spender erstmals an {party} mit insgesamt {amount} ({share} der Mittel namentlicher Spender in diesem Jahr).} other {Im Jahr {year} spendeten {formattedCount} Spender erstmals an {party} mit insgesamt {amount} ({share} der Mittel namentlicher Spender in diesem Jahr).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} Spender spendete bereits {prevYear} mit insgesamt {amount}.} other {{formattedCount} Spender spendeten bereits {prevYear} mit insgesamt {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} Spender kehrte nach einer Pause zurück und spendete {amount}.} other {{formattedCount} Spender kehrten nach einer Pause zurück und spendeten {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} Spender aus {prevYear} spendete nicht erneut.} other {{formattedCount} Spender aus {prevYear} spendeten nicht erneut.}}",
+      "last_year_biggest_new": "Der größte Erstspender war {donor} mit {amount}.",
+      "most_new": "{count, plural, one {Die meisten neuen Spender kamen {year} ({formattedCount} Spender).} other {Die meisten neuen Spender kamen {year} ({formattedCount} Spender).}}",
+      "most_lost": "{count, plural, one {Die meisten Spender blieben {year} aus: {formattedCount} Spender aus {prevYear} spendete nicht erneut.} other {Die meisten Spender blieben {year} aus: {formattedCount} Spender aus {prevYear} spendeten nicht erneut.}}",
+      "most_lost_with_biggest": "{count, plural, one {Die meisten Spender blieben {year} aus: {formattedCount} Spender aus {prevYear} spendete nicht erneut, darunter {donor}.} other {Die meisten Spender blieben {year} aus: {formattedCount} Spender aus {prevYear} spendeten nicht erneut, darunter {donor}.}}",
+      "partial_year": "{year} ist noch nicht abgeschlossen. Der schraffierte Balken zeigt Spender aus {prevYear}, die {year} bisher nicht gespendet haben; einige können im Jahresverlauf noch spenden.",
+      "chart": {
+        "new": "Neu",
+        "stayed": "Geblieben",
+        "came_back": "Zurückgekehrt",
+        "lost": "Verloren",
+        "incomplete_year": "Jahr nicht vollständig",
+        "net_change": "Nettoveränderung: {net} Spender",
+        "lost_sum": "{sum} im Vorjahr"
+      },
+      "chart_subtitle_without_public_funds": "Namentlich genannte Spender pro Jahr, ohne anonyme Spenden, gebündelte Kleinspenden und staatliche Finanzierung. Ein schraffierter Balken markiert ein unvollständiges Jahr."
     }
   },
   "origin": {

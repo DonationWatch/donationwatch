@@ -79,5 +79,18 @@ describe("computePartyDonorStats", () => {
       count: 2,
       sum: 25000,
     });
+    expect(stats?.concentration).toEqual({
+      total: 75000,
+      namedDonorCount: 2,
+      topDonor: { name: "Bob GmbH", sum: 50000 },
+      top1Share: 50000 / 75000,
+      donorsForHalf: 1,
+    });
+    expect(stats?.churn).toMatchObject({
+      firstYear: "2021",
+      comparableYearCount: 2,
+      totalNew: 2,
+      totalCameBack: 1,
+    });
   });
 });

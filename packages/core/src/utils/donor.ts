@@ -38,3 +38,11 @@ export const isRedactedDonor = (donor: string) => {
 export const isDonorToPartyByYear = (donor: string) => {
   return donor[0] === DONOR_TO_PARTY_BY_YEAR;
 };
+
+export const isUnnamedDonor = (donor: string) => {
+  return (
+    donor === ANONYMIZED_DONOR_KEYWORD ||
+    isRedactedDonor(donor) ||
+    isDonorToPartyByYear(donor)
+  );
+};

@@ -501,6 +501,56 @@
         "tooltip_solid_hint": "Ühtlane täide: Põhitegevus on selles sektoris.",
         "tooltip_striped_hint": "Triibuline muster: Mitme sektori rühm või katusorganisatsioon, mis tegutseb mitmes valdkonnas."
       }
+    },
+    "donor_concentration": {
+      "title": "Kui sõltuv on {party} mõnest üksikust suurannetajast?",
+      "chart_title": "{party} {count} suurimat annetajat",
+      "chart_subtitle": "Nimelised annetajad kogusumma järgi koos nende kumulatiivse osakaaluga kõigist avalikustatud annetustest.",
+      "intro": "Erakond, kes saab suurema osa rahast käputäielt suurannetajatelt, võib neist enam sõltuda. Graafik reastab {party} {count} suurimat nimelist annetajat ja näitab nende kumulatiivset osakaalu kõigist avalikustatud annetustest.",
+      "top_donor": "{party} suurim nimeline annetaja {donor} annetas {amount} ({share} kõigist avalikustatud annetustest).",
+      "top_groups_5_and_10": "5 suurimat annetajat moodustasid {top5Share} ja 10 suurimat {top10Share}.",
+      "top_groups_5": "5 suurimat annetajat moodustasid {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} {formattedTotal}-st nimelisest annetajast moodustas poole kõigist avalikustatud annetustest.} other {{formattedHalf} {formattedTotal}-st nimelisest annetajast moodustasid kokku poole kõigist avalikustatud annetustest.}}",
+      "half_not_reached": "Ükski nimeliste annetajate rühm ei moodustanud kokku poolt kõigist avalikustatud annetustest.",
+      "chart": {
+        "amount": "Summa annetaja kohta",
+        "share": "Avalikustatud annetuste kumulatiivne osakaal",
+        "donor_rank": "Annetaja koht",
+        "other_donors": "{count, plural, one {{formattedCount} muu nimeline annetaja} other {{formattedCount} muud nimelist annetajat}}",
+        "unnamed": "Anonüümsed ja koondatud väikeannetused",
+        "share_up_to_here": "Kumulatiivne osakaal koos suuremate annetajatega: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Nimelised annetajad kogusumma järgi koos nende kumulatiivse osakaaluga kõigist avalikustatud annetustest (välja arvatud riigieelarveline toetus).",
+      "intro_without_public_funds": "Erakond, kes saab suurema osa rahast käputäielt suurannetajatelt, võib neist enam sõltuda. Graafik reastab {party} {count} suurimat nimelist annetajat ja näitab nende kumulatiivset osakaalu kõigist avalikustatud annetustest (välja arvatud riigieelarveline toetus)."
+    },
+    "donor_churn": {
+      "title": "Kas {party} hoiab oma annetajaid või sõltub uutest?",
+      "chart_title": "{party} uued, naasnud ja lahkunud annetajad aastate lõikes",
+      "chart_subtitle": "Nimelised annetajad aasta kaupa, välja arvatud anonüümsed annetused ja koondatud väikeannetused. Viirutatud tulp tähistab pooleliolevat aastat.",
+      "intro": "Kas {party} leiab igal aastal uusi annetajaid või tugineb samadele toetajatele? Graafik jaotab nimelised annetajad aastate kaupa. Joone kohal alt üles: eelmisel aastal samuti annetanud, pausi järel naasnud ja esmakordsed annetajad. Joone all: eelmise aasta annetajad, kes uuesti ei annetanud.",
+      "needs_two_years": "Uute ja naasvate annetajate võrdlemiseks on vaja {party} avalikustatud annetusi vähemalt kahel aastal.",
+      "since_first_year": "{count, plural, one {Alates aastast {year} on {formattedCount} nimeline annetaja teinud erakonnale {party} esmakordse avalikustatud annetuse.} other {Alates aastast {year} on {formattedCount} nimelist annetajat teinud erakonnale {party} esmakordse avalikustatud annetuse.}}",
+      "avg_retention": "Keskmiselt annetas {share} ühe aasta annetajatest ka järgmisel aastal uuesti.",
+      "came_back_total": "{count, plural, one {Ühel korral naasis annetaja vähemalt üheaastase pausi järel.} other {{formattedCount} korral naasis annetaja vähemalt üheaastase pausi järel.}}",
+      "last_year_new": "{count, plural, one {Aastal {year} annetas {formattedCount} annetaja erakonnale {party} esimest korda summas {amount} ({share} selle aasta nimeliste annetuste mahust).} other {Aastal {year} annetas {formattedCount} annetajat erakonnale {party} esimest korda summas {amount} ({share} selle aasta nimeliste annetuste mahust).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} annetaja annetas ka aastal {prevYear}, panustades {amount}.} other {{formattedCount} annetajat annetasid ka aastal {prevYear}, panustades {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} annetaja naasis pausi järel, panustades {amount}.} other {{formattedCount} annetajat naasid pausi järel, panustades {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} aasta {prevYear} annetaja ei annetanud uuesti.} other {{formattedCount} aasta {prevYear} annetajat ei annetanud uuesti.}}",
+      "last_year_biggest_new": "Suurim esmakordne annetaja oli {donor} summaga {amount}.",
+      "most_new": "{count, plural, one {Kõige rohkem uusi annetajaid lisandus aastal {year} ({formattedCount} annetaja).} other {Kõige rohkem uusi annetajaid lisandus aastal {year} ({formattedCount} annetajat).}}",
+      "most_lost": "{count, plural, one {Kõige rohkem annetajaid loobus aastal {year}, kui {formattedCount} aasta {prevYear} annetaja ei annetanud uuesti.} other {Kõige rohkem annetajaid loobus aastal {year}, kui {formattedCount} aasta {prevYear} annetajat ei annetanud uuesti.}}",
+      "most_lost_with_biggest": "{count, plural, one {Kõige rohkem annetajaid loobus aastal {year}, kui {formattedCount} aasta {prevYear} annetaja ei annetanud uuesti, sealhulgas {donor}.} other {Kõige rohkem annetajaid loobus aastal {year}, kui {formattedCount} aasta {prevYear} annetajat ei annetanud uuesti, sealhulgas {donor}.}}",
+      "partial_year": "Aasta {year} ei ole veel lõppenud. Viirutatud tulp näitab aasta {prevYear} annetajaid, kes pole aastal {year} veel annetanud; osa neist võib aasta jooksul veel annetada.",
+      "chart": {
+        "new": "Uued",
+        "stayed": "Püsivad",
+        "came_back": "Naasnud",
+        "lost": "Lahkunud",
+        "incomplete_year": "pooleliolev aasta",
+        "net_change": "Netomuutus: {net} annetajat",
+        "lost_sum": "{sum} eelmisel aastal"
+      },
+      "chart_subtitle_without_public_funds": "Nimelised annetajad aasta kaupa, välja arvatud anonüümsed annetused, koondatud väikeannetused ja riiklik toetus. Viirutatud tulp tähistab pooleliolevat aastat."
     }
   },
   "origin": {

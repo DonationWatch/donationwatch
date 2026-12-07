@@ -1,10 +1,20 @@
 import type { Donation } from "@donationwatch/core/types/donation";
+import type {
+  DonorChurnSummary,
+  DonorConcentrationSummary,
+} from "@donationwatch/core/utils/donor-insights";
 
 import {
   DonationField,
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
+import {
+  computeDonorChurn,
+  computeDonorConcentration,
+  summarizeDonorChurn,
+  summarizeDonorConcentration,
+} from "@donationwatch/core/utils/donor-insights";
 
 const TOP_DONORS_TO_SHOW = 5;
 
@@ -29,6 +39,8 @@ export interface PartyDonorStats {
   };
   donorTypes: Partial<Record<DonorType, { sum: number; count: number }>>;
   donationTypes: Partial<Record<DonationType, { sum: number; count: number }>>;
+  concentration?: DonorConcentrationSummary;
+  churn?: DonorChurnSummary;
 }
 
 export type CountryPartyDonorStats = Record<string, PartyDonorStats>;
@@ -36,10 +48,12 @@ export type CountryPartyDonorStats = Record<string, PartyDonorStats>;
 export const computePartyDonorStats = (
   partyId: string,
   donations: Donation[],
+  currentYear = String(new Date().getFullYear()),
 ): PartyDonorStats | null => {
   let sum = 0;
   let count = 0;
   let firstDonationDate: string | undefined;
+  const partyDonations: Donation[] = [];
   const donorDonations: Record<string, number> = {};
   const donorDonationCounts: Record<string, number> = {};
   const donorTypes: Partial<Record<DonorType, { sum: number; count: number }>> =
@@ -58,6 +72,7 @@ export const computePartyDonorStats = (
 
   for (const donation of donations) {
     if (donation[DonationField.Receiver] !== partyId) continue;
+    partyDonations.push(donation);
 
     const amount = donation[DonationField.Amount];
     const donor = donation[DonationField.DonorName];
@@ -130,6 +145,13 @@ export const computePartyDonorStats = (
   const frequentDonor =
     mostFrequentDonors.length === 1 ? mostFrequentDonors[0] : undefined;
 
+  const concentration = summarizeDonorConcentration(
+    computeDonorConcentration(partyDonations),
+  );
+  const churn = summarizeDonorChurn(
+    computeDonorChurn(partyDonations, currentYear),
+  );
+
   return {
     sum,
     count,
@@ -140,5 +162,7 @@ export const computePartyDonorStats = (
     ...(frequentDonor ? { frequentDonor } : {}),
     donorTypes,
     donationTypes,
+    ...(concentration ? { concentration } : {}),
+    ...(churn ? { churn } : {}),
   };
 };

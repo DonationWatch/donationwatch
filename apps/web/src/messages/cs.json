@@ -501,6 +501,56 @@
         "tooltip_solid_hint": "Plná výplň: Hlavní činnost spadá do tohoto odvětví.",
         "tooltip_striped_hint": "Šrafování: Víceodvětvová skupina nebo svaz působící ve více oblastech."
       }
+    },
+    "donor_concentration": {
+      "title": "Jak moc je {party} závislá na několika velkých dárcích?",
+      "chart_title": "Top {count} dárců pro {party}",
+      "chart_subtitle": "Jmenovaní dárci seřazení podle celkové částky s jejich kumulativním podílem na všech zveřejněných darech.",
+      "intro": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count} největších jmenovaných dárců {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech.",
+      "top_donor": "Největší jmenovaný dárce {party}, {donor}, daroval {amount} ({share} všech zveřejněných darů).",
+      "top_groups_5_and_10": "5 největších dárců představovalo {top5Share} a 10 největších {top10Share}.",
+      "top_groups_5": "5 největších dárců představovalo {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} z {formattedTotal} jmenovaných dárců tvořil polovinu všech zveřejněných darů.} other {{formattedHalf} z {formattedTotal} jmenovaných dárců dohromady tvořilo polovinu všech zveřejněných darů.}}",
+      "half_not_reached": "Žádná skupina jmenovaných dárců dohromady netvořila polovinu všech zveřejněných darů.",
+      "chart": {
+        "amount": "Částka na dárce",
+        "share": "Kumulativní podíl zveřejněných darů",
+        "donor_rank": "Pořadí dárce",
+        "other_donors": "{count, plural, one {{formattedCount} další jmenovaný dárce} other {{formattedCount} dalších jmenovaných dárců}}",
+        "unnamed": "Anonymní a sdružené malé dary",
+        "share_up_to_here": "Kumulativní podíl včetně větších dárců: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Jmenovaní dárci seřazení podle celkové částky s jejich kumulativním podílem na všech zveřejněných darech (bez státního financování).",
+      "intro_without_public_funds": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count} největších jmenovaných dárců {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech (bez státního financování)."
+    },
+    "donor_churn": {
+      "title": "Udrží si {party} své dárce, nebo spoléhá na nové?",
+      "chart_title": "Noví, vracející se a ztracení dárci {party} podle roku",
+      "chart_subtitle": "Jmenovaní dárci za rok, bez anonymních darů a sdružených malých darů. Šrafovaný sloupec označuje neúplný rok.",
+      "intro": "Získává {party} každý rok nové dárce, nebo spoléhá na tytéž podporovatele? Graf rozděluje jmenované dárce podle let. Nad čarou odspodu: dárci, kteří darovali i předchozí rok, dárci vracející se po pauze a noví dárci. Pod čarou: dárci z předchozího roku, kteří už nedarovali.",
+      "needs_two_years": "Pro srovnání nových a vracejících se dárců potřebuje {party} zveřejněné dary alespoň ve dvou letech.",
+      "since_first_year": "{count, plural, one {Od roku {year} poskytl {formattedCount} jmenovaný dárce svůj první zveřejněný dar straně {party}.} other {Od roku {year} poskytlo {formattedCount} jmenovaných dárců svůj první zveřejněný dar straně {party}.}}",
+      "avg_retention": "V průměru {share} dárců daného roku darovalo znovu i následující rok.",
+      "came_back_total": "{count, plural, one {Jednou se dárce vrátil po pauze jednoho roku nebo delší.} other {{formattedCount}krát se dárce vrátil po pauze jednoho roku nebo delší.}}",
+      "last_year_new": "{count, plural, one {V roce {year} daroval {formattedCount} dárce straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).} other {V roce {year} darovalo {formattedCount} dárců straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} dárce daroval i v roce {prevYear}, celkem {amount}.} other {{formattedCount} dárců darovalo i v roce {prevYear}, celkem {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} dárce se vrátil po pauze s částkou {amount}.} other {{formattedCount} dárců se vrátilo po pauze s částkou {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} dárce z roku {prevYear} už nedaroval.} other {{formattedCount} dárců z roku {prevYear} už nedarovalo.}}",
+      "last_year_biggest_new": "Největším novým dárcem byl {donor} s částkou {amount}.",
+      "most_new": "{count, plural, one {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárce).} other {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárců).}}",
+      "most_lost": "{count, plural, one {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárce z roku {prevYear} už nedaroval.} other {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárců z roku {prevYear} už nedarovalo.}}",
+      "most_lost_with_biggest": "{count, plural, one {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárce z roku {prevYear} už nedaroval, včetně {donor}.} other {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárců z roku {prevYear} už nedarovalo, včetně {donor}.}}",
+      "partial_year": "Rok {year} ještě není uzavřen. Šrafovaný sloupec ukazuje dárce z roku {prevYear}, kteří v roce {year} zatím nedarovali; někteří mohou ještě darovat později v průběhu roku.",
+      "chart": {
+        "new": "Noví",
+        "stayed": "Zůstali",
+        "came_back": "Vrátili se",
+        "lost": "Ztracení",
+        "incomplete_year": "neúplný rok",
+        "net_change": "Čistá změna: {net} dárců",
+        "lost_sum": "{sum} předchozí rok"
+      },
+      "chart_subtitle_without_public_funds": "Jmenovaní dárci za rok, bez anonymních darů, sdružených malých darů a státního financování. Šrafovaný sloupec označuje neúplný rok."
     }
   },
   "origin": {

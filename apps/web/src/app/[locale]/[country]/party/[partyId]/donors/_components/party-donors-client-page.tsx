@@ -29,6 +29,8 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 import { usePartyRouteDonations } from "@/hooks/use-route-donations";
 
 import { usePartyViaSummary } from "./original-receivers/use-party-via-summary";
+import { PartyDonorChurnSection } from "./party-donor-churn-section";
+import { PartyDonorConcentrationSection } from "./party-donor-concentration-section";
 import { PartyOriginalReceivers } from "./party-original-receivers";
 
 interface PartyDonorsClientPageProps {
@@ -118,6 +120,21 @@ export const PartyDonorsClientPage = ({
           </ArticleSectionColumn>
         </ArticleSectionOneColumns>
       </ArticleSectionWrapper>
+
+      {hasFeature(country, Features.Donors) ? (
+        <>
+          <PartyDonorConcentrationSection
+            party={party}
+            donations={isPendingClientDonations ? undefined : filteredDonations}
+            ssrSummary={ssrStats?.concentration}
+          />
+          <PartyDonorChurnSection
+            party={party}
+            donations={isPendingClientDonations ? undefined : filteredDonations}
+            ssrSummary={ssrStats?.churn}
+          />
+        </>
+      ) : null}
 
       {hasFeature(country, Features.DonorType) ? (
         <ArticleSectionWrapper id={"sec-party-donor-types"}>

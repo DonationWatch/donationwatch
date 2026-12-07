@@ -491,6 +491,56 @@
         "tooltip_share_total": "Share of total donations:"
       },
       "intro_years": "Many political donors in {country} operate in more than one industry. This breakdown groups donations in {years} by policy domain and industry, distinguishing between individual companies and multi-sector groups."
+    },
+    "donor_concentration": {
+      "title": "How dependent is {party} on a few major donors?",
+      "chart_title": "Top {count} donors to {party}",
+      "chart_subtitle": "Named donors ranked by total amount, with their cumulative share of all disclosed donations.",
+      "intro": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count} largest named donors to {party} and plots their cumulative share of all disclosed donations.",
+      "top_donor": "The largest named donor to {party}, {donor}, contributed {amount} ({share} of all disclosed donations).",
+      "top_groups_5_and_10": "The 5 largest donors accounted for {top5Share}, and the 10 largest accounted for {top10Share}.",
+      "top_groups_5": "The 5 largest donors accounted for {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} of {formattedTotal} named donors accounted for half of all disclosed donations.} other {{formattedHalf} of {formattedTotal} named donors together accounted for half of all disclosed donations.}}",
+      "half_not_reached": "No group of named donors together accounted for half of all disclosed donations.",
+      "chart": {
+        "amount": "Amount per donor",
+        "share": "Cumulative share of disclosed donations",
+        "donor_rank": "Donor rank",
+        "other_donors": "{count, plural, one {{formattedCount} other named donor} other {{formattedCount} other named donors}}",
+        "unnamed": "Anonymous and pooled small donations",
+        "share_up_to_here": "Cumulative share including larger donors: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Named donors ranked by total amount, with their cumulative share of all disclosed donations (excluding state funding).",
+      "intro_without_public_funds": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count} largest named donors to {party} and plots their cumulative share of all disclosed donations (excluding state funding)."
+    },
+    "donor_churn": {
+      "title": "Does {party} retain its donors or rely on new ones?",
+      "chart_title": "New, returning, and lost donors to {party} by year",
+      "chart_subtitle": "Named donors per year, excluding anonymous donations and pooled small donations. A hatched bar marks an incomplete year.",
+      "intro": "Does {party} attract new donors each year, or rely on the same supporters? This chart breaks down named donors by year. Above the line, from bottom to top: donors who also gave the previous year, donors who returned after a break, and first-time donors. Below the line: donors from the previous year who did not donate again.",
+      "needs_two_years": "Comparing new and returning donors requires disclosed donations to {party} across at least two years.",
+      "since_first_year": "{count, plural, one {Since {year}, {formattedCount} named donor has made a disclosed donation to {party} for the first time.} other {Since {year}, {formattedCount} named donors have made a disclosed donation to {party} for the first time.}}",
+      "avg_retention": "On average, {share} of a year's donors donated again the following year.",
+      "came_back_total": "{count, plural, one {Once, a donor returned after a break of one year or more.} other {{formattedCount} times, a donor returned after a break of one year or more.}}",
+      "last_year_new": "{count, plural, one {In {year}, {formattedCount} donor gave to {party} for the first time, contributing {amount} ({share} of named-donor funding that year).} other {In {year}, {formattedCount} donors gave to {party} for the first time, contributing {amount} ({share} of named-donor funding that year).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} donor also gave in {prevYear}, contributing {amount}.} other {{formattedCount} donors also gave in {prevYear}, contributing {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} donor returned after a break, contributing {amount}.} other {{formattedCount} donors returned after a break, contributing {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} donor from {prevYear} did not donate again.} other {{formattedCount} donors from {prevYear} did not donate again.}}",
+      "last_year_biggest_new": "The largest first-time donor was {donor} with {amount}.",
+      "most_new": "{count, plural, one {The highest number of new donors was in {year} ({formattedCount} donor).} other {The highest number of new donors was in {year} ({formattedCount} donors).}}",
+      "most_lost": "{count, plural, one {The most donors stopped in {year}, when {formattedCount} donor from {prevYear} did not donate again.} other {The most donors stopped in {year}, when {formattedCount} donors from {prevYear} did not donate again.}}",
+      "most_lost_with_biggest": "{count, plural, one {The most donors stopped in {year}, when {formattedCount} donor from {prevYear} did not donate again, including {donor}.} other {The most donors stopped in {year}, when {formattedCount} donors from {prevYear} did not donate again, including {donor}.}}",
+      "partial_year": "{year} is still in progress. The hatched bar shows donors from {prevYear} who have not donated in {year} yet; some may still donate later in the year.",
+      "chart": {
+        "new": "New",
+        "stayed": "Stayed",
+        "came_back": "Returned",
+        "lost": "Lost",
+        "incomplete_year": "incomplete year",
+        "net_change": "Net change: {net} donors",
+        "lost_sum": "{sum} the year before"
+      },
+      "chart_subtitle_without_public_funds": "Named donors per year, excluding anonymous donations, pooled small donations, and state funding. A hatched bar marks an incomplete year."
     }
   },
   "origin": {

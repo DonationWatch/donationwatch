@@ -174,6 +174,26 @@ export function buildElectionMarkLineSeries(
   };
 }
 
+export function buildStandardCartesianGrid(isMobile: boolean) {
+  return {
+    right: isMobile ? 10 : 20,
+    left: isMobile ? 10 : 20,
+    top: isMobile ? 50 : 80,
+    bottom: isMobile ? 35 : 60,
+    containLabel: true,
+  };
+}
+
+export function buildHorizontalLegend(data: string[], isMobile: boolean) {
+  return {
+    show: !isMobile,
+    top: 20,
+    padding: [0, 20],
+    orient: "horizontal" as const,
+    data,
+  };
+}
+
 export function extractTreemapClickTarget(params: {
   componentType?: string;
   componentSubType?: string;

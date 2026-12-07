@@ -501,6 +501,56 @@
         "tooltip_solid_hint": "Puna ispuna: Glavna djelatnost je u ovom sektoru.",
         "tooltip_striped_hint": "Prugasti uzorak: Višesektorska skupina ili krovno tijelo aktivno u više područja."
       }
+    },
+    "donor_concentration": {
+      "title": "Koliko {party} ovisi o nekolicini velikih donatora?",
+      "chart_title": "Top {count} donatora za {party}",
+      "chart_subtitle": "Imenovani donatori poredani po ukupnom iznosu, s njihovim kumulativnim udjelom u svim objavljenim donacijama.",
+      "intro": "Stranka koja većinu sredstava dobiva od nekolicine velikih donatora može biti ovisnija o njima. Grafikon prikazuje {count} najvećih imenovanih donatora za {party} i njihov kumulativni udio u svim objavljenim donacijama.",
+      "top_donor": "Najveći imenovani donator za {party}, {donor}, donirao je {amount} ({share} svih objavljenih donacija).",
+      "top_groups_5_and_10": "5 najvećih donatora činilo je {top5Share}, a 10 najvećih {top10Share}.",
+      "top_groups_5": "5 najvećih donatora činilo je {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} od {formattedTotal} imenovanih donatora činio je polovicu svih objavljenih donacija.} other {{formattedHalf} od {formattedTotal} imenovanih donatora zajedno je činilo polovicu svih objavljenih donacija.}}",
+      "half_not_reached": "Nijedna skupina imenovanih donatora zajedno nije činila polovicu svih objavljenih donacija.",
+      "chart": {
+        "amount": "Iznos po donatoru",
+        "share": "Kumulativni udio objavljenih donacija",
+        "donor_rank": "Rang donatora",
+        "other_donors": "{count, plural, one {{formattedCount} drugi imenovani donator} other {{formattedCount} drugih imenovanih donatora}}",
+        "unnamed": "Anonimne i zbirne male donacije",
+        "share_up_to_here": "Kumulativni udio uključujući veće donatore: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Imenovani donatori poredani po ukupnom iznosu, s njihovim kumulativnim udjelom u svim objavljenim donacijama (bez državnog financiranja).",
+      "intro_without_public_funds": "Stranka koja većinu sredstava dobiva od nekolicine velikih donatora može biti ovisnija o njima. Grafikon prikazuje {count} najvećih imenovanih donatora za {party} i njihov kumulativni udio u svim objavljenim donacijama (bez državnog financiranja)."
+    },
+    "donor_churn": {
+      "title": "Zadržava li {party} svoje donatore ili ovisi o novima?",
+      "chart_title": "Novi, povratni i izgubljeni donatori za {party} po godinama",
+      "chart_subtitle": "Imenovani donatori po godini, bez anonimnih donacija i zbirnih malih donacija. Šrafirani stupac označava nepotpunu godinu.",
+      "intro": "Privlači li {party} svake godine nove donatore ili se oslanja na iste podupiratelje? Grafikon prikazuje imenovane donatore po godinama. Iznad crte, odozdo prema gore: donatori koji su donirali i prethodne godine, donatori koji su se vratili nakon stanke i novi donatori. Ispod crte: donatori iz prethodne godine koji nisu ponovno donirali.",
+      "needs_two_years": "Za usporedbu novih i povratnih donatora potrebne su objavljene donacije za {party} u najmanje dvije godine.",
+      "since_first_year": "{count, plural, one {Od {year}. godine {formattedCount} imenovani donator prvi je put dao objavljenu donaciju za {party}.} other {Od {year}. godine {formattedCount} imenovanih donatora prvi je put dalo objavljenu donaciju za {party}.}}",
+      "avg_retention": "U prosjeku je {share} donatora iz jedne godine ponovno doniralo sljedeće godine.",
+      "came_back_total": "{count, plural, one {Jednom se donator vratio nakon stanke od jedne godine ili više.} other {{formattedCount} puta donator se vratio nakon stanke od jedne godine ili više.}}",
+      "last_year_new": "{count, plural, one {U {year}. godini {formattedCount} donator prvi je put donirao za {party}, u iznosu od {amount} ({share} sredstava imenovanih donatora te godine).} other {U {year}. godini {formattedCount} donatora prvi je put doniralo za {party}, u iznosu od {amount} ({share} sredstava imenovanih donatora te godine).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} donator donirao je i u {prevYear}., ukupno {amount}.} other {{formattedCount} donatora doniralo je i u {prevYear}., ukupno {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} donator vratio se nakon stanke s {amount}.} other {{formattedCount} donatora vratilo se nakon stanke s {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} donator iz {prevYear}. nije ponovno donirao.} other {{formattedCount} donatora iz {prevYear}. nije ponovno doniralo.}}",
+      "last_year_biggest_new": "Najveći novi donator bio je {donor} s {amount}.",
+      "most_new": "{count, plural, one {Najviše novih donatora bilo je u {year}. ({formattedCount} donator).} other {Najviše novih donatora bilo je u {year}. ({formattedCount} donatora).}}",
+      "most_lost": "{count, plural, one {Najviše donatora prestalo je donirati u {year}., kada {formattedCount} donator iz {prevYear}. nije ponovno donirao.} other {Najviše donatora prestalo je donirati u {year}., kada {formattedCount} donatora iz {prevYear}. nije ponovno doniralo.}}",
+      "most_lost_with_biggest": "{count, plural, one {Najviše donatora prestalo je donirati u {year}., kada {formattedCount} donator iz {prevYear}. nije ponovno donirao, uključujući {donor}.} other {Najviše donatora prestalo je donirati u {year}., kada {formattedCount} donatora iz {prevYear}. nije ponovno doniralo, uključujući {donor}.}}",
+      "partial_year": "Godina {year}. još nije završena. Šrafirani stupac prikazuje donatore iz {prevYear}. koji još nisu donirali u {year}.; neki još mogu donirati kasnije tijekom godine.",
+      "chart": {
+        "new": "Novi",
+        "stayed": "Ostali",
+        "came_back": "Vratili se",
+        "lost": "Izgubljeni",
+        "incomplete_year": "nepotpuna godina",
+        "net_change": "Neto promjena: {net} donatora",
+        "lost_sum": "{sum} prethodne godine"
+      },
+      "chart_subtitle_without_public_funds": "Imenovani donatori po godini, bez anonimnih donacija, zbirnih malih donacija i državnog financiranja. Šrafirani stupac označava nepotpunu godinu."
     }
   },
   "origin": {

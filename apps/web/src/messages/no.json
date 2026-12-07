@@ -501,6 +501,56 @@
         "tooltip_solid_hint": "Helfylt: Hovedvirksomheten er i denne sektoren.",
         "tooltip_striped_hint": "Stripete mønster: Flersektorgruppe eller paraplyorganisasjon aktiv på flere områder."
       }
+    },
+    "donor_concentration": {
+      "title": "Hvor avhengig er {party} av noen få store givere?",
+      "chart_title": "De {count} største giverne til {party}",
+      "chart_subtitle": "Navngitte givere rangert etter totalbeløp, med deres samlede andel av alle offentliggjorte bidrag.",
+      "intro": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer de {count} største navngitte giverne til {party} og viser deres samlede andel av alle offentliggjorte bidrag.",
+      "top_donor": "Den største navngitte giveren til {party}, {donor}, ga {amount} ({share} av alle offentliggjorte bidrag).",
+      "top_groups_5_and_10": "De 5 største giverne sto for {top5Share}, og de 10 største sto for {top10Share}.",
+      "top_groups_5": "De 5 største giverne sto for {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} av {formattedTotal} navngitte givere sto for halvparten av alle offentliggjorte bidrag.} other {{formattedHalf} av {formattedTotal} navngitte givere sto sammen for halvparten av alle offentliggjorte bidrag.}}",
+      "half_not_reached": "Ingen gruppe navngitte givere sto sammen for halvparten av alle offentliggjorte bidrag.",
+      "chart": {
+        "amount": "Beløp per giver",
+        "share": "Samlet andel av offentliggjorte bidrag",
+        "donor_rank": "Giverrangering",
+        "other_donors": "{count, plural, one {{formattedCount} annen navngitt giver} other {{formattedCount} andre navngitte givere}}",
+        "unnamed": "Anonyme og samlede småbidrag",
+        "share_up_to_here": "Samlet andel inkl. større givere: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Navngitte givere rangert etter totalbeløp, med deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte).",
+      "intro_without_public_funds": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer de {count} største navngitte giverne til {party} og viser deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte)."
+    },
+    "donor_churn": {
+      "title": "Beholder {party} giverne sine eller er partiet avhengig av nye?",
+      "chart_title": "Nye, tilbakevendende og tapte givere til {party} per år",
+      "chart_subtitle": "Navngitte givere per år, uten anonyme bidrag og samlede småbidrag. En skravert søyle markerer et ufullstendig år.",
+      "intro": "Tiltrekker {party} seg nye givere hvert år, eller støtter partiet seg på de samme giverne? Diagrammet viser navngitte givere per år. Over linjen, nedenfra og opp: givere som også ga året før, givere som kom tilbake etter en pause og nye givere. Under linjen: givere fra året før som ikke ga igjen.",
+      "needs_two_years": "For å sammenligne nye og tilbakevendende givere trengs offentliggjorte bidrag til {party} i minst to år.",
+      "since_first_year": "{count, plural, one {Siden {year} har {formattedCount} navngitt giver gitt et offentliggjort bidrag til {party} for første gang.} other {Siden {year} har {formattedCount} navngitte givere gitt et offentliggjort bidrag til {party} for første gang.}}",
+      "avg_retention": "I gjennomsnitt ga {share} av et års givere igjen året etter.",
+      "came_back_total": "{count, plural, one {Én gang kom en giver tilbake etter en pause på ett år eller mer.} other {{formattedCount} ganger kom en giver tilbake etter en pause på ett år eller mer.}}",
+      "last_year_new": "{count, plural, one {I {year} ga {formattedCount} giver til {party} for første gang, med {amount} ({share} av midlene fra navngitte givere det året).} other {I {year} ga {formattedCount} givere til {party} for første gang, med {amount} ({share} av midlene fra navngitte givere det året).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} giver ga også i {prevYear}, med {amount}.} other {{formattedCount} givere ga også i {prevYear}, med {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} giver kom tilbake etter en pause, med {amount}.} other {{formattedCount} givere kom tilbake etter en pause, med {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} giver fra {prevYear} ga ikke igjen.} other {{formattedCount} givere fra {prevYear} ga ikke igjen.}}",
+      "last_year_biggest_new": "Den største nye giveren var {donor} med {amount}.",
+      "most_new": "{count, plural, one {Flest nye givere kom i {year} ({formattedCount} giver).} other {Flest nye givere kom i {year} ({formattedCount} givere).}}",
+      "most_lost": "{count, plural, one {Flest givere sluttet i {year}, da {formattedCount} giver fra {prevYear} ikke ga igjen.} other {Flest givere sluttet i {year}, da {formattedCount} givere fra {prevYear} ikke ga igjen.}}",
+      "most_lost_with_biggest": "{count, plural, one {Flest givere sluttet i {year}, da {formattedCount} giver fra {prevYear} ikke ga igjen, blant dem {donor}.} other {Flest givere sluttet i {year}, da {formattedCount} givere fra {prevYear} ikke ga igjen, blant dem {donor}.}}",
+      "partial_year": "{year} er ikke avsluttet ennå. Den skraverte søylen viser givere fra {prevYear} som ennå ikke har gitt i {year}; noen kan fortsatt gi senere i året.",
+      "chart": {
+        "new": "Nye",
+        "stayed": "Ble værende",
+        "came_back": "Tilbake",
+        "lost": "Tapt",
+        "incomplete_year": "ufullstendig år",
+        "net_change": "Nettoendring: {net} givere",
+        "lost_sum": "{sum} året før"
+      },
+      "chart_subtitle_without_public_funds": "Navngitte givere per år, uten anonyme bidrag, samlede småbidrag og offentlig støtte. En skravert søyle markerer et ufullstendig år."
     }
   },
   "origin": {
