@@ -1,25 +1,26 @@
 import type { TrackedCountry } from "@donationwatch/core/types/country";
-import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { formatDate } from "@donationwatch/core/utils/formatter";
 import { getBuild } from "@donationwatch/data/loader/build";
+import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { PageLogo } from "@donationwatch/ui/components/page-logo";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 export interface CountryFooterProps {
   locale: ConstLocale;
   country: TrackedCountry;
-  source: CountryConfig["source"];
 }
 
-export const CountryFooter = ({
+export const CountryFooter = async ({
   locale,
   country,
-  source,
 }: CountryFooterProps) => {
-  const t = useTranslations();
+  const [t, { source }] = await Promise.all([
+    getTranslations({ locale }),
+    getCountryConfig(country),
+  ]);
 
   return (
     <section className="container mx-auto shrink-0 px-4 text-gray-600 dark:text-gray-400">

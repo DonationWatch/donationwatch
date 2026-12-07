@@ -7,7 +7,11 @@ import { DynamicAppSidebar as AppSidebar } from "@/components/layout/dynamic-app
 import { PageFooter } from "@/components/layout/page-footer";
 import { StickyHeader } from "@/components/layout/sticky-header";
 
-export const NonCountryRootLayout = ({
+/**
+ * The site chrome around a page: sidebar, sticky header and footer. Wrap it
+ * in `CountryScope` to scope the sidebar and header to one country.
+ */
+export const SiteShell = ({
   locale,
   children,
 }: PropsWithChildren<{

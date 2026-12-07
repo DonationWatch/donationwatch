@@ -12,6 +12,11 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { PROD_URL } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonorName } from "@donationwatch/core/utils/donor";
+import {
+  donationIdFor,
+  donorIdFor,
+  partyIdFor,
+} from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { Button } from "@donationwatch/ui/components/button";
 import { DownloadIcon } from "lucide-react";
@@ -35,6 +40,13 @@ function escapeCSVField(field: string): string {
   return field;
 }
 
+// stable ids, identical to the website, static data files and API
+const entityIds = (country: CountryConfig, donation: Donation) => ({
+  id: donationIdFor(country, donation),
+  donorId: donorIdFor(country, donation[DonationField.DonorName]),
+  partyId: partyIdFor(country, donation[DonationField.Receiver]),
+});
+
 function generateJSON(
   donations: Donation[],
   country: CountryConfig,
@@ -48,6 +60,7 @@ function generateJSON(
       const donorType = d[DonationField.DonorType];
 
       return {
+        ...entityIds(country, d),
         date: d[DonationField.Date],
         donor: getDonorName(d[DonationField.DonorName], tCommon),
         receiver: partiesMap[receiver][PartyField.Short],
@@ -75,7 +88,16 @@ function generateCSV(
   t: ReturnType<typeof createTranslator<Messages>>,
   tCommon: StrictNamespacedTranslator<"common">,
 ): string {
-  const headers = ["Date", "Donor Name", "Receiver", "Amount", "Currency"];
+  const headers = [
+    "ID",
+    "Donor ID",
+    "Party ID",
+    "Date",
+    "Donor Name",
+    "Receiver",
+    "Amount",
+    "Currency",
+  ];
 
   if (hasFeature(country, Features.DonorType)) {
     headers.push("Donor Type");
@@ -91,7 +113,11 @@ function generateCSV(
 
   for (const donation of donations) {
     const party = partiesMap[donation[DonationField.Receiver]];
+    const { id, donorId, partyId } = entityIds(country, donation);
     const row = [
+      id,
+      donorId,
+      partyId,
       escapeCSVField(donation[DonationField.Date]),
       escapeCSVField(getDonorName(donation[DonationField.DonorName], tCommon)),
       escapeCSVField(

@@ -11,7 +11,7 @@ import {
   ArticleHeader,
   ArticleTitle,
 } from "@/components/layout/article";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -52,7 +52,7 @@ export default async function Page(props: PageProps<"/[locale]/imprint">) {
   const tImprint = await getTranslations({ locale, namespace: "imprint" });
 
   return (
-    <NonCountryRootLayout locale={locale}>
+    <SiteShell locale={locale}>
       <Article>
         <ArticleHeader>
           <ArticleTitle>{tImprint("title")}</ArticleTitle>
@@ -67,6 +67,6 @@ export default async function Page(props: PageProps<"/[locale]/imprint">) {
           </a>
         </div>
       </Article>
-    </NonCountryRootLayout>
+    </SiteShell>
   );
 }

@@ -32,7 +32,11 @@ import {
   REDACTED_DONOR_KEYWORD,
 } from "@donationwatch/core/utils/config";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { donationYear, fillYears } from "@donationwatch/core/utils/date";
+import {
+  donationYear,
+  fillYears,
+  isYearOnlyDate,
+} from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { donationDateSorter } from "@donationwatch/core/utils/sort";
 import assert from "assert";
@@ -49,6 +53,7 @@ import {
   parseJsonTsModule,
   writeIfChanged,
 } from "../utils";
+import { assertUniqueEntityIds, assignDuplicateIndexes } from "./entity-ids";
 import {
   assertNoDuplicateIds,
   generatePartyColor,
@@ -822,7 +827,7 @@ export abstract class DataLoader {
         }
 
         // normalize date if needed
-        if (donation[DonationField.Date].length > 4) {
+        if (!isYearOnlyDate(donation[DonationField.Date])) {
           donation[DonationField.Date] = normalizeIsoDate(
             donation[DonationField.Date],
           );
@@ -902,6 +907,11 @@ export abstract class DataLoader {
     };
 
     assertNoDuplicateIds(donations);
+
+    // stable `txn_` ids: must run after anonymization, which changes donor names
+    const idCountry = { code: countrySourceConfig.code };
+    assignDuplicateIndexes(idCountry, donations);
+    assertUniqueEntityIds(idCountry, donations);
 
     const lastDonationDate = donations.reduce<string | undefined>((acc, d) => {
       const date = d[DonationField.Date];

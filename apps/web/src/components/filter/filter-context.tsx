@@ -10,6 +10,7 @@ import {
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
+import { BRAND_COLOR } from "@donationwatch/core/utils/config";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { createParser, useQueryStates, parseAsInteger, throttle } from "nuqs";
 import {
@@ -231,7 +232,7 @@ const areArraysEqual = <T,>(a: T[] | null, b: T[] | null): boolean => {
 
 export const FilterProvider = ({
   donations: initialDonations = [],
-  accentColor = "#3730a3",
+  accentColor = BRAND_COLOR,
   children,
 }: PropsWithChildren<{
   donations?: Donation[];

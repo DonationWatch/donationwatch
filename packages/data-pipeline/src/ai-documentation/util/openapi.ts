@@ -11,9 +11,11 @@ import { PartyField } from "@donationwatch/core/types/party";
 import {
   CONTACT_MAIL,
   DATA_LICENSE,
+  DATA_LICENSE_URL,
   PROD_URL,
 } from "@donationwatch/core/utils/config";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
+import { ENTITY_ID_REGEX } from "@donationwatch/core/utils/entity-id";
 
 const schemaConstEnum = <T>(members: [T, string][]) =>
   members.map(([value, description]) => ({ const: value, description }));
@@ -28,7 +30,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
         "WARNING: This API is optimized for AI Agents and is considered UNSTABLE. The schema and file paths may change without notice. It is NOT intended for production banking, KYC, or legal compliance workflows. For a stable, SLA-backed data feed, please contact the maintainer.",
       license: {
         name: DATA_LICENSE,
-        url: "https://creativecommons.org/licenses/by/4.0/",
+        url: DATA_LICENSE_URL,
       },
       contact: {
         name: "DonationWatch Support",
@@ -144,11 +146,11 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
           },
         },
       },
-      "/data/{country}/donations/by-donor/{shortHash}.json": {
+      "/data/{country}/donations/by-donor/{shard}.json": {
         get: {
           summary: "Donor Shard Donation Records",
           description:
-            "Returns a donations document for all donors in a country whose lowercase UTF-8 SHA-1 hash starts with the 2-character hex prefix `shortHash`.",
+            "Returns a donations document for all donors in a country whose `dnr_` ID has the shard byte `shard`. The shard is byte 0 of the ID's 10-byte payload (16 lowercase Crockford base32 chars) as 2 hex chars; `txn_` IDs carry their donor's shard byte, so a donation is found by computing the IDs of this shard's rows. See llms.txt for the full ID scheme.",
           parameters: [
             {
               name: "country",
@@ -160,13 +162,12 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               },
             },
             {
-              name: "shortHash",
+              name: "shard",
               in: "path",
               required: true,
               schema: {
                 type: "string",
-                minLength: 2,
-                maxLength: 2,
+                pattern: "^[0-9a-f]{2}$",
                 example: "a1",
               },
             },
@@ -174,11 +175,11 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
           responses: {
             "200": {
               description:
-                "A donations document containing all donations and a donor lookup table for the matching 2-hex-char SHA-1 shard.",
+                "A donations document containing all donations and a donor lookup table (including each donor's `dnr_` ID) for the shard.",
               content: {
                 "application/json": {
                   schema: {
-                    $ref: "#/components/schemas/DonationsDocumentWithoutDonorIds",
+                    $ref: "#/components/schemas/DonationsDocument",
                   },
                 },
               },
@@ -188,9 +189,9 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
       },
       "/data/{country}/donor-ids.json": {
         get: {
-          summary: "Donor ID Lookup Table",
+          summary: "Donor Name List",
           description:
-            "Returns a mapping of donor names to their lowercase UTF-8 SHA-1 hex IDs for a given country.",
+            "Returns all donor names of a country, sorted by total donated amount descending. Donor IDs are computed from the name (see llms.txt).",
           parameters: [
             {
               name: "country",
@@ -204,12 +205,14 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
           ],
           responses: {
             "200": {
-              description: "Map of donor name to SHA-1 hex ID.",
+              description: "Donor names, biggest donors first.",
               content: {
                 "application/json": {
                   schema: {
                     type: "object",
-                    additionalProperties: { type: "string" },
+                    properties: {
+                      donors: { type: "array", items: { type: "string" } },
+                    },
                   },
                 },
               },
@@ -412,6 +415,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
             [DonationField.DonorRegistrationNumber, "DonorRegistrationNumber"],
             [DonationField.OriginalReceiver, "OriginalReceiver"],
             [DonationField.OriginalReceiverIndex, "OriginalReceiverIndex"],
+            [DonationField.DuplicateIndex, "DuplicateIndex"],
           ]),
         },
 
@@ -432,6 +436,48 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
                     items: { type: "string" },
                     nullable: true,
                     description: "List of Ultimate Beneficial Owners",
+                  },
+                ],
+              },
+            },
+            originalReceivers: {
+              type: "array",
+              description:
+                "Optional lookup table of initial recipient committees/PACs/sub-organizations.",
+              items: { type: "string" },
+            },
+            donations: {
+              type: "array",
+              items: { $ref: "#/components/schemas/DocumentDonation" },
+            },
+          },
+        },
+
+        DonationsDocument: {
+          type: "object",
+          description:
+            "A donations document whose donor lookup table includes each donor's stable `dnr_` ID.",
+          properties: {
+            donors: {
+              type: "array",
+              description:
+                "A lookup table of donors. Format: [donorName, ubos, donorId]",
+              items: {
+                type: "array",
+                // @ts-expect-error This is currently a missing type int he upstream typedefs
+                prefixItems: [
+                  { type: "string", description: "Name of the donor" },
+                  {
+                    type: "array",
+                    items: { type: "string" },
+                    nullable: true,
+                    description: "List of Ultimate Beneficial Owners",
+                  },
+                  {
+                    type: "string",
+                    pattern: ENTITY_ID_REGEX.source,
+                    description: "The donor's stable `dnr_` ID",
+                    example: "dnr_de_b653ekt4vp4ekqzq",
                   },
                 ],
               },
@@ -478,7 +524,14 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
           properties: {
             [DonationField.Id]: {
               type: "string",
-              description: "Id: Unique transaction identifier",
+              description:
+                "Id: Row identifier; the official upstream reference for countries that publish one (e.g. UK, LV), a positional index elsewhere. The stable donation ID (`txn_`) is computed, see llms.txt.",
+            },
+            [DonationField.DuplicateIndex]: {
+              type: "integer",
+              minimum: 1,
+              description:
+                "DuplicateIndex: Counts earlier rows with the same donor, party, date and amount; only present when > 0. Input of the donation's `txn_` ID.",
             },
             [DonationField.Date]: {
               type: "string",

@@ -99,7 +99,17 @@
     "download_format": "Stáhnout {format}",
     "view_source": "Zobrazit zdroj",
     "donation_type": "Typ daru",
-    "donated_to": "Darováno pro {recipient}"
+    "donated_to": "Darováno pro {recipient}",
+    "entity_actions": {
+      "actions": "Akce stránky",
+      "copy_link": "Kopírovat odkaz",
+      "link_copied": "Odkaz zkopírován",
+      "copy_id": "{kind, select, pty {Kopírovat ID strany} dnr {Kopírovat ID dárce} other {Kopírovat ID daru}}",
+      "id_copied": "{kind, select, pty {ID strany zkopírováno} dnr {ID dárce zkopírováno} other {ID daru zkopírováno}}",
+      "copy_failed": "Kopírování se nezdařilo",
+      "how_it_works": "Jak ID fungují"
+    },
+    "open_donation": "Otevřít stránku daru"
   },
   "sort": {
     "asc": "Řadit vzestupně",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonymizace a redakce",
       "licence": "Licence a původ",
       "version": "Verze dat a časová razítka",
-      "disclaimer": "Upozornění"
+      "disclaimer": "Upozornění",
+      "identifiers": "Stabilní identifikátory"
     },
     "profile": {
       "source": "Oficiální zdroj",
@@ -1194,6 +1205,12 @@
       "title": "Politické oblasti a odvětvové kategorie",
       "intro": "Dárci v zemi {country} jsou přiřazeni do 24 konkrétních odvětvových kategorií seskupených pod 6 širších politických oblastí:",
       "disclaimer": "Tyto kategorie představují doplňkovou vrstvu sestavenou podle nejlepšího vědomí s asistencí AI na základě veřejných popisů společností, oborových registrů a členství ve svazech, nikoli oficiální klasifikaci úřadů. Přímé společnosti jsou odlišeny od víceodvětvových zastřešujících svazů a nezařazení dárci zůstávají uvedeni odděleně. Pokud narazíte na chybně zařazeného dárce nebo chybějící vazbu, otevřete prosím <github>issue na GitHubu</github> nebo napište na <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Každá strana, dárce a dar má krátké trvalé ID, které je stejné na tomto webu, ve statických datových souborech, v exportech i v API: {example}.",
+      "computed": "ID se počítá ze samotného záznamu (země, normalizované jméno dárce, příjemce, datum, částka a počítadlo pro jinak shodné řádky), takže nezměněná data dávají vždy stejné ID a přidání či odebrání jiných darů ho nikdy neposune.",
+      "changes": "Pokud oficiální zdroj opraví identifikační údaj daru (jméno dárce, příjemce, datum nebo částku), dar dostane nové ID. Jeho stará stránka pak uvádí, že záznam byl u zdroje změněn nebo stažen.",
+      "source_ref": "Pokud oficiální registr zveřejňuje vlastní referenci, zobrazuje se vedle našeho ID."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Politické fundraisingové fondy, think tanky a tematické kampaně"
       }
     }
+  },
+  "donation": {
+    "title": "Dar {id}",
+    "heading": "Dar",
+    "lead": "{amount} od {donor} pro {party} dne {date}.",
+    "meta_description": "Dar ve výši {amount} od {donor} pro {party} dne {date}, zveřejněný: {source}.",
+    "details": "Podrobnosti",
+    "amount": "Částka",
+    "date": "Datum",
+    "donation_type": "Typ daru",
+    "recipient": "Příjemce",
+    "original_receiver": "Původní příjemce",
+    "donor": "Dárce",
+    "donor_type": "Typ dárce",
+    "state": "Kraj",
+    "citation": "Citovat tento dar",
+    "citation_hint": "Použijte tuto stránku jako referenční URL spolu s datem, kdy jste ji navštívili.",
+    "reference_url": "Referenční URL",
+    "retrieved": "Načteno",
+    "quickstatements": "Reference pro Wikidata (QuickStatements)",
+    "source": "Zdroj",
+    "source_ref": "Oficiální reference",
+    "methodology": "Jak vznikají tato ID",
+    "json": "Strojově čitelné (JSON)"
   }
 }

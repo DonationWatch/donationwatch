@@ -3,6 +3,7 @@ import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year
 import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
 import type { TreemapSeriesNodeItemOption } from "echarts/types/src/chart/treemap/TreemapSeries.js";
 
+import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
@@ -10,12 +11,14 @@ import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import {
+  findParty,
   usePartiesMap,
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { partyPath } from "@/utils/entity-routes";
 
 import { ExpandableReactEchart } from "./expandable-react-echart";
 import { buildPartySharesTreemapOption } from "./options/treemap-options";
@@ -78,10 +81,12 @@ export const DonationsPieChart = ({
         if (params.componentType !== "series") return;
         if (params.componentSubType !== "treemap") return;
 
-        const party = (params.data as TreemapSeriesNodeItemOption)?.["id"];
+        const nodeId = (params.data as TreemapSeriesNodeItemOption)?.["id"];
+        const party =
+          nodeId === undefined ? undefined : findParty(partiesMap, `${nodeId}`);
         if (!party) return;
 
-        router.push(`/${locale}/${country.id}/party/${party}`);
+        router.push(partyPath(locale, country.id, party[PartyField.Id]));
       }}
     />
   );

@@ -50,6 +50,11 @@ test("adds country if it's missing", async () => {
     ["/de/about", 200, null],
     ["/de", 200, null],
     ["/en/2024/overview", 308, "https://example.com/en/germany/2024/overview"],
+    // country-free id routes: the country comes from the id
+    ["/en/donor/dnr_de_b653ekt4vp4ekqzq", 200, null],
+    ["/en/donation/txn_de_b4w3ytejee3y14pc", 200, null],
+    // only whole segments match: `donors` still gets the default country
+    ["/en/donors", 308, "https://example.com/en/germany/donors"],
   ] as [path: string, status: number, expected: string | null][];
 
   for (const [path, status, expected] of tests) {
@@ -86,4 +91,18 @@ test("getLocale", () => {
     } as unknown as NextRequest;
     expect(getLocale(request)).toEqual(expected);
   }
+});
+
+test("serves donation pages as JSON with ?format=json", async () => {
+  const path = "/de/donation/txn_de_b4w3ytejee3y14pc?format=json";
+  const request = {
+    url: new URL(`https://example.com${path}`),
+    nextUrl: new URL(`https://example.com${path}`),
+    headers: new Headers(),
+  } as unknown as NextRequest;
+  const response = await middleware(request);
+
+  expect(response.headers.get("x-middleware-rewrite")).toBe(
+    "https://example.com/api/v1/donation/txn_de_b4w3ytejee3y14pc?locale=de",
+  );
 });

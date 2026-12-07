@@ -3,8 +3,8 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { ReactNode } from "react";
 
 import { DonationField } from "@donationwatch/core/types/donation";
-import { donationYear } from "@donationwatch/core/utils/date";
 import { getDonationDonorName } from "@donationwatch/core/utils/donor";
+import { donationIdFor } from "@donationwatch/core/utils/entity-id";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef } from "react";
@@ -114,7 +114,7 @@ export const TopDonationsItemDetail = ({
             >
               <RankingItemLine
                 className="overflow-hidden pr-2"
-                year={donationYear(donation)}
+                donationId={donationIdFor(country, donation)}
                 label={getDonationDonorName(donation, tCommon)}
                 date={donation[DonationField.Date]}
                 amount={donation[DonationField.Amount]}

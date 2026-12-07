@@ -1,20 +1,22 @@
 "use client";
-
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
+import { PartyField } from "@donationwatch/core/types/party";
 import { getDonorName } from "@donationwatch/core/utils/donor";
-import { clientSha1 } from "@donationwatch/core/utils/hash";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import {
+  findParty,
   usePartiesMap,
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { donorPath, partyPath } from "@/utils/entity-routes";
 
 import { ExpandableReactEchart } from "./expandable-react-echart";
 import { extractTreemapClickTarget } from "./options/shared";
@@ -78,13 +80,16 @@ export const DonationYearsTreemap = ({
         if (!target) return;
 
         if (target.depth === 2) {
-          void clientSha1(target.id).then((donorId) => {
-            router.push(`/${locale}/${country.id}/donor/${donorId}`);
-          });
+          const donorId = donorIdFor(country, target.id);
+          router.push(donorPath(locale, country.id, donorId));
         }
 
-        if (hasPartyLabel && target.depth === 3) {
-          router.push(`/${locale}/${country.id}/party/${target.id}`);
+        const party =
+          hasPartyLabel && target.depth === 3
+            ? findParty(partiesMap, target.id)
+            : undefined;
+        if (party) {
+          router.push(partyPath(locale, country.id, party[PartyField.Id]));
         }
       }}
     />

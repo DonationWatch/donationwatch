@@ -1,14 +1,7 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ComponentProps, PropsWithChildren } from "react";
 
-import { TrackedCountry } from "@donationwatch/core/types/country";
-
-const externalUrls: Partial<Record<TrackedCountry, (id: string) => string>> = {
-  [TrackedCountry.unitedkingdom]: (id: string) =>
-    `https://search.electoralcommission.org.uk/English/Donations/${id}`,
-  [TrackedCountry.latvia]: (id: string) =>
-    `https://info.knab.gov.lv/donations/show?public_id=${id}`,
-};
+import { externalDonationUrl } from "@/utils/external-donation-url";
 
 export const ExternalDonationLink = ({
   countryConfig,
@@ -21,7 +14,7 @@ export const ExternalDonationLink = ({
     id: string;
   } & ComponentProps<"a">
 >) => {
-  const externalUrl = externalUrls[countryConfig.id]?.(id);
+  const externalUrl = externalDonationUrl(countryConfig.id, id);
 
   if (!externalUrl) return null;
 

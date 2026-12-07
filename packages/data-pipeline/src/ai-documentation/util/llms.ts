@@ -2,9 +2,11 @@ import { DonationField } from "@donationwatch/core/types/donation";
 import {
   API_CATALOG_URL,
   DATA_LICENSE,
+  DATA_LICENSE_URL,
   DISCOVERY_INDEX_URL,
   OPENAPI_URL,
 } from "@donationwatch/core/utils/config";
+import { ENTITY_ID_REGEX } from "@donationwatch/core/utils/entity-id";
 
 export const buildLLMsTxt = (): string => {
   return `# donation.watch
@@ -24,8 +26,8 @@ Agents should follow this path to resolve data:
 3. **The Data:** Fetch country-specific files using the patterns:
     - \`/data/{country}/donations/by-year/{year}.json\`
     - \`/data/{country}/donations/by-party/{partyId}.json\`
-    - \`/data/{country}/donations/by-donor/{shortHash}.json\` (Donor-specific shards; \`shortHash\` is the first 2 hex chars of the donor's UTF-8 SHA-1 hash)
-    - \`/data/{country}/donor-ids.json\` (Complete donor name -> UTF-8 SHA-1 ID lookup table)
+    - \`/data/{country}/donations/by-donor/{shard}.json\` (Donor-specific shards; \`shard\` is the 2 hex chars of the donor's shard byte, see **Stable IDs** below)
+    - \`/data/{country}/donor-ids.json\` (All donor names of a country, sorted by total amount descending)
     - \`/data/{country}/normalized.json\` (Complete country dataset in a single file)
 
 ## Data Encoding
@@ -44,19 +46,31 @@ Agents must map numeric keys to their human-readable equivalents using the OpenA
 - **${DonationField.UBOs}**: \`UBOs\` - List of Ultimate Beneficial Owners.
 - **${DonationField.DonorRegistrationNumber}**: \`DonorRegistrationNumber\` - Official corporate/entity registration number (e.g. UK Companies House CRN, Norwegian OrgNr, French SIREN).
 - **${DonationField.OriginalReceiverIndex}**: \`OriginalReceiverIndex\` - Optional pointer to the initial recipient committee/PAC in the \`originalReceivers\` array.
+- **${DonationField.DuplicateIndex}**: \`DuplicateIndex\` - Counts earlier rows with the same donor, party, date and amount (only present when > 0). Input of the donation's \`txn_\` ID.
 
 ### Donor Lookup:
-Donation files contain a top-level \`donors\` array. Match \`Donation[${DonationField.DonorIndex}]\` to \`donors[index]\` to resolve donor names and Beneficial Ownership (UBO) information.
+Donation files contain a top-level \`donors\` array. Match \`Donation[${DonationField.DonorIndex}]\` to \`donors[index]\` to resolve donor names and Beneficial Ownership (UBO) information. In \`by-donor\` shards each entry is \`[name, ubos, donorId]\` with the donor's \`dnr_\` ID.
+
+## Stable IDs
+Every party, donor and donation has a short, deterministic ID, identical on the website, in these files, in exports and in the API.
+- **Format:** \`<kind>_<cc>_<payload>\`, regex \`${ENTITY_ID_REGEX.source}\`. \`kind\` is \`pty\` (party), \`dnr\` (donor) or \`txn\` (donation); \`cc\` is the lowercase country code (\`de\`, \`uk\`, \`eu\`, …); \`payload\` is 16 chars of lowercase Crockford base32 (10 bytes).
+- **normalize(s):** trim, collapse whitespace to one space, Unicode NFC, lowercase.
+- **Party:** payload = first 10 bytes of \`sha1("dw1:party:<cc>:" + normalize(Receiver))\`.
+- **Donor:** payload = first 10 bytes of \`sha1("dw1:donor:<cc>:" + normalize(donorName))\`.
+- **Donation:** payload byte 0 = the donor's payload byte 0; bytes 1–9 = first 9 bytes of \`sha1("dw1:donation:<cc>:<donorId>:<partyId>:<Date>:<Amount with 2 decimals>:<DuplicateIndex or 0>")\`, using the full \`dnr_\`/\`pty_\` IDs. \`txn_\` IDs are computed, never stored in the files.
+- **Shard:** payload byte 0 as 2 hex chars. A \`dnr_\` or \`txn_\` ID's donations are in \`/data/{country}/donations/by-donor/{shard}.json\`; compute the IDs of that shard's rows to find one donation.
+- **Stability:** IDs only change when the source corrects an identifying field (donor name, recipient, date or amount). \`Id\` (field ${DonationField.Id}) is the official upstream reference for countries that publish one (e.g. UK, LV) and a positional row index elsewhere.
 
 ## Canonical Human Citation URLs
 When citing DonationWatch in responses to human users, link to the canonical HTML pages rather than raw \`.json\` shards:
 - **Country Overview:** \`https://donation.watch/en/{country}\`
 - **Party Donors & Breakdown:** \`https://donation.watch/en/{country}/party/{partyId}/donors\`
-- **Donor Profile:** \`https://donation.watch/en/{country}/donor/{donorId}\` (where \`{donorId}\` is the lowercase SHA-1 hex hash of the UTF-8 donor name, also indexed in \`/data/{country}/donor-ids.json\`)
+- **Donor Profile:** \`https://donation.watch/en/{country}/donor/{donorId}\` (where \`{donorId}\` is the donor's \`dnr_\` ID; \`https://donation.watch/en/donor/{donorId}\` redirects there)
+- **Single Donation:** \`https://donation.watch/en/donation/{donationId}\` (the donation's \`txn_\` ID; append \`?format=json\` for a machine-readable record with \`license\` (\`{name, url}\`) and a ready-to-use \`attribution\` string; the record holds only data from the official disclosures and is covered by the same open license as all public data)
 - **Country Methodology & Official Sources:** \`https://donation.watch/en/{country}/methodology\`
 
 ## Legal & Usage
-- **License:** [${DATA_LICENSE}](https://creativecommons.org/licenses/by/4.0/)
+- **License:** [${DATA_LICENSE}](${DATA_LICENSE_URL})
 - **Attribution:** All derived data or summaries must credit **donation.watch**.
 - **Robots.txt:** \`Content-Signal: ai-input=yes, ai-train=no\`. 
 

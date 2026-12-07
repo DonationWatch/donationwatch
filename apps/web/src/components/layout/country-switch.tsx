@@ -19,14 +19,21 @@ import {
 import { PageLogo } from "@donationwatch/ui/components/page-logo";
 import { useLocale } from "next-intl";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 
 import { createLucideSpriteIcon } from "@/components/icons/lucide-sprite-icon";
+import { useOptionalCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { countryFlags } from "@/utils/country-flags";
 
 const ChevronDown = createLucideSpriteIcon("chevron-down");
 const Globe = createLucideSpriteIcon("globe");
+
+/**
+ * The country the current page is scoped to (`CountryScope`): every
+ * `[country]` route, and country-free pages such as a donation page.
+ */
+const useActiveCountry = (): TrackedCountry | undefined =>
+  useOptionalCountryConfig()?.id;
 
 export const RootLink = ({
   className,
@@ -36,13 +43,7 @@ export const RootLink = ({
 }>) => {
   const t = useTranslations();
   const locale = useLocale();
-  let { country: activeCountry } = useParams<{
-    country: TrackedCountry | undefined;
-  }>();
-
-  if (activeCountry && !COUNTRIES.has(activeCountry)) {
-    activeCountry = undefined;
-  }
+  const activeCountry = useActiveCountry();
 
   const rootHref = activeCountry ? `/${locale}/${activeCountry}` : `/${locale}`;
 
@@ -66,13 +67,7 @@ export const CountrySwitch = () => {
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const tSidebar = useTranslations("sidebar");
-  let { country: activeCountry } = useParams<{
-    country: TrackedCountry | undefined;
-  }>();
-
-  if (activeCountry && !COUNTRIES.has(activeCountry)) {
-    activeCountry = undefined;
-  }
+  const activeCountry = useActiveCountry();
 
   return (
     <div className="flex w-full items-center gap-2">

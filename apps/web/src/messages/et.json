@@ -99,7 +99,17 @@
     "download_format": "Laadi alla {format}",
     "view_source": "Kuva allikas",
     "donation_type": "Annetuse liik",
-    "donated_to": "Annetatud saajale {recipient}"
+    "donated_to": "Annetatud saajale {recipient}",
+    "entity_actions": {
+      "actions": "Lehe toimingud",
+      "copy_link": "Kopeeri link",
+      "link_copied": "Link kopeeritud",
+      "copy_id": "{kind, select, pty {Kopeeri erakonna ID} dnr {Kopeeri annetaja ID} other {Kopeeri annetuse ID}}",
+      "id_copied": "{kind, select, pty {Erakonna ID kopeeritud} dnr {Annetaja ID kopeeritud} other {Annetuse ID kopeeritud}}",
+      "copy_failed": "Kopeerimine ebaõnnestus",
+      "how_it_works": "Kuidas ID-d toimivad"
+    },
+    "open_donation": "Ava annetuse leht"
   },
   "sort": {
     "asc": "Sorteerimine ülespoole",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonümiseerimine ja varjamised",
       "licence": "Litsents ja päritolu",
       "version": "Andmete versioon ja ajatemplid",
-      "disclaimer": "Lahtiütlus"
+      "disclaimer": "Lahtiütlus",
+      "identifiers": "Püsivad tunnused"
     },
     "profile": {
       "source": "Ametlik allikas",
@@ -1194,6 +1205,12 @@
       "title": "Poliitikavaldkonnad ja tegevusalade kategooriad",
       "intro": "Annetajad riigis {country} on jaotatud 24 konkreetsesse tegevusala kategooriasse, mis on koondatud 6 laiemasse poliitikavaldkonda:",
       "disclaimer": "Need kategooriad on parima teadmise järgi ja tehisintellekti abil loodud lisakiht, mis põhineb avalikel ettevõtete kirjeldustel, tegevusalaregistritel ja liitude liikmesustel, mitte ametlikel aruandlusklassifikatsioonidel. Otseseid ettevõtteid eristatakse mitme sektori katusorganisatsioonidest ning kategoriseerimata annetajad kuvatakse eraldi. Kui märkate valesti liigitatud annetajat või puuduvat seost, avage palun <github>GitHubis issue</github> või kirjutage aadressil <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Igal erakonnal, annetajal ja annetusel on lühike püsiv ID, mis on sama sellel veebilehel, staatilistes andmefailides, eksportides ja API-s: {example}.",
+      "computed": "ID arvutatakse kirjest endast (riik, normaliseeritud annetaja nimi, saaja, kuupäev, summa ja loendur muidu identsete ridade jaoks), nii et muutmata andmed annavad alati sama ID ja teiste annetuste lisamine või eemaldamine seda ei nihuta.",
+      "changes": "Kui ametlik allikas parandab annetuse tuvastava välja (annetaja nimi, saaja, kuupäev või summa), saab annetus uue ID. Vana annetuse leht teatab siis, et kirje muutus või võeti allikas tagasi.",
+      "source_ref": "Kui ametlik register avaldab oma viite, kuvatakse see meie ID kõrval."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Poliitilised rahastusfondid, mõttekojad ja teemakampaaniad"
       }
     }
+  },
+  "donation": {
+    "title": "Annetus {id}",
+    "heading": "Annetus",
+    "lead": "{amount} annetajalt {donor} saajale {party} kuupäeval {date}.",
+    "meta_description": "{amount} annetus annetajalt {donor} saajale {party} kuupäeval {date}, avaldaja: {source}.",
+    "details": "Üksikasjad",
+    "amount": "Summa",
+    "date": "Kuupäev",
+    "donation_type": "Annetuse liik",
+    "recipient": "Saaja",
+    "original_receiver": "Algne saaja",
+    "donor": "Annetaja",
+    "donor_type": "Annetaja liik",
+    "state": "Maakond",
+    "citation": "Viita sellele annetusele",
+    "citation_hint": "Kasuta seda lehte viite URL-ina koos kuupäevaga, millal selle avasid.",
+    "reference_url": "Viite URL",
+    "retrieved": "Vaadatud",
+    "quickstatements": "Wikidata viide (QuickStatements)",
+    "source": "Allikas",
+    "source_ref": "Ametlik viide",
+    "methodology": "Kuidas need ID-d luuakse",
+    "json": "Masinloetav (JSON)"
   }
 }

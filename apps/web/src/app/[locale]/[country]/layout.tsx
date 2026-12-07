@@ -11,7 +11,6 @@ import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getParties } from "@donationwatch/data/loader/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { SidebarInset } from "@donationwatch/ui/components/sidebar";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -23,9 +22,7 @@ import { DynamicAppSidebar as AppSidebar } from "@/components/layout/dynamic-app
 import { PageFooter } from "@/components/layout/page-footer";
 import { StickyFooter } from "@/components/layout/sticky-footer";
 import { StickyHeader } from "@/components/layout/sticky-header";
-import { CountryLayoutProviders } from "@/components/providers/country-layout-providers";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
+import { CountryScope } from "@/components/providers/country-scope";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -92,36 +89,21 @@ export default async function CountryRootLayout(
   const { locale, country } = params;
   const { children } = props;
 
-  const [messages, countryConfig, parties] = await Promise.all([
-    getMessagesForLocale(locale),
-    getCountryConfig(country),
-    getParties(country),
-  ]);
-  const filterMessages = pick(messages, ["donation_type", "donor_type"]);
-
   return (
-    <CountryLayoutProviders
-      countryConfig={countryConfig}
-      parties={parties}
-      filterMessages={filterMessages}
-    >
+    <CountryScope country={country} locale={locale}>
       <AppSidebar />
       <SidebarInset className="min-w-0 flex-1 md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-zinc-200/80 md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:ring-1 md:peer-data-[variant=inset]:ring-black/5 md:peer-data-[variant=inset]:ring-inset md:peer-data-[variant=inset]:dark:border-black/50 md:peer-data-[variant=inset]:dark:shadow-lg md:peer-data-[variant=inset]:dark:ring-white/10">
         <div className="flex min-h-screen flex-col lg:px-16">
           <StickyHeader />
           <div className="relative flex grow flex-col dark:text-white">
             <div className="flex grow flex-col">{children}</div>
-            <CountryFooter
-              country={country}
-              locale={locale}
-              source={countryConfig.source}
-            />
+            <CountryFooter country={country} locale={locale} />
           </div>
           <DonationFilterSheet />
           <PageFooter locale={locale} />
           <StickyFooter />
         </div>
       </SidebarInset>
-    </CountryLayoutProviders>
+    </CountryScope>
   );
 }

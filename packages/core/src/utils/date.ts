@@ -16,6 +16,9 @@ export const donationYear = (
   donation: Pick<Donation, DonationField.Date>,
 ): string => donation[DonationField.Date].substring(0, 4);
 
+/** Some sources only publish the year of a donation (`"2024"`). */
+export const isYearOnlyDate = (date: string): boolean => date.length <= 4;
+
 export const adjustDays = (isoDate: IsoDate, deltaInDays: number): IsoDate => {
   const date = new Date(isoDate + "T00:00:00Z");
   date.setUTCDate(date.getUTCDate() + deltaInDays);

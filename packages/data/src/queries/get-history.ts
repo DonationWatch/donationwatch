@@ -7,6 +7,10 @@ import {
   type ReceiverId,
 } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
+import {
+  type DonationId,
+  donationIdFor,
+} from "@donationwatch/core/utils/entity-id";
 
 export interface HistoryEntry {
   donor: string;
@@ -16,6 +20,8 @@ export interface HistoryEntry {
   id: string;
   donationType?: DonationType;
   originalReceiver?: string;
+  // only set for same-day duplicates; an input of the donation's `txn_` id
+  duplicateIndex?: number;
 }
 
 export const getHistory = (
@@ -41,8 +47,27 @@ export const getHistory = (
       ...(donation[DonationField.OriginalReceiver]
         ? { originalReceiver: donation[DonationField.OriginalReceiver] }
         : undefined),
+      ...(donation[DonationField.DuplicateIndex] !== undefined
+        ? { duplicateIndex: donation[DonationField.DuplicateIndex] }
+        : undefined),
     });
   });
 
   return history.toReversed();
 };
+
+/**
+ * The `txn_` id of a history entry. Computed on demand, not stored on the
+ * entry: history tables are virtualized and only hash the visible rows.
+ */
+export const historyEntryDonationId = (
+  country: CountryConfig,
+  entry: HistoryEntry,
+): DonationId =>
+  donationIdFor(country, {
+    [DonationField.DonorName]: entry.donor,
+    [DonationField.Receiver]: entry.party,
+    [DonationField.Date]: entry.date,
+    [DonationField.Amount]: entry.amount,
+    [DonationField.DuplicateIndex]: entry.duplicateIndex,
+  });

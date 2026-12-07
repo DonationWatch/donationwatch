@@ -18,6 +18,7 @@ import {
   GITHUB_ORG,
   SITE_NAME,
   TWITTER_URL,
+  DATA_LICENSE_URL,
 } from "@donationwatch/core/utils/config";
 import {
   getLongName,
@@ -25,7 +26,9 @@ import {
   getPrimaryPartySubPage,
 } from "@donationwatch/core/utils/party";
 
-const JsonLdScript = ({ data }: { data: unknown }) => (
+import { partyPath } from "@/utils/entity-routes";
+
+export const JsonLdScript = ({ data }: { data: unknown }) => (
   <script
     type="application/ld+json"
     dangerouslySetInnerHTML={{
@@ -55,7 +58,7 @@ export const DatasetSchema = ({
     name,
     description,
     url,
-    license: "https://creativecommons.org/licenses/by/4.0/",
+    license: DATA_LICENSE_URL,
     creator: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -101,11 +104,14 @@ export const DonorSchema = ({
   url,
   isPerson,
   sameAs,
+  identifier,
 }: {
   name: string;
   url: string;
   isPerson: boolean;
   sameAs?: string[];
+  // stable `dnr_` id
+  identifier: string;
 }) => {
   const jsonLd: WithContext<Person | Organization> = isPerson
     ? {
@@ -113,6 +119,7 @@ export const DonorSchema = ({
         "@type": "Person",
         name,
         url,
+        identifier,
         ...(sameAs && sameAs.length > 0 ? { sameAs } : {}),
       }
     : {
@@ -120,6 +127,7 @@ export const DonorSchema = ({
         "@type": "Organization",
         name,
         url,
+        identifier,
         ...(sameAs && sameAs.length > 0 ? { sameAs } : {}),
       };
 
@@ -181,7 +189,7 @@ export const PartyStructuredData = ({
 }) => {
   const partyLongName = getLongName(party);
   const primarySubPage = getPrimaryPartySubPage(countryConfig);
-  const partyCanonicalUrl = `${BASE_URL}/${locale}/${countryConfig.id}/party/${party[PartyField.Id]}/${primarySubPage}`;
+  const partyCanonicalUrl = `${BASE_URL}${partyPath(locale, countryConfig.id, party[PartyField.Id], primarySubPage)}`;
   const alternateNames = getPartyAlternateNames(party);
   const wikiPageId = party[PartyField.Wiki];
   const sameAs = wikiPageId

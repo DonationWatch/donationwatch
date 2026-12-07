@@ -2,10 +2,8 @@ import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { UseQueryResult } from "@tanstack/react-query";
 
-import {
-  DONOR_ID_HASH_LEN,
-  QUERY_PARAM_BUILD_TS,
-} from "@donationwatch/core/utils/config";
+import { QUERY_PARAM_BUILD_TS } from "@donationwatch/core/utils/config";
+import { parseId } from "@donationwatch/core/utils/entity-id";
 
 export const EMPTY_DONATIONS: Donation[] = [];
 
@@ -58,8 +56,13 @@ export const buildDonorDonationsUrl = (
   countryId: TrackedCountry,
   donorId: string,
   buildTs: number,
-): string =>
-  `/data/${countryId}/donations/by-donor/${donorId.substring(0, DONOR_ID_HASH_LEN)}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
+): string => {
+  const parsed = parseId(donorId, "dnr");
+  if (!parsed) {
+    throw new Error(`Invalid donor id: ${donorId}`);
+  }
+  return `/data/${countryId}/donations/by-donor/${parsed.shard}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`;
+};
 
 export const buildNormalizedUrl = (
   countryId: TrackedCountry,

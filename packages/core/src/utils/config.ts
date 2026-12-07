@@ -16,12 +16,13 @@ export const MOST_RECENT_HISTORY_SIZE = 4;
 export const BIGGEST_DONATIONS_COUNT = 4;
 
 export const SITE_NAME = "DonationWatch";
+
+/** The site accent color (`--color-primary-800`), e.g. for page gradients. */
+export const BRAND_COLOR = "#3730a3";
 export const CONTACT_MAIL = "contact@donation.watch";
 export const ENTERPRISE_MAIL = "enterprise@donation.watch";
 
 export const IMPRINT = ``;
-
-export const DONOR_ID_HASH_LEN = 2;
 
 export const QUERY_PARAM_BUILD_TS = "t";
 
@@ -48,6 +49,7 @@ export const ANONYMIZED_DONOR_KEYWORD = "\uE001";
 export const DONOR_TO_PARTY_BY_YEAR = "\uE002";
 
 export const DATA_LICENSE = "CC BY 4.0";
+export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 
 export const LLMS_URL = `${PROD_URL}/llms.txt`;
 export const OPENAPI_URL = `${PROD_URL}/schema/openapi.json`;

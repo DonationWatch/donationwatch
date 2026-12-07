@@ -13,7 +13,13 @@ import {
   ANONYMIZED_DONOR_KEYWORD,
   REDACTED_DONOR_KEYWORD,
 } from "@donationwatch/core/utils/config";
+import {
+  donationIdFor,
+  generateDonorId,
+  legacyDonorIdLookup,
+} from "@donationwatch/core/utils/entity-id";
 import fs from "fs/promises";
+import { createHash } from "node:crypto";
 import os from "os";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -21,6 +27,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { ExtractedYearData, PartyConfig } from "./data-loader";
 
 import { DataLoader } from "./data-loader";
+import { assertUniqueEntityIds, buildLegacyDonorIdTable } from "./entity-ids";
 
 const TEST_PARTIES: Record<string, PartyConfig> = {
   "Party Alpha": {
@@ -264,6 +271,65 @@ describe("data loader", () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
+  describe("stable entity ids", () => {
+    test("numbers rows with the same donor, party, date and amount", () => {
+      const result = loader.processYearData([
+        createDonation({ idx: "1" }),
+        createDonation({ idx: "2" }),
+        createDonation({ idx: "3", [DonationField.Amount]: 40_000 }),
+        createDonation({ idx: "4" }),
+      ]);
+
+      const byAmount = (amount: number) =>
+        result.donations.filter((d) => d[DonationField.Amount] === amount);
+
+      expect(
+        byAmount(50_000).map((d) => d[DonationField.DuplicateIndex]),
+      ).toEqual([undefined, 1, 2]);
+      // a unique row never stores the field
+      expect(byAmount(40_000)[0]).not.toHaveProperty(
+        String(DonationField.DuplicateIndex),
+      );
+
+      const txnIds = result.donations.map((d) =>
+        donationIdFor({ code: "DE" }, d),
+      );
+      expect(new Set(txnIds).size).toBe(4);
+    });
+
+    test("anonymized donors that become identical rows get distinct ids", () => {
+      loader.setAnonymizedDonors(["Secret A", "Secret B"]);
+      const result = loader.processYearData([
+        createDonation({ idx: "1", [DonationField.DonorName]: "Secret A" }),
+        createDonation({ idx: "2", [DonationField.DonorName]: "Secret B" }),
+      ]);
+
+      const txnIds = result.donations.map((d) =>
+        donationIdFor({ code: "DE" }, d),
+      );
+      expect(new Set(txnIds).size).toBe(2);
+    });
+
+    test("fails when two different donor names map to the same donor id", () => {
+      const result = loader.processYearData([createDonation({ idx: "1" })]);
+      const [donation] = result.donations;
+      expect(() =>
+        assertUniqueEntityIds({ code: "DE" }, [
+          donation,
+          { ...donation, [DonationField.DonorName]: "test  DONOR" },
+        ]),
+      ).toThrow(/Donor id collision/);
+    });
+
+    test("fails when two donations share an id", () => {
+      const result = loader.processYearData([createDonation({ idx: "1" })]);
+      const [donation] = result.donations;
+      expect(() =>
+        assertUniqueEntityIds({ code: "DE" }, [donation, { ...donation }]),
+      ).toThrow(/Donation id collision/);
+    });
+  });
+
   test("cancels matched +X / -X blank-donor refund pairs per receiver and redacts remaining positive blank donors", () => {
     const donations: ExtractedYearData[] = [
       // Matched +50,000 / -50,000 blank-donor pair for Party Alpha -> should cancel out
@@ -407,5 +473,27 @@ describe("cachedExtract", () => {
     const [cached] = await run(extract);
 
     expect(cached?.[DonationField.Amount]).toBeNaN();
+  });
+});
+
+describe("legacy donor id table", () => {
+  test("every legacy sha1 donor id resolves to the donor's new id", () => {
+    const names = ["Winfried Stöcker", "Acme GmbH", "Erika Musterfrau"];
+    const table = buildLegacyDonorIdTable({ code: "DE" }, names);
+
+    for (const name of names) {
+      // independent source: Node's crypto, which produced today's donor URLs
+      const sha1 = createHash("sha1").update(name).digest("hex");
+      const { file, key } = legacyDonorIdLookup(sha1);
+      expect(`dnr_de_${table[file][key]}`).toBe(generateDonorId("DE", name));
+    }
+  });
+
+  test("pins the shortened key layout", () => {
+    const table = buildLegacyDonorIdTable({ code: "DE" }, ["Winfried Stöcker"]);
+    const sha1 = createHash("sha1").update("Winfried Stöcker").digest("hex");
+    expect(table).toEqual({
+      [sha1[0]]: { [sha1.substring(1, 11)]: "b653ekt4vp4ekqzq" },
+    });
   });
 });

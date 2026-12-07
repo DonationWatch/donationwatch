@@ -29,6 +29,7 @@ import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
 import { PageWithToc } from "@/components/layout/article";
 import { DonorSchema } from "@/components/schema";
 import { WikiQuote } from "@/components/wiki-quote";
+import { donorPath } from "@/utils/entity-routes";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter, generateAlternates } from "@/utils/meta";
@@ -36,6 +37,7 @@ import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 import { DonorClientPage } from "./donor-client-page";
 import { DonorPageHead } from "./donor-page-head";
+import { canonicalDonorIdOrRedirect } from "./resolve-donor-id";
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/donor/[donorId]">,
@@ -47,7 +49,10 @@ export async function generateMetadata(
   setRequestLocale(params.locale);
 
   const { locale, country } = params;
-  const donorId = params.donorId;
+  const donorId = await canonicalDonorIdOrRedirect(
+    { locale, country, donorId: params.donorId },
+    await props.searchParams,
+  );
 
   const [
     tCountries,
@@ -170,10 +175,19 @@ export default async function DonorPageLayout(
   if (!isValidCountry(params.country)) return notFound();
   setRequestLocale(params.locale);
 
+  const donorId = await canonicalDonorIdOrRedirect(
+    {
+      locale: params.locale,
+      country: params.country,
+      donorId: params.donorId,
+    },
+    await props.searchParams,
+  );
+
   const [donations, donorMeta, countryConfig, messages, tCommon] =
     await Promise.all([
-      getDonationsByDonorId(params.country, params.donorId),
-      getDonorMeta(params.country, params.donorId),
+      getDonationsByDonorId(params.country, donorId),
+      getDonorMeta(params.country, donorId),
       getCountryConfig(params.country),
       getMessagesForLocale(params.locale),
       getTranslations({ locale: params.locale, namespace: "common" }),
@@ -190,7 +204,7 @@ export default async function DonorPageLayout(
   const donorType = donations[0][DonationField.DonorType];
   const donorName = getDonationDonorName(donations[0], tCommon);
   const isPerson = donorType === DonorType.Individual;
-  const canonicalUrl = `${BASE_URL}/${params.locale}/${params.country}/donor/${params.donorId}`;
+  const canonicalUrl = `${BASE_URL}${donorPath(params.locale, params.country, donorId)}`;
   const sameAs = donorMeta.wiki
     ? [`https://en.wikipedia.org/wiki/Special:Redirect/page/${donorMeta.wiki}`]
     : undefined;
@@ -222,11 +236,12 @@ export default async function DonorPageLayout(
           url={canonicalUrl}
           isPerson={isPerson}
           sameAs={sameAs}
+          identifier={donorId}
         />
       )}
       <PageWithToc tocTitle={donorName}>
         <DonorPageHead
-          donorId={params.donorId}
+          donorId={donorId}
           country={params.country}
           donorMeta={donorMeta}
           initialDonations={donations}
@@ -241,10 +256,7 @@ export default async function DonorPageLayout(
             </section>
           )}
         </DonorPageHead>
-        <DonorClientPage
-          donorId={params.donorId}
-          initialDonations={donations}
-        />
+        <DonorClientPage donorId={donorId} initialDonations={donations} />
       </PageWithToc>
     </ScopedClientIntlProvider>
   );

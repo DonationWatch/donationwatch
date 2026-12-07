@@ -99,7 +99,17 @@
     "download_format": "{format} downloaden",
     "view_source": "Bron bekijken",
     "donation_type": "Donatietype",
-    "donated_to": "Gedoneerd aan {recipient}"
+    "donated_to": "Gedoneerd aan {recipient}",
+    "entity_actions": {
+      "actions": "Pagina-acties",
+      "copy_link": "Link kopiëren",
+      "link_copied": "Link gekopieerd",
+      "copy_id": "{kind, select, pty {Partij-ID kopiëren} dnr {Donateur-ID kopiëren} other {Donatie-ID kopiëren}}",
+      "id_copied": "{kind, select, pty {Partij-ID gekopieerd} dnr {Donateur-ID gekopieerd} other {Donatie-ID gekopieerd}}",
+      "copy_failed": "Kopiëren mislukt",
+      "how_it_works": "Zo werken ID’s"
+    },
+    "open_donation": "Donatiepagina openen"
   },
   "sort": {
     "asc": "Sorteer oplopend",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonimisering & Weglakkingen",
       "licence": "Licentie & Herkomst",
       "version": "Gegevensversie & Tijdstempels",
-      "disclaimer": "Disclaimer"
+      "disclaimer": "Disclaimer",
+      "identifiers": "Stabiele identificatoren"
     },
     "profile": {
       "source": "Officiële bron",
@@ -1194,6 +1205,12 @@
       "title": "Beleidsdomeinen en sectorcategorieën",
       "intro": "Donateurs in {country} zijn ingedeeld in 24 specifieke sectorcategorieën onder 6 brede beleidsdomeinen:",
       "disclaimer": "Deze categorieën vormen een naar beste weten en met AI-ondersteuning opgestelde extra laag op basis van openbare bedrijfsbeschrijvingen, brancheregisters en verenigingslidmaatschappen, en geen officiële classificatie van de toezichthouder. Directe bedrijven worden onderscheiden van multisectorkoepels en niet-gecategoriseerde donateurs blijven afzonderlijk gegroepeerd. Als u een onjuist geclassificeerde donateur of ontbrekende koppeling ziet, <github>open dan een issue op GitHub</github> of mail naar <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Elke partij, donateur en donatie heeft een korte, permanente ID die gelijk is op deze website, in de statische databestanden, in exports en in de API: {example}.",
+      "computed": "Een ID wordt berekend uit het record zelf (land, genormaliseerde naam van de donateur, ontvanger, datum, bedrag en een teller voor verder identieke rijen), zodat ongewijzigde data altijd dezelfde ID oplevert en het toevoegen of verwijderen van andere donaties hem nooit verschuift.",
+      "changes": "Als de officiële bron een identificerend veld van een donatie corrigeert (naam van de donateur, ontvanger, datum of bedrag), krijgt die donatie een nieuwe ID. De oude donatiepagina meldt dan dat het record bij de bron is gewijzigd of ingetrokken.",
+      "source_ref": "Waar het officiële register een eigen referentie publiceert, wordt die naast onze ID getoond."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Politieke fondsen, denktanks en themacampagnes"
       }
     }
+  },
+  "donation": {
+    "title": "Donatie {id}",
+    "heading": "Donatie",
+    "lead": "{amount} van {donor} aan {party} op {date}.",
+    "meta_description": "Donatie van {amount} van {donor} aan {party} op {date}, gepubliceerd door {source}.",
+    "details": "Details",
+    "amount": "Bedrag",
+    "date": "Datum",
+    "donation_type": "Soort donatie",
+    "recipient": "Ontvanger",
+    "original_receiver": "Oorspronkelijke ontvanger",
+    "donor": "Donateur",
+    "donor_type": "Soort donateur",
+    "state": "Provincie",
+    "citation": "Deze donatie citeren",
+    "citation_hint": "Gebruik deze pagina als referentie-URL, samen met de datum waarop je hem raadpleegde.",
+    "reference_url": "Referentie-URL",
+    "retrieved": "Geraadpleegd",
+    "quickstatements": "Wikidata-referentie (QuickStatements)",
+    "source": "Bron",
+    "source_ref": "Officiële referentie",
+    "methodology": "Hoe deze ID’s worden opgebouwd",
+    "json": "Machineleesbaar (JSON)"
   }
 }

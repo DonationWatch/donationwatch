@@ -99,7 +99,17 @@
     "download_format": "{format} herunterladen",
     "view_source": "Quelle anzeigen",
     "donation_type": "Spendenart",
-    "donated_to": "Gespendet an {recipient}"
+    "donated_to": "Gespendet an {recipient}",
+    "entity_actions": {
+      "actions": "Seitenaktionen",
+      "copy_link": "Link kopieren",
+      "link_copied": "Link kopiert",
+      "copy_id": "{kind, select, pty {Partei-ID kopieren} dnr {Spender-ID kopieren} other {Spenden-ID kopieren}}",
+      "id_copied": "{kind, select, pty {Partei-ID kopiert} dnr {Spender-ID kopiert} other {Spenden-ID kopiert}}",
+      "copy_failed": "Kopieren fehlgeschlagen",
+      "how_it_works": "So funktionieren IDs"
+    },
+    "open_donation": "Spendenseite öffnen"
   },
   "sort": {
     "asc": "Sortiere aufsteigend",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonymisierung & Schwärzungen",
       "licence": "Lizenz & Herkunft",
       "version": "Datenversion & Zeitstempel",
-      "disclaimer": "Haftungsausschluss"
+      "disclaimer": "Haftungsausschluss",
+      "identifiers": "Stabile Kennungen"
     },
     "profile": {
       "source": "Offizielle Quelle",
@@ -1194,6 +1205,12 @@
       "title": "Politikfelder & Branchenkategorien",
       "intro": "Spender in {country} werden 24 spezifischen Branchenkategorien zugeordnet, die in 6 übergeordneten Politikfeldern gebündelt sind:",
       "disclaimer": "Diese Kategorien sind eine nach bestem Wissen erstellte, KI-gestützte Einordnung auf Basis öffentlicher Unternehmensbeschreibungen, Branchenregister und Verbandsmitgliedschaften und keine amtliche Klassifizierung der Offenlegungsstellen. Direkte Unternehmen werden von branchenübergreifenden Spitzenverbänden unterschieden, und nicht zugeordnete Spender bleiben gesondert ausgewiesen. Wenn Sie eine fehlerhafte Zuordnung oder einen fehlenden Zusammenhang entdecken, erstellen Sie bitte ein <github>Issue auf GitHub</github> oder schreiben Sie an <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Jede Partei, jeder Spender und jede Spende hat eine kurze, dauerhafte ID, die auf dieser Website, in den statischen Datendateien, in Exporten und in der API gleich ist: {example}.",
+      "computed": "Eine ID wird aus dem Datensatz selbst berechnet (Land, normalisierter Spendername, Empfänger, Datum, Betrag und ein Zähler für sonst identische Zeilen). Unveränderte Daten ergeben daher immer dieselbe ID, und das Hinzufügen oder Entfernen anderer Spenden verschiebt sie nie.",
+      "changes": "Korrigiert die offizielle Quelle ein identifizierendes Feld einer Spende (Spendername, Empfänger, Datum oder Betrag), erhält diese Spende eine neue ID. Die alte Spendenseite meldet dann, dass der Datensatz an der Quelle geändert oder zurückgezogen wurde.",
+      "source_ref": "Wo das offizielle Register eine eigene Referenz veröffentlicht (z. B. die britische Electoral Commission), wird sie neben unserer ID angezeigt."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Politische Spendenfonds, Thinktanks und Themenkampagnen"
       }
     }
+  },
+  "donation": {
+    "title": "Spende {id}",
+    "heading": "Spende",
+    "lead": "{amount} von {donor} an {party} am {date}.",
+    "meta_description": "Spende über {amount} von {donor} an {party} am {date}, veröffentlicht von {source}.",
+    "details": "Details",
+    "amount": "Betrag",
+    "date": "Datum",
+    "donation_type": "Spendenart",
+    "recipient": "Empfänger",
+    "original_receiver": "Ursprünglicher Empfänger",
+    "donor": "Spender",
+    "donor_type": "Spendertyp",
+    "state": "Bundesland",
+    "citation": "Diese Spende zitieren",
+    "citation_hint": "Verwende diese Seite als Referenz-URL, zusammen mit dem Abrufdatum.",
+    "reference_url": "Referenz-URL",
+    "retrieved": "Abgerufen",
+    "quickstatements": "Wikidata-Referenz (QuickStatements)",
+    "source": "Quelle",
+    "source_ref": "Offizielle Referenz",
+    "methodology": "Wie diese IDs gebildet werden",
+    "json": "Maschinenlesbar (JSON)"
   }
 }

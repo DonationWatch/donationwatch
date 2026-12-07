@@ -12,6 +12,7 @@ import {
   useRequiredCountryConfig,
 } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { partyPath } from "@/utils/entity-routes";
 
 export const PartyLink = ({
   locale,
@@ -30,7 +31,7 @@ export const PartyLink = ({
   return (
     <Link
       prefetch={false}
-      href={`/${locale}/${country.id}/party/${partyId}/donors`}
+      href={partyPath(locale, country.id, partyId, "donors")}
       className={cn(
         "hover:text-primary-700 dark:hover:text-primary-400 flex items-center rounded-sm font-medium",
         className,

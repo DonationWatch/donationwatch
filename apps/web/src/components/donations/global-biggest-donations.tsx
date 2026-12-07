@@ -4,6 +4,7 @@ import type {
   GlobalBiggestDonor,
 } from "@donationwatch/data/loader/global-biggest-donations";
 
+import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
@@ -11,18 +12,21 @@ import {
   CURRENCY_RATES_DATE,
   getCurrencyRatesSummary,
 } from "@donationwatch/core/utils/currency";
+import { donationIdFor } from "@donationwatch/core/utils/entity-id";
 import { getPartySync } from "@donationwatch/data/config/parties";
 import { Card } from "@donationwatch/ui/components/card";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 import { ConvertedCurrency } from "@/components/donations/converted-currency";
+import { DonationPageLink } from "@/components/donations/donation-id";
 import { RankBadge } from "@/components/donations/rank-badge";
 import {
   ArticleSection,
   ArticleSectionTwoColumns,
 } from "@/components/layout/article";
 import { countryFlags } from "@/utils/country-flags";
+import { donorPath, partyPath } from "@/utils/entity-routes";
 
 export const GlobalBiggestDonations = async ({
   donations,
@@ -79,11 +83,20 @@ export const GlobalBiggestDonations = async ({
                     className="flex items-center gap-2.5 py-2"
                   >
                     <RankBadge rank={idx + 1} className="mr-0 shrink-0" />
+                    <DonationPageLink
+                      id={donationIdFor(COUNTRY_CONFIG[item.country], {
+                        [DonationField.DonorName]: item.donor,
+                        [DonationField.Receiver]: item.party,
+                        [DonationField.Date]: item.date,
+                        [DonationField.Amount]: item.amount,
+                        [DonationField.DuplicateIndex]: item.duplicateIndex,
+                      })}
+                    />
                     <div className="flex min-w-0 grow flex-col">
                       <div className="flex min-w-0 items-center justify-between gap-2">
                         <Link
                           prefetch={false}
-                          href={`/${locale}/${item.country}/donor/${item.donorId}`}
+                          href={donorPath(locale, item.country, item.donorId)}
                           className="hover:text-primary-700 dark:hover:text-primary-400 min-w-0 truncate text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100"
                           title={item.donor}
                         >
@@ -101,7 +114,12 @@ export const GlobalBiggestDonations = async ({
                       <div className="flex min-w-0 items-center justify-between gap-2 text-sm">
                         <Link
                           prefetch={false}
-                          href={`/${locale}/${item.country}/party/${item.party}/donors`}
+                          href={partyPath(
+                            locale,
+                            item.country,
+                            item.party,
+                            "donors",
+                          )}
                           className="inline-flex min-w-0 items-center gap-1 font-medium hover:underline"
                         >
                           <span
@@ -172,7 +190,7 @@ export const GlobalBiggestDonations = async ({
                     <div className="flex min-w-0 grow flex-col">
                       <Link
                         prefetch={false}
-                        href={`/${locale}/${donor.country}/donor/${donor.donorId}`}
+                        href={donorPath(locale, donor.country, donor.donorId)}
                         className="hover:text-primary-700 dark:hover:text-primary-400 min-w-0 truncate text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100"
                         title={donor.donor}
                       >

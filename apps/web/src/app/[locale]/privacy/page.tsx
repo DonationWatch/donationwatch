@@ -13,7 +13,7 @@ import {
   ArticleTitle,
   ArticleWithToc,
 } from "@/components/layout/article";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -57,7 +57,7 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
   const tPrivacy = await getTranslations({ locale, namespace: "privacy" });
 
   return (
-    <NonCountryRootLayout locale={locale}>
+    <SiteShell locale={locale}>
       <ArticleWithToc tocTitle={tPrivacy("title")}>
         <ArticleHeader>
           <ArticleTitle>{tPrivacy("title")}</ArticleTitle>
@@ -124,6 +124,6 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
           <p>{tPrivacy("user_rights.discretionary")}</p>
         </ArticleSection>
       </ArticleWithToc>
-    </NonCountryRootLayout>
+    </SiteShell>
   );
 }

@@ -1,9 +1,9 @@
 import crypto from "crypto";
 import { describe, expect, test } from "vitest";
 
-import { clientSha1, sha1Sync } from "./hash";
+import { sha1Sync } from "./hash";
 
-describe("sha1Sync & clientSha1", () => {
+describe("sha1Sync", () => {
   const samples = [
     "",
     "abc",
@@ -17,9 +17,8 @@ describe("sha1Sync & clientSha1", () => {
     "Україна — Грузія — България — 日本語",
   ];
 
-  test.each(samples)("matches Node crypto SHA-1 for %j", async (input) => {
+  test.each(samples)("matches Node crypto SHA-1 for %j", (input) => {
     const expected = crypto.createHash("sha1").update(input).digest("hex");
     expect(sha1Sync(input)).toBe(expected);
-    await expect(clientSha1(input)).resolves.toBe(expected);
   });
 });

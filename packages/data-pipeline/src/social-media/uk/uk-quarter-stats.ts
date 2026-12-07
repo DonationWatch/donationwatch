@@ -11,7 +11,7 @@ import { DonorType } from "@donationwatch/core/types/donor";
 import { ALL_POLICY_INTEREST_TAGS } from "@donationwatch/core/types/interests";
 import { PartyField } from "@donationwatch/core/types/party";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { sha1Sync } from "@donationwatch/core/utils/hash";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getBuild } from "@donationwatch/data/loader/build";
 import {
@@ -963,7 +963,7 @@ export const buildUkQuarterReport = (
         .join(", ");
       const hist = donorHistory.get(donorName);
       return {
-        donorId: sha1Sync(donorName),
+        donorId: donorIdFor(ukCountryConfig, donorName),
         donorName,
         donorTypeLabel: DONOR_TYPE_LABELS[info.donorType] ?? "Other",
         amount: info.amount,
@@ -1043,7 +1043,10 @@ export const buildUkQuarterReport = (
     [...concentrationPool].toSorted((a, b) => b.top1Share - a.top1Share)[0] ??
     null;
 
-  const interestLookup = buildDonorInterestLookup(UK_DONOR_INTERESTS_BY_NAME);
+  const interestLookup = buildDonorInterestLookup(
+    ukCountryConfig,
+    UK_DONOR_INTERESTS_BY_NAME,
+  );
   const interestAgg = aggregateDonationInterests(
     privateDonations,
     interestLookup,

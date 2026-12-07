@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { BRAND_COLOR } from "@donationwatch/core/utils/config";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
 import { Badge } from "@donationwatch/ui/components/badge";
 import { Card } from "@donationwatch/ui/components/card";
@@ -20,7 +21,7 @@ import {
   ArticleTitle,
   WideArticle,
 } from "@/components/layout/article";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
@@ -63,9 +64,9 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
 
   return (
     <ScopedClientIntlProvider messages={pageMessages}>
-      <NonCountryRootLayout locale={locale}>
+      <SiteShell locale={locale}>
         <AbsoluteMultipleColorsGradient
-          colors={[{ color: "#3730a3", width: 100 }]}
+          colors={[{ color: BRAND_COLOR, width: 100 }]}
         />
         <WideArticle>
           {/* 1. Hero Header */}
@@ -362,7 +363,7 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
             </div>
           </ArticleSection>
         </WideArticle>
-      </NonCountryRootLayout>
+      </SiteShell>
     </ScopedClientIntlProvider>
   );
 }

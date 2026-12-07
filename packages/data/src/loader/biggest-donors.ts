@@ -1,5 +1,6 @@
 import "server-only";
 import type { TrackedCountry } from "@donationwatch/core/types/country";
+import type { DonorId } from "@donationwatch/core/utils/entity-id";
 
 import type { PartyYearStatsByYear } from "./party-year-stats";
 
@@ -7,7 +8,7 @@ import { loadCountryData } from "./country-data-loaders";
 
 // [year]: { [party]: PartyYearStats }
 export interface BigDonor {
-  id: string;
+  id: DonorId;
   sum: number;
   name: string;
   partyYearSums: PartyYearStatsByYear;

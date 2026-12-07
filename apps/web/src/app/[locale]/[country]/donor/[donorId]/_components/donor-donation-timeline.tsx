@@ -4,7 +4,11 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { getCountryName } from "@donationwatch/core/utils/countries";
-import { donationYear, fillYears } from "@donationwatch/core/utils/date";
+import {
+  donationYear,
+  fillYears,
+  isYearOnlyDate,
+} from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import {
   formatCountryCurrency,
@@ -62,7 +66,7 @@ export const DonorDonationTimeline = ({
     sumPerYear[year] ??= 0;
     sumPerYear[year] += donation[DonationField.Amount];
 
-    if (donation[DonationField.Date].length > 4) {
+    if (!isYearOnlyDate(donation[DonationField.Date])) {
       donationsHaveYearsOnly = false;
     }
   });

@@ -1,6 +1,5 @@
 "use client";
-import { DonationField } from "@donationwatch/core/types/donation";
-import { dateDiffInDays, donationYear } from "@donationwatch/core/utils/date";
+import { dateDiffInDays, isYearOnlyDate } from "@donationwatch/core/utils/date";
 import {
   formatDate,
   formatRelativeDate,
@@ -13,7 +12,7 @@ export const DonationHistoryDate = ({ date }: { date: string }) => {
   const [now] = useState(() => Date.now());
   const browserBasedLocale = useBrowserBasedLocale();
 
-  if (date === donationYear({ [DonationField.Date]: date }))
+  if (isYearOnlyDate(date))
     return <div className="shrink-0 text-sm">{date}</div>;
 
   const dateDate = new Date(date);

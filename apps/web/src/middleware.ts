@@ -15,6 +15,9 @@ const PATHS_WITHOUT_COUNTRY = [
   "privacy",
   "other-countries",
   "enterprise",
+  // country-free id routes (Wikidata formatter URLs); the id names the country
+  "donor",
+  "donation",
 ];
 
 const countriesArray = [...COUNTRIES];
@@ -40,9 +43,21 @@ export async function middleware(request: NextRequest) {
   }
 
   const localeRoot = `/${firstSegment}`;
-  const isAllowedWithoutCountry = PATHS_WITHOUT_COUNTRY.some((path) =>
-    pathname.startsWith(`${localeRoot}/${path}`),
-  );
+  const secondSegment = pathname.split("/")[2] ?? "";
+
+  // `/{locale}/donation/{id}?format=json` -> machine-readable record
+  if (
+    secondSegment === "donation" &&
+    request.nextUrl.searchParams.get("format") === "json"
+  ) {
+    const donationId = pathname.split("/")[3] ?? "";
+    const url = new URL(
+      `/api/v1/donation/${donationId}?locale=${firstSegment}`,
+      request.url,
+    );
+    return NextResponse.rewrite(url);
+  }
+  const isAllowedWithoutCountry = PATHS_WITHOUT_COUNTRY.includes(secondSegment);
 
   // Allow locale root paths (e.g., /en, /de) to show the homepage
   const isLocaleRoot = pathname === localeRoot;

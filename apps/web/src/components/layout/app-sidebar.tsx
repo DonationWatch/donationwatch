@@ -47,6 +47,7 @@ import {
 import { GlobalSearch } from "@/components/search/global-search";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { countryFlags } from "@/utils/country-flags";
+import { partyPath } from "@/utils/entity-routes";
 
 import { CountrySwitch } from "./country-switch";
 
@@ -206,8 +207,13 @@ function CountryConfigSidebarContent({
                     .map((party) => (
                       <SidebarMenuSubItem key={party[PartyField.Id]}>
                         <SidebarActiveMenuSubButton
-                          activeHref={`/${locale}/${countryConfig.id}/party/${party[PartyField.Id]}/`}
-                          href={`/${locale}/${countryConfig.id}/party/${party[PartyField.Id]}/donors`}
+                          activeHref={`${partyPath(locale, countryConfig.id, party[PartyField.Id])}/`}
+                          href={partyPath(
+                            locale,
+                            countryConfig.id,
+                            party[PartyField.Id],
+                            "donors",
+                          )}
                         >
                           <PartyDot
                             party={party[PartyField.Id]}

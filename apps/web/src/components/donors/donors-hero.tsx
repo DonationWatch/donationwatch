@@ -1,6 +1,7 @@
 "use client";
 
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { DonorId } from "@donationwatch/core/utils/entity-id";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
@@ -13,13 +14,14 @@ import type { StackedPartiesConfig } from "@/components/charts/stacked-party-lin
 import { StackedPartyDonations } from "@/components/charts/stacked-party-line";
 import { DonorName } from "@/components/donors/donor-name";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
+import { donorPath } from "@/utils/entity-routes";
 
 // Only the fields BigDonorPill needs to render, with the heavy per-year
 // PartyYearStatsByYear already reduced to StackedPartiesConfig by the caller -
 // keeps the unused Count/LastDonation/HasYearOnlyDonations breakdown off
 // the server <> client boundary entirely.
 export interface DonorHeroItem {
-  id: string;
+  id: DonorId;
   name: string;
   sum: number;
   stackedConfig: StackedPartiesConfig;
@@ -44,7 +46,7 @@ export const BigDonorPill = ({
         render={
           <Link
             prefetch={false}
-            href={`/${locale}/${country.id}/donor/${donor.id}`}
+            href={donorPath(locale, country.id, donor.id)}
           />
         }
       >

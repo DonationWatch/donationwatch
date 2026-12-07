@@ -1,11 +1,13 @@
 "use client";
 
 import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { DonationId } from "@donationwatch/core/utils/entity-id";
 
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { HandCoins } from "lucide-react";
 import { useLocale } from "next-intl";
 
+import { DonationPageLink } from "@/components/donations/donation-id";
 import { DonorLink } from "@/components/donors/donor-link";
 import { PartyDot } from "@/components/parties/party-dot";
 import { PartyLink } from "@/components/parties/party-link";
@@ -16,12 +18,14 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 import { DynamicDonationHistoryDate } from "./dynamic-donation-history-date";
 
 export const DonationHistoryItem = ({
+  donationId,
   date,
   amount,
   party,
   donor,
   originalReceiver,
 }: {
+  donationId: DonationId;
   date: string;
   party: ReceiverId;
   donor: string;
@@ -44,7 +48,10 @@ export const DonationHistoryItem = ({
     >
       <div className="grow space-y-1 overflow-hidden">
         <div className="flex justify-between overflow-hidden text-gray-700 dark:text-gray-400">
-          <DynamicDonationHistoryDate date={date} />
+          <div className="flex shrink-0 items-center gap-1">
+            <DonationPageLink id={donationId} />
+            <DynamicDonationHistoryDate date={date} />
+          </div>
           <div className="flex items-center gap-1.5 overflow-hidden px-2">
             <PartyLink
               className="overflow-hidden"
@@ -60,6 +67,7 @@ export const DonationHistoryItem = ({
             {originalReceiver ? (
               <span
                 title={donatedToTitle}
+                role="img"
                 aria-label={donatedToTitle}
                 className="inline-flex shrink-0 cursor-help items-center text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"
               >

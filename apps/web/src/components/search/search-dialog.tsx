@@ -2,8 +2,8 @@
 
 import type { ReactNode, RefObject } from "react";
 
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { clientSha1 } from "@donationwatch/core/utils/hash";
 import {
   Dialog,
   DialogContent,
@@ -193,14 +193,12 @@ function SearchPanelProvider({ children }: { children: ReactNode }) {
           break;
         }
         case "donor": {
-          void clientSha1(item.name).then((donorId) =>
-            navigate(`donor/${donorId}`),
-          );
+          navigate(`donor/${donorIdFor(countryConfig, item.name)}`);
           break;
         }
       }
     },
-    [close, router, locale, countryConfig.id],
+    [close, router, locale, countryConfig],
   );
 
   const handleKeyDown = useCallback(

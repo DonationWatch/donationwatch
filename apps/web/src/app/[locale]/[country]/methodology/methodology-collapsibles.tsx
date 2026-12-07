@@ -392,7 +392,8 @@ function VirtualizedAggregatedEntityList({
   });
 
   return (
-    <div ref={parentRef} className="max-h-96 overflow-y-auto">
+    // tabIndex={0} makes the scrollable container keyboard-accessible
+    <div ref={parentRef} tabIndex={0} className="max-h-96 overflow-y-auto">
       <ul
         data-testid={testId}
         className="relative w-full"
@@ -472,7 +473,8 @@ function VirtualizedCategorizedEntityList({
   });
 
   return (
-    <div ref={parentRef} className="max-h-96 overflow-y-auto">
+    // tabIndex={0} makes the scrollable container keyboard-accessible
+    <div ref={parentRef} tabIndex={0} className="max-h-96 overflow-y-auto">
       <ul
         data-testid={testId}
         className="relative w-full"

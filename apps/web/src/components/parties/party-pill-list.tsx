@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
+import { partyPath } from "@/utils/entity-routes";
 
 const VISIBLE_PARTIES = 4;
 
@@ -32,7 +33,7 @@ const PartyLinkPill = ({
         className="flex rounded-md p-2 hover:saturate-100"
         render={
           <Link
-            href={`/${locale}/${country.id}/party/${party[PartyField.Id]}/donors`}
+            href={partyPath(locale, country.id, party[PartyField.Id], "donors")}
           />
         }
       >

@@ -9,6 +9,7 @@ import type {
   PolicyMacroDomain,
   TagExposureStats,
 } from "@donationwatch/core/types/interests";
+import type { IdCountry } from "@donationwatch/core/utils/entity-id";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import {
@@ -21,26 +22,27 @@ import {
   POLICY_MACRO_DOMAIN_LABELS,
   POLICY_MACRO_DOMAIN_SLUGS,
 } from "@donationwatch/core/types/interests";
-import { sha1Sync } from "@donationwatch/core/utils/hash";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 
 /**
  * Expands a name-keyed donor interest map so every donor can also be looked up
- * by its SHA-1 donor ID hash.
+ * by its `dnr_` donor id.
  */
 export const buildDonorInterestLookup = (
+  country: IdCountry,
   byName: DonorInterestMap,
 ): DonorInterestMap => {
   const map: DonorInterestMap = {};
   for (const [name, attributions] of Object.entries(byName)) {
     map[name] = attributions;
-    map[sha1Sync(name)] = attributions;
+    map[donorIdFor(country, name)] = attributions;
   }
   return map;
 };
 
 /**
  * Helper to retrieve interest attributions for a donor from the map,
- * checking by donor name or donor ID hash.
+ * checking by donor name or `dnr_` donor id.
  */
 export const getDonorInterests = (
   donorKey: string,

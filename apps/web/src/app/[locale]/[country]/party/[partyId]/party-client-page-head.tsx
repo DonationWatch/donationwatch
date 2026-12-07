@@ -5,19 +5,24 @@ import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
+import { partyIdFor } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCountryCurrency,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
 import { getLongName } from "@donationwatch/core/utils/party";
+import { useLocale } from "next-intl";
 import { useEffect, useMemo } from "react";
 
+import { EntityActionsMenu } from "@/components/entity-id/entity-actions-menu";
+import { TitleRow } from "@/components/layout/title-row";
 import { MetaCard } from "@/components/meta-card";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useFilterEngine } from "@/hooks/use-filter-engine";
+import { partyPath } from "@/utils/entity-routes";
 
 export const PartyClientPageHead = ({
   party,
@@ -27,7 +32,8 @@ export const PartyClientPageHead = ({
   partyYearsSums: Record<string, PartyYearStats>;
 }) => {
   const countryConfig = useRequiredCountryConfig();
-  const locale = useBrowserBasedLocale();
+  const locale = useLocale();
+  const formatLocale = useBrowserBasedLocale();
   const t = useTranslations();
   const {
     state: { isFiltered, filteredYears, filteredDonations, stats },
@@ -89,7 +95,7 @@ export const PartyClientPageHead = ({
   const longName = getLongName(party);
   return (
     <>
-      <div
+      <TitleRow
         className="mb-4"
         data-toc-header=""
         data-toc-header-label={t("years.title")}
@@ -99,41 +105,51 @@ export const PartyClientPageHead = ({
           party[PartyField.Short] !== longName ? longName : undefined
         }
       >
-        <p className="mb-2 text-zinc-500 dark:text-zinc-300">
-          {t("years.title")}
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold sm:text-4xl" id="hero-label">
-            {party[PartyField.Short]}
-          </h1>
-          {party[PartyField.Abbr] &&
-          party[PartyField.Abbr] !== party[PartyField.Short] ? (
-            <span className="inline-block rounded-md bg-zinc-100 px-2.5 py-0.5 align-middle text-base font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              {party[PartyField.Abbr]}
-            </span>
+        <div className="min-w-0">
+          <p className="mb-2 text-zinc-500 dark:text-zinc-300">
+            {t("years.title")}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-semibold sm:text-4xl" id="hero-label">
+              {party[PartyField.Short]}
+            </h1>
+            {party[PartyField.Abbr] &&
+            party[PartyField.Abbr] !== party[PartyField.Short] ? (
+              <span className="inline-block rounded-md bg-zinc-100 px-2.5 py-0.5 align-middle text-base font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                {party[PartyField.Abbr]}
+              </span>
+            ) : null}
+          </div>
+          {party[PartyField.Short] !== getLongName(party) ? (
+            <p className="mt-1 text-lg">{getLongName(party)}</p>
           ) : null}
         </div>
-        {party[PartyField.Short] !== getLongName(party) ? (
-          <p className="mt-1 text-lg">{getLongName(party)}</p>
-        ) : null}
-      </div>
+        <EntityActionsMenu
+          id={partyIdFor(countryConfig, party[PartyField.Id])}
+          href={partyPath(locale, countryConfig.id, party[PartyField.Id])}
+        />
+      </TitleRow>
       <div className="mb-3">
         <div className="flex-row space-y-2 sm:flex sm:space-y-0 sm:space-x-10">
           {hasFeature(countryConfig, Features.Donors) ? (
             <MetaCard
               title={t("donation_count")}
-              value={formatNumber(locale, donationCount)}
+              value={formatNumber(formatLocale, donationCount)}
             />
           ) : null}
           <MetaCard
             title={t("sum")}
-            value={formatCountryCurrency(locale, donationSum, countryConfig)}
+            value={formatCountryCurrency(
+              formatLocale,
+              donationSum,
+              countryConfig,
+            )}
           />
           {hasFeature(countryConfig, Features.Donors) && donationCount > 1 && (
             <MetaCard
               title={t("average")}
               value={formatCountryCurrency(
-                locale,
+                formatLocale,
                 donationSum / donationCount,
                 countryConfig,
               )}

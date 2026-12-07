@@ -1,10 +1,7 @@
 import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import { TrackedCountry } from "@donationwatch/core/types/country";
-import {
-  DONOR_ID_HASH_LEN,
-  QUERY_PARAM_BUILD_TS,
-} from "@donationwatch/core/utils/config";
+import { QUERY_PARAM_BUILD_TS } from "@donationwatch/core/utils/config";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -75,14 +72,16 @@ describe("URL builders", () => {
     );
   });
 
-  it("truncates donorId to DONOR_ID_HASH_LEN for sharded donor files", () => {
-    const donorId = "abcdef1234567890";
-    const expectedPrefix = donorId.substring(0, DONOR_ID_HASH_LEN);
-
+  it("loads the donor shard named by the dnr_ id's first payload byte", () => {
+    // payload byte 0 of dnr_de_b653ekt4vp4ekqzq is 0x59 (pinned in core)
     expect(
-      buildDonorDonationsUrl(TrackedCountry.germany, donorId, buildTs),
+      buildDonorDonationsUrl(
+        TrackedCountry.germany,
+        "dnr_de_b653ekt4vp4ekqzq",
+        buildTs,
+      ),
     ).toBe(
-      `/data/germany/donations/by-donor/${expectedPrefix}.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
+      `/data/germany/donations/by-donor/59.json?${QUERY_PARAM_BUILD_TS}=${buildTs}`,
     );
   });
 });

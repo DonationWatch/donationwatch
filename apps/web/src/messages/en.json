@@ -99,7 +99,17 @@
     "download_format": "Download {format}",
     "view_source": "View source",
     "donation_type": "Donation type",
-    "donated_to": "Donated to {recipient}"
+    "donated_to": "Donated to {recipient}",
+    "entity_actions": {
+      "actions": "Page actions",
+      "copy_link": "Copy link",
+      "link_copied": "Link copied",
+      "copy_id": "{kind, select, pty {Copy party ID} dnr {Copy donor ID} other {Copy donation ID}}",
+      "id_copied": "{kind, select, pty {Party ID copied} dnr {Donor ID copied} other {Donation ID copied}}",
+      "copy_failed": "Copy failed",
+      "how_it_works": "How IDs work"
+    },
+    "open_donation": "Open donation page"
   },
   "sort": {
     "asc": "Sort ascending",
@@ -1092,7 +1102,8 @@
       "anonymisation": "Anonymisation & Redactions",
       "licence": "Licence & Provenance",
       "version": "Data Version & Timestamps",
-      "disclaimer": "Disclaimer"
+      "disclaimer": "Disclaimer",
+      "identifiers": "Stable Identifiers"
     },
     "profile": {
       "source": "Official source",
@@ -1178,6 +1189,12 @@
       "title": "Policy Domains & Industry Categories",
       "intro": "Donors in {country} are mapped to 24 specific industry categories grouped under 6 broad policy domains:",
       "disclaimer": "These categories are a best-effort, AI-assisted overlay derived from public company descriptions, industry registries, and association memberships, rather than official disclosure classifications. Direct businesses are distinguished from multi-sector peak bodies, and uncategorized donors remain grouped separately. If you spot a misclassified donor or missing link, please <github>open an issue on GitHub</github> or write to <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Every party, donor and donation has a short, permanent ID that is the same on this website, in the static data files, in exports and in the API: {example}.",
+      "computed": "An ID is computed from the record itself (country, normalized donor name, recipient, date, amount, and a counter for otherwise identical rows), so rebuilding unchanged data always yields the same ID, and adding or removing other donations never shifts it.",
+      "changes": "If the official source corrects an identifying field of a donation (donor name, recipient, date or amount), that donation gets a new ID. Its old donation page then reports that the record changed or was withdrawn upstream.",
+      "source_ref": "Where the official register publishes its own reference (e.g. the UK Electoral Commission), it is shown next to our ID."
     }
   },
   "interests": {
@@ -1305,5 +1322,29 @@
         "description": "Political fundraising trusts, think tanks, and issue campaigns"
       }
     }
+  },
+  "donation": {
+    "title": "Donation {id}",
+    "heading": "Donation",
+    "lead": "{amount} from {donor} to {party} on {date}.",
+    "meta_description": "{amount} donation from {donor} to {party} on {date}, recorded by {source}.",
+    "details": "Details",
+    "amount": "Amount",
+    "date": "Date",
+    "donation_type": "Donation type",
+    "recipient": "Recipient",
+    "original_receiver": "Original recipient",
+    "donor": "Donor",
+    "donor_type": "Donor type",
+    "state": "State",
+    "citation": "Cite this donation",
+    "citation_hint": "Use this page as the reference URL, together with the date you retrieved it.",
+    "reference_url": "Reference URL",
+    "retrieved": "Retrieved",
+    "quickstatements": "Wikidata reference (QuickStatements)",
+    "source": "Source",
+    "source_ref": "Official reference",
+    "methodology": "How these IDs are built",
+    "json": "Machine-readable (JSON)"
   }
 }

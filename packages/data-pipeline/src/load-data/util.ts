@@ -5,10 +5,11 @@ import type {
   DonationsDocumentWithoutDonorIds,
 } from "@donationwatch/core/lib/api/donations-document";
 import type { Donation } from "@donationwatch/core/types/donation";
+import type { IdCountry } from "@donationwatch/core/utils/entity-id";
 import type { Page } from "@playwright/test";
 
 import { DonationField } from "@donationwatch/core/types/donation";
-import { createHash } from "node:crypto";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { access } from "node:fs/promises";
 
 export const RANDOM_COLOR_MARKER = "#FF00FF";
@@ -29,16 +30,6 @@ export const assertNoDuplicateIds = (
 
 export const timeout = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
-
-const hashCache = new Map<string, string>();
-export const hash = (input: string): string => {
-  const cached = hashCache.get(input);
-  if (cached) return cached;
-
-  const hashed = createHash("sha1").update(input).digest("hex");
-  hashCache.set(input, hashed);
-  return hashed;
-};
 
 export const exists = async (path: string): Promise<boolean> => {
   try {
@@ -67,10 +58,13 @@ export const containsWords = (string: string, words: string): boolean => {
   return words.split(" ").every((word) => lower.includes(word.toLowerCase()));
 };
 
+type CountryRef = IdCountry;
+
 export const donationsToDonationsDocumentWithoutDonorIds = (
+  country: CountryRef,
   donations: Donation[],
 ): DonationsDocumentWithoutDonorIds => {
-  const document = donationsToDonationsDocument(donations, false);
+  const document = donationsToDonationsDocument(country, donations, false);
   return {
     donors: document.donors.map(([donorName, ubos]) => [donorName, ubos]),
     ...(document.originalReceivers
@@ -81,9 +75,10 @@ export const donationsToDonationsDocumentWithoutDonorIds = (
 };
 
 export const donationsToDonationsDocumentWithDonorIds = (
+  country: CountryRef,
   donations: Donation[],
 ): DonationsDocument => {
-  return donationsToDonationsDocument(donations, true);
+  return donationsToDonationsDocument(country, donations, true);
 };
 
 // Fields that move from each donation into the document's shared lists.
@@ -94,6 +89,7 @@ const DOCUMENT_LEVEL_FIELDS = new Set<string>([
 ]);
 
 const donationsToDonationsDocument = (
+  country: CountryRef,
   donations: Donation[],
   // donor ids are hashes; skip computing them when the caller drops them
   withDonorIds: boolean,
@@ -108,7 +104,9 @@ const donationsToDonationsDocument = (
     const ubos = donation[DonationField.UBOs];
     const originalReceiver = donation[DonationField.OriginalReceiver];
 
-    donorIds[donorName] = withDonorIds ? hash(donorName) : "";
+    donorIds[donorName] = withDonorIds
+      ? (donorIds[donorName] ?? donorIdFor(country, donorName))
+      : "";
 
     if (ubos?.length) {
       donorUBOs[donorName] ??= new Set([]);

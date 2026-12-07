@@ -21,6 +21,8 @@ import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-s
 import { getWikiDonors } from "@donationwatch/data/loader/wiki-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 
+import { donorPath, partyPath } from "@/utils/entity-routes";
+
 const yearSubPages = ["overview", "donors", "origin/overview"];
 
 // Use this to force a minimum last modified date e.g. for important changes that are not reflected in the data
@@ -158,7 +160,7 @@ export default async function sitemap(props: {
               lastModified,
             },
             getPartiesSync(country).flatMap((party) => {
-              const partiesBaseUrl = `${BASE_URL}/${locale}/${country}/party/${party[PartyField.Id]}`;
+              const partiesBaseUrl = `${BASE_URL}${partyPath(locale, country, party[PartyField.Id])}`;
               const lastDonation = lastPartyStatsDonation(
                 getBuild(config.id).t,
                 partyYearsSums,
@@ -228,7 +230,7 @@ export default async function sitemap(props: {
                 );
 
                 sitemapDonors.push({
-                  url: `${BASE_URL}/${locale}/${country}/donor/${donor.id}`,
+                  url: `${BASE_URL}${donorPath(locale, country, donor.id)}`,
                   lastModified: clampLastModified(lastDonation, lastModified),
                 });
               }

@@ -18,6 +18,7 @@ import type { CitationToastEvent } from "@/components/citation/citation-toast";
 import type { StrictNamespacedTranslator } from "@/utils/translator";
 
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 const prefetchCitationToast = () => {
   void import("./citation-toast");
@@ -96,20 +97,17 @@ export function CitationGenerator({
   const [toastEvent, setToastEvent] = useState<CitationToastEvent | null>(null);
   const nextToastIdRef = useRef(0);
 
-  const generateAndCopy = async (citation: CitationStyleOption) => {
-    try {
-      const text = generateCitation(citation.id, locale, title, url, tCitation);
+  const { copy } = useCopyToClipboard();
 
-      await navigator.clipboard.writeText(text.trim());
-      setToastEvent({
-        id: ++nextToastIdRef.current,
-        message: tCitation("success", {
-          style: citation.label,
-        }),
-      });
-    } catch (e) {
-      console.error("Failed to generate and copy citation", e);
-    }
+  const generateAndCopy = async (citation: CitationStyleOption) => {
+    const text = generateCitation(citation.id, locale, title, url, tCitation);
+    if (!(await copy(text.trim()))) return;
+    setToastEvent({
+      id: ++nextToastIdRef.current,
+      message: tCitation("success", {
+        style: citation.label,
+      }),
+    });
   };
 
   return (

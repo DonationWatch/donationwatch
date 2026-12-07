@@ -19,6 +19,7 @@ export const SERVER_ONLY_NAMESPACES = [
   "per_year",
   "enterprise",
   "methodology",
+  "donation",
 ] as const;
 
 type ServerOnlyNamespace = (typeof SERVER_ONLY_NAMESPACES)[number];

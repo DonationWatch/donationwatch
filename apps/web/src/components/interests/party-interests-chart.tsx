@@ -15,12 +15,12 @@ import {
 } from "@donationwatch/core/types/interests";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
-import { clientSha1 } from "@donationwatch/core/utils/hash";
 import {
   interestColorFor,
   macroDomainColorFor,
@@ -39,6 +39,7 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { donorPath } from "@/utils/entity-routes";
 
 import { useInterestsContext } from "./interests-context";
 
@@ -878,9 +879,8 @@ export const PartyInterestsChart = () => {
               return;
             }
 
-            void clientSha1(data.donorName).then((donorId) => {
-              router.push(`/${routeLocale}/${country.id}/donor/${donorId}`);
-            });
+            const donorId = donorIdFor(country, data.donorName);
+            router.push(donorPath(routeLocale, country.id, donorId));
           }}
         />
         <ChartCard.Footer extraNote={footerNote} />

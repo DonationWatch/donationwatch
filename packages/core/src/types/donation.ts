@@ -50,6 +50,9 @@ export const enum DonationField {
   // Initial recipient committee, PAC, or sub-organization when consolidated under a party
   OriginalReceiver,
   OriginalReceiverIndex,
+  // Counts earlier rows with the same (donor, party, date, amount); only set when > 0.
+  // Input of the donation's stable `txn_` id, see utils/entity-id.ts
+  DuplicateIndex,
 }
 
 export interface Donation {
@@ -67,4 +70,5 @@ export interface Donation {
   [DonationField.DonationType]?: DonationType;
   [DonationField.DonorRegistrationNumber]?: string;
   [DonationField.OriginalReceiver]?: string;
+  [DonationField.DuplicateIndex]?: number;
 }

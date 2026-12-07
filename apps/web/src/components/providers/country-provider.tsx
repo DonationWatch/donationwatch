@@ -67,6 +67,16 @@ export const usePartiesMap = (): PartiesMap => {
   return partiesMap;
 };
 
+/**
+ * Look up a party by an untyped id, e.g. a chart node id. The membership
+ * check is what makes the `ReceiverId` cast safe.
+ */
+export const findParty = (
+  partiesMap: PartiesMap,
+  id: string,
+): Party | undefined =>
+  Object.hasOwn(partiesMap, id) ? partiesMap[id as ReceiverId] : undefined;
+
 export const useParty = (partyId: ReceiverId): Party => {
   const partiesMap = usePartiesMap();
   return partiesMap[partyId] as Party;

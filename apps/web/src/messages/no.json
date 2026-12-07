@@ -99,7 +99,17 @@
     "download_format": "Last ned {format}",
     "view_source": "Vis kilde",
     "donation_type": "Donasjonstype",
-    "donated_to": "Donert til {recipient}"
+    "donated_to": "Donert til {recipient}",
+    "entity_actions": {
+      "actions": "Sidehandlinger",
+      "copy_link": "Kopier lenke",
+      "link_copied": "Lenke kopiert",
+      "copy_id": "{kind, select, pty {Kopier parti-ID} dnr {Kopier giver-ID} other {Kopier donasjons-ID}}",
+      "id_copied": "{kind, select, pty {Parti-ID kopiert} dnr {Giver-ID kopiert} other {Donasjons-ID kopiert}}",
+      "copy_failed": "Kopiering mislyktes",
+      "how_it_works": "Slik fungerer ID-er"
+    },
+    "open_donation": "Åpne donasjonssiden"
   },
   "sort": {
     "asc": "Sorter stigende",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonymisering og sladding",
       "licence": "Lisens og opprinnelse",
       "version": "Dataversjon og tidsstempler",
-      "disclaimer": "Ansvarsfraskrivelse"
+      "disclaimer": "Ansvarsfraskrivelse",
+      "identifiers": "Stabile identifikatorer"
     },
     "profile": {
       "source": "Offisiell kilde",
@@ -1194,6 +1205,12 @@
       "title": "Politikkområder og bransjekategorier",
       "intro": "Givere i {country} er kartlagt til 24 spesifikke bransjekategorier gruppert under 6 brede politikkområder:",
       "disclaimer": "Disse kategoriene er et best mulig KI-assistert tilleggslag basert på offentlige selskapsbeskrivelser, bransjeregistre og foreningsmedlemskap, og ikke en offisiell klassifisering fra innrapporteringsmyndighetene. Direkte selskaper skilles fra flersektorielle paraplyorganisasjoner, og ukategoriserte givere vises fortsatt separat. Hvis du oppdager en feilklassifisert giver eller en manglende kobling, ber vi deg <github>opprette en sak på GitHub</github> eller skrive til <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Hvert parti, hver giver og hver donasjon har en kort, permanent ID som er den samme på dette nettstedet, i de statiske datafilene, i eksporter og i API-et: {example}.",
+      "computed": "En ID beregnes fra selve oppføringen (land, normalisert givernavn, mottaker, dato, beløp og en teller for ellers identiske rader), så uendrede data gir alltid samme ID, og å legge til eller fjerne andre donasjoner flytter den aldri.",
+      "changes": "Hvis den offisielle kilden retter et identifiserende felt i en donasjon (givernavn, mottaker, dato eller beløp), får donasjonen en ny ID. Den gamle donasjonssiden melder da at oppføringen er endret eller trukket tilbake hos kilden.",
+      "source_ref": "Der det offisielle registeret publiserer sin egen referanse, vises den ved siden av vår ID."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Politiske innsamlingsfond, tankesmier og sakskampanjer"
       }
     }
+  },
+  "donation": {
+    "title": "Donasjon {id}",
+    "heading": "Donasjon",
+    "lead": "{amount} fra {donor} til {party} den {date}.",
+    "meta_description": "Donasjon på {amount} fra {donor} til {party} den {date}, publisert av {source}.",
+    "details": "Detaljer",
+    "amount": "Beløp",
+    "date": "Dato",
+    "donation_type": "Donasjonstype",
+    "recipient": "Mottaker",
+    "original_receiver": "Opprinnelig mottaker",
+    "donor": "Giver",
+    "donor_type": "Givertype",
+    "state": "Fylke",
+    "citation": "Siter denne donasjonen",
+    "citation_hint": "Bruk denne siden som referanse-URL, sammen med datoen du hentet den.",
+    "reference_url": "Referanse-URL",
+    "retrieved": "Hentet",
+    "quickstatements": "Wikidata-referanse (QuickStatements)",
+    "source": "Kilde",
+    "source_ref": "Offisiell referanse",
+    "methodology": "Hvordan disse ID-ene lages",
+    "json": "Maskinlesbar (JSON)"
   }
 }

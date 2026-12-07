@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
-import { TOP_DONORS_TO_SHOW } from "@donationwatch/core/utils/config";
+import {
+  BRAND_COLOR,
+  TOP_DONORS_TO_SHOW,
+} from "@donationwatch/core/utils/config";
 import {
   COUNTRIES,
   getCountryName,
@@ -131,7 +134,7 @@ export default async function YearsPage(
   return (
     <ScopedClientIntlProvider messages={pageMessages}>
       <AbsoluteMultipleColorsGradient
-        colors={[{ color: "#3730a3", width: 100 }]}
+        colors={[{ color: BRAND_COLOR, width: 100 }]}
       />
 
       <section

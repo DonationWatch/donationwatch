@@ -5,6 +5,7 @@ import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyField } from "@donationwatch/core/types/party";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getParties } from "@donationwatch/data/loader/parties";
@@ -14,7 +15,6 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import type { CountryDonationIndex } from "./donation-index";
 import type { CountryRenderItem } from "./generate-images-worker";
 
-import { hash } from "../load-data/util";
 import { getDonations } from "../load-donations";
 import {
   EMPTY_DONOR_DATA,
@@ -32,6 +32,7 @@ const loadDonorMeta = async (
 };
 
 const prepareCountryDonors = (
+  countryConfig: CountryConfig,
   biggestDonors: BigDonor[],
   donorMeta: DonorMetaSource,
   index: CountryDonationIndex,
@@ -43,7 +44,7 @@ const prepareCountryDonors = (
 
   for (const [donorName, meta] of Object.entries(donorMeta.donors)) {
     if (!meta.wiki) continue;
-    const id = hash(donorName);
+    const id = donorIdFor(countryConfig, donorName);
     if (existingDonorIds.has(id)) continue;
 
     const precomputed = index.donors.get(donorName);
@@ -98,7 +99,12 @@ export const buildCountryRenderItems = async (
   const items: CountryRenderItem[] = [{ kind: "cover", relPath: "cover.png" }];
 
   if (includeDonors) {
-    const donors = prepareCountryDonors(biggestDonors, donorMeta, index);
+    const donors = prepareCountryDonors(
+      countryConfig,
+      biggestDonors,
+      donorMeta,
+      index,
+    );
     for (const donor of donors) {
       items.push({
         kind: "donor",

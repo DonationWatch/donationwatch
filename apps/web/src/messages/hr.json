@@ -99,7 +99,17 @@
     "download_format": "Preuzmi {format}",
     "view_source": "Prikaži izvor",
     "donation_type": "Vrsta donacije",
-    "donated_to": "Donirano za {recipient}"
+    "donated_to": "Donirano za {recipient}",
+    "entity_actions": {
+      "actions": "Radnje stranice",
+      "copy_link": "Kopiraj poveznicu",
+      "link_copied": "Poveznica kopirana",
+      "copy_id": "{kind, select, pty {Kopiraj ID stranke} dnr {Kopiraj ID donatora} other {Kopiraj ID donacije}}",
+      "id_copied": "{kind, select, pty {ID stranke kopiran} dnr {ID donatora kopiran} other {ID donacije kopiran}}",
+      "copy_failed": "Kopiranje nije uspjelo",
+      "how_it_works": "Kako ID-ovi funkcioniraju"
+    },
+    "open_donation": "Otvori stranicu donacije"
   },
   "sort": {
     "asc": "Sortiraj uzlazno",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonimizacija i redigiranje",
       "licence": "Licenca i podrijetlo",
       "version": "Verzija podataka i vremenske oznake",
-      "disclaimer": "Izjava o odricanju odgovornosti"
+      "disclaimer": "Izjava o odricanju odgovornosti",
+      "identifiers": "Stabilni identifikatori"
     },
     "profile": {
       "source": "Službeni izvor",
@@ -1194,6 +1205,12 @@
       "title": "Područja politike i kategorije industrija",
       "intro": "Donatori u državi {country} raspoređeni su u 24 specifične kategorije industrija okupljene pod 6 širih područja politike:",
       "disclaimer": "Ove kategorije predstavljaju najbolju moguću nadogradnju uz pomoć AI-ja, izrađenu na temelju javnih opisa tvrtki, industrijskih registara i članstva u udruženjima, a ne službene klasifikacije tijela za objavu podataka. Izravne tvrtke odvojene su od višesektorskih krovnih tijela, a nekategorizirani donatori ostaju prikazani zasebno. Ako uočite pogrešno razvrstanog donatora ili poveznicu koja nedostaje, <github>otvorite issue na GitHubu</github> ili pišite na <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Svaka stranka, donator i donacija ima kratak, trajan ID koji je isti na ovoj web-stranici, u statičkim podatkovnim datotekama, izvozima i API-ju: {example}.",
+      "computed": "ID se izračunava iz samog zapisa (država, normalizirano ime donatora, primatelj, datum, iznos i brojač za inače identične retke), pa nepromijenjeni podaci uvijek daju isti ID, a dodavanje ili uklanjanje drugih donacija ga nikad ne pomiče.",
+      "changes": "Ako službeni izvor ispravi identifikacijsko polje donacije (ime donatora, primatelja, datum ili iznos), donacija dobiva novi ID. Njezina stara stranica tada navodi da je zapis promijenjen ili povučen na izvoru.",
+      "source_ref": "Gdje službeni registar objavljuje vlastitu referencu, prikazuje se uz naš ID."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Politički fondovi za prikupljanje sredstava, think tankovi i tematske kampanje"
       }
     }
+  },
+  "donation": {
+    "title": "Donacija {id}",
+    "heading": "Donacija",
+    "lead": "{amount} od {donor} za {party} dana {date}.",
+    "meta_description": "Donacija od {amount} od {donor} za {party} dana {date}, objavio: {source}.",
+    "details": "Pojedinosti",
+    "amount": "Iznos",
+    "date": "Datum",
+    "donation_type": "Vrsta donacije",
+    "recipient": "Primatelj",
+    "original_receiver": "Izvorni primatelj",
+    "donor": "Donator",
+    "donor_type": "Vrsta donatora",
+    "state": "Županija",
+    "citation": "Citiraj ovu donaciju",
+    "citation_hint": "Koristite ovu stranicu kao referentni URL, zajedno s datumom pristupa.",
+    "reference_url": "Referentni URL",
+    "retrieved": "Pristupljeno",
+    "quickstatements": "Wikidata referenca (QuickStatements)",
+    "source": "Izvor",
+    "source_ref": "Službena referenca",
+    "methodology": "Kako nastaju ovi ID-ovi",
+    "json": "Strojno čitljivo (JSON)"
   }
 }

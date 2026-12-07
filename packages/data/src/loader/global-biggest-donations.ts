@@ -4,11 +4,12 @@ import type {
 } from "@donationwatch/core/types/country";
 import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { DonorType } from "@donationwatch/core/types/donor";
+import type { DonorId } from "@donationwatch/core/utils/entity-id";
 
 export interface GlobalBiggestDonation {
   id: string;
   donor: string;
-  donorId: string;
+  donorId: DonorId;
   country: TrackedCountry;
   party: ReceiverId;
   amount: number;
@@ -16,11 +17,13 @@ export interface GlobalBiggestDonation {
   amountInEur: number;
   date: string;
   donorType?: DonorType;
+  // only set for same-day duplicates; an input of the donation's `txn_` id
+  duplicateIndex?: number;
 }
 
 export interface GlobalBiggestDonor {
   donor: string;
-  donorId: string;
+  donorId: DonorId;
   country: TrackedCountry;
   sum: number;
   currency: Currency;

@@ -40,6 +40,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { LastModifiedSchema } from "@/components/schema";
 import { NavigationTabs } from "@/components/tabs";
 import { WikiQuote } from "@/components/wiki-quote";
+import { partyPath } from "@/utils/entity-routes";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
@@ -141,7 +142,7 @@ export default async function PartyLayout(
   if (!isValidParty(partyId, countryConfig)) {
     const correctParty = findCorrectParty(countryConfig.id, partyId);
     if (correctParty) {
-      redirect(`/${locale}/${country}/party/${correctParty[PartyField.Id]}`);
+      redirect(partyPath(locale, country, correctParty[PartyField.Id]));
     }
     return notFound();
   }
@@ -159,24 +160,29 @@ export default async function PartyLayout(
   const tabItems: TabItem[] = [
     {
       icon: UserRound,
-      href: `/${locale}/${country}/party/${party[PartyField.Id]}/donors`,
+      href: partyPath(locale, country, party[PartyField.Id], "donors"),
       label: t("donors.title"),
     },
     {
       icon: History,
-      href: `/${locale}/${country}/party/${party[PartyField.Id]}/changes`,
+      href: partyPath(locale, country, party[PartyField.Id], "changes"),
       label: t("changes.title"),
     },
     // We can show a timeline chart here as the party page chart falls back to year resolution if we have no dates
     {
       icon: ChartLine,
-      href: `/${locale}/${country}/party/${party[PartyField.Id]}/timeline`,
+      href: partyPath(locale, country, party[PartyField.Id], "timeline"),
       label: t("timeline.title"),
     },
     hasFeature(countryConfig, Features.Origin)
       ? {
           icon: Earth,
-          href: `/${locale}/${country}/party/${party[PartyField.Id]}/origin/overview`,
+          href: partyPath(
+            locale,
+            country,
+            party[PartyField.Id],
+            "origin/overview",
+          ),
           label: t("origin.title"),
         }
       : undefined,

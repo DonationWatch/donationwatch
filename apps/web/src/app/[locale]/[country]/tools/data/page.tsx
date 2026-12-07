@@ -5,6 +5,7 @@ import {
   BMAC_URL,
   CONTACT_MAIL,
   DATA_LICENSE,
+  DATA_LICENSE_URL,
 } from "@donationwatch/core/utils/config";
 import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
@@ -140,7 +141,7 @@ export default async function Page(
                   country: localizedCountryName,
                   license: (
                     <a
-                      href="https://creativecommons.org/licenses/by/4.0/deed.en"
+                      href={DATA_LICENSE_URL}
                       target="_blank"
                       rel={"noopener noreferrer"}
                       className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
@@ -190,7 +191,7 @@ export default async function Page(
                 variables={{
                   license: (
                     <a
-                      href="https://creativecommons.org/licenses/by/4.0/"
+                      href={DATA_LICENSE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary-700 dark:text-primary-400 underline hover:no-underline"

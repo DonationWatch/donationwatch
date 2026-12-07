@@ -1,5 +1,6 @@
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { DONOR_WITH_WIKIPEDIA_ARTICLE } from "@donationwatch/core/utils/config";
-import { sha1Sync as hash } from "@donationwatch/core/utils/hash";
+import { generateDonorId } from "@donationwatch/core/utils/entity-id";
 import { expect } from "@playwright/test";
 
 import { test } from "./util/fixture";
@@ -99,9 +100,12 @@ test.describe("Scroll behavior", () => {
     page,
     baseURL,
   }) => {
-    const donorHash = hash(DONOR_WITH_WIKIPEDIA_ARTICLE);
+    const donorId = generateDonorId(
+      TrackedCountry.germany,
+      DONOR_WITH_WIKIPEDIA_ARTICLE,
+    );
     await page.goto(
-      `${baseURL}/germany/donor/${donorHash}#sec-donor-donations-table`,
+      `${baseURL}/germany/donor/${donorId}#sec-donor-donations-table`,
     );
 
     const section = page.locator("#sec-donor-donations-table").first();

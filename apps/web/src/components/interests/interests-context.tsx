@@ -19,6 +19,8 @@ import {
 } from "@donationwatch/data/queries/aggregate-interests";
 import { createContext, use, useMemo, useState } from "react";
 
+import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+
 export type ViewMode = "exposure" | "core";
 
 export type InterestsScope =
@@ -77,9 +79,10 @@ export const InterestsProvider = ({
   const [viewMode, setViewMode] = useState<ViewMode>("exposure");
   const [isGrouped, setIsGrouped] = useState(true);
 
+  const countryConfig = useRequiredCountryConfig();
   const interestMap = useMemo(
-    () => buildDonorInterestLookup(donorInterests),
-    [donorInterests],
+    () => buildDonorInterestLookup(countryConfig, donorInterests),
+    [countryConfig, donorInterests],
   );
 
   const { totalPartyDonations, tagStats } = useMemo(() => {

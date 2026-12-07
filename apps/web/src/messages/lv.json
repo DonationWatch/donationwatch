@@ -99,7 +99,17 @@
     "download_format": "Lejupielādēt {format}",
     "view_source": "Skatīt avotu",
     "donation_type": "Ziedojuma veids",
-    "donated_to": "Ziedots saņēmējam {recipient}"
+    "donated_to": "Ziedots saņēmējam {recipient}",
+    "entity_actions": {
+      "actions": "Lapas darbības",
+      "copy_link": "Kopēt saiti",
+      "link_copied": "Saite nokopēta",
+      "copy_id": "{kind, select, pty {Kopēt partijas ID} dnr {Kopēt ziedotāja ID} other {Kopēt ziedojuma ID}}",
+      "id_copied": "{kind, select, pty {Partijas ID nokopēts} dnr {Ziedotāja ID nokopēts} other {Ziedojuma ID nokopēts}}",
+      "copy_failed": "Kopēšana neizdevās",
+      "how_it_works": "Kā darbojas ID"
+    },
+    "open_donation": "Atvērt ziedojuma lapu"
   },
   "sort": {
     "asc": "Kārtot augošā secībā",
@@ -1108,7 +1118,8 @@
       "anonymisation": "Anonimizācija un rediģējumi",
       "licence": "Licence un izcelsme",
       "version": "Datu versija un laika zīmogi",
-      "disclaimer": "Atruna"
+      "disclaimer": "Atruna",
+      "identifiers": "Stabili identifikatori"
     },
     "profile": {
       "source": "Oficiālais avots",
@@ -1194,6 +1205,12 @@
       "title": "Politikas jomas un nozaru kategorijas",
       "intro": "Ziedotāji valstī {country} ir iedalīti 24 konkrētās nozaru kategorijās, kas apvienotas 6 plašās politikas jomās:",
       "disclaimer": "Šīs kategorijas ir pēc labākās sirdsapziņas un ar mākslīgā intelekta palīdzību veidots papildu slānis, kas balstīts uz publiskiem uzņēmumu aprakstiem, nozaru reģistriem un dalību asociācijās, nevis oficiāla pārskatu klasifikācija. Tiešie uzņēmumi ir nošķirti no daudznozaru jumta organizācijām, un nekategorizētie ziedotāji tiek uzrādīti atsevišķi. Ja pamanāt nepareizi klasificētu ziedotāju vai trūkstošu saikni, lūdzu, <github>atveriet pieteikumu vietnē GitHub</github> vai rakstiet uz <emailLink>{email}</emailLink>."
+    },
+    "identifiers": {
+      "summary": "Katrai partijai, ziedotājam un ziedojumam ir īss, pastāvīgs ID, kas ir vienāds šajā vietnē, statiskajos datu failos, eksportos un API: {example}.",
+      "computed": "ID tiek aprēķināts no paša ieraksta (valsts, normalizēts ziedotāja vārds, saņēmējs, datums, summa un skaitītājs citādi identiskām rindām), tāpēc nemainīgi dati vienmēr dod to pašu ID, un citu ziedojumu pievienošana vai noņemšana to nekad nepārbīda.",
+      "changes": "Ja oficiālais avots labo ziedojuma identificējošu lauku (ziedotāja vārdu, saņēmēju, datumu vai summu), ziedojums saņem jaunu ID. Tā vecā lapa tad norāda, ka ieraksts avotā ir mainīts vai atsaukts.",
+      "source_ref": "Ja oficiālais reģistrs publicē savu atsauci (piemēram, KNAB), tā tiek rādīta blakus mūsu ID."
     }
   },
   "interests": {
@@ -1321,5 +1338,29 @@
         "description": "Politiskie ziedojumu vākšanas fondi, domnīcas un tematiskās kampaņas"
       }
     }
+  },
+  "donation": {
+    "title": "Ziedojums {id}",
+    "heading": "Ziedojums",
+    "lead": "{amount} no {donor} partijai {party} {date}.",
+    "meta_description": "Ziedojums {amount} apmērā no {donor} partijai {party} {date}, publicējis: {source}.",
+    "details": "Informācija",
+    "amount": "Summa",
+    "date": "Datums",
+    "donation_type": "Ziedojuma veids",
+    "recipient": "Saņēmējs",
+    "original_receiver": "Sākotnējais saņēmējs",
+    "donor": "Ziedotājs",
+    "donor_type": "Ziedotāja veids",
+    "state": "Reģions",
+    "citation": "Citēt šo ziedojumu",
+    "citation_hint": "Izmantojiet šo lapu kā atsauces URL kopā ar datumu, kad to apskatījāt.",
+    "reference_url": "Atsauces URL",
+    "retrieved": "Skatīts",
+    "quickstatements": "Wikidata atsauce (QuickStatements)",
+    "source": "Avots",
+    "source_ref": "Oficiālā atsauce",
+    "methodology": "Kā tiek veidoti šie ID",
+    "json": "Mašīnlasāms (JSON)"
   }
 }

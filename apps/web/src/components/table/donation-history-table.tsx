@@ -3,24 +3,20 @@ import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 import type { HistoryEntry } from "@donationwatch/data/queries/get-history";
 
-import {
-  DonationField,
-  DonationType,
-} from "@donationwatch/core/types/donation";
+import { DonationType } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import {
-  formatCountryCurrency,
-  formatTwoDigitDate,
-} from "@donationwatch/core/utils/formatter";
+import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { getLongName } from "@donationwatch/core/utils/party";
 import {
   matchesSearch,
   normalizeSearch,
 } from "@donationwatch/core/utils/string";
-import { getHistory } from "@donationwatch/data/queries/get-history";
+import {
+  getHistory,
+  historyEntryDonationId,
+} from "@donationwatch/data/queries/get-history";
 import { cn } from "@donationwatch/ui/lib/utils";
 import {
   type ColumnDef,
@@ -50,6 +46,7 @@ import {
 import { useLocale } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 
+import { DonationDateWithLink } from "@/components/donations/donation-short-date";
 import { DonationTypeLabel } from "@/components/donations/donation-type";
 import { ExternalDonationLink } from "@/components/donations/external-donation-link";
 import { DonorLink } from "@/components/donors/donor-link";
@@ -234,15 +231,12 @@ export const DonationHistoryTable = ({
             return (
               <div className="flex min-w-0 grow flex-col gap-0.5 text-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="shrink-0 font-mono text-zinc-500 dark:text-zinc-400">
-                    {historyEntry.date !==
-                    donationYear({ [DonationField.Date]: historyEntry.date })
-                      ? formatTwoDigitDate(
-                          browserBasedLocale,
-                          new Date(historyEntry.date),
-                        )
-                      : historyEntry.date}
-                  </div>
+                  <DonationDateWithLink
+                    id={historyEntryDonationId(country, historyEntry)}
+                    date={historyEntry.date}
+                    locale={browserBasedLocale}
+                    className="shrink-0 font-mono text-zinc-500 dark:text-zinc-400"
+                  />
                   <PartyLink
                     className="min-w-0 overflow-hidden"
                     party={historyEntry.party}
@@ -308,14 +302,13 @@ export const DonationHistoryTable = ({
           meta: {
             className: "font-mono",
           },
-          cell: (cell) => {
-            const date = cell.getValue();
-
-            if (date === donationYear({ [DonationField.Date]: date }))
-              return date;
-
-            return formatTwoDigitDate(browserBasedLocale, new Date(date));
-          },
+          cell: (cell) => (
+            <DonationDateWithLink
+              id={historyEntryDonationId(country, cell.row.original)}
+              date={cell.getValue()}
+              locale={browserBasedLocale}
+            />
+          ),
         }),
         columnHelper.accessor("party", {
           header: t("common.party"),

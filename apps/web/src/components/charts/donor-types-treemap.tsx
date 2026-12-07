@@ -3,7 +3,7 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
-import { clientSha1 } from "@donationwatch/core/utils/hash";
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 
@@ -14,6 +14,7 @@ import {
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { donorPath } from "@/utils/entity-routes";
 
 import { ExpandableReactEchart } from "./expandable-react-echart";
 import { extractTreemapClickTarget } from "./options/shared";
@@ -67,9 +68,8 @@ export const DonorTypesTreemap = ({
       onClick={(params) => {
         const target = extractTreemapClickTarget(params);
         if (target?.depth === 4) {
-          void clientSha1(target.id).then((donorId) => {
-            router.push(`/${locale}/${country.id}/donor/${donorId}`);
-          });
+          const donorId = donorIdFor(country, target.id);
+          router.push(donorPath(locale, country.id, donorId));
         }
       }}
     />

@@ -15,6 +15,8 @@ import {
 } from "@donationwatch/core/utils/config";
 import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
+import { isYearOnlyDate } from "@donationwatch/core/utils/date";
+import { ENTITY_KINDS } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatDate,
@@ -51,7 +53,13 @@ import {
   ArticleTitle,
   ArticleWithToc,
 } from "@/components/layout/article";
+import {
+  KeyValueCard,
+  KeyValueRow,
+  KeyValueWideRow,
+} from "@/components/layout/key-value-card";
 import { Translation } from "@/components/translation";
+import { METHODOLOGY_IDENTIFIERS_SECTION_ID } from "@/utils/entity-routes";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
@@ -153,9 +161,9 @@ export default async function Page(
   const yearsRange = formatYearsRange(countryConfig.years);
   const formattedBuildDate = formatDate(locale, new Date(buildMeta.t));
   const formattedLatestTransaction = countryConfig.lastDonationDate
-    ? countryConfig.lastDonationDate.length > 4
-      ? formatDate(locale, new Date(countryConfig.lastDonationDate))
-      : countryConfig.lastDonationDate
+    ? isYearOnlyDate(countryConfig.lastDonationDate)
+      ? countryConfig.lastDonationDate
+      : formatDate(locale, new Date(countryConfig.lastDonationDate))
     : null;
 
   const categorizedDonors = await getCountryCategorizedDonors(countryConfig.id);
@@ -241,198 +249,128 @@ export default async function Page(
         </ArticleHeader>
         {/* Dataset Profile Summary Card */}
         <ArticleSection title={tMethodology("sections.profile")}>
-          <dl className="grid gap-x-8 gap-y-4 rounded-lg border border-neutral-200 bg-neutral-50/60 p-5 text-sm sm:grid-cols-2 dark:border-neutral-800 dark:bg-neutral-900/40">
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.source")}
-              </dt>
-              <dd className="mt-0.5">
-                <a
-                  href={countryConfig.source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                >
-                  {countryConfig.source.name}
-                </a>
-              </dd>
-            </div>
+          <KeyValueCard>
+            <KeyValueRow label={tMethodology("profile.source")}>
+              <a
+                href={countryConfig.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
+              >
+                {countryConfig.source.name}
+              </a>
+            </KeyValueRow>
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.coverage")}
-              </dt>
-              <dd className="mt-0.5">
-                {countryConfig.preliminaryDataSince
-                  ? tMethodology("profile.coverage_preliminary", {
-                      range: yearsRange,
-                      preliminarySince: countryConfig.preliminaryDataSince,
-                    })
-                  : yearsRange}
-              </dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.coverage")}>
+              {countryConfig.preliminaryDataSince
+                ? tMethodology("profile.coverage_preliminary", {
+                    range: yearsRange,
+                    preliminarySince: countryConfig.preliminaryDataSince,
+                  })
+                : yearsRange}
+            </KeyValueRow>
 
             {totalDonationCount > 0 && (
-              <div>
-                <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                  {tMethodology("profile.volume")}
-                </dt>
-                <dd className="mt-0.5">
-                  <Translation
-                    t={tMethodology}
-                    translationId="profile.volume_value"
-                    variables={{
-                      count: <FormattedNumber value={totalDonationCount} />,
-                      sum: (
-                        <FormattedCountryCurrency value={totalDonationSum} />
-                      ),
-                      parties: <FormattedNumber value={parties.length} />,
-                    }}
-                  />
-                </dd>
-              </div>
+              <KeyValueRow label={tMethodology("profile.volume")}>
+                <Translation
+                  t={tMethodology}
+                  translationId="profile.volume_value"
+                  variables={{
+                    count: <FormattedNumber value={totalDonationCount} />,
+                    sum: <FormattedCountryCurrency value={totalDonationSum} />,
+                    parties: <FormattedNumber value={parties.length} />,
+                  }}
+                />
+              </KeyValueRow>
             )}
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.cadence")}
-              </dt>
-              <dd className="mt-0.5">
-                {tMethodology("profile.cadence_value", {
-                  cadence: updateCadence ?? "default",
-                })}
-              </dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.cadence")}>
+              {tMethodology("profile.cadence_value", {
+                cadence: updateCadence ?? "default",
+              })}
+            </KeyValueRow>
 
             {formattedLatestTransaction && (
-              <div>
-                <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                  {tMethodology("profile.latest_transaction")}
-                </dt>
-                <dd className="mt-0.5">{formattedLatestTransaction}</dd>
-              </div>
+              <KeyValueRow label={tMethodology("profile.latest_transaction")}>
+                {formattedLatestTransaction}
+              </KeyValueRow>
             )}
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.last_processed")}
-              </dt>
-              <dd className="mt-0.5">{formattedBuildDate}</dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.last_processed")}>
+              {formattedBuildDate}
+            </KeyValueRow>
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.donation_threshold")}
-              </dt>
-              <dd className="mt-0.5">
-                {countryConfig.minPublicDonationAmount > 1 ? (
-                  <>
-                    &ge;{" "}
-                    <FormattedCountryCurrency
-                      value={countryConfig.minPublicDonationAmount}
-                    />
-                  </>
-                ) : (
-                  tMethodology("profile.donation_threshold_all")
-                )}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.party_threshold")}
-              </dt>
-              <dd className="mt-0.5">
-                {knownPartyRequirements && partyThresholdType ? (
-                  <Translation
-                    t={tMethodology}
-                    translationId="profile.party_threshold_value"
-                    variables={{
-                      type: partyThresholdType,
-                      count: (
-                        <FormattedNumber value={knownPartyRequirements.count} />
-                      ),
-                      sum: (
-                        <FormattedCountryCurrency
-                          value={Math.max(0, knownPartyRequirements.sum)}
-                        />
-                      ),
-                    }}
+            <KeyValueRow label={tMethodology("profile.donation_threshold")}>
+              {countryConfig.minPublicDonationAmount > 1 ? (
+                <>
+                  &ge;{" "}
+                  <FormattedCountryCurrency
+                    value={countryConfig.minPublicDonationAmount}
                   />
-                ) : (
-                  tMethodology("profile.party_threshold_all")
-                )}
-              </dd>
-            </div>
+                </>
+              ) : (
+                tMethodology("profile.donation_threshold_all")
+              )}
+            </KeyValueRow>
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.granularity")}
-              </dt>
-              <dd className="mt-0.5">
-                {hasIndividualDonors
-                  ? tMethodology("profile.granularity_individual")
-                  : tMethodology("profile.granularity_aggregate")}
-              </dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.party_threshold")}>
+              {knownPartyRequirements && partyThresholdType ? (
+                <Translation
+                  t={tMethodology}
+                  translationId="profile.party_threshold_value"
+                  variables={{
+                    type: partyThresholdType,
+                    count: (
+                      <FormattedNumber value={knownPartyRequirements.count} />
+                    ),
+                    sum: (
+                      <FormattedCountryCurrency
+                        value={Math.max(0, knownPartyRequirements.sum)}
+                      />
+                    ),
+                  }}
+                />
+              ) : (
+                tMethodology("profile.party_threshold_all")
+              )}
+            </KeyValueRow>
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.temporal_resolution")}
-              </dt>
-              <dd className="mt-0.5">
-                {hasExactDates
-                  ? tMethodology("profile.resolution_date")
-                  : tMethodology("profile.resolution_year")}
-              </dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.granularity")}>
+              {hasIndividualDonors
+                ? tMethodology("profile.granularity_individual")
+                : tMethodology("profile.granularity_aggregate")}
+            </KeyValueRow>
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.origin_coverage")}
-              </dt>
-              <dd className="mt-0.5">
-                {hasOrigin
-                  ? tMethodology("profile.origin_yes")
-                  : tMethodology("profile.origin_no")}
-              </dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.temporal_resolution")}>
+              {hasExactDates
+                ? tMethodology("profile.resolution_date")
+                : tMethodology("profile.resolution_year")}
+            </KeyValueRow>
 
-            <div>
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.external_ids")}
-              </dt>
-              <dd className="mt-0.5">{externalIdsSummary}</dd>
-            </div>
+            <KeyValueRow label={tMethodology("profile.origin_coverage")}>
+              {hasOrigin
+                ? tMethodology("profile.origin_yes")
+                : tMethodology("profile.origin_no")}
+            </KeyValueRow>
+
+            <KeyValueRow label={tMethodology("profile.external_ids")}>
+              {externalIdsSummary}
+            </KeyValueRow>
 
             {includedDonationTypeItems && (
-              <div className="sm:col-span-2">
-                <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                  {tMethodology("profile.donation_types")}
-                </dt>
-                <dd className="mt-0.5">
-                  <FormatAnd
-                    locale={locale}
-                    items={includedDonationTypeItems}
-                  />
-                </dd>
-              </div>
+              <KeyValueWideRow label={tMethodology("profile.donation_types")}>
+                <FormatAnd locale={locale} items={includedDonationTypeItems} />
+              </KeyValueWideRow>
             )}
 
             {classifiedDonorTypes && (
-              <div className="sm:col-span-2">
-                <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                  {tMethodology("profile.donor_types")}
-                </dt>
-                <dd className="mt-0.5">{classifiedDonorTypes}</dd>
-              </div>
+              <KeyValueWideRow label={tMethodology("profile.donor_types")}>
+                {classifiedDonorTypes}
+              </KeyValueWideRow>
             )}
 
-            <div className="sm:col-span-2">
-              <dt className="font-semibold text-neutral-600 dark:text-neutral-400">
-                {tMethodology("profile.access")}
-              </dt>
-              <dd className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+            <KeyValueWideRow label={tMethodology("profile.access")}>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
                 <Link
                   href={exportPageHref}
                   prefetch={false}
@@ -448,9 +386,9 @@ export default async function Page(
                 >
                   {tMethodology("profile.pipeline_link")}
                 </a>
-              </dd>
-            </div>
-          </dl>
+              </div>
+            </KeyValueWideRow>
+          </KeyValueCard>
         </ArticleSection>
 
         {/* Section 1: Data Source & Scope */}
@@ -714,6 +652,27 @@ export default async function Page(
 
         {/* Section 5: Anonymisation & Redactions (omitted if none) */}
         <MethodologyAnonymisationSection />
+
+        {/* Stable identifiers (see core utils/entity-id.ts) */}
+        <ArticleSection
+          id={METHODOLOGY_IDENTIFIERS_SECTION_ID}
+          title={tMethodology("sections.identifiers")}
+        >
+          <div className="space-y-3">
+            <p>
+              {tMethodology("identifiers.summary", {
+                example: ENTITY_KINDS.map(
+                  (kind) => `${kind}_${countryConfig.code.toLowerCase()}_…`,
+                ).join(", "),
+              })}
+            </p>
+            <p>{tMethodology("identifiers.computed")}</p>
+            <p>{tMethodology("identifiers.changes")}</p>
+            {hasFeature(countryConfig, Features.ExternalDonationIds) ? (
+              <p>{tMethodology("identifiers.source_ref")}</p>
+            ) : null}
+          </div>
+        </ArticleSection>
 
         {/* Section 6: Licence & Provenance */}
         <ArticleSection title={tMethodology("sections.licence")}>

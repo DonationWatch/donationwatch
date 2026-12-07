@@ -84,7 +84,3 @@ export const sha1Sync = (input: string): string => {
   shaCache[input] = hashed;
   return hashed;
 };
-
-export const clientSha1 = async (string: string): Promise<string> => {
-  return sha1Sync(string);
-};

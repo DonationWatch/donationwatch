@@ -18,7 +18,7 @@ import {
   ArticleTitle,
   ArticleWithToc,
 } from "@/components/layout/article";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -88,7 +88,7 @@ export default async function Page(props: PageProps<"/[locale]/about">) {
   const tAbout = await getTranslations({ locale, namespace: "about" });
 
   return (
-    <NonCountryRootLayout locale={locale}>
+    <SiteShell locale={locale}>
       <ArticleWithToc tocTitle={tAbout("title")}>
         <ArticleHeader>
           <ArticleTitle>{tAbout("title")}</ArticleTitle>
@@ -132,6 +132,6 @@ export default async function Page(props: PageProps<"/[locale]/about">) {
           </div>
         </ArticleSection>
       </ArticleWithToc>
-    </NonCountryRootLayout>
+    </SiteShell>
   );
 }

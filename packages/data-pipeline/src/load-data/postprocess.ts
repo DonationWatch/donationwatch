@@ -31,7 +31,6 @@ import { firstItem, lastItem } from "@donationwatch/core/utils/array";
 import {
   ANONYMIZED_DONOR_KEYWORD,
   BIGGEST_DONATIONS_COUNT,
-  DONOR_ID_HASH_LEN,
   DONOR_TO_PARTY_BY_YEAR,
   GLOBAL_BIGGEST_DONATIONS_COUNT,
   GLOBAL_BIGGEST_DONORS_COUNT,
@@ -41,6 +40,7 @@ import {
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { convertToEur } from "@donationwatch/core/utils/currency";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { donorIdFor, donorShard } from "@donationwatch/core/utils/entity-id";
 import { sumPartySums } from "@donationwatch/core/utils/math";
 import { getLongName } from "@donationwatch/core/utils/party";
 import { donationDateSorter } from "@donationwatch/core/utils/sort";
@@ -58,10 +58,10 @@ import { loadDonations } from "../load-donations";
 import { DATA_COUNTRIES_DIR, WEB_PUBLIC_DIR } from "../paths";
 import { jsonAsTsModuleWithType, parseJsonTsModule } from "../utils";
 import { runCountryWorkers, serveCountryWorker } from "./country-workers";
+import { buildLegacyDonorIdTable } from "./entity-ids";
 import {
   donationsToDonationsDocumentWithDonorIds,
   donationsToDonationsDocumentWithoutDonorIds,
-  hash,
 } from "./util";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -294,7 +294,7 @@ const buildBiggestDonors = (country: CountryConfig, donations: Donation[]) => {
   }
 
   return [...biggest].map(([name, { sum, partyYearSums }]) => ({
-    id: hash(name),
+    id: donorIdFor(country, name),
     name,
     sum,
     partyYearSums,
@@ -324,7 +324,7 @@ const buildWikiDonors = (
     if (!wikiDonorNames.has(donorName)) return;
 
     const year = donationYear(donation);
-    const donorId = hash(donorName);
+    const donorId = donorIdFor(country, donorName);
     result[donorId] ??= {
       sum: 0,
       name: donorName,
@@ -440,7 +440,7 @@ const buildGlobalBiggestCandidates = (
         return {
           id: donation[DonationField.Id],
           donor: donorName,
-          donorId: hash(donorName),
+          donorId: donorIdFor(countryConfig, donorName),
           country: countryConfig.id,
           party: donation[DonationField.Receiver],
           amount,
@@ -450,6 +450,9 @@ const buildGlobalBiggestCandidates = (
           ...(donation[DonationField.DonorType] !== undefined
             ? { donorType: donation[DonationField.DonorType] }
             : {}),
+          ...(donation[DonationField.DuplicateIndex] !== undefined
+            ? { duplicateIndex: donation[DonationField.DuplicateIndex] }
+            : {}),
         };
       }),
     donors: [...donorSums]
@@ -457,7 +460,7 @@ const buildGlobalBiggestCandidates = (
       .slice(0, GLOBAL_BIGGEST_DONORS_COUNT)
       .map(([donor, { sum, donationCount }]): GlobalBiggestDonor => ({
         donor,
-        donorId: hash(donor),
+        donorId: donorIdFor(countryConfig, donor),
         country: countryConfig.id,
         currency: countryConfig.currency,
         sum,
@@ -734,7 +737,10 @@ const prebuildDonorMeta = async (
         return;
       }
 
-      const fileName = path.join(donorMetaDir, `${hash(donor)}.json`);
+      const fileName = path.join(
+        donorMetaDir,
+        `${donorIdFor(country, donor)}.json`,
+      );
 
       await fs.writeFile(fileName, JSON.stringify(meta));
     },
@@ -749,15 +755,15 @@ const prebuildStaticDonationJsons = async (
   const publicDataDir = path.join(WEB_PUBLIC_DIR, "data", country.id);
   const byYearDataDir = path.join(publicDataDir, "donations/by-year");
   const byPartyDataDir = path.join(publicDataDir, "donations/by-party");
-  const byDonorHashDataDir = path.join(publicDataDir, "donations/by-donor");
+  const byDonorShardDataDir = path.join(publicDataDir, "donations/by-donor");
 
   await fs.mkdir(byYearDataDir, { recursive: true });
   await fs.mkdir(byPartyDataDir, { recursive: true });
-  await fs.mkdir(byDonorHashDataDir, { recursive: true });
+  await fs.mkdir(byDonorShardDataDir, { recursive: true });
 
   const perYear: Record<string, Donation[]> = {};
   const perParty: Record<string, Donation[]> = {};
-  const perDonorHash: Record<string, Donation[]> = {};
+  const perDonorShard: Record<string, Donation[]> = {};
 
   country.years.forEach((year) => {
     perYear[year] ??= [];
@@ -767,7 +773,6 @@ const prebuildStaticDonationJsons = async (
   });
 
   for (const donation of donations) {
-    const donorId = hash(donation[DonationField.DonorName]);
     perYear[donationYear(donation)].push(donation);
     if (!perParty[donation[DonationField.Receiver]]) {
       console.log(
@@ -778,9 +783,10 @@ const prebuildStaticDonationJsons = async (
     }
     perParty[donation[DonationField.Receiver]].push(donation);
 
-    const shortDonorHash = donorId.substring(0, DONOR_ID_HASH_LEN);
-    perDonorHash[shortDonorHash] ??= [];
-    perDonorHash[shortDonorHash].push(donation);
+    // shard = payload byte 0 of the `dnr_` id (also embedded in `txn_` ids)
+    const shard = donorShard(country, donation[DonationField.DonorName]);
+    perDonorShard[shard] ??= [];
+    perDonorShard[shard].push(donation);
   }
 
   const writeTasks: Array<{
@@ -798,8 +804,8 @@ const prebuildStaticDonationJsons = async (
       donations: list,
       withDonorIds: false,
     })),
-    ...Object.entries(perDonorHash).map(([shortHash, list]) => ({
-      filePath: path.join(byDonorHashDataDir, `${shortHash}.json`),
+    ...Object.entries(perDonorShard).map(([shard, list]) => ({
+      filePath: path.join(byDonorShardDataDir, `${shard}.json`),
       donations: list,
       withDonorIds: true,
     })),
@@ -812,10 +818,33 @@ const prebuildStaticDonationJsons = async (
     FILE_WRITE_CONCURRENCY,
     async ({ filePath, donations: bucket, withDonorIds }) => {
       const document = withDonorIds
-        ? donationsToDonationsDocumentWithDonorIds(bucket)
-        : donationsToDonationsDocumentWithoutDonorIds(bucket);
+        ? donationsToDonationsDocumentWithDonorIds(country, bucket)
+        : donationsToDonationsDocumentWithoutDonorIds(country, bucket);
       await fs.writeFile(filePath, JSON.stringify(document));
     },
+  );
+};
+
+/**
+ * Permanent, server-only table resolving legacy SHA-1 donor ids to `dnr_` ids
+ * for 308 redirects of old donor URLs. Must not be removed.
+ */
+const prebuildLegacyDonorIds = async (
+  country: CountryConfig,
+  donations: Donation[],
+) => {
+  const dir = path.join(WEB_PUBLIC_DIR, "data", country.id, "legacy-donor-ids");
+  await fs.mkdir(dir, { recursive: true });
+
+  const table = buildLegacyDonorIdTable(
+    country,
+    donations.map((donation) => donation[DonationField.DonorName]),
+  );
+
+  await Promise.all(
+    Object.entries(table).map(([file, entries]) =>
+      fs.writeFile(path.join(dir, `${file}.json`), JSON.stringify(entries)),
+    ),
   );
 };
 
@@ -951,6 +980,7 @@ const postprocess = async (
     prebuildWikipediaJsons(countryConfig),
     prebuildStaticNormalizationJsons(countryConfig),
     prebuildDonorMeta(countryConfig, donations, donorMeta),
+    prebuildLegacyDonorIds(countryConfig, donations),
   ]);
 };
 

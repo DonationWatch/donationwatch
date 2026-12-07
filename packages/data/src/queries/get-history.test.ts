@@ -6,9 +6,10 @@ import {
   DonationField,
   DonationType,
 } from "@donationwatch/core/types/donation";
+import { donationIdFor } from "@donationwatch/core/utils/entity-id";
 import { describe, expect, test } from "vitest";
 
-import { getHistory } from "./get-history";
+import { getHistory, historyEntryDonationId } from "./get-history";
 
 const countryConfig = { years: ["2023", "2024"] } as CountryConfig;
 
@@ -71,5 +72,30 @@ describe("getHistory", () => {
     const result = getHistory(countryConfig, donations, ["2022"]);
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("1");
+  });
+});
+
+describe("historyEntryDonationId", () => {
+  // the entry carries a copy of the donation's id inputs; this test catches
+  // a drift between that copy and `donationIdFor`
+  test("matches the id of the donation the entry came from", () => {
+    const idCountry: CountryConfig = { ...countryConfig, code: "DE" };
+    const duplicate: Donation = {
+      ...donations[1],
+      [DonationField.Id]: "2b",
+      [DonationField.DuplicateIndex]: 1,
+    };
+    const source = [...donations, duplicate];
+
+    const history = getHistory(idCountry, source);
+    for (const entry of history) {
+      const donation = source.find(
+        (d) => d[DonationField.Id] === entry.id,
+      ) as Donation;
+      expect(historyEntryDonationId(idCountry, entry)).toBe(
+        donationIdFor(idCountry, donation),
+      );
+    }
+    expect(history.find((entry) => entry.id === "2b")?.duplicateIndex).toBe(1);
   });
 });

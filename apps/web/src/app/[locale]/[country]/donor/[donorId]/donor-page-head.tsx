@@ -7,6 +7,7 @@ import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { DonorMeta } from "@donationwatch/core/types/donor";
 import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
+import type { DonorId } from "@donationwatch/core/utils/entity-id";
 import type { ReactNode } from "react";
 
 import {
@@ -44,11 +45,14 @@ import {
   Lock,
   MapPin,
 } from "lucide-react";
+import { useLocale } from "next-intl";
 
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
 import { ExternalRegistryLink } from "@/components/donations/external-registry-link";
 import { RelatedDonorChip } from "@/components/donors/related-donor-chip";
+import { EntityActionsMenu } from "@/components/entity-id/entity-actions-menu";
 import { PageHeader } from "@/components/layout/page-header";
+import { TitleRow } from "@/components/layout/title-row";
 import Loading from "@/components/loading/loading";
 import { MetaCard, MetaCardTitle } from "@/components/meta-card";
 import {
@@ -60,6 +64,7 @@ import { useDonationsByDonorId } from "@/hooks/use-api";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useFilterEngine } from "@/hooks/use-filter-engine";
+import { donorPath } from "@/utils/entity-routes";
 
 export const DonorPageHead = ({
   donorId,
@@ -67,7 +72,7 @@ export const DonorPageHead = ({
   initialDonations,
   children,
 }: {
-  donorId: string;
+  donorId: DonorId;
   country: TrackedCountry;
   donorMeta: DonorMeta;
   initialDonations?: Donation[];
@@ -96,7 +101,11 @@ export const DonorPageHead = ({
   }
 
   return (
-    <DonorPageHeadContent donations={data} donorMeta={donorMeta}>
+    <DonorPageHeadContent
+      donorId={donorId}
+      donations={data}
+      donorMeta={donorMeta}
+    >
       {children}
     </DonorPageHeadContent>
   );
@@ -489,15 +498,18 @@ const DonorPageHeadSummary = (props: DonorPageHeadSummaryProps) => {
 };
 
 const DonorPageHeadContent = ({
+  donorId,
   donations,
   donorMeta,
   children,
 }: {
+  donorId: DonorId;
   donations: Donation[];
   donorMeta: DonorMeta;
   children?: ReactNode;
 }) => {
   const countryConfig = useRequiredCountryConfig();
+  const routeLocale = useLocale();
   const t = useTranslations();
   const tCommon = useTranslations("common");
   const {
@@ -603,19 +615,27 @@ const DonorPageHeadContent = ({
           data-toc-header-title={donorName}
           data-toc-header-subtitle={formatYearsRange([firstYear, lastYear])}
         >
-          <h1 className="mb-4">
-            <div className="mb-2 leading-none text-zinc-500 dark:text-zinc-300">
-              {t("donor.title")}
-            </div>
-            <div
-              className="flex items-center text-3xl sm:text-4xl"
-              id="hero-label"
-            >
-              {donorName}
-              {donorType ? <DonorTypeTooltip donorType={donorType} /> : null}
-              {isRedactedDonor(rawDonorName) ? <RedactedDonorTooltip /> : null}
-            </div>
-          </h1>
+          <TitleRow className="mb-4">
+            <h1>
+              <div className="mb-2 leading-none text-zinc-500 dark:text-zinc-300">
+                {t("donor.title")}
+              </div>
+              <div
+                className="flex items-center text-3xl sm:text-4xl"
+                id="hero-label"
+              >
+                {donorName}
+                {donorType ? <DonorTypeTooltip donorType={donorType} /> : null}
+                {isRedactedDonor(rawDonorName) ? (
+                  <RedactedDonorTooltip />
+                ) : null}
+              </div>
+            </h1>
+            <EntityActionsMenu
+              id={donorId}
+              href={donorPath(routeLocale, countryConfig.id, donorId)}
+            />
+          </TitleRow>
 
           <DonorPageHeadSummary
             countryConfig={countryConfig}

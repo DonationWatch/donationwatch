@@ -41,7 +41,12 @@ if (includeRules.length === 0) {
   process.exit(0);
 }
 
-const filterRules = `${[...includeRules, "- *"].join("\n")}\n`;
+// Legacy donor thumbnails (`donors/<40-hex sha1>.png`) are still referenced by
+// already-shared links. Excluded paths are never deleted by `rclone sync`, so
+// this rule (first match wins) keeps them on the bucket forever. Do not remove.
+const LEGACY_DONOR_THUMBNAIL_RULE = "- /*/*/donors/{{[0-9a-f]{40}}}.png";
+
+const filterRules = `${[LEGACY_DONOR_THUMBNAIL_RULE, ...includeRules, "- *"].join("\n")}\n`;
 
 log(
   `Syncing thumbnails across ${CONST_LOCALES.length} locales and ${useCountries.length} countries`,

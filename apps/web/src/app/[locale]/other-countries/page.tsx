@@ -14,7 +14,7 @@ import {
   ArticleSection,
   ArticleTitle,
 } from "@/components/layout/article";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -340,7 +340,7 @@ export default async function Page(
   ]);
 
   return (
-    <NonCountryRootLayout locale={locale}>
+    <SiteShell locale={locale}>
       <Article>
         <ArticleHeader>
           <ArticleTitle>{tOtherCountries("title")}</ArticleTitle>
@@ -390,6 +390,6 @@ export default async function Page(
           </a>
         </ArticleSection>
       </Article>
-    </NonCountryRootLayout>
+    </SiteShell>
   );
 }

@@ -5,7 +5,11 @@ import type {
 import type { Metadata } from "next";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
-import { GITHUB_URL, THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
+import {
+  BRAND_COLOR,
+  GITHUB_URL,
+  THUMBNAIL_PREFIX,
+} from "@donationwatch/core/utils/config";
 import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { LOCALES } from "@donationwatch/core/utils/locales";
@@ -38,7 +42,7 @@ import {
   WideArticle,
 } from "@/components/layout/article";
 import { DetectedCountry } from "@/components/layout/detected-country";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { MetaCard } from "@/components/meta-card";
 import { Translation } from "@/components/translation";
 import { countryFlags } from "@/utils/country-flags";
@@ -138,9 +142,9 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
 
   return (
     <ScopedClientIntlProvider messages={pageMessages}>
-      <NonCountryRootLayout locale={locale}>
+      <SiteShell locale={locale}>
         <AbsoluteMultipleColorsGradient
-          colors={[{ color: "#3730a3", width: 100 }]}
+          colors={[{ color: BRAND_COLOR, width: 100 }]}
         />
 
         <header
@@ -302,7 +306,7 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
             </ArticleSection>
           </ArticleSectionTwoColumns>
         </WideArticle>
-      </NonCountryRootLayout>
+      </SiteShell>
     </ScopedClientIntlProvider>
   );
 }

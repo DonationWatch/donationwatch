@@ -18,7 +18,7 @@ import {
   ArticleTitle,
   ArticleWithToc,
 } from "@/components/layout/article";
-import { NonCountryRootLayout } from "@/components/layout/non-country-root-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -109,7 +109,7 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
   const tFun = await getTranslations({ locale, namespace: "fun" });
 
   return (
-    <NonCountryRootLayout locale={locale}>
+    <SiteShell locale={locale}>
       <ArticleWithToc tocTitle={tFun("title")}>
         <ArticleHeader>
           <ArticleTitle>{tFun("title")}</ArticleTitle>
@@ -776,6 +776,6 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           ffentlichen;;;;;;
         </FunFact>
       </ArticleWithToc>
-    </NonCountryRootLayout>
+    </SiteShell>
   );
 }

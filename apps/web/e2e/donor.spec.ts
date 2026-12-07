@@ -1,12 +1,14 @@
 import type { BrowserBasedLocale } from "@donationwatch/core/utils/locales";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { makeBrand } from "@donationwatch/core/utils/brand";
 import {
   DONOR_WITH_UBOs,
   DONOR_WITH_WIKIPEDIA_ARTICLE,
 } from "@donationwatch/core/utils/config";
+import { generateDonorId } from "@donationwatch/core/utils/entity-id";
 import { formatAnd } from "@donationwatch/core/utils/formatter";
-import { sha1Sync as hash } from "@donationwatch/core/utils/hash";
+import { sha1Sync } from "@donationwatch/core/utils/hash";
 import { expect } from "@playwright/test";
 
 import { test } from "./util/fixture";
@@ -21,7 +23,7 @@ test.describe("Donor page", () => {
     locale,
   }) => {
     await page.goto(
-      `${baseURL}/germany/donor/${hash(DONOR_WITH_WIKIPEDIA_ARTICLE)}`,
+      `${baseURL}/germany/donor/${generateDonorId(TrackedCountry.germany, DONOR_WITH_WIKIPEDIA_ARTICLE)}`,
     );
 
     await test.step("wikipedia article loads", async () => {
@@ -37,7 +39,7 @@ test.describe("Donor page", () => {
     await test.step("has correct meta", async () => {
       await meta.expectConfigured(
         DONOR_WITH_WIKIPEDIA_ARTICLE,
-        `/${locale}/germany/donors/${hash(DONOR_WITH_WIKIPEDIA_ARTICLE)}.png`,
+        `/${locale}/germany/donors/${generateDonorId(TrackedCountry.germany, DONOR_WITH_WIKIPEDIA_ARTICLE)}.png`,
       );
       await meta.expectIndexed();
     });
@@ -61,7 +63,9 @@ test.describe("Donor page", () => {
     meta,
     locale,
   }) => {
-    await page.goto(`${baseURL}/germany/donor/${hash(DONOR_WITH_UBOs)}`);
+    await page.goto(
+      `${baseURL}/germany/donor/${generateDonorId(TrackedCountry.germany, DONOR_WITH_UBOs)}`,
+    );
 
     await meta.expectNoIndex();
 
@@ -84,7 +88,7 @@ test.describe("Donor page", () => {
     donorPage,
   }) => {
     await page.goto(
-      `${baseURL}/latvia/donor/${hash(DONOR_WITH_WIKIPEDIA_ARTICLE)}`,
+      `${baseURL}/latvia/donor/${generateDonorId(TrackedCountry.latvia, DONOR_WITH_WIKIPEDIA_ARTICLE)}`,
     );
 
     await donorPage.donationTypeSankey.expectHasFeature();
@@ -96,12 +100,70 @@ test.describe("Donor page", () => {
     donorPage,
   }) => {
     const response = await page.goto(
-      `${baseURL}/france/donor/${hash(DONOR_WITH_WIKIPEDIA_ARTICLE)}`,
+      `${baseURL}/france/donor/${generateDonorId(TrackedCountry.france, DONOR_WITH_WIKIPEDIA_ARTICLE)}`,
     );
 
     expect(response?.status()).toBe(200);
     await expect
       .poll(() => donorPage.changesTable.rows.count())
       .toBeGreaterThan(0);
+  });
+
+  test.describe("stable donor ids", () => {
+    const donorId = generateDonorId(
+      TrackedCountry.germany,
+      DONOR_WITH_WIKIPEDIA_ARTICLE,
+    );
+
+    test("legacy sha1 donor URL redirects permanently, keeping the query string", async ({
+      page,
+      baseURL,
+    }) => {
+      const legacyId = sha1Sync(DONOR_WITH_WIKIPEDIA_ARTICLE);
+      const response = await page.request.get(
+        `${baseURL}/germany/donor/${legacyId}?ref=test`,
+        { maxRedirects: 0 },
+      );
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toContain(
+        `/germany/donor/${donorId}?ref=test`,
+      );
+    });
+
+    test("hand-typed id redirects to the canonical id", async ({
+      page,
+      baseURL,
+    }) => {
+      const response = await page.request.get(
+        `${baseURL}/germany/donor/${donorId.toUpperCase().replace(/_/g, "-")}`,
+        { maxRedirects: 0 },
+      );
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toContain(
+        `/germany/donor/${donorId}`,
+      );
+    });
+
+    test("country-free donor URL redirects to the full donor page", async ({
+      page,
+      baseURL,
+      locale,
+    }) => {
+      const response = await page.request.get(`${baseURL}/donor/${donorId}`, {
+        maxRedirects: 0,
+      });
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toContain(
+        `/${locale}/germany/donor/${donorId}`,
+      );
+    });
+
+    test("another country's donor id is not found", async ({
+      page,
+      baseURL,
+    }) => {
+      const response = await page.goto(`${baseURL}/austria/donor/${donorId}`);
+      expect(response?.status()).toBe(404);
+    });
   });
 });

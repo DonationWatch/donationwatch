@@ -2,6 +2,7 @@
 
 import type { PropsWithChildren } from "react";
 
+import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import Link from "next/link";
 import { DonorName } from "@/components/donors/donor-name";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import { useHash } from "@/hooks/use-hash";
+import { donorPath } from "@/utils/entity-routes";
 
 export const DonorLink = ({
   children,
@@ -22,15 +23,14 @@ export const DonorLink = ({
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const locale = useLocale();
-  const { hash, isHashing, error } = useHash(donor);
 
-  if (isHashing || error || !hash)
+  if (!donor)
     return <span className={cn("font-semibold", className)}>{donor}</span>;
 
   return (
     <Link
       prefetch={false}
-      href={`/${locale}/${country.id}/donor/${hash}`}
+      href={donorPath(locale, country.id, donorIdFor(country, donor))}
       rel={"nofollow"}
       className={cn(
         "hover:text-primary-700 dark:hover:text-primary-400 font-medium",

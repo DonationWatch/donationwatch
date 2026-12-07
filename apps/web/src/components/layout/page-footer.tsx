@@ -1,7 +1,11 @@
 "use client";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
-import { BMAC_URL, DATA_LICENSE } from "@donationwatch/core/utils/config";
+import {
+  BMAC_URL,
+  DATA_LICENSE,
+  DATA_LICENSE_URL,
+} from "@donationwatch/core/utils/config";
 import { Button } from "@donationwatch/ui/components/button";
 import Link from "next/link";
 
@@ -46,7 +50,7 @@ export const PageFooter = ({ locale }: { locale: ConstLocale }) => {
               variables={{
                 license: (
                   <a
-                    href="https://creativecommons.org/licenses/by/4.0/"
+                    href={DATA_LICENSE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-primary-800 dark:hover:text-primary-400"

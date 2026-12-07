@@ -18,6 +18,7 @@ import { DonorClientPageContent } from "./_components/donor-client-page-content"
 import { DonorDonationTable } from "./_components/donor-donation-table";
 import { DonorDonationTimeline } from "./_components/donor-donation-timeline";
 import { DonorDonationTypes } from "./_components/donor-donation-types";
+import { DonorLinkedDonation } from "./_components/donor-linked-donation";
 import { DonorOriginalReceivers } from "./_components/donor-original-receivers";
 
 export const DonorClientPage = ({
@@ -104,6 +105,7 @@ export const DonorClientPage = ({
         notFound()
       ) : (
         <>
+          <DonorLinkedDonation donations={rawDonations} />
           <DonorClientPageContent donations={activeDonations} />
           <DonorDonationTimeline donations={activeDonations} />
           <DonorOriginalReceivers donations={activeDonations} />
