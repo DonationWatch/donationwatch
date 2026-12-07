@@ -127,7 +127,7 @@ export const DonorDonationTypes = ({
                           sum,
                           countryConfig,
                         )}{" "}
-                        <span className="text-gray-500 dark:text-gray-400">
+                        <span className="text-muted-foreground">
                           (
                           {formatPercentFormat(
                             browserBasedLocale,

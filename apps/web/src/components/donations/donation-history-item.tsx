@@ -47,7 +47,7 @@ export const DonationHistoryItem = ({
       className="flex justify-between space-x-2 rounded-sm p-2 odd:bg-white dark:odd:bg-zinc-900/25"
     >
       <div className="grow space-y-1 overflow-hidden">
-        <div className="flex justify-between overflow-hidden text-gray-700 dark:text-gray-400">
+        <div className="flex justify-between overflow-hidden text-zinc-700 dark:text-zinc-400">
           <div className="flex shrink-0 items-center gap-1">
             <DonationPageLink id={donationId} />
             <DynamicDonationHistoryDate date={date} />

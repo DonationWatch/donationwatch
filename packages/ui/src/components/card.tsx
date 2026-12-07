@@ -11,8 +11,7 @@ const cardVariants = cva(
     variants: {
       variant: {
         default: "",
-        warn: "border-amber-500/30 bg-amber-500/10 dark:border-amber-500/30 dark:bg-amber-500/15 dark:ring-amber-500/20",
-        action: "cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-800",
+        action: "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800",
       },
       padding: {
         default: "p-4",

@@ -35,7 +35,7 @@ const FilterTriggerButton = ({
         "relative flex h-10 cursor-pointer items-center justify-center transition-all",
         isActive
           ? "bg-primary-700 hover:bg-primary-500 gap-2 rounded-full px-4 text-white"
-          : "w-10 rounded-full text-neutral-600 hover:bg-neutral-600/10 dark:text-zinc-200 dark:hover:bg-white/10",
+          : "w-10 rounded-full text-zinc-600 hover:bg-zinc-600/10 dark:text-zinc-200 dark:hover:bg-white/10",
       )}
       onClick={(event) => {
         onClick?.(event);

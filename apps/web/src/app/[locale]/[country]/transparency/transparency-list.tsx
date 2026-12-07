@@ -85,7 +85,7 @@ const TransparencyReceiverFiltersList = ({
       <ul className="list-inside list-disc text-sm">
         {data.receiverFilters.map((filter, idx) => (
           <li key={`filter-${idx}`}>
-            <span className="rounded bg-neutral-200 px-1 py-0.5 font-mono dark:bg-neutral-900">
+            <span className="rounded-sm bg-zinc-200 px-1 py-0.5 font-mono dark:bg-zinc-900">
               {filter.toString()}
             </span>
           </li>
@@ -116,7 +116,7 @@ const TransparencyDonorFiltersList = ({
       <ul className="list-inside list-disc text-sm">
         {data.donorFilters.map((filter, idx) => (
           <li key={`filter-${idx}`}>
-            <span className="rounded bg-neutral-200 px-1 py-0.5 font-mono dark:bg-neutral-900">
+            <span className="rounded-sm bg-zinc-200 px-1 py-0.5 font-mono dark:bg-zinc-900">
               {filter.toString()}
             </span>
           </li>

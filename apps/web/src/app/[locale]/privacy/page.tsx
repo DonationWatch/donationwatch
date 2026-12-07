@@ -14,6 +14,7 @@ import {
   ArticleWithToc,
 } from "@/components/layout/article";
 import { SiteShell } from "@/components/layout/site-shell";
+import { ExternalTextLink, TextAnchor } from "@/components/text-link";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -71,12 +72,9 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
         <ArticleSection title={tPrivacy("controller.title")}>
           <p>{tPrivacy("controller.p")}</p>
           <p className="whitespace-pre">{IMPRINT}</p>
-          <a
-            href={`mailto:${CONTACT_MAIL}`}
-            className="text-primary-700 dark:text-primary-400 inline-block underline hover:no-underline"
-          >
+          <TextAnchor href={`mailto:${CONTACT_MAIL}`} className="inline-block">
             {CONTACT_MAIL}
-          </a>
+          </TextAnchor>
         </ArticleSection>
 
         {/* Data Collection Section */}
@@ -108,14 +106,12 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
             <li>{tPrivacy("cf.workers.summary")}</li>
             <li>{tPrivacy("cf.analytics.summary")}</li>
           </ol>
-          <a
+          <ExternalTextLink
             href="https://www.cloudflare.com/privacypolicy/"
-            className="text-primary-700 dark:text-primary-400 inline-block underline hover:no-underline"
-            target="_blank"
-            rel="noopener noreferrer"
+            className="inline-block"
           >
             {tPrivacy("cf.link")}
-          </a>
+          </ExternalTextLink>
         </ArticleSection>
 
         <ArticleSection title={tPrivacy("user_rights.title")}>

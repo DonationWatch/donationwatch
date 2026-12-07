@@ -5,6 +5,7 @@ import { TrackedCountry } from "@donationwatch/core/types/country";
 import { getTranslations } from "next-intl/server";
 
 import { FormatAnd } from "@/components/formatter";
+import { ExternalTextLink } from "@/components/text-link";
 
 import { Translation } from "./translation";
 
@@ -84,15 +85,9 @@ export const ExternalThanks = async ({
               <FormatAnd
                 locale={locale}
                 items={thanks.map((thank) => (
-                  <a
-                    key={thank.url}
-                    href={thank.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                  >
+                  <ExternalTextLink key={thank.url} href={thank.url}>
                     {thank.name}
-                  </a>
+                  </ExternalTextLink>
                 ))}
               />
             ),

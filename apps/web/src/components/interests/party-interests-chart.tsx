@@ -899,7 +899,7 @@ const TreemapPatternLegend = () => {
     <div className="text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1.5 px-4 pb-2 text-xs select-none">
       <div className="flex items-center gap-1.5">
         <span
-          className="size-3 shrink-0 rounded-xs border border-neutral-400 bg-neutral-700 dark:border-neutral-500 dark:bg-neutral-300"
+          className="size-3 shrink-0 rounded-xs border border-zinc-400 bg-zinc-700 dark:border-zinc-500 dark:bg-zinc-300"
           aria-hidden="true"
         />
         <span className="text-foreground font-semibold">
@@ -910,7 +910,7 @@ const TreemapPatternLegend = () => {
       {viewMode === "exposure" && (
         <div className="flex items-center gap-1.5">
           <span
-            className="size-3 shrink-0 rounded-xs border border-neutral-400 dark:border-neutral-500"
+            className="size-3 shrink-0 rounded-xs border border-zinc-400 dark:border-zinc-500"
             style={{
               background:
                 "repeating-linear-gradient(45deg, #71717a, #71717a 2px, transparent 2px, transparent 4px)",

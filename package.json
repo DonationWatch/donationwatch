@@ -28,7 +28,7 @@
     "cf:preview": "pnpm -C apps/web cf:preview",
     "cf:typegen": "pnpm -C apps/web cf:typegen",
     "cf:upload": "pnpm -C apps/web cf:upload",
-    "check": "pnpm run fmt:check && pnpm run lint && pnpm run test:i18n && pnpm run typecheck && pnpm run test:unit",
+    "check": "pnpm run fmt:check && pnpm run lint && pnpm run lint:design && pnpm run test:i18n && pnpm run typecheck && pnpm run test:unit",
     "data:fake": "pnpm -C packages/data-pipeline data:fake",
     "data:postprocess": "pnpm -C packages/data-pipeline data:postprocess",
     "data:rebuild": "pnpm -C packages/data-pipeline data:rebuild",
@@ -41,6 +41,7 @@
     "fmt:check": "oxfmt --check",
     "icons:generate": "turbo run icons:generate",
     "lint": "turbo boundaries && oxlint",
+    "lint:design": "designmd lint DESIGN.md",
     "pre-deploy": "pnpm run data:postprocess && pnpm run icons:generate && rm -rf packages/data-pipeline apps/web/e2e packages/*/tests && env && df -h",
     "prepare": "husky",
     "test:e2e": "pnpm -C apps/web test:e2e",
@@ -52,6 +53,7 @@
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
+    "@google/design.md": "0.4.0",
     "@types/node": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/coverage-v8": "^5.1.2",

@@ -105,7 +105,7 @@ export function GlobalSearchHeaderTrigger() {
   return (
     <button
       type="button"
-      className="flex size-10 cursor-pointer items-center justify-center rounded-full p-1 hover:bg-neutral-600/10 dark:text-zinc-200 dark:hover:bg-white/10"
+      className="flex size-10 cursor-pointer items-center justify-center rounded-full p-1 hover:bg-zinc-600/10 dark:text-zinc-200 dark:hover:bg-white/10"
       onClick={open}
       onMouseEnter={prefetch}
       onFocus={prefetch}
@@ -131,7 +131,7 @@ export function GlobalSearchSidebarTrigger() {
         onClick={open}
         onMouseEnter={prefetch}
         onFocus={prefetch}
-        className="flex w-full cursor-pointer items-center gap-2 rounded-full border border-neutral-200 p-2 text-sm leading-none hover:bg-white dark:border-zinc-800 dark:hover:bg-zinc-800"
+        className="flex w-full cursor-pointer items-center gap-2 rounded-full border border-zinc-200 p-2 text-sm leading-none hover:bg-white dark:border-zinc-800 dark:hover:bg-zinc-800"
       >
         <Search size={16} />
         <span>{t("filter")}</span>

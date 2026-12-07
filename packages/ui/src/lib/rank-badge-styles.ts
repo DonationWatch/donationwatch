@@ -14,11 +14,11 @@ export const RANK_BADGE_COLORS: Record<number, RankBadgeColorSpec> = {
       "from-yellow-100 to-yellow-200 text-yellow-950 dark:from-yellow-950/80 dark:to-yellow-900/70 dark:text-yellow-300 dark:ring-1 dark:ring-yellow-500/30",
   },
   2: {
-    from: "#f3f4f6",
-    to: "#e5e7eb",
-    text: "#030712",
+    from: "#f4f4f5",
+    to: "#e4e4e7",
+    text: "#09090b",
     tailwind:
-      "from-gray-100 to-gray-200 text-gray-950 dark:from-zinc-800 dark:to-zinc-700/70 dark:text-zinc-200 dark:ring-1 dark:ring-zinc-600/40",
+      "from-zinc-100 to-zinc-200 text-zinc-950 dark:from-zinc-800 dark:to-zinc-700/70 dark:text-zinc-200 dark:ring-1 dark:ring-zinc-600/40",
   },
   3: {
     from: "#fef3c7",
@@ -30,4 +30,4 @@ export const RANK_BADGE_COLORS: Record<number, RankBadgeColorSpec> = {
 };
 
 export const RANK_BADGE_FALLBACK_TEXT = "#52525b";
-export const RANK_BADGE_FALLBACK_TAILWIND = "text-zinc-600 dark:text-zinc-400";
+export const RANK_BADGE_FALLBACK_TAILWIND = "text-muted-foreground";

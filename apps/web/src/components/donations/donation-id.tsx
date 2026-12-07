@@ -19,7 +19,7 @@ export const DonationPageLink = ({ id }: { id: DonationId }) => {
       rel="nofollow"
       href={donationPath(locale, id)}
       // negative margins keep the row height and align the icon with the row edge
-      className="hover:text-primary-700 dark:hover:text-primary-400 -my-1 -ml-1 inline-flex shrink-0 items-center justify-center rounded p-1 text-zinc-500 dark:text-zinc-400"
+      className="hover:text-primary-700 dark:hover:text-primary-400 text-muted-foreground -my-1 -ml-1 inline-flex shrink-0 items-center justify-center rounded-sm p-1"
       aria-label={t("open_donation")}
       title={t("open_donation")}
     >

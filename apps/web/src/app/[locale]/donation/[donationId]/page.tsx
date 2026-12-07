@@ -14,7 +14,6 @@ import {
 import { isValidMetadataLocale } from "@donationwatch/core/utils/validate";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
@@ -35,6 +34,7 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { TitleRow } from "@/components/layout/title-row";
 import { CountryScope } from "@/components/providers/country-scope";
 import { JsonLdScript } from "@/components/schema";
+import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { wikidataReference } from "@/utils/donation-record";
 import {
   donationPath,
@@ -46,9 +46,6 @@ import {
 import { loadDonationRecord } from "@/utils/load-donation-record";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
-
-const linkClassName =
-  "text-primary-700 dark:text-primary-400 underline hover:no-underline";
 
 const formatDonationDate = (locale: MetadataLocale, date: string) =>
   isYearOnlyDate(date) ? date : formatDate(locale, new Date(date));
@@ -210,16 +207,15 @@ export default async function DonationPage(
                 </KeyValueRow>
               ) : null}
               <KeyValueRow label={t("recipient")}>
-                <Link
+                <TextLink
                   href={partyPath(
                     locale,
                     record.country,
                     record.party.receiverId,
                   )}
-                  className={linkClassName}
                 >
                   {record.party.name}
-                </Link>
+                </TextLink>
               </KeyValueRow>
               {record.originalReceiver ? (
                 <KeyValueRow label={t("original_receiver")}>
@@ -227,13 +223,12 @@ export default async function DonationPage(
                 </KeyValueRow>
               ) : null}
               <KeyValueRow label={t("donor")}>
-                <Link
+                <TextLink
                   href={`${donorPath(locale, record.country, record.donor.id)}#${record.id}`}
                   rel="nofollow"
-                  className={linkClassName}
                 >
                   {record.donor.name}
-                </Link>
+                </TextLink>
               </KeyValueRow>
               {record.donor.type !== undefined ? (
                 <KeyValueRow label={t("donor_type")}>
@@ -268,48 +263,39 @@ export default async function DonationPage(
           <ArticleSection id="sec-source" title={t("source")}>
             <ul className="list-disc space-y-2 pl-5">
               <li>
-                <a
-                  href={record.source.url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className={linkClassName}
-                >
+                <ExternalTextLink href={record.source.url}>
                   {record.source.name}
-                </a>
+                </ExternalTextLink>
               </li>
               {record.sourceRef ? (
                 <li>
                   {t("source_ref")}:{" "}
                   {record.sourceRefUrl ? (
-                    <a
+                    <ExternalTextLink
                       href={record.sourceRefUrl}
                       rel="nofollow noopener noreferrer"
-                      target="_blank"
-                      className={linkClassName}
                     >
                       {record.sourceRef}
-                    </a>
+                    </ExternalTextLink>
                   ) : (
                     <code className="font-mono">{record.sourceRef}</code>
                   )}
                 </li>
               ) : null}
               <li>
-                <Link
+                <TextLink
                   href={methodologyIdentifiersPath(locale, record.country)}
-                  className={linkClassName}
                 >
                   {t("methodology")}
-                </Link>
+                </TextLink>
               </li>
               <li>
-                <a
+                <TextAnchor
                   href={`${donationPath(locale, record.id)}?format=json`}
                   rel="nofollow"
-                  className={linkClassName}
                 >
                   {t("json")}
-                </a>
+                </TextAnchor>
               </li>
             </ul>
           </ArticleSection>

@@ -2,10 +2,10 @@
 import type { TrackedCountryCode } from "@donationwatch/core/types/country";
 
 import { countryCodesToCountry } from "@donationwatch/core/utils/countries";
-import { Card } from "@donationwatch/ui/components/card";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "next-intl";
 
+import { AlertLink } from "@/components/alert";
 import { useDetectedCountry } from "@/hooks/use-api";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
@@ -23,32 +23,23 @@ export const DetectedCountryContent = ({
     : "#";
 
   return (
-    <Card
-      variant="action"
-      className="inline-flex flex-col justify-between gap-6 rounded-lg !py-2 text-sm lg:flex-row lg:items-center"
-      render={
-        <a
-          data-testid="detected-country"
-          aria-hidden={!detectedCountryCode}
-          rel="nofollow"
-          href={destinationLink}
-          title={t("detect_country.action", {
-            country: detectedCountry,
-          })}
-        />
-      }
+    <AlertLink
+      icon={ArrowUpRight}
+      className="inline-flex"
+      data-testid="detected-country"
+      aria-hidden={!detectedCountryCode}
+      rel="nofollow"
+      href={destinationLink}
+      title={t("detect_country.action", {
+        country: detectedCountry,
+      })}
     >
-      <div className="flex items-center gap-3">
-        <ArrowUpRight size={18} />
-        <div>
-          {t("detect_country.title", { country: detectedCountry })}
-          <br />
-          {t("detect_country.description", {
-            country: detectedCountry,
-          })}
-        </div>
-      </div>
-    </Card>
+      {t("detect_country.title", { country: detectedCountry })}
+      <br />
+      {t("detect_country.description", {
+        country: detectedCountry,
+      })}
+    </AlertLink>
   );
 };
 

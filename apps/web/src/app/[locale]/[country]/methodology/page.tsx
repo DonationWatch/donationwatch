@@ -33,7 +33,6 @@ import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-s
 import { getCountryCategorizedDonors } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import {
@@ -58,6 +57,7 @@ import {
   KeyValueRow,
   KeyValueWideRow,
 } from "@/components/layout/key-value-card";
+import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { METHODOLOGY_IDENTIFIERS_SECTION_ID } from "@/utils/entity-routes";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
@@ -251,14 +251,9 @@ export default async function Page(
         <ArticleSection title={tMethodology("sections.profile")}>
           <KeyValueCard>
             <KeyValueRow label={tMethodology("profile.source")}>
-              <a
-                href={countryConfig.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-              >
+              <ExternalTextLink href={countryConfig.source.url}>
                 {countryConfig.source.name}
-              </a>
+              </ExternalTextLink>
             </KeyValueRow>
 
             <KeyValueRow label={tMethodology("profile.coverage")}>
@@ -371,21 +366,12 @@ export default async function Page(
 
             <KeyValueWideRow label={tMethodology("profile.access")}>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
-                <Link
-                  href={exportPageHref}
-                  prefetch={false}
-                  className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                >
+                <TextLink href={exportPageHref} prefetch={false}>
                   {tMethodology("profile.export_link")}
-                </Link>
-                <a
-                  href={loaderGithubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                >
+                </TextLink>
+                <ExternalTextLink href={loaderGithubUrl}>
                   {tMethodology("profile.pipeline_link")}
-                </a>
+                </ExternalTextLink>
               </div>
             </KeyValueWideRow>
           </KeyValueCard>
@@ -414,14 +400,9 @@ export default async function Page(
               </p>
             )}
             <p className="mt-2">
-              <a
-                href={countryConfig.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-              >
+              <ExternalTextLink href={countryConfig.source.url}>
                 {tMethodology("source.link")} ({countryConfig.source.name})
-              </a>
+              </ExternalTextLink>
             </p>
           </div>
         </ArticleSection>
@@ -567,19 +548,14 @@ export default async function Page(
                 {tMethodology.rich("policy_domains.disclaimer", {
                   email: CONTACT_MAIL,
                   github: (chunks) => (
-                    <a
-                      href={`${GITHUB_URL}/issues/new`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline"
-                    >
+                    <ExternalTextLink href={`${GITHUB_URL}/issues/new`}>
                       {chunks}
-                    </a>
+                    </ExternalTextLink>
                   ),
                   emailLink: (chunks) => (
-                    <a href={`mailto:${CONTACT_MAIL}`} className="underline">
+                    <TextAnchor href={`mailto:${CONTACT_MAIL}`}>
                       {chunks}
-                    </a>
+                    </TextAnchor>
                   ),
                 })}
               </p>
@@ -594,7 +570,7 @@ export default async function Page(
                   return (
                     <div
                       key={domain}
-                      className="rounded-lg border border-neutral-200 p-3 dark:border-neutral-800"
+                      className="rounded-lg border border-zinc-200 p-3 dark:border-zinc-800"
                     >
                       <div className="flex items-center gap-2 font-semibold">
                         <span
@@ -689,23 +665,14 @@ export default async function Page(
                 variables={{
                   country: countryName,
                   exportLink: (
-                    <Link
-                      href={exportPageHref}
-                      prefetch={false}
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                    >
+                    <TextLink href={exportPageHref} prefetch={false}>
                       {tMethodology("profile.export_link")}
-                    </Link>
+                    </TextLink>
                   ),
                   pipelineLink: (
-                    <a
-                      href={loaderGithubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                    >
+                    <ExternalTextLink href={loaderGithubUrl}>
                       {tMethodology("profile.pipeline_link")}
-                    </a>
+                    </ExternalTextLink>
                   ),
                 }}
               />

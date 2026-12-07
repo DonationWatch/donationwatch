@@ -71,7 +71,7 @@ export const CountrySwitch = () => {
 
   return (
     <div className="flex w-full items-center gap-2">
-      <RootLink className="rounded">
+      <RootLink className="rounded-sm">
         <PageLogo size={24} />
       </RootLink>
       <div className="relative grow overflow-hidden text-left">
@@ -121,10 +121,10 @@ export const CountrySwitch = () => {
                           aria-label={countryName}
                           title={countryName}
                           href={`/${locale}/${country}`}
-                          className={`group flex w-full cursor-pointer items-center justify-between rounded py-4 pl-4 text-gray-900 hover:bg-black/10 sm:py-2 dark:hover:bg-white/10 ${
+                          className={`group flex w-full cursor-pointer items-center justify-between rounded-sm py-4 pl-4 text-zinc-900 hover:bg-black/10 sm:py-2 dark:hover:bg-white/10 ${
                             activeCountry === country
                               ? "text-primary-700 dark:text-primary-400 font-bold"
-                              : "dark:text-gray-100"
+                              : "dark:text-zinc-100"
                           } data-active:bg-black/10 dark:data-active:bg-white/10`}
                         />
                       }
@@ -153,10 +153,10 @@ export const CountrySwitch = () => {
                     aria-label={tSidebar("all_countries")}
                     title={tSidebar("all_countries")}
                     href={`/${locale}/`}
-                    className={`group flex w-full cursor-pointer items-center justify-between rounded py-4 pl-4 text-gray-900 hover:bg-black/10 sm:py-2 dark:hover:bg-white/10 ${
+                    className={`group flex w-full cursor-pointer items-center justify-between rounded-sm py-4 pl-4 text-zinc-900 hover:bg-black/10 sm:py-2 dark:hover:bg-white/10 ${
                       !activeCountry
                         ? "text-primary-700 dark:text-primary-400 font-bold"
-                        : "dark:text-gray-100"
+                        : "dark:text-zinc-100"
                     } data-active:bg-black/10 dark:data-active:bg-white/10`}
                   />
                 }

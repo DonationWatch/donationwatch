@@ -40,7 +40,7 @@ export const LangSwitch = () => {
           <button
             aria-label={t("header.language_selection")}
             title={t("header.language_selection")}
-            className="group flex size-10 cursor-pointer items-center justify-center rounded-full p-1 hover:bg-neutral-600/10 dark:text-zinc-200 dark:hover:bg-white/10"
+            className="group flex size-10 cursor-pointer items-center justify-center rounded-full p-1 hover:bg-zinc-600/10 dark:text-zinc-200 dark:hover:bg-white/10"
           >
             <Languages size={18} />
           </button>
@@ -57,10 +57,10 @@ export const LangSwitch = () => {
               render={
                 <a
                   href={`/${[lang, ...path].join("/")}`}
-                  className={`group flex w-full cursor-pointer items-center rounded px-4 py-4 text-gray-900 hover:bg-black/10 sm:py-2 dark:hover:bg-white/10 ${
+                  className={`group flex w-full cursor-pointer items-center rounded-sm px-4 py-4 text-zinc-900 hover:bg-black/10 sm:py-2 dark:hover:bg-white/10 ${
                     activeLocale === lang
                       ? "text-primary-700 dark:text-primary-400 font-bold"
-                      : "dark:text-gray-100"
+                      : "dark:text-zinc-100"
                   } data-active:bg-black/10 dark:data-active:bg-white/10`}
                 />
               }

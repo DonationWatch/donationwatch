@@ -15,6 +15,7 @@ import {
   ArticleTitle,
 } from "@/components/layout/article";
 import { SiteShell } from "@/components/layout/site-shell";
+import { TextAnchor } from "@/components/text-link";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -382,12 +383,9 @@ export default async function Page(
 
           <p>{pageTranslations.p2}</p>
 
-          <a
-            href={`mailto:${CONTACT_MAIL}`}
-            className="text-primary-700 dark:text-primary-400 inline-block underline hover:no-underline"
-          >
+          <TextAnchor href={`mailto:${CONTACT_MAIL}`} className="inline-block">
             {CONTACT_MAIL}
-          </a>
+          </TextAnchor>
         </ArticleSection>
       </Article>
     </SiteShell>

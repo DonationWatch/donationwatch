@@ -22,7 +22,7 @@ export const NavigationLink = ({
   return (
     <ActiveLink
       role="tab"
-      className="hover:text-primary-700 flex w-full cursor-pointer items-center gap-2 p-2 text-zinc-500 transition-all hover:text-zinc-900 sm:w-auto dark:text-zinc-400 dark:hover:text-white"
+      className="hover:text-primary-700 text-muted-foreground flex w-full cursor-pointer items-center gap-2 p-2 transition-all hover:text-zinc-900 sm:w-auto dark:hover:text-white"
       href={href}
       activeHref={activeHref}
       activeClass={activeClass}

@@ -15,7 +15,7 @@ export const WikiQuote = ({
   return (
     <blockquote
       data-testid="wiki-quote"
-      className="mb-4 border-l-4 border-gray-300 py-2 pl-4 dark:border-gray-700"
+      className="mb-4 border-l-4 border-zinc-300 py-2 pl-4 dark:border-zinc-700"
       cite={url}
     >
       <p className="line-clamp-4 text-base whitespace-pre-wrap">{text}</p>

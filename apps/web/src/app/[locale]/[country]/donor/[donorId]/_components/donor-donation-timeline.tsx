@@ -116,7 +116,7 @@ export const DonorDonationTimeline = ({
                     </span>{" "}
                     <span
                       className={
-                        "hidden w-14 text-right text-gray-500 lg:inline-block dark:text-gray-400"
+                        "text-muted-foreground hidden w-14 text-right lg:inline-block"
                       }
                     >
                       ({formatPercentFormat(browserBasedLocale, yearSum / sum)})

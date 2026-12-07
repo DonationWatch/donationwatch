@@ -227,7 +227,7 @@ function CountryConfigSidebarContent({
                       <SidebarMenuSubItem>
                         <SidebarMenuButton
                           onClick={() => setShowAllParties(true)}
-                          className="hover:text-foreground cursor-pointer dark:text-gray-200"
+                          className="hover:text-foreground cursor-pointer dark:text-zinc-200"
                         >
                           <span className="text-xs">
                             {tSidebar("show_all", {
@@ -242,7 +242,7 @@ function CountryConfigSidebarContent({
                       <SidebarMenuSubItem>
                         <SidebarMenuButton
                           onClick={() => setShowAllParties(false)}
-                          className="hover:text-foreground cursor-pointer dark:text-gray-200"
+                          className="hover:text-foreground cursor-pointer dark:text-zinc-200"
                         >
                           <span className="text-xs">
                             {tSidebar("show_less")}

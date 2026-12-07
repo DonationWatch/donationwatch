@@ -77,8 +77,8 @@ const RankingItemHeader = ({ children }: PropsWithChildren) => {
 
   return (
     <div
-      className={`flex items-center justify-between rounded text-left text-sm font-semibold ${
-        expanded ? "bg-neutral-50/5" : ""
+      className={`flex items-center justify-between rounded-sm text-left text-sm font-semibold ${
+        expanded ? "bg-zinc-50/5" : ""
       }`}
     >
       {children}

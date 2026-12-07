@@ -106,9 +106,7 @@ export const PartyClientPageHead = ({
         }
       >
         <div className="min-w-0">
-          <p className="mb-2 text-zinc-500 dark:text-zinc-300">
-            {t("years.title")}
-          </p>
+          <p className="text-muted-foreground mb-2">{t("years.title")}</p>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-semibold sm:text-4xl" id="hero-label">
               {party[PartyField.Short]}

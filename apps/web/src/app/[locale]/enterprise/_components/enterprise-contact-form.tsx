@@ -11,6 +11,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import React, { useState, useRef } from "react";
 import * as v from "valibot";
 
+import { textLinkClassName } from "@/components/text-link";
 import { useClientTranslations } from "@/hooks/use-client-translations";
 
 import type { ContactFormData } from "./schema";
@@ -120,7 +121,7 @@ export const EnterpriseContactForm = ({
                 form.reset();
                 turnstileRef.current?.reset();
               }}
-              className="text-primary-700 dark:text-primary-400 cursor-pointer text-sm underline hover:no-underline"
+              className={`${textLinkClassName} cursor-pointer text-sm`}
             >
               {submitAnotherButton}
             </button>

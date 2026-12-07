@@ -3,9 +3,9 @@
 import { OLD_DATA_MONTHS_THRESHOLD } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { formatDate } from "@donationwatch/core/utils/formatter";
-import { Card } from "@donationwatch/ui/components/card";
 import { Snail } from "lucide-react";
 
+import { WarnAlert } from "@/components/alert";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
@@ -52,21 +52,14 @@ export const OldDataWarning = () => {
       : formatDate(locale, lastDate);
 
   return (
-    <Card
-      variant="warn"
-      role="alert"
-      className="inline-flex flex-col justify-between gap-6 rounded-lg !py-2 text-sm lg:flex-row lg:items-center"
-    >
-      <div className="flex items-center gap-3">
-        <Snail size={18} />
-        <div className="whitespace-pre-wrap">
-          {t("description", {
-            country: getCountryName(countryConfig, tCountries),
-            date: formattedDate,
-            source: countryConfig.source.name,
-          })}
-        </div>
-      </div>
-    </Card>
+    <WarnAlert role="alert" icon={Snail} className="inline-flex">
+      <span className="whitespace-pre-wrap">
+        {t("description", {
+          country: getCountryName(countryConfig, tCountries),
+          date: formattedDate,
+          source: countryConfig.source.name,
+        })}
+      </span>
+    </WarnAlert>
   );
 };

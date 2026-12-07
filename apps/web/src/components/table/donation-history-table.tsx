@@ -96,7 +96,7 @@ function OriginalReceiverLabel({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400",
+        "text-muted-foreground inline-flex items-center gap-1 text-sm",
         className,
       )}
       title={title}
@@ -218,7 +218,7 @@ export const DonationHistoryTable = ({
                   <ExternalDonationLink
                     countryConfig={country}
                     id={historyEntry.id}
-                    className="inline-flex shrink-0 items-center text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    className="text-muted-foreground inline-flex shrink-0 items-center hover:text-zinc-900 dark:hover:text-zinc-100"
                     title={tCommon("view_source")}
                     aria-label={tCommon("view_source")}
                   >
@@ -235,7 +235,7 @@ export const DonationHistoryTable = ({
                     id={historyEntryDonationId(country, historyEntry)}
                     date={historyEntry.date}
                     locale={browserBasedLocale}
-                    className="shrink-0 font-mono text-zinc-500 dark:text-zinc-400"
+                    className="text-muted-foreground shrink-0 font-mono"
                   />
                   <PartyLink
                     className="min-w-0 overflow-hidden"
@@ -272,7 +272,7 @@ export const DonationHistoryTable = ({
                 {hasFooterRow ? (
                   <div className="flex items-center justify-between gap-2">
                     {hasDonationType ? (
-                      <div className="min-w-0 truncate text-zinc-500 dark:text-zinc-400">
+                      <div className="text-muted-foreground min-w-0 truncate">
                         <DonationTypeLabel
                           donationType={
                             historyEntry.donationType ?? DonationType.Money

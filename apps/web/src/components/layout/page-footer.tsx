@@ -38,7 +38,7 @@ export const PageFooter = ({ locale }: { locale: ConstLocale }) => {
   ];
 
   return (
-    <footer className="container mx-auto shrink-0 px-4 text-gray-600 dark:text-gray-400">
+    <footer className="text-muted-foreground container mx-auto shrink-0 px-4">
       <div className="flex grid-cols-3 flex-col gap-2 py-4 text-sm sm:grid sm:flex-row">
         <div className="self-center text-center sm:text-left">
           <span aria-label={t("copyright")}>&copy;</span> {currentYear}{" "}

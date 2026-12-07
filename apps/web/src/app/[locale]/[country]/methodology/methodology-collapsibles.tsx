@@ -27,6 +27,7 @@ import { FormatAnd } from "@/components/formatter";
 import { ArticleSection } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { ExternalTextLink } from "@/components/text-link";
 import { useNormalized } from "@/hooks/use-api";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
@@ -86,7 +87,7 @@ export function MethodologyCollapsibles({
         <Collapsible
           open={Boolean(openSections.filteredReceivers)}
           onOpenChange={() => toggle("filteredReceivers")}
-          className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
+          className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
         >
           <CollapsibleTrigger
             render={
@@ -112,7 +113,7 @@ export function MethodologyCollapsibles({
               <ul className="list-inside list-disc">
                 {data.receiverFilters?.map((filter, idx) => (
                   <li key={`rfilter-${idx}`}>
-                    <span className="rounded bg-neutral-200 px-1 py-0.5 font-mono text-xs dark:bg-neutral-900">
+                    <span className="rounded-sm bg-zinc-200 px-1 py-0.5 font-mono text-xs dark:bg-zinc-900">
                       {filter.toString()}
                     </span>
                   </li>
@@ -129,7 +130,7 @@ export function MethodologyCollapsibles({
         <Collapsible
           open={Boolean(openSections.filteredDonors)}
           onOpenChange={() => toggle("filteredDonors")}
-          className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
+          className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
         >
           <CollapsibleTrigger
             render={
@@ -154,7 +155,7 @@ export function MethodologyCollapsibles({
               <ul className="list-inside list-disc">
                 {data.donorFilters?.map((filter, idx) => (
                   <li key={`dfilter-${idx}`}>
-                    <span className="rounded bg-neutral-200 px-1 py-0.5 font-mono text-xs dark:bg-neutral-900">
+                    <span className="rounded-sm bg-zinc-200 px-1 py-0.5 font-mono text-xs dark:bg-zinc-900">
                       {filter.toString()}
                     </span>
                   </li>
@@ -171,7 +172,7 @@ export function MethodologyCollapsibles({
         <Collapsible
           open={Boolean(openSections.normalizedReceivers)}
           onOpenChange={() => toggle("normalizedReceivers")}
-          className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
+          className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
         >
           <CollapsibleTrigger
             render={
@@ -207,7 +208,7 @@ export function MethodologyCollapsibles({
         <Collapsible
           open={Boolean(openSections.aggregatedDonors)}
           onOpenChange={() => toggle("aggregatedDonors")}
-          className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
+          className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
         >
           <CollapsibleTrigger
             render={
@@ -245,7 +246,7 @@ export function MethodologyCollapsibles({
         <Collapsible
           open={Boolean(openSections.categorizedDonors)}
           onOpenChange={() => toggle("categorizedDonors")}
-          className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
+          className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
         >
           <CollapsibleTrigger
             render={
@@ -269,14 +270,9 @@ export function MethodologyCollapsibles({
             <div className="mt-4 space-y-3">
               <p>
                 {texts.categorizedDonors.p0}{" "}
-                <a
-                  href={`${GITHUB_URL}/issues`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline"
-                >
+                <ExternalTextLink href={`${GITHUB_URL}/issues`}>
                   GitHub Issues
-                </a>
+                </ExternalTextLink>
               </p>
               <p>{texts.categorizedDonors.p1}</p>
               <VirtualizedCategorizedEntityList

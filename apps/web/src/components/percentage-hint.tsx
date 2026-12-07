@@ -10,7 +10,7 @@ export const PercentageHint = ({
   percentage: number;
 }) => {
   return (
-    <span className="hidden w-14 text-right text-gray-500 tabular-nums lg:block dark:text-gray-400">
+    <span className="text-muted-foreground hidden w-14 text-right tabular-nums lg:block">
       ({formatPercentFormat(browserBasedLocale, percentage)})
     </span>
   );

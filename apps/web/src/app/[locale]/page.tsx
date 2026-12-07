@@ -44,6 +44,7 @@ import {
 import { DetectedCountry } from "@/components/layout/detected-country";
 import { SiteShell } from "@/components/layout/site-shell";
 import { MetaCard } from "@/components/meta-card";
+import { ExternalTextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { countryFlags } from "@/utils/country-flags";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
@@ -221,7 +222,7 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
                       variant="action"
                       padding="none"
                       key={countryId}
-                      className="flex gap-2 rounded px-2 py-1 xl:p-2"
+                      className="flex gap-2 rounded-sm px-2 py-1 xl:p-2"
                       render={
                         <Link
                           prefetch={false}
@@ -242,7 +243,7 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
                         <div className="truncate text-sm font-medium xl:text-base">
                           {countryName}
                         </div>
-                        <div className="text-xs text-zinc-500 xl:text-sm dark:text-zinc-300">
+                        <div className="text-muted-foreground text-xs xl:text-sm">
                           <FormattedCompactCurrency
                             value={sumPerCountry[countryId] ?? 0}
                             currency={config.currency}
@@ -291,14 +292,9 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
                   translationId={"open_source.p0"}
                   variables={{
                     github: (
-                      <a
-                        href={GITHUB_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                      >
+                      <ExternalTextLink href={GITHUB_URL}>
                         GitHub
-                      </a>
+                      </ExternalTextLink>
                     ),
                   }}
                 />

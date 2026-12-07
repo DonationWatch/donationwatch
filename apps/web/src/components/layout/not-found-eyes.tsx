@@ -799,7 +799,7 @@ export const NotFoundEyes = () => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 text-slate-900/25 dark:text-slate-100/25"
+      className="pointer-events-none fixed inset-0 z-0 text-zinc-900/25 dark:text-zinc-100/25"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>

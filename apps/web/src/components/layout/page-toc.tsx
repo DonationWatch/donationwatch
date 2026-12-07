@@ -472,7 +472,7 @@ export const PageToc = ({
                   className="group/toc-head w-full space-y-0.5 border-b border-zinc-200 pb-2.5 text-left transition-colors dark:border-zinc-800"
                 >
                   {resolvedHeader.label ? (
-                    <div className="truncate text-sm text-zinc-500 dark:text-zinc-400">
+                    <div className="text-muted-foreground truncate text-sm">
                       {resolvedHeader.label}
                     </div>
                   ) : null}
@@ -488,18 +488,18 @@ export const PageToc = ({
                       {resolvedHeader.title}
                     </span>
                     {resolvedHeader.badge ? (
-                      <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                      <span className="shrink-0 rounded-sm bg-zinc-100 px-1.5 py-0.5 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                         {resolvedHeader.badge}
                       </span>
                     ) : null}
                   </div>
                   {resolvedHeader.subtitle ? (
-                    <div className="truncate text-sm text-zinc-600 dark:text-zinc-300">
+                    <div className="text-muted-foreground truncate text-sm">
                       {resolvedHeader.subtitle}
                     </div>
                   ) : null}
                   {resolvedHeader.stats ? (
-                    <div className="truncate text-sm text-zinc-500 tabular-nums dark:text-zinc-400">
+                    <div className="text-muted-foreground truncate text-sm tabular-nums">
                       {resolvedHeader.stats}
                     </div>
                   ) : null}
@@ -542,7 +542,7 @@ export const PageToc = ({
                     data-active={isActive ? "true" : "false"}
                     aria-current={isActive ? "true" : "false"}
                     onClick={(e) => handleLinkClick(e, item.id)}
-                    className="group relative scroll-m-4 py-1.5 pe-2 text-sm text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 data-[active=true]:font-medium data-[active=true]:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 dark:data-[active=true]:text-white"
+                    className="group text-muted-foreground relative scroll-m-4 py-1.5 pe-2 text-sm transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 data-[active=true]:font-medium data-[active=true]:text-zinc-950 dark:hover:text-zinc-100 dark:data-[active=true]:text-white"
                     style={{
                       paddingInlineStart: item.level > 2 ? "20px" : "12px",
                     }}

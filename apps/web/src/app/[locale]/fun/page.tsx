@@ -79,19 +79,19 @@ const FunFact = ({
       </div>
       {status ? (
         status.type === "reported" ? (
-          <InfoAlert text={t("reported", { owner: status.owner })} />
+          <InfoAlert>{t("reported", { owner: status.owner })}</InfoAlert>
         ) : status.type === "wontfix" ? (
-          <ErrorAlert
-            text={t("reported_wontfix", {
+          <ErrorAlert>
+            {t("reported_wontfix", {
               owner: status.owner,
             })}
-          />
+          </ErrorAlert>
         ) : (
-          <SuccessAlert
-            text={t("reported_fixed", {
+          <SuccessAlert>
+            {t("reported_fixed", {
               owner: status.owner,
             })}
-          />
+          </SuccessAlert>
         )
       ) : null}
     </ArticleSection>

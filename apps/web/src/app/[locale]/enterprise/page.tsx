@@ -6,7 +6,6 @@ import { Badge } from "@donationwatch/ui/components/badge";
 import { Card } from "@donationwatch/ui/components/card";
 import { Code2, Database, ShieldCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
 
@@ -22,6 +21,7 @@ import {
   WideArticle,
 } from "@/components/layout/article";
 import { SiteShell } from "@/components/layout/site-shell";
+import { TextLink } from "@/components/text-link";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
@@ -91,7 +91,7 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
                     <span className="truncate">
                       GET /v1/donations?donor=Harborne
                     </span>
-                    <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 font-medium text-emerald-400">
+                    <span className="shrink-0 rounded-sm bg-emerald-500/15 px-1.5 py-0.5 font-medium text-emerald-400">
                       200 OK
                     </span>
                   </div>
@@ -316,13 +316,13 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
                 {tEnterprise("monitoring.newsrooms")}
               </Badge>
             </div>
-            <Link
+            <TextLink
               href={`/${locale}/about#sec-citations`}
               prefetch={false}
-              className="text-primary-700 dark:text-primary-400 text-sm underline hover:no-underline"
+              className="text-sm"
             >
               {tEnterprise("monitoring.citations_link")}
-            </Link>
+            </TextLink>
           </div>
 
           {/* 4. Private Beta Waitlist Section */}

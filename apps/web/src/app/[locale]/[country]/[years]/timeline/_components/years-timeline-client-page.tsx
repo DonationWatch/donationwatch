@@ -95,7 +95,7 @@ export const YearsTimelineClientPage = ({
 
               {resolution === "year" && hasFeature(country, Features.Date) && (
                 <div className="mb-6">
-                  <InfoAlert text={yearResolutionNote} />
+                  <InfoAlert>{yearResolutionNote}</InfoAlert>
                 </div>
               )}
 

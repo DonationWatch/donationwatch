@@ -64,7 +64,7 @@ export const YearsFooterNav = ({
 
   return (
     <>
-      <div className="border-t border-t-gray-200 dark:border-t-gray-800"></div>
+      <div className="border-t border-t-zinc-200 dark:border-t-zinc-800"></div>
       <div className="flex justify-between py-4">
         {canGoBack ? (
           <YearsFooterLink locale={locale} year={prevYear} />
@@ -77,7 +77,7 @@ export const YearsFooterNav = ({
           <div></div>
         )}
       </div>
-      <div className="border-t border-t-gray-200 dark:border-t-gray-800"></div>
+      <div className="border-t border-t-zinc-200 dark:border-t-zinc-800"></div>
     </>
   );
 };

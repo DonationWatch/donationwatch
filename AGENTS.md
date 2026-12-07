@@ -14,6 +14,7 @@
 
 ## Context Pointers
 
+- **Building or restyling UI (pages, sections, cards, charts, colors, spacing, dark mode):** Read [DESIGN.md](DESIGN.md).
 - **Writing or reviewing UI copy, i18n strings, page layouts, or shared components:** Read [CODING_STANDARDS.md](CODING_STANDARDS.md).
 - **Project setup, workspace structure, or data pipeline overview:** Read [README.md](README.md).
 - **Data loader maintenance, donor metadata, or Wikipedia sync:** Read [CONTRIBUTING.md](CONTRIBUTING.md).

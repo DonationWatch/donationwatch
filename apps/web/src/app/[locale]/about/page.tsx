@@ -19,6 +19,7 @@ import {
   ArticleWithToc,
 } from "@/components/layout/article";
 import { SiteShell } from "@/components/layout/site-shell";
+import { ExternalTextLink, TextAnchor } from "@/components/text-link";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -35,15 +36,8 @@ function CitationList({
       <ul className="list-disc space-y-2 pl-6">
         {items.map((item) => (
           <li key={item.url}>
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-            >
-              {item.name}
-            </a>{" "}
-            ({item.region}, {item.year})
+            <ExternalTextLink href={item.url}>{item.name}</ExternalTextLink> (
+            {item.region}, {item.year})
           </li>
         ))}
       </ul>
@@ -108,12 +102,12 @@ export default async function Page(props: PageProps<"/[locale]/about">) {
         <ArticleSection id="sec-contact" title={tAbout("sections.contact")}>
           <p>
             {tAbout("description.p3")} {tAbout("description.mail")}:{" "}
-            <a
+            <TextAnchor
               href={`mailto:${CONTACT_MAIL}`}
-              className="text-primary-700 dark:text-primary-400 inline-block underline hover:no-underline"
+              className="inline-block"
             >
               {CONTACT_MAIL}
-            </a>
+            </TextAnchor>
             .
           </p>
         </ArticleSection>

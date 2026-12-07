@@ -27,12 +27,12 @@ export const SidebarTriggerButtons = () => {
       <SidebarTrigger
         title={t("toggle")}
         aria-label={t("toggle")}
-        className="size-10 rounded-full hover:bg-neutral-600/10 dark:text-zinc-200 dark:hover:bg-white/10"
+        className="size-10 rounded-full hover:bg-zinc-600/10 dark:text-zinc-200 dark:hover:bg-white/10"
         size="icon-xl"
       />
       <RootLink
         className={
-          "flex size-10 items-center justify-center rounded-full p-1 hover:bg-neutral-600/10 dark:text-zinc-200 dark:hover:bg-white/10 " +
+          "flex size-10 items-center justify-center rounded-full p-1 hover:bg-zinc-600/10 dark:text-zinc-200 dark:hover:bg-white/10 " +
           (showLogo ? "" : "lg:hidden")
         }
       >

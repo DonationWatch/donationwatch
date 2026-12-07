@@ -314,7 +314,7 @@ const IconValueStrip = ({
         <div className="inline-flex items-center gap-1.5">
           <dt className="inline-flex items-center" title={t("donor.type")}>
             <Building2
-              className="size-4 shrink-0 text-zinc-500 dark:text-zinc-300"
+              className="text-muted-foreground size-4 shrink-0"
               aria-hidden="true"
             />
             <span className="sr-only">{t("donor.type")}</span>
@@ -326,7 +326,7 @@ const IconValueStrip = ({
         <div className="inline-flex items-center gap-1.5">
           <dt className="inline-flex items-center" title={tCommon("country")}>
             <MapPin
-              className="size-4 shrink-0 text-zinc-500 dark:text-zinc-300"
+              className="text-muted-foreground size-4 shrink-0"
               aria-hidden="true"
             />
             <span className="sr-only">{tCommon("country")}</span>
@@ -341,7 +341,7 @@ const IconValueStrip = ({
             title={t("donor.registration_number")}
           >
             <Hash
-              className="size-4 shrink-0 text-zinc-500 dark:text-zinc-300"
+              className="text-muted-foreground size-4 shrink-0"
               aria-hidden="true"
             />
             <span className="sr-only">{t("donor.registration_number")}</span>
@@ -362,7 +362,7 @@ const IconValueStrip = ({
             title={t("party.interests.title")}
           >
             <Briefcase
-              className="size-4 shrink-0 text-zinc-500 dark:text-zinc-300"
+              className="text-muted-foreground size-4 shrink-0"
               aria-hidden="true"
             />
             <span className="sr-only">{t("party.interests.title")}</span>
@@ -379,7 +379,7 @@ const IconValueStrip = ({
                     <>
                       <span className="sr-only">, </span>
                       <span
-                        className="text-zinc-500 dark:text-zinc-300"
+                        className="text-muted-foreground"
                         aria-hidden="true"
                       >
                         /
@@ -617,7 +617,7 @@ const DonorPageHeadContent = ({
         >
           <TitleRow className="mb-4">
             <h1>
-              <div className="mb-2 leading-none text-zinc-500 dark:text-zinc-300">
+              <div className="text-muted-foreground mb-2 leading-none">
                 {t("donor.title")}
               </div>
               <div

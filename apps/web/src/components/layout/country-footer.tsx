@@ -23,7 +23,7 @@ export const CountryFooter = async ({
   ]);
 
   return (
-    <section className="container mx-auto shrink-0 px-4 text-gray-600 dark:text-gray-400">
+    <section className="text-muted-foreground container mx-auto shrink-0 px-4">
       <div className="grid-cols-3 items-start justify-between py-2 sm:grid sm:justify-items-center">
         <div className="sm:justify-self-start">
           <Link
@@ -60,7 +60,7 @@ export const CountryFooter = async ({
           </Link>
         </div>
       </div>
-      <div className="border-t border-t-gray-200 dark:border-t-gray-800"></div>
+      <div className="border-t border-t-zinc-200 dark:border-t-zinc-800"></div>
     </section>
   );
 };

@@ -402,7 +402,7 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
                 <li
                   key={stat.tag}
                   title={`${domainLabel} / ${tagLabel}: ${tagDesc}`}
-                  className="flex w-full items-center justify-between rounded px-1.5 py-1 text-left text-sm font-semibold"
+                  className="flex w-full items-center justify-between rounded-sm px-1.5 py-1 text-left text-sm font-semibold"
                 >
                   <div className="flex min-w-0 grow items-center overflow-x-hidden">
                     <RankBadge rank={idx + 1} />

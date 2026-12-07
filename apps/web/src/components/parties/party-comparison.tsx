@@ -563,7 +563,7 @@ export const PartyComparison = () => {
       {canCompare && !isLoading && !error && allStats.length >= 2 && (
         <>
           {/* Sticky summary header */}
-          <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-30 -mx-4 mb-4 border-b border-gray-200 px-4 py-3 backdrop-blur md:h-[72px] dark:border-gray-700">
+          <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-30 -mx-4 mb-4 border-b border-zinc-200 px-4 py-3 backdrop-blur md:h-[72px] dark:border-zinc-700">
             <div className="flex items-center justify-between gap-x-4 gap-y-1 pb-1 text-sm">
               <div className="grow overflow-hidden">
                 <div className="mb-1 text-xs font-medium">
@@ -630,7 +630,7 @@ export const PartyComparison = () => {
                 <div className="hidden md:block">
                   <table className="w-full table-fixed text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 dark:border-gray-700">
+                      <tr className="border-b border-zinc-200 dark:border-zinc-700">
                         <th className="bg-background text-muted-foreground sticky top-[72px] left-0 z-20 w-48 px-4 py-3 text-left text-sm font-medium">
                           {tCompareParties("top_3_donors")}
                         </th>
@@ -648,7 +648,7 @@ export const PartyComparison = () => {
                       {[0, 1, 2].map((rank) => (
                         <tr
                           key={rank}
-                          className="border-b border-gray-100 dark:border-gray-800"
+                          className="border-b border-zinc-100 dark:border-zinc-800"
                         >
                           <td className="bg-background text-muted-foreground sticky left-0 px-4 py-2 text-sm">
                             #{rank + 1}
@@ -693,7 +693,7 @@ export const PartyComparison = () => {
 
                     return (
                       <Card key={rank} className="min-w-0">
-                        <h4 className="border-b border-gray-100 pb-2 text-sm font-medium text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                        <h4 className="text-muted-foreground border-b border-zinc-100 pb-2 text-sm font-medium dark:border-zinc-700">
                           #{rank + 1}
                         </h4>
                         <div className="mt-3 grid gap-4">
@@ -799,7 +799,7 @@ export const PartyComparison = () => {
                       <div className="hidden md:block">
                         <table className="w-full table-fixed text-sm">
                           <thead>
-                            <tr className="border-b border-gray-200 dark:border-gray-700">
+                            <tr className="border-b border-zinc-200 dark:border-zinc-700">
                               <th className="bg-background text-muted-foreground sticky top-[72px] left-0 z-20 w-48 px-4 py-3 text-left text-sm font-medium">
                                 {tCompareParties("donor_type")}
                               </th>
@@ -817,7 +817,7 @@ export const PartyComparison = () => {
                             {sortedTypes.map((dt) => (
                               <tr
                                 key={dt}
-                                className="border-b border-gray-100 dark:border-gray-800"
+                                className="border-b border-zinc-100 dark:border-zinc-800"
                               >
                                 <td className="bg-background text-muted-foreground sticky left-0 w-48 px-4 py-2 text-sm whitespace-nowrap">
                                   {t(`donor_type.${dt}`)}
@@ -859,7 +859,7 @@ export const PartyComparison = () => {
                       <div className="grid gap-4 md:hidden">
                         {sortedTypes.map((dt) => (
                           <Card key={dt} className="min-w-0">
-                            <h4 className="border-b border-gray-100 pb-2 text-sm font-medium text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                            <h4 className="text-muted-foreground border-b border-zinc-100 pb-2 text-sm font-medium dark:border-zinc-700">
                               {t(`donor_type.${dt}`)}
                             </h4>
                             <div className="mt-3 grid gap-4">
@@ -945,7 +945,7 @@ export const PartyComparison = () => {
                   <div className="hidden md:block">
                     <table className="w-full table-fixed text-sm">
                       <thead>
-                        <tr className="border-b border-gray-200 dark:border-gray-700">
+                        <tr className="border-b border-zinc-200 dark:border-zinc-700">
                           <th className="bg-background sticky top-[72px] left-0 z-20 w-48 px-4 py-2 text-left font-medium">
                             {tCompareParties("donor")}
                           </th>
@@ -965,7 +965,7 @@ export const PartyComparison = () => {
                           .map((donor) => (
                             <tr
                               key={donor.name}
-                              className="border-b border-gray-100 dark:border-gray-800"
+                              className="border-b border-zinc-100 dark:border-zinc-800"
                             >
                               <td className="bg-background sticky left-0 w-48 px-4 py-2">
                                 <div className="truncate font-medium">
@@ -1034,7 +1034,7 @@ export const PartyComparison = () => {
                   <div className="grid gap-4 md:hidden">
                     {overlappingDonors.slice(0, OVERLAP_MAX).map((donor) => (
                       <Card key={donor.name} className="min-w-0">
-                        <div className="border-b border-gray-100 pb-3 dark:border-gray-700">
+                        <div className="border-b border-zinc-100 pb-3 dark:border-zinc-700">
                           <h4 className="truncate text-base font-semibold">
                             <DonorLink donor={donor.name} />
                           </h4>
@@ -1153,7 +1153,7 @@ const ComparisonTable = ({
     <div className="hidden md:block">
       <table className="w-full table-fixed text-sm">
         <thead>
-          <tr className="border-b border-gray-200 dark:border-gray-700">
+          <tr className="border-b border-zinc-200 dark:border-zinc-700">
             <th className="bg-background sticky top-[72px] left-0 z-20 w-48 px-4 py-3 text-left font-medium" />
             {stats.map((s) => (
               <th
@@ -1169,7 +1169,7 @@ const ComparisonTable = ({
           {rows.map((row) => (
             <tr
               key={row.label}
-              className="border-b border-gray-100 dark:border-gray-800"
+              className="border-b border-zinc-100 dark:border-zinc-800"
             >
               <td className="bg-background text-muted-foreground sticky left-0 w-48 px-4 py-2.5 text-sm">
                 {row.label}
@@ -1206,7 +1206,7 @@ const ComparisonTable = ({
     <div className="grid gap-4 md:hidden">
       {rows.map((row) => (
         <Card key={row.label} className="min-w-0">
-          <h4 className="border-b border-gray-100 pb-2 text-sm font-medium text-gray-500 dark:border-gray-700 dark:text-gray-400">
+          <h4 className="text-muted-foreground border-b border-zinc-100 pb-2 text-sm font-medium dark:border-zinc-700">
             {row.label}
           </h4>
           <div className="mt-3 grid gap-4">

@@ -1,12 +1,16 @@
 import type { PropsWithChildren, ReactNode } from "react";
 
+import { Card } from "@donationwatch/ui/components/card";
 import { cn } from "@donationwatch/ui/lib/utils";
 
 /** A bordered two-column `<dl>` card for short facts, e.g. a dataset profile. */
 export const KeyValueCard = ({ children }: PropsWithChildren) => (
-  <dl className="grid gap-x-8 gap-y-4 rounded-lg border border-neutral-200 bg-neutral-50/60 p-5 text-sm sm:grid-cols-2 dark:border-neutral-800 dark:bg-neutral-900/40">
+  <Card
+    render={<dl />}
+    className="grid gap-x-8 gap-y-4 p-5 text-sm sm:grid-cols-2"
+  >
     {children}
-  </dl>
+  </Card>
 );
 
 const KeyValueRowBase = ({

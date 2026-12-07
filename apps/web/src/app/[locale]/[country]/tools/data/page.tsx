@@ -18,7 +18,6 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import { Button } from "@donationwatch/ui/components/button";
 import { Mail } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DataExport } from "@/components/data-export";
@@ -31,6 +30,7 @@ import {
   ArticleWithToc,
 } from "@/components/layout/article";
 import { DatasetSchema } from "@/components/schema";
+import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { getMessagesForLocale } from "@/utils/i18n-loader";
 import { pick } from "@/utils/i18n-pick";
@@ -140,14 +140,9 @@ export default async function Page(
                 variables={{
                   country: localizedCountryName,
                   license: (
-                    <a
-                      href={DATA_LICENSE_URL}
-                      target="_blank"
-                      rel={"noopener noreferrer"}
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                    >
+                    <ExternalTextLink href={DATA_LICENSE_URL}>
                       {DATA_LICENSE}
-                    </a>
+                    </ExternalTextLink>
                   ),
                 }}
               />
@@ -163,23 +158,17 @@ export default async function Page(
                 translationId={"p1"}
                 variables={{
                   source: (
-                    <a
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      href={countryConfig.source.url}
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                    >
+                    <ExternalTextLink href={countryConfig.source.url}>
                       {countryConfig.source.name}
-                    </a>
+                    </ExternalTextLink>
                   ),
                   methodology: (
-                    <Link
+                    <TextLink
                       href={`/${locale}/${countryConfig.id}/methodology`}
                       prefetch={false}
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
                     >
                       {tNavigation("methodology")}
-                    </Link>
+                    </TextLink>
                   ),
                 }}
               />
@@ -190,14 +179,9 @@ export default async function Page(
                 translationId={"license"}
                 variables={{
                   license: (
-                    <a
-                      href={DATA_LICENSE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                    >
+                    <ExternalTextLink href={DATA_LICENSE_URL}>
                       {DATA_LICENSE}
-                    </a>
+                    </ExternalTextLink>
                   ),
                 }}
               />
@@ -214,12 +198,11 @@ export default async function Page(
                 translationId={"community.share"}
                 variables={{
                   email: (
-                    <a
+                    <TextAnchor
                       href={`mailto:${CONTACT_MAIL}?subject=DonationWatch%20Data%20Project`}
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
                     >
                       {CONTACT_MAIL}
-                    </a>
+                    </TextAnchor>
                   ),
                 }}
               />
@@ -258,13 +241,9 @@ export default async function Page(
                 translationId={"community.enterprise"}
                 variables={{
                   link: (
-                    <Link
-                      href={`/${locale}/enterprise`}
-                      prefetch={false}
-                      className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                    >
+                    <TextLink href={`/${locale}/enterprise`} prefetch={false}>
                       {tNavigation("enterprise")}
-                    </Link>
+                    </TextLink>
                   ),
                 }}
               />

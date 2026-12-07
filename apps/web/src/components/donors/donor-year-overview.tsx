@@ -116,7 +116,7 @@ const DonorYearOverviewContent = ({
       </div>
 
       {filteredDonors.length === 0 ? (
-        <div className="py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="text-muted-foreground py-8 text-center text-sm">
           {tSearch("empty")}
         </div>
       ) : (

@@ -25,7 +25,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
       {links.map(({ href, title, icon: Icon }) => (
         <a
           key={title}
-          className="hover:text-primary-800 dark:hover:text-primary-400 inline-block p-2 text-gray-500"
+          className="hover:text-primary-800 dark:hover:text-primary-400 text-muted-foreground inline-block p-2"
           target="_blank"
           title={title}
           href={href}

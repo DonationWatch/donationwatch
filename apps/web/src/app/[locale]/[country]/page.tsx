@@ -47,6 +47,7 @@ import {
 import { DetectedCountry } from "@/components/layout/detected-country";
 import { OldDataWarning } from "@/components/old-data-warning";
 import { PartiesHero } from "@/components/parties/parties-hero";
+import { ExternalTextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { YearsCards } from "@/components/years/years-cards";
 import { UnfilteredYearsHeader } from "@/components/years/years-header";
@@ -261,14 +262,9 @@ export default async function YearsPage(
                   </>
                 ) : null}
                 <br />
-                <a
-                  className="text-primary-700 dark:text-primary-400 underline hover:no-underline"
-                  target="_blank"
-                  href={countryConfig.source.url}
-                  rel="noreferrer"
-                >
+                <ExternalTextLink href={countryConfig.source.url}>
                   {tHome("what.source_link")}
-                </a>
+                </ExternalTextLink>
               </p>
             </div>
             {hasFeature(countryConfig, Features.Date) ? (
