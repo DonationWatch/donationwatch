@@ -143,6 +143,7 @@ export const DonorClientPageContent = ({
           <ArticleSectionTitle
             id={"sec-donor-overview"}
             title={tDonor("subtitle")}
+            tocTitle={tDonor("toc_title")}
           />
           <p className="mb-6">
             {tDonor("summary", {

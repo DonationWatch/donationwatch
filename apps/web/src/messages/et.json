@@ -273,7 +273,8 @@
       "summary": "Selles nimekirjas on esitatud kõige olulisemad erakonnad ja nende kumulatiivsed annetused teatud ajavahemiku jooksul, sorteeritud annetuste summa järgi.",
       "summary2": "In den Jahren {years} erhielten insgesamt {partyCount} Parteien durch {donationCount} Spenden über {minimumAmount} eine Gesamtsumme von {donationSum}.",
       "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count} Zuwendungen und einer Gesamtsumme von {sum}.",
-      "highest_sum": "5 erakonda, kes on saanud kõige rohkem annetusi, on {parties}."
+      "highest_sum": "5 erakonda, kes on saanud kõige rohkem annetusi, on {parties}.",
+      "toc_title": "Suurimad erakonnad"
     },
     "scatter": {
       "title": "Annetuste jaotamine",
@@ -291,7 +292,8 @@
     "description": "Uurige üksikasjalikku tabelit poliitiliste parteide annetustest riigis {country} aastast {year}, ainult üle {minAmount} annetused, sorteeritud tehingukuupäeva järgi, koos annetaja ja summa teabega.",
     "detail": {
       "title": "Poolte annetused tehingu kuupäeva järgi",
-      "summary": "Sellel lehel kuvatakse erakondade annetused tehingu kuupäeva järgi, kusjuures kõige eespool on loetletud kõige hiljutisemad annetused. Teave on esitatud selle kohta, kui palju raha on iga erakond milliselt annetajalt saanud."
+      "summary": "Sellel lehel kuvatakse erakondade annetused tehingu kuupäeva järgi, kusjuures kõige eespool on loetletud kõige hiljutisemad annetused. Teave on esitatud selle kohta, kui palju raha on iga erakond milliselt annetajalt saanud.",
+      "toc_title": "Kuupäeva järgi"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "Suurim annetus, {amount}, tuli {donor}.",
       "most_donations": "{count} annetusega (kogusumma {sum}) juhib {donor} kõige sagedasemate üksikannetajate nimekirja.",
       "most_unique_parties": "{donor} tegi annetusi kokku {count} erinevale osapoolele (kogusumma: {sum}), mis näitab, et annetuste saajate hulgas on suurim mitmekesisus.",
-      "top_3": "{years} aasta {amount} suurimad annetajad on {donors}."
+      "top_3": "{years} aasta {amount} suurimad annetajad on {donors}.",
+      "toc_title": "Annetajate ülevaade"
     },
     "list": {
       "title": "Parimad üksikisikud annetajad kogu annetuste järgi",
-      "p0": "See jaotis esitab kõigi üksikisikute annetajate järjestatud loetelu valitud aastate jooksul, sorteeritud nende avaldatud annetuste kumulatiivse summa järgi. Nii rõhutatakse annetajaid, kes on kõige rohkem panustanud."
+      "p0": "See jaotis esitab kõigi üksikisikute annetajate järjestatud loetelu valitud aastate jooksul, sorteeritud nende avaldatud annetuste kumulatiivse summa järgi. Nii rõhutatakse annetajaid, kes on kõige rohkem panustanud.",
+      "toc_title": "Suurimad annetajad"
     },
     "sankey": {
       "title": "Sankey diagramm"
@@ -322,7 +326,8 @@
       "p1": "Aastal {years} oli suurim erinevate erakondade arv, mida üks annetaja toetas, {max}. Ainult {donors} annetaja panustas {max} erakonda. Keskmiselt toetas iga annetaja {mean} erakonda (mediaan: {median}).",
       "p2": "{totalDonors} annetajast annetas {singlePartyDonors} ainult ühele parteile, mis moodustab {percentage} annetajatest.",
       "tooltip": "{donors} annetajat • {parties} unikaalset erakonda",
-      "item": "{donors} annetajat annetas {parties} erakonnale"
+      "item": "{donors} annetajat annetas {parties} erakonnale",
+      "toc_title": "Saajaid annetaja kohta"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "See vaade on standarditud aastasele täpsusele, kuna mõned kirjed selles vahemikus sisaldavad ainult annetuse aastat. Täieliku ja täpse võrdluse tagamiseks ilma hinnangulisi kuupäevi kasutamata on kõik andmed koondatud aastapõhiselt.",
     "detail": {
       "title": "Erakondade annetuste areng aja jooksul",
-      "summary": "Vaadake allolevat interaktiivset joongraafikut, et jälgida iga erakonna annetuste ajalugu aja jooksul. x-telg näitab kuupäevi, y-telg aga annetuste summat. Iga erakond on kujutatud eraldi joonega, mis kasvab iga annetusega."
+      "summary": "Vaadake allolevat interaktiivset joongraafikut, et jälgida iga erakonna annetuste ajalugu aja jooksul. x-telg näitab kuupäevi, y-telg aga annetuste summat. Iga erakond on kujutatud eraldi joonega, mis kasvab iga annetusega.",
+      "toc_title": "Ajajoon"
     },
     "days": "Riigis {country} registreeriti {years} jooksul annetusi {n} erineval päeval."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Suurimad {party} toetajad koguannetuste järgi",
-      "p0": "Tutvuge organisatsioonide ja isikutega, kes toetavad {party}. See nimekiri on järjestatud kumulatiivse annetuse summa alusel ning näitab nii kogusummat kui ka suhtelist protsenti partei üldisest rahastamisest. Iga kirjet saab laiendada, et vaadata täielikku kronoloogilist ajalugu konkreetsest allikast pärinevate üksikute annetuste kohta."
+      "p0": "Tutvuge organisatsioonide ja isikutega, kes toetavad {party}. See nimekiri on järjestatud kumulatiivse annetuse summa alusel ning näitab nii kogusummat kui ka suhtelist protsenti partei üldisest rahastamisest. Iga kirjet saab laiendada, et vaadata täielikku kronoloogilist ajalugu konkreetsest allikast pärinevate üksikute annetuste kohta.",
+      "toc_title": "Suurimad annetajad"
     },
     "donor_types": {
       "title": "Annetajate tüübid",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "{party} annetused tehingu kuupäeva järgi",
-        "summary": "Sellel lehel on {party} annetuste nimekiri, mis on sorteeritud tehingu kuupäeva järgi, kusjuures kõige uuemad annetused on kõige eespool. See annab teavet selle kohta, kui suur on iga annetuse summa {party}-le ja vastavatele annetajatele."
+        "summary": "Sellel lehel on {party} annetuste nimekiri, mis on sorteeritud tehingu kuupäeva järgi, kusjuures kõige uuemad annetused on kõige eespool. See annab teavet selle kohta, kui suur on iga annetuse summa {party}-le ja vastavatele annetajatele.",
+        "toc_title": "Kuupäeva järgi"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Kumulatiivne osakaal koos suuremate annetajatega: {share}"
       },
       "chart_subtitle_without_public_funds": "Nimelised annetajad kogusumma järgi koos nende kumulatiivse osakaaluga kõigist avalikustatud annetustest (välja arvatud riigieelarveline toetus).",
-      "intro_without_public_funds": "Erakond, kes saab suurema osa rahast käputäielt suurannetajatelt, võib neist enam sõltuda. Graafik reastab {party} {count} suurimat nimelist annetajat ja näitab nende kumulatiivset osakaalu kõigist avalikustatud annetustest (välja arvatud riigieelarveline toetus)."
+      "intro_without_public_funds": "Erakond, kes saab suurema osa rahast käputäielt suurannetajatelt, võib neist enam sõltuda. Graafik reastab {party} {count} suurimat nimelist annetajat ja näitab nende kumulatiivset osakaalu kõigist avalikustatud annetustest (välja arvatud riigieelarveline toetus).",
+      "toc_title": "Annetajate koondumine"
     },
     "donor_churn": {
       "title": "Kas {party} hoiab oma annetajaid või sõltub uutest?",
@@ -550,7 +559,8 @@
         "net_change": "Netomuutus: {net} annetajat",
         "lost_sum": "{sum} eelmisel aastal"
       },
-      "chart_subtitle_without_public_funds": "Nimelised annetajad aasta kaupa, välja arvatud anonüümsed annetused, koondatud väikeannetused ja riiklik toetus. Viirutatud tulp tähistab pooleliolevat aastat."
+      "chart_subtitle_without_public_funds": "Nimelised annetajad aasta kaupa, välja arvatud anonüümsed annetused, koondatud väikeannetused ja riiklik toetus. Viirutatud tulp tähistab pooleliolevat aastat.",
+      "toc_title": "Annetajate püsivus"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Annetused väljaspoolt {country}",
-      "summary": "Aastatel {from}-{until} registreeriti annetusi {countryCount} erinevast riigist. Kõige suurema annetussummaga riik on {highestCountry} {highestSum}. Kõige rohkem annetusi, {largesDonationCountNum}, tuli {largesDonationCountState}."
+      "summary": "Aastatel {from}-{until} registreeriti annetusi {countryCount} erinevast riigist. Kõige suurema annetussummaga riik on {highestCountry} {highestSum}. Kõige rohkem annetusi, {largesDonationCountNum}, tuli {largesDonationCountState}.",
+      "toc_title": "Väljaspool {country}"
     }
   },
   "state": {
@@ -708,7 +719,8 @@
       "p0": "See jaotis näitab, kuidas {donor} annetused alates {year} erinevatele erakondadele on aja jooksul muutunud. Graafik visualiseerib annetatud kogusumma, kus iga erakonna osa on esile tõstetud, et oleks lihtne näha, millal ja kuhu toetus suunati.",
       "p1": "Jälgige jooni, et märgata mustreid, tippe või muutusi annetamises. See ülevaade pakub läbipaistvat pilku, kuidas ühe annetaja panused on poliitilisel maastikul jaotatud.",
       "years": "Annetused on aastate jooksul kõikunud. Järgneb iga aasta kogusumma koos protsendiga sellest, kui palju see aasta annab annetuste kogusummast antud annetaja puhul.",
-      "chart_subtitle": "Kumulatiivsed annetused {donor} poolt poliitilistele parteidele riigis {country}, kuvatud summa ja kuupäeva järgi alates {minYear}."
+      "chart_subtitle": "Kumulatiivsed annetused {donor} poolt poliitilistele parteidele riigis {country}, kuvatud summa ja kuupäeva järgi alates {minYear}.",
+      "toc_title": "Ajajoon"
     },
     "anonymized": {
       "title": "Kirje anonümiseeritud",
@@ -742,8 +754,10 @@
       "table_intro_years": " aastatel {earliestYear}–{latestYear}",
       "intermediate_entity": "Vahendaja",
       "transactions": "Tehingud",
-      "checks": "{count, plural, one {# makse} other {# makset}}"
-    }
+      "checks": "{count, plural, one {# makse} other {# makset}}",
+      "toc_title": "Vahendajad"
+    },
+    "toc_title": "Ülevaade"
   },
   "countries": {
     "??": "Ei ole täpsustatud",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Poliitikavaldkonnad ja tegevusalade kategooriad",
       "intro": "Annetajad riigis {country} on jaotatud 24 konkreetsesse tegevusala kategooriasse, mis on koondatud 6 laiemasse poliitikavaldkonda:",
-      "disclaimer": "Need kategooriad on parima teadmise järgi ja tehisintellekti abil loodud lisakiht, mis põhineb avalikel ettevõtete kirjeldustel, tegevusalaregistritel ja liitude liikmesustel, mitte ametlikel aruandlusklassifikatsioonidel. Otseseid ettevõtteid eristatakse mitme sektori katusorganisatsioonidest ning kategoriseerimata annetajad kuvatakse eraldi. Kui märkate valesti liigitatud annetajat või puuduvat seost, avage palun <github>GitHubis issue</github> või kirjutage aadressil <emailLink>{email}</emailLink>."
+      "disclaimer": "Need kategooriad on parima teadmise järgi ja tehisintellekti abil loodud lisakiht, mis põhineb avalikel ettevõtete kirjeldustel, tegevusalaregistritel ja liitude liikmesustel, mitte ametlikel aruandlusklassifikatsioonidel. Otseseid ettevõtteid eristatakse mitme sektori katusorganisatsioonidest ning kategoriseerimata annetajad kuvatakse eraldi. Kui märkate valesti liigitatud annetajat või puuduvat seost, avage palun <github>GitHubis issue</github> või kirjutage aadressil <emailLink>{email}</emailLink>.",
+      "toc_title": "Poliitikavaldkonnad"
     },
     "identifiers": {
       "summary": "Igal erakonnal, annetajal ja annetusel on lühike püsiv ID, mis on sama sellel veebilehel, staatilistes andmefailides, eksportides ja API-s: {example}.",

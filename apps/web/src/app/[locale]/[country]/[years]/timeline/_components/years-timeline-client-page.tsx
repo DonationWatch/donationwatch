@@ -23,6 +23,7 @@ interface YearsTimelineClientPageProps {
   years: string[];
   resolution: "month" | "year";
   timelineTitle: string;
+  timelineTocTitle: string;
   timelineSummary: string;
   sumChartTitle: string;
   sumChartSubtitle: string;
@@ -36,6 +37,7 @@ export const YearsTimelineClientPage = ({
   years,
   resolution,
   timelineTitle,
+  timelineTocTitle,
   timelineSummary,
   sumChartTitle,
   sumChartSubtitle,
@@ -64,6 +66,7 @@ export const YearsTimelineClientPage = ({
                   as={"h1"}
                   id={"sec-timeline"}
                   title={timelineTitle}
+                  tocTitle={timelineTocTitle}
                 />
                 <p className="mb-6">{timelineSummary}</p>
                 <YearTimeseriesText

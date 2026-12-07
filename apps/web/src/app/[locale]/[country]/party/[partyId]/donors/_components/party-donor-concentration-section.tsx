@@ -58,7 +58,11 @@ export const PartyDonorConcentrationSection = ({
     : t("chart_subtitle");
 
   return (
-    <ArticleSection id={SECTION_ID} title={t("title", { party: name })}>
+    <ArticleSection
+      id={SECTION_ID}
+      title={t("title", { party: name })}
+      tocTitle={t("toc_title")}
+    >
       <div className="mb-8 flex min-w-0 flex-col gap-6">
         <PartyDonorConcentrationIntro party={party} />
         {concentration ? (

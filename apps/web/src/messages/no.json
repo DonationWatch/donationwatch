@@ -273,7 +273,8 @@
       "summary": "Denne listen viser de største politiske partiene og deres samlede donasjoner innenfor et bestemt intervall, sortert synkende etter totalsum.",
       "summary2": "I årene {years} mottok totalt {partyCount} partier til sammen {donationSum} gjennom {donationCount} donasjoner over {minimumAmount}.",
       "most_donations": "{party} mottok flest donasjoner med totalt {count} bidrag, som utgjør {sum}.",
-      "highest_sum": "De 5 partiene med høyest totalsum i donasjoner er {parties}."
+      "highest_sum": "De 5 partiene med høyest totalsum i donasjoner er {parties}.",
+      "toc_title": "Største partier"
     },
     "scatter": {
       "title": "Donasjonsfordeling",
@@ -291,7 +292,8 @@
     "description": "Utforsk en detaljert tabell over politiske partidonasjoner i {country} fra {year}, kun bidrag over {minAmount}, sortert etter transaksjonsdato, med giver- og beløpsinformasjon.",
     "detail": {
       "title": "Partidonasjoner etter transaksjonsdato",
-      "summary": "Denne siden viser en liste over partidonasjoner sortert etter transaksjonsdato, med de nyeste donasjonene øverst. Den gir informasjon om beløpet hvert parti mottok og tilhørende givere."
+      "summary": "Denne siden viser en liste over partidonasjoner sortert etter transaksjonsdato, med de nyeste donasjonene øverst. Den gir informasjon om beløpet hvert parti mottok og tilhørende givere.",
+      "toc_title": "Etter dato"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "Den høyeste totalsummen på {amount} kom fra {donor}.",
       "most_donations": "Med {count} donasjoner (totalbeløp: {sum}) topper {donor} listen over de mest hyppige giverne.",
       "most_unique_parties": "{donor} donerte til totalt {count} ulike partier (totalbeløp: {sum}), og viser dermed størst mangfold blant mottakerpartiene.",
-      "top_3": "I {years} er de {amount} største giverne {donors}."
+      "top_3": "I {years} er de {amount} største giverne {donors}.",
+      "toc_title": "Giveroversikt"
     },
     "list": {
       "title": "Toppgivere etter totale bidrag",
-      "p0": "Denne seksjonen viser en rangert liste over alle givere i valgte år, sortert etter samlet sum av publiserte donasjoner, og fremhever giverne som har bidratt mest."
+      "p0": "Denne seksjonen viser en rangert liste over alle givere i valgte år, sortert etter samlet sum av publiserte donasjoner, og fremhever giverne som har bidratt mest.",
+      "toc_title": "Største givere"
     },
     "sankey": {
       "title": "Sankey-diagram"
@@ -322,7 +326,8 @@
       "p1": "I {years} var det høyeste antallet ulike partier støttet av én giver {max}. Bare {donors} giver bidro til {max} partier. I snitt støttet hver giver {mean} partier (median: {median}).",
       "p2": "Med {singlePartyDonors} av {totalDonors} givere bidro {percentage} av giverne til bare ett parti.",
       "tooltip": "{donors} givere • {parties} unike partier",
-      "item": "{donors} givere donerte til {parties} partier"
+      "item": "{donors} givere donerte til {parties} partier",
+      "toc_title": "Mottakere per giver"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "Denne visningen er standardisert til årlig oppløsning fordi noen poster i dette området kun oppgir året for bidraget. For å sikre en fullstendig og nøyaktig sammenligning uten bruk av estimerte datoer, er alle data aggregert etter år.",
     "detail": {
       "title": "Tidslinje over politiske partidonasjoner",
-      "summary": "Se det interaktive linjediagrammet nedenfor for å følge donasjonshistorikken for hvert politisk parti over tid. X-aksen viser datoer, mens y-aksen viser donert beløp. Hvert parti er representert med en egen linje som vokser for hver donasjon."
+      "summary": "Se det interaktive linjediagrammet nedenfor for å følge donasjonshistorikken for hvert politisk parti over tid. X-aksen viser datoer, mens y-aksen viser donert beløp. Hvert parti er representert med en egen linje som vokser for hver donasjon.",
+      "toc_title": "Tidslinje"
     },
     "days": "I {country} gjennom {years} ble donasjoner registrert på {n} unike dager."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Største givere til {party} etter totale bidrag",
-      "p0": "Utforsk organisasjoner og enkeltpersoner som bidrar til {party}. Denne listen er sortert etter det kumulative beløpet som er donert, og viser både totalsummen og den relative prosentandelen av partiets samlede finansiering. Du kan utvide en hvilken som helst oppføring for å se en fullstendig kronologisk historikk over individuelle donasjoner fra den bestemte kilden."
+      "p0": "Utforsk organisasjoner og enkeltpersoner som bidrar til {party}. Denne listen er sortert etter det kumulative beløpet som er donert, og viser både totalsummen og den relative prosentandelen av partiets samlede finansiering. Du kan utvide en hvilken som helst oppføring for å se en fullstendig kronologisk historikk over individuelle donasjoner fra den bestemte kilden.",
+      "toc_title": "Største givere"
     },
     "donor_types": {
       "title": "Givertyper",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "{party}-donasjoner etter transaksjonsdato",
-        "summary": "Denne siden viser en liste over {party}-donasjoner sortert etter transaksjonsdato, med de nyeste bidragene øverst. Den gir detaljer om beløpet {party} mottok og de respektive giverne."
+        "summary": "Denne siden viser en liste over {party}-donasjoner sortert etter transaksjonsdato, med de nyeste bidragene øverst. Den gir detaljer om beløpet {party} mottok og de respektive giverne.",
+        "toc_title": "Etter dato"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Samlet andel inkl. større givere: {share}"
       },
       "chart_subtitle_without_public_funds": "Navngitte givere rangert etter totalbeløp, med deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte).",
-      "intro_without_public_funds": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer de {count} største navngitte giverne til {party} og viser deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte)."
+      "intro_without_public_funds": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer de {count} største navngitte giverne til {party} og viser deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte).",
+      "toc_title": "Giverkonsentrasjon"
     },
     "donor_churn": {
       "title": "Beholder {party} giverne sine eller er partiet avhengig av nye?",
@@ -550,7 +559,8 @@
         "net_change": "Nettoendring: {net} givere",
         "lost_sum": "{sum} året før"
       },
-      "chart_subtitle_without_public_funds": "Navngitte givere per år, uten anonyme bidrag, samlede småbidrag og offentlig støtte. En skravert søyle markerer et ufullstendig år."
+      "chart_subtitle_without_public_funds": "Navngitte givere per år, uten anonyme bidrag, samlede småbidrag og offentlig støtte. En skravert søyle markerer et ufullstendig år.",
+      "toc_title": "Giverlojalitet"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Donasjoner utenfor {country}",
-      "summary": "Mellom årene {from} og {until} ble donasjoner registrert fra {countryCount} ulike land. Landet med høyest donasjonsbeløp er {highestCountry} med {highestSum}. Flest donasjoner, nærmere bestemt {largesDonationCountNum}, kom fra {largesDonationCountState}."
+      "summary": "Mellom årene {from} og {until} ble donasjoner registrert fra {countryCount} ulike land. Landet med høyest donasjonsbeløp er {highestCountry} med {highestSum}. Flest donasjoner, nærmere bestemt {largesDonationCountNum}, kom fra {largesDonationCountState}.",
+      "toc_title": "Utenfor {country}"
     }
   },
   "donor": {
@@ -603,7 +614,8 @@
       "p0": "Denne seksjonen viser hvordan donasjoner fra {donor} siden {year} til ulike politiske partier har endret seg over tid. Diagrammet visualiserer total donert sum, med hver parts andel fremhevet, slik at det er enkelt å se når og hvor støtten ble rettet.",
       "p1": "Følg linjene for å se mønstre, topper eller skift i donering. Denne oversikten gir et transparent bilde av hvordan én givers bidrag fordeles i det politiske landskapet.",
       "years": "Donasjonene har variert over årene. Nedenfor vises totale donasjonsbeløp per år, sammen med prosentandelen hvert år utgjør av alle donasjoner fra denne giveren.",
-      "chart_subtitle": "Akkumulerte donasjoner fra {donor} til politiske partier i {country}, vist etter beløp og dato siden {minYear}."
+      "chart_subtitle": "Akkumulerte donasjoner fra {donor} til politiske partier i {country}, vist etter beløp og dato siden {minYear}.",
+      "toc_title": "Tidslinje"
     },
     "anonymized": {
       "title": "Registrering anonymisert",
@@ -637,8 +649,10 @@
       "table_intro_years": " mellom {earliestYear} og {latestYear}",
       "intermediate_entity": "Mellomenhet",
       "transactions": "Transaksjoner",
-      "checks": "{count, plural, one {# innbetaling} other {# innbetalinger}}"
-    }
+      "checks": "{count, plural, one {# innbetaling} other {# innbetalinger}}",
+      "toc_title": "Mellomledd"
+    },
+    "toc_title": "Oversikt"
   },
   "countries": {
     "??": "Ikke spesifisert",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Politikkområder og bransjekategorier",
       "intro": "Givere i {country} er kartlagt til 24 spesifikke bransjekategorier gruppert under 6 brede politikkområder:",
-      "disclaimer": "Disse kategoriene er et best mulig KI-assistert tilleggslag basert på offentlige selskapsbeskrivelser, bransjeregistre og foreningsmedlemskap, og ikke en offisiell klassifisering fra innrapporteringsmyndighetene. Direkte selskaper skilles fra flersektorielle paraplyorganisasjoner, og ukategoriserte givere vises fortsatt separat. Hvis du oppdager en feilklassifisert giver eller en manglende kobling, ber vi deg <github>opprette en sak på GitHub</github> eller skrive til <emailLink>{email}</emailLink>."
+      "disclaimer": "Disse kategoriene er et best mulig KI-assistert tilleggslag basert på offentlige selskapsbeskrivelser, bransjeregistre og foreningsmedlemskap, og ikke en offisiell klassifisering fra innrapporteringsmyndighetene. Direkte selskaper skilles fra flersektorielle paraplyorganisasjoner, og ukategoriserte givere vises fortsatt separat. Hvis du oppdager en feilklassifisert giver eller en manglende kobling, ber vi deg <github>opprette en sak på GitHub</github> eller skrive til <emailLink>{email}</emailLink>.",
+      "toc_title": "Politikkområder"
     },
     "identifiers": {
       "summary": "Hvert parti, hver giver og hver donasjon har en kort, permanent ID som er den samme på dette nettstedet, i de statiske datafilene, i eksporter og i API-et: {example}.",

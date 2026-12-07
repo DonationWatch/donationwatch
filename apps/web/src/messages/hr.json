@@ -273,7 +273,8 @@
       "summary": "Ovaj popis prikazuje vodeće političke stranke i njihove kumulativne donacije unutar određenog intervala, poredane silazno prema zbroju donacija",
       "summary2": "U godinama {years}, ukupno {partyCount} stranaka primilo je ukupno {donationSum} kroz {donationCount} donacija koje premašuju {minimumAmount}.",
       "most_donations": "{party} je primila najviše donacija s ukupno {count} doprinosa, u iznosu od {sum}.",
-      "highest_sum": "Pet stranaka s najvećim ukupnim donacijama su {parties}."
+      "highest_sum": "Pet stranaka s najvećim ukupnim donacijama su {parties}.",
+      "toc_title": "Najveće stranke"
     },
     "scatter": {
       "title": "Raspodjela donacija",
@@ -291,7 +292,8 @@
     "description": "Pregledajte detaljnu tablicu donacija političkim strankama u {country} iz {year}, samo doprinosi iznad {minAmount}, sortirano po datumu transakcije, s podacima o donatoru i iznosu.",
     "detail": {
       "title": "Donacije strankama prema datumu transakcije",
-      "summary": "Ova stranica prikazuje popis donacija strankama sortiranih prema datumu transakcije, s najnovijim donacijama na vrhu. Pruža informacije o iznosu koji je primila svaka stranka i odgovarajućim donatorima."
+      "summary": "Ova stranica prikazuje popis donacija strankama sortiranih prema datumu transakcije, s najnovijim donacijama na vrhu. Pruža informacije o iznosu koji je primila svaka stranka i odgovarajućim donatorima.",
+      "toc_title": "Po datumu"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "Najviša ukupna donacija od {amount} došla je od {donor}.",
       "most_donations": "S {count} donacija (ukupni iznos: {sum}), {donor} je na vrhu liste najčešćih pojedinačnih donatora.",
       "most_unique_parties": "{donor} je dao donacije ukupno {count} različitih stranaka (ukupni iznos: {sum}), pokazujući najveću raznolikost među primateljima donacija.",
-      "top_3": "U razdoblju {years} najvećih {amount} donatora su: {donors}."
+      "top_3": "U razdoblju {years} najvećih {amount} donatora su: {donors}.",
+      "toc_title": "Pregled donatora"
     },
     "list": {
       "title": "Najbolji pojedinačni donatori prema ukupnim doprinosima",
-      "p0": "Ovaj odjeljak prikazuje rangiran popis svih pojedinačnih donatora unutar odabranih godina, sortiran prema kumulativnom zbroju njihovih objavljenih donacija. Na taj način ističu se donatori koji su najviše doprinijeli."
+      "p0": "Ovaj odjeljak prikazuje rangiran popis svih pojedinačnih donatora unutar odabranih godina, sortiran prema kumulativnom zbroju njihovih objavljenih donacija. Na taj način ističu se donatori koji su najviše doprinijeli.",
+      "toc_title": "Najveći donatori"
     },
     "sankey": {
       "title": "Sankey dijagram"
@@ -322,7 +326,8 @@
       "p1": "U {years}. godini najveći broj različitih stranaka koje je podupirao jedan donator bio je {max}. Samo je {donors} donator dao prilog za {max} stranaka. U prosjeku je svaki donator podupirao {mean} stranaka (medijan: {median}).",
       "p2": "Od {totalDonors} donatora, {singlePartyDonors} je doniralo samo jednoj stranci, što čini {percentage} svih donatora.",
       "tooltip": "{donors} donatora • {parties} jedinstvenih stranaka",
-      "item": "{donors} donatora doniralo je za {parties} stranaka"
+      "item": "{donors} donatora doniralo je za {parties} stranaka",
+      "toc_title": "Primatelji po donatoru"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "Ovaj prikaz je standardiziran na godišnju razinu jer neki zapisi u ovom rasponu sadrže samo godinu donacije. Kako bi se omogućila potpuna i točna usporedba bez korištenja procijenjenih datuma, svi su podaci objedinjeni po godinama.",
     "detail": {
       "title": "Vremenska crta donacija političkim strankama",
-      "summary": "Pogledajte interaktivni linijski grafikon ispod kako biste pratili povijest donacija svake političke stranke tijekom vremena. X-os predstavlja datume, dok y-os prikazuje iznos doniranog novca. Svaka politička stranka predstavljena je posebnom linijom koja raste sa svakom donacijom."
+      "summary": "Pogledajte interaktivni linijski grafikon ispod kako biste pratili povijest donacija svake političke stranke tijekom vremena. X-os predstavlja datume, dok y-os prikazuje iznos doniranog novca. Svaka politička stranka predstavljena je posebnom linijom koja raste sa svakom donacijom.",
+      "toc_title": "Vremenska crta"
     },
     "days": "U zemlji {country} su tijekom {years} zabilježene donacije na {n} različitih dana."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Najveći donatori stranke {party} prema ukupnim doprinosima",
-      "p0": "Istražite subjekte i pojedince koji doprinose stranci {party}. Ovaj popis je poredан prema kumulativnom iznosu donacija i prikazuje kako ukupnu sumu, tako i relativni postotak ukupnog financiranja stranke. Svaki unos možete proširiti kako biste pregledali potpunu kronološku povijest pojedinačnih donacija iz tog specifičnog izvora."
+      "p0": "Istražite subjekte i pojedince koji doprinose stranci {party}. Ovaj popis je poredан prema kumulativnom iznosu donacija i prikazuje kako ukupnu sumu, tako i relativni postotak ukupnog financiranja stranke. Svaki unos možete proširiti kako biste pregledali potpunu kronološku povijest pojedinačnih donacija iz tog specifičnog izvora.",
+      "toc_title": "Najveći donatori"
     },
     "donor_types": {
       "title": "Vrste donatora",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "Donacije {party} prema datumu transakcije",
-        "summary": "Ova stranica prikazuje popis donacija {party} sortiranih prema datumu transakcije, s najnovijim doprinosima navedenim na vrhu. Nudi detalje o iznosu koji je primila {party} i odgovarajućim donatorima."
+        "summary": "Ova stranica prikazuje popis donacija {party} sortiranih prema datumu transakcije, s najnovijim doprinosima navedenim na vrhu. Nudi detalje o iznosu koji je primila {party} i odgovarajućim donatorima.",
+        "toc_title": "Po datumu"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Kumulativni udio uključujući veće donatore: {share}"
       },
       "chart_subtitle_without_public_funds": "Imenovani donatori poredani po ukupnom iznosu, s njihovim kumulativnim udjelom u svim objavljenim donacijama (bez državnog financiranja).",
-      "intro_without_public_funds": "Stranka koja većinu sredstava dobiva od nekolicine velikih donatora može biti ovisnija o njima. Grafikon prikazuje {count} najvećih imenovanih donatora za {party} i njihov kumulativni udio u svim objavljenim donacijama (bez državnog financiranja)."
+      "intro_without_public_funds": "Stranka koja većinu sredstava dobiva od nekolicine velikih donatora može biti ovisnija o njima. Grafikon prikazuje {count} najvećih imenovanih donatora za {party} i njihov kumulativni udio u svim objavljenim donacijama (bez državnog financiranja).",
+      "toc_title": "Koncentracija donatora"
     },
     "donor_churn": {
       "title": "Zadržava li {party} svoje donatore ili ovisi o novima?",
@@ -550,7 +559,8 @@
         "net_change": "Neto promjena: {net} donatora",
         "lost_sum": "{sum} prethodne godine"
       },
-      "chart_subtitle_without_public_funds": "Imenovani donatori po godini, bez anonimnih donacija, zbirnih malih donacija i državnog financiranja. Šrafirani stupac označava nepotpunu godinu."
+      "chart_subtitle_without_public_funds": "Imenovani donatori po godini, bez anonimnih donacija, zbirnih malih donacija i državnog financiranja. Šrafirani stupac označava nepotpunu godinu.",
+      "toc_title": "Zadržavanje donatora"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Donacije izvan {country}",
-      "summary": "Između godina {from} i {until}, zabilježene su donacije iz {countryCount} različitih zemalja. Zemlja s najvišim iznosom donacija je {highestCountry} s {highestSum}. Većina donacija, točnije {largesDonationCountNum}, došla je iz {largesDonationCountState}."
+      "summary": "Između godina {from} i {until}, zabilježene su donacije iz {countryCount} različitih zemalja. Zemlja s najvišim iznosom donacija je {highestCountry} s {highestSum}. Većina donacija, točnije {largesDonationCountNum}, došla je iz {largesDonationCountState}.",
+      "toc_title": "Izvan {country}"
     }
   },
   "donor": {
@@ -603,7 +614,8 @@
       "p0": "Ovaj odjeljak prikazuje kako su se donacije od {donor} od {year} različitim političkim strankama mijenjale kroz vrijeme. Grafikon prikazuje ukupno donirani iznos, s istaknutim udjelom svake stranke, tako da je lako vidjeti kada i kamo je podrška usmjerena.",
       "p1": "Pratite linije kako biste uočili obrasce, nagle poraste ili promjene u doniranju. Ovaj pregled nudi transparentan uvid u to kako su doprinosi jednog donatora raspoređeni kroz politički krajolik.",
       "years": "Donacije su se mijenjale tijekom godina. Slijedi prikaz ukupnih iznosa donacija po godinama, kao i postotak koji svaka godina doprinosi ukupnim donacijama ovog donatora.",
-      "chart_subtitle": "Kumulativne donacije od {donor} političkim strankama u {country}, prikazane prema iznosu i datumu od {minYear}."
+      "chart_subtitle": "Kumulativne donacije od {donor} političkim strankama u {country}, prikazane prema iznosu i datumu od {minYear}.",
+      "toc_title": "Vremenska crta"
     },
     "anonymized": {
       "title": "Zapis anonimiziran",
@@ -637,8 +649,10 @@
       "table_intro_years": " između {earliestYear}. i {latestYear}.",
       "intermediate_entity": "Posrednička organizacija",
       "transactions": "Transakcije",
-      "checks": "{count, plural, one {# uplata} few {# uplate} other {# uplata}}"
-    }
+      "checks": "{count, plural, one {# uplata} few {# uplate} other {# uplata}}",
+      "toc_title": "Posrednici"
+    },
+    "toc_title": "Pregled"
   },
   "countries": {
     "??": "Nije navedeno",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Područja politike i kategorije industrija",
       "intro": "Donatori u državi {country} raspoređeni su u 24 specifične kategorije industrija okupljene pod 6 širih područja politike:",
-      "disclaimer": "Ove kategorije predstavljaju najbolju moguću nadogradnju uz pomoć AI-ja, izrađenu na temelju javnih opisa tvrtki, industrijskih registara i članstva u udruženjima, a ne službene klasifikacije tijela za objavu podataka. Izravne tvrtke odvojene su od višesektorskih krovnih tijela, a nekategorizirani donatori ostaju prikazani zasebno. Ako uočite pogrešno razvrstanog donatora ili poveznicu koja nedostaje, <github>otvorite issue na GitHubu</github> ili pišite na <emailLink>{email}</emailLink>."
+      "disclaimer": "Ove kategorije predstavljaju najbolju moguću nadogradnju uz pomoć AI-ja, izrađenu na temelju javnih opisa tvrtki, industrijskih registara i članstva u udruženjima, a ne službene klasifikacije tijela za objavu podataka. Izravne tvrtke odvojene su od višesektorskih krovnih tijela, a nekategorizirani donatori ostaju prikazani zasebno. Ako uočite pogrešno razvrstanog donatora ili poveznicu koja nedostaje, <github>otvorite issue na GitHubu</github> ili pišite na <emailLink>{email}</emailLink>.",
+      "toc_title": "Područja politika"
     },
     "identifiers": {
       "summary": "Svaka stranka, donator i donacija ima kratak, trajan ID koji je isti na ovoj web-stranici, u statičkim podatkovnim datotekama, izvozima i API-ju: {example}.",

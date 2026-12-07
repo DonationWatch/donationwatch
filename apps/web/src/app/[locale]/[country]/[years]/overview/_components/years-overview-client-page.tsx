@@ -40,6 +40,7 @@ interface YearsOverviewClientPageProps {
   parties: Party[];
   partyYearSums: PartyYearStatsByYear;
   sectionTitle: string;
+  sectionTocTitle: string;
   summary: string;
   scatterTitle: string;
   scatterSummary: string;
@@ -51,6 +52,7 @@ export const YearsOverviewClientPage = ({
   parties: initialParties,
   partyYearSums,
   sectionTitle,
+  sectionTocTitle,
   summary,
   scatterTitle,
   scatterSummary,
@@ -160,6 +162,7 @@ export const YearsOverviewClientPage = ({
               as={"h1"}
               id={"sec-years-overview"}
               title={sectionTitle}
+              tocTitle={sectionTocTitle}
             />
             <p className="mb-6">{summary}</p>
             <p className="mb-6">

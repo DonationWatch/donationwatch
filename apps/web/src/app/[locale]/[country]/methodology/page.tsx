@@ -537,6 +537,7 @@ export default async function Page(
           <ArticleSection
             id="sec-policy-domains"
             title={tMethodology("policy_domains.title")}
+            tocTitle={tMethodology("policy_domains.toc_title")}
           >
             <div className="space-y-3">
               <p>

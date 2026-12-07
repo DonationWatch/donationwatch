@@ -183,14 +183,16 @@ export const ArticleSectionColumn = ({
 export const ArticleSection = ({
   children,
   title,
+  tocTitle,
   id = `sec-${slugify(title)}`,
 }: PropsWithChildren<{
   title: string;
+  tocTitle?: string;
   id?: string;
 }>) => {
   return (
     <ArticleSectionWrapper id={id}>
-      <ArticleSectionTitle title={title} id={id} />
+      <ArticleSectionTitle title={title} tocTitle={tocTitle} id={id} />
       {children}
     </ArticleSectionWrapper>
   );
@@ -199,10 +201,12 @@ export const ArticleSection = ({
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 export const ArticleSectionTitle = ({
   title,
+  tocTitle,
   id,
   as = "h2",
 }: {
   title: string;
+  tocTitle?: string;
   id: string;
   as?: HeadingTag;
 }) => {
@@ -210,7 +214,7 @@ export const ArticleSectionTitle = ({
   return (
     <Tag
       id={id}
-      data-toc-title={title}
+      data-toc-title={tocTitle ?? title}
       className="mb-4 scroll-mt-4 pt-6 text-2xl font-semibold tracking-tight"
     >
       <a href={`#${id}`}>{title}</a>

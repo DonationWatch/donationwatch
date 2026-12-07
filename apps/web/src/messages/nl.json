@@ -273,7 +273,8 @@
       "summary": "Deze lijst toont de belangrijkste politieke partijen en hun cumulatieve giften binnen een bepaalde periode, gesorteerd op het bedrag aan giften.",
       "summary2": "In de jaren {years} ontvingen in totaal {partyCount} partijen een totaalbedrag van {donationSum} via {donationCount} giften vanaf {minimumAmount}.",
       "most_donations": "De {party} ontving de meeste giften met een totaal van {count} giften en een totaalbedrag van {sum}.",
-      "highest_sum": "De 5 partijen met de hoogste totale donaties zijn {parties}."
+      "highest_sum": "De 5 partijen met de hoogste totale donaties zijn {parties}.",
+      "toc_title": "Grootste partijen"
     },
     "scatter": {
       "title": "Giftenverdeling",
@@ -291,7 +292,8 @@
     "description": "Bekijk een gedetailleerde tabel van donaties aan politieke partijen in {country} uit {year}, alleen bijdragen boven {minAmount}, gesorteerd op transactiedatum, met informatie over donateur en bedrag.",
     "detail": {
       "title": "Partijgiften naar transactiedatum",
-      "summary": "Deze pagina toont partijgiften gesorteerd op transactiedatum, met de meest recente giften bovenaan. Er wordt informatie gegeven over hoeveel geld elke partij heeft ontvangen van welke donor."
+      "summary": "Deze pagina toont partijgiften gesorteerd op transactiedatum, met de meest recente giften bovenaan. Er wordt informatie gegeven over hoeveel geld elke partij heeft ontvangen van welke donor.",
+      "toc_title": "Op datum"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "De hoogste totale donatie van {amount} kwam van {donor}.",
       "most_donations": "Met {count} donaties (totaalbedrag: {sum}) staat {donor} bovenaan de lijst van meest voorkomende individuele donateurs.",
       "most_unique_parties": "{donor} heeft in totaal {count} verschillende partijen gedoneerd (totaalbedrag: {sum}), wat de grootste diversiteit van donatieontvangers laat zien.",
-      "top_3": "In {years} zijn de top {amount} donateurs: {donors}."
+      "top_3": "In {years} zijn de top {amount} donateurs: {donors}.",
+      "toc_title": "Donateuroverzicht"
     },
     "list": {
       "title": "Top individuele donateurs op totaal bijdragen",
-      "p0": "Deze sectie toont een gerangschikte lijst van alle individuele donateurs binnen de geselecteerde jaren, gesorteerd op de cumulatieve som van hun gepubliceerde donaties. Hierdoor worden de donateurs die het meest hebben bijgedragen, benadrukt."
+      "p0": "Deze sectie toont een gerangschikte lijst van alle individuele donateurs binnen de geselecteerde jaren, gesorteerd op de cumulatieve som van hun gepubliceerde donaties. Hierdoor worden de donateurs die het meest hebben bijgedragen, benadrukt.",
+      "toc_title": "Grootste donateurs"
     },
     "sankey": {
       "title": "Sankey diagram"
@@ -322,7 +326,8 @@
       "p1": "In {years} was het hoogste aantal verschillende partijen dat door één enkele donateur werd gesteund {max}. Slechts {donors} donateur droeg bij aan {max} partijen. Gemiddeld steunde elke donateur {mean} partijen (mediaan: {median}).",
       "p2": "Van de {totalDonors} donoren hebben {singlePartyDonors} aan slechts één partij gedoneerd, wat neerkomt op {percentage} van de donoren.",
       "tooltip": "{donors} donoren • {parties} unieke partijen",
-      "item": "{donors} donoren hebben aan {parties} partijen gedoneerd"
+      "item": "{donors} donoren hebben aan {parties} partijen gedoneerd",
+      "toc_title": "Ontvangers per donateur"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "Deze weergave is gestandaardiseerd op een jaarlijkse resolutie, omdat sommige records in dit bereik alleen het jaar van de bijdrage vermelden. Om een volledige en nauwkeurige vergelijking zonder geschatte data te garanderen, worden alle gegevens per jaar samengevoegd.",
     "detail": {
       "title": "Ontwikkeling van partijgiften in de tijd",
-      "summary": "Bekijk de interactieve lijngrafiek hieronder om de giftenhistorie van elke politieke partij in de loop der tijd te volgen. De x-as geeft de data weer, terwijl de y-as het aantal giften weergeeft. Elke politieke partij wordt weergegeven door een aparte lijn die groeit met elke gift."
+      "summary": "Bekijk de interactieve lijngrafiek hieronder om de giftenhistorie van elke politieke partij in de loop der tijd te volgen. De x-as geeft de data weer, terwijl de y-as het aantal giften weergeeft. Elke politieke partij wordt weergegeven door een aparte lijn die groeit met elke gift.",
+      "toc_title": "Tijdlijn"
     },
     "days": "In {country} werden in {years} op {n} verschillende dagen donaties geregistreerd."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Topdonateurs aan {party} op basis van totale bijdragen",
-      "p0": "Verken de organisaties en individuen die bijdragen aan {party}. Deze lijst is geordend op cumulatief gedoneerd bedrag en toont zowel het totaalbedrag als het relatieve percentage van de totale financiering van de partij. U kunt elk item uitklappen om een volledige chronologische geschiedenis van individuele donaties van die specifieke bron te bekijken."
+      "p0": "Verken de organisaties en individuen die bijdragen aan {party}. Deze lijst is geordend op cumulatief gedoneerd bedrag en toont zowel het totaalbedrag als het relatieve percentage van de totale financiering van de partij. U kunt elk item uitklappen om een volledige chronologische geschiedenis van individuele donaties van die specifieke bron te bekijken.",
+      "toc_title": "Grootste donateurs"
     },
     "donor_types": {
       "title": "Donortypes",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "{party}-giften naar transactiedatum",
-        "summary": "Deze pagina toont een lijst van {party}-giften gesorteerd op transactiedatum, waarbij de meest recente giften bovenaan staan. Het geeft informatie over het bedrag dat elke gift vertegenwoordigt voor de {party} en de bijbehorende donateurs."
+        "summary": "Deze pagina toont een lijst van {party}-giften gesorteerd op transactiedatum, waarbij de meest recente giften bovenaan staan. Het geeft informatie over het bedrag dat elke gift vertegenwoordigt voor de {party} en de bijbehorende donateurs.",
+        "toc_title": "Op datum"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Cumulatief aandeel incl. grotere donateurs: {share}"
       },
       "chart_subtitle_without_public_funds": "Met naam genoemde donateurs gerangschikt op totaalbedrag, met hun cumulatieve aandeel in alle openbaar gemaakte donaties (exclusief overheidssubsidie).",
-      "intro_without_public_funds": "Een partij die op een handvol grote donateurs steunt, kan sterker van hen afhankelijk zijn. Deze grafiek rangschikt de {count} grootste met naam genoemde donateurs van {party} en toont hun cumulatieve aandeel in alle openbaar gemaakte donaties (exclusief overheidssubsidie)."
+      "intro_without_public_funds": "Een partij die op een handvol grote donateurs steunt, kan sterker van hen afhankelijk zijn. Deze grafiek rangschikt de {count} grootste met naam genoemde donateurs van {party} en toont hun cumulatieve aandeel in alle openbaar gemaakte donaties (exclusief overheidssubsidie).",
+      "toc_title": "Donateurconcentratie"
     },
     "donor_churn": {
       "title": "Behoudt {party} zijn donateurs of trekt de partij nieuwe aan?",
@@ -550,7 +559,8 @@
         "net_change": "Nettoverandering: {net} donateurs",
         "lost_sum": "{sum} het jaar ervoor"
       },
-      "chart_subtitle_without_public_funds": "Genoemde donateurs per jaar, exclusief anonieme donaties, gebundelde kleine donaties en overheidssubsidie. Een gearceerde balk markeert een onvolledig jaar."
+      "chart_subtitle_without_public_funds": "Genoemde donateurs per jaar, exclusief anonieme donaties, gebundelde kleine donaties en overheidssubsidie. Een gearceerde balk markeert een onvolledig jaar.",
+      "toc_title": "Donateurbehoud"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Donaties van buiten {country}",
-      "summary": "In de jaren {from} tot {until} werden giften uit {countryCount} verschillende andere landen geregistreerd. Het land met het hoogste donatiebedrag is {highestCountry} met {highestSum}. De meeste giften, namelijk {largesDonationCountNum}, kwamen uit {largesDonationCountState}."
+      "summary": "In de jaren {from} tot {until} werden giften uit {countryCount} verschillende andere landen geregistreerd. Het land met het hoogste donatiebedrag is {highestCountry} met {highestSum}. De meeste giften, namelijk {largesDonationCountNum}, kwamen uit {largesDonationCountState}.",
+      "toc_title": "Buiten {country}"
     }
   },
   "state": {
@@ -708,7 +719,8 @@
       "p0": "In dit gedeelte wordt getoond hoe donaties van {donor} sinds {year} aan verschillende politieke partijen in de loop der tijd zijn veranderd. De grafiek visualiseert het totaal gedoneerde bedrag, waarbij het aandeel van elke partij wordt benadrukt, zodat eenvoudig te zien is wanneer en waar de steun naartoe ging.",
       "p1": "Volg de lijnen om patronen, pieken of verschuivingen in het donatiegedrag te ontdekken. Dit overzicht biedt een transparant beeld van hoe de bijdragen van één donateur over het politieke landschap zijn verdeeld.",
       "years": "Donaties zijn door de jaren heen gevarieerd. Hieronder ziet u de totale donatiebedragen per jaar, inclusief het percentage dat elk jaar bijdraagt aan de totale donaties van deze donor.",
-      "chart_subtitle": "Cumulatieve donaties van {donor} aan politieke partijen in {country}, weergegeven naar bedrag en datum sinds {minYear}."
+      "chart_subtitle": "Cumulatieve donaties van {donor} aan politieke partijen in {country}, weergegeven naar bedrag en datum sinds {minYear}.",
+      "toc_title": "Tijdlijn"
     },
     "anonymized": {
       "title": "Record geanonimiseerd",
@@ -742,8 +754,10 @@
       "table_intro_years": " tussen {earliestYear} en {latestYear}",
       "intermediate_entity": "Tussenpersoon",
       "transactions": "Transacties",
-      "checks": "{count, plural, one {# donatie} other {# donaties}}"
-    }
+      "checks": "{count, plural, one {# donatie} other {# donaties}}",
+      "toc_title": "Tussenkanalen"
+    },
+    "toc_title": "Overzicht"
   },
   "countries": {
     "??": "Niet gespecificeerd",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Beleidsdomeinen en sectorcategorieën",
       "intro": "Donateurs in {country} zijn ingedeeld in 24 specifieke sectorcategorieën onder 6 brede beleidsdomeinen:",
-      "disclaimer": "Deze categorieën vormen een naar beste weten en met AI-ondersteuning opgestelde extra laag op basis van openbare bedrijfsbeschrijvingen, brancheregisters en verenigingslidmaatschappen, en geen officiële classificatie van de toezichthouder. Directe bedrijven worden onderscheiden van multisectorkoepels en niet-gecategoriseerde donateurs blijven afzonderlijk gegroepeerd. Als u een onjuist geclassificeerde donateur of ontbrekende koppeling ziet, <github>open dan een issue op GitHub</github> of mail naar <emailLink>{email}</emailLink>."
+      "disclaimer": "Deze categorieën vormen een naar beste weten en met AI-ondersteuning opgestelde extra laag op basis van openbare bedrijfsbeschrijvingen, brancheregisters en verenigingslidmaatschappen, en geen officiële classificatie van de toezichthouder. Directe bedrijven worden onderscheiden van multisectorkoepels en niet-gecategoriseerde donateurs blijven afzonderlijk gegroepeerd. Als u een onjuist geclassificeerde donateur of ontbrekende koppeling ziet, <github>open dan een issue op GitHub</github> of mail naar <emailLink>{email}</emailLink>.",
+      "toc_title": "Beleidsdomeinen"
     },
     "identifiers": {
       "summary": "Elke partij, donateur en donatie heeft een korte, permanente ID die gelijk is op deze website, in de statische databestanden, in exports en in de API: {example}.",

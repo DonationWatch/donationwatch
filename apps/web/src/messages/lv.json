@@ -273,7 +273,8 @@
       "summary": "Šajā sarakstā ir norādītas svarīgākās politiskās partijas un to kumulatīvie ziedojumi noteiktā laika periodā, kas sakārtoti pēc ziedojumu apjoma.",
       "summary2": "{years}. gadā kopumā {partyCount} partijas saņēma {donationSum}, izmantojot {donationCount} ziedojumus {minimumAmount} apmērā.",
       "most_donations": "Visvairāk ziedojumu saņēma {party} - {count} ziedojumi, kuru kopējā summa bija {sum}.",
-      "highest_sum": "Piecas partijas ar vislielāko ziedojumu kopsummu ir {parties}."
+      "highest_sum": "Piecas partijas ar vislielāko ziedojumu kopsummu ir {parties}.",
+      "toc_title": "Lielākās partijas"
     },
     "scatter": {
       "title": "Ziedojumu sadale",
@@ -291,7 +292,8 @@
     "description": "Izpētiet detalizētu tabulu ar politisko partiju ziedojumiem {country} no {year}. Tikai ziedojumi virs {minAmount}, kārtoti pēc darījuma datuma, ar informāciju par ziedotāju un summu.",
     "detail": {
       "title": "Pušu ziedojumi pēc darījuma datuma",
-      "summary": "Šajā lapā ir redzami partiju ziedojumi, kas sakārtoti pēc darījuma datuma, un jaunākie ziedojumi ir norādīti augšpusē. Tiek sniegta informācija par to, cik daudz naudas katra partija ir saņēmusi no kāda ziedotāja."
+      "summary": "Šajā lapā ir redzami partiju ziedojumi, kas sakārtoti pēc darījuma datuma, un jaunākie ziedojumi ir norādīti augšpusē. Tiek sniegta informācija par to, cik daudz naudas katra partija ir saņēmusi no kāda ziedotāja.",
+      "toc_title": "Pēc datuma"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "Vislielāko kopējo ziedojumu {amount} apmērā veica {donor}.",
       "most_donations": "{donor} ar {count} ziedojumiem (kopējā summa: {sum}) ir biežāko individuālo ziedotāju saraksta līdere.",
       "most_unique_parties": "{donor} ziedoja kopumā {count} dažādām partijām (kopējā summa: {sum}), kas liecina par vislielāko ziedojumu saņēmēju daudzveidību.",
-      "top_3": "{years} gadā lielākie {amount} ziedotāji ir {donors}."
+      "top_3": "{years} gadā lielākie {amount} ziedotāji ir {donors}.",
+      "toc_title": "Ziedotāju pārskats"
     },
     "list": {
       "title": "Top individuālie ziedotāji pēc kopējām ziedojumu summām",
-      "p0": "Šajā sadaļā ir sniegts visu individuālo ziedotāju rangs izvēlētajos gados, kārtots pēc kumulatīvās summas no viņu publiskotajiem ziedojumiem. Tādējādi tiek izcelti tie ziedotāji, kuri ir ieguldījuši visvairāk."
+      "p0": "Šajā sadaļā ir sniegts visu individuālo ziedotāju rangs izvēlētajos gados, kārtots pēc kumulatīvās summas no viņu publiskotajiem ziedojumiem. Tādējādi tiek izcelti tie ziedotāji, kuri ir ieguldījuši visvairāk.",
+      "toc_title": "Lielākie ziedotāji"
     },
     "sankey": {
       "title": "Sankey diagramma"
@@ -322,7 +326,8 @@
       "p1": "Gadā {years} lielākais dažādu partiju skaits, ko atbalstīja viens ziedotājs, bija {max}. Tikai {donors} ziedotājs ziedoja {max} partijām. Vidēji katrs ziedotājs atbalstīja {mean} partijas (mediāna: {median}).",
       "p2": "No {totalDonors} ziedotājiem {singlePartyDonors} ziedoja tikai vienai partijai, kas ir {percentage} no visiem ziedotājiem.",
       "tooltip": "{donors} ziedotāji • {parties} unikālas partijas",
-      "item": "{donors} ziedotāji ziedoja {parties} partijām"
+      "item": "{donors} ziedotāji ziedoja {parties} partijām",
+      "toc_title": "Saņēmēji uz ziedotāju"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "Šis skats ir standartizēts uz gada izšķirtspēju, jo daži ieraksti šajā diapazonā norāda tikai ziedojuma gadu. Lai nodrošinātu pilnīgu un precīzu salīdzinājumu bez aplēsēm izmantotiem datumiem, visi dati ir apkopoti pēc gadiem.",
     "detail": {
       "title": "Partiju ziedojumu attīstība laika gaitā",
-      "summary": "Aplūkojiet zemāk redzamo interaktīvo līnijdiagrammu, lai sekotu līdzi katras politiskās partijas ziedojumu vēsturei laika gaitā. X ass attēlo datumus, bet y ass parāda ziedojumu summu. Katra politiskā partija ir attēlota ar atsevišķu līniju, kas pieaug ar katru ziedojumu."
+      "summary": "Aplūkojiet zemāk redzamo interaktīvo līnijdiagrammu, lai sekotu līdzi katras politiskās partijas ziedojumu vēsturei laika gaitā. X ass attēlo datumus, bet y ass parāda ziedojumu summu. Katra politiskā partija ir attēlota ar atsevišķu līniju, kas pieaug ar katru ziedojumu.",
+      "toc_title": "Laika josla"
     },
     "days": "Valstī {country} {years} laikā tika reģistrēti ziedojumi {n} dažādās dienās."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Lielākie {party} ziedotāji pēc kopējiem ieguldījumiem",
-      "p0": "Iepazīstieties ar organizācijām un personām, kas ziedo {party}. Šis saraksts ir sakārtots pēc kopējās ziedotās summas un parāda gan kopējo summu, gan relatīvo procentuālo daļu no partijas kopējā finansējuma. Jebkuru ierakstu var izvērst, lai skatītu pilnu hronoloģisku individuālo ziedojumu vēsturi no konkrētā avota."
+      "p0": "Iepazīstieties ar organizācijām un personām, kas ziedo {party}. Šis saraksts ir sakārtots pēc kopējās ziedotās summas un parāda gan kopējo summu, gan relatīvo procentuālo daļu no partijas kopējā finansējuma. Jebkuru ierakstu var izvērst, lai skatītu pilnu hronoloģisku individuālo ziedojumu vēsturi no konkrētā avota.",
+      "toc_title": "Lielākie ziedotāji"
     },
     "donor_types": {
       "title": "Ziedotāju veidi",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "{party} ziedojumi pēc darījuma datuma",
-        "summary": "Šajā lapā ir redzams {party} ziedojumu saraksts, kas sakārtots pēc darījuma datuma, un jaunākie ziedojumi ir redzami augšpusē. Tajā sniegta informācija par katra ziedojuma summu {party} un attiecīgajiem ziedotājiem."
+        "summary": "Šajā lapā ir redzams {party} ziedojumu saraksts, kas sakārtots pēc darījuma datuma, un jaunākie ziedojumi ir redzami augšpusē. Tajā sniegta informācija par katra ziedojuma summu {party} un attiecīgajiem ziedotājiem.",
+        "toc_title": "Pēc datuma"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Kumulatīvā daļa ar lielākajiem ziedotājiem: {share}"
       },
       "chart_subtitle_without_public_funds": "Vārdā nosauktie ziedotāji pēc kopējās summas un to kumulatīvā daļa no visiem publiskotajiem ziedojumiem (bez valsts finansējuma).",
-      "intro_without_public_funds": "Partija, kas lielāko daļu līdzekļu saņem no dažiem lieliem ziedotājiem, var būt no tiem atkarīgāka. Diagramma sarindo {count} lielākos vārdā nosauktos {party} ziedotājus un parāda to kumulatīvo daļu no visiem publiskotajiem ziedojumiem (bez valsts finansējuma)."
+      "intro_without_public_funds": "Partija, kas lielāko daļu līdzekļu saņem no dažiem lieliem ziedotājiem, var būt no tiem atkarīgāka. Diagramma sarindo {count} lielākos vārdā nosauktos {party} ziedotājus un parāda to kumulatīvo daļu no visiem publiskotajiem ziedojumiem (bez valsts finansējuma).",
+      "toc_title": "Ziedotāju koncentrācija"
     },
     "donor_churn": {
       "title": "Vai {party} notur savus ziedotājus vai paļaujas uz jauniem?",
@@ -550,7 +559,8 @@
         "net_change": "Neto izmaiņas: {net} ziedotāji",
         "lost_sum": "{sum} iepriekšējā gadā"
       },
-      "chart_subtitle_without_public_funds": "Vārdā nosauktie ziedotāji gadā, neieskaitot anonīmos ziedojumus, apvienotos mazos ziedojumus un valsts finansējumu. Švīkots stabiņš apzīmē nepabeigtu gadu."
+      "chart_subtitle_without_public_funds": "Vārdā nosauktie ziedotāji gadā, neieskaitot anonīmos ziedojumus, apvienotos mazos ziedojumus un valsts finansējumu. Švīkots stabiņš apzīmē nepabeigtu gadu.",
+      "toc_title": "Ziedotāju noturība"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Ziedojumi no ārpus {country}",
-      "summary": "No {from}. līdz {until}. gadam tika reģistrēti ziedojumi no {countryCount} dažādām citām valstīm. Valsts ar lielāko ziedojumu kopskaitu ir {highestCountry} - {highestSum}. Visvairāk ziedojumu, proti, {largesDonationCountNum}, ir saņemti no {largesDonationCountState}."
+      "summary": "No {from}. līdz {until}. gadam tika reģistrēti ziedojumi no {countryCount} dažādām citām valstīm. Valsts ar lielāko ziedojumu kopskaitu ir {highestCountry} - {highestSum}. Visvairāk ziedojumu, proti, {largesDonationCountNum}, ir saņemti no {largesDonationCountState}.",
+      "toc_title": "Ārpus {country}"
     }
   },
   "state": {
@@ -708,7 +719,8 @@
       "p0": "Šajā sadaļā parādīts, kā ziedojumi no {donor} kopš {year} dažādām politiskajām partijām ir mainījušies laika gaitā. Diagrammā attēlots kopējais ziedojumu apjoms, izceļot katras partijas daļu, lai viegli redzētu, kad un kur tika sniegts atbalsts.",
       "p1": "Izsekojiet līnijām, lai novērotu tendences, straujus kāpumus vai izmaiņas ziedošanā. Šis pārskats sniedz caurspīdīgu skatījumu uz to, kā viena ziedotāja ieguldījumi tiek sadalīti politiskajā ainavā.",
       "years": "Ziedojumi ir mainījušies gadu gaitā. Tālāk parādītas kopējās ziedojumu summas pēc gadiem, kā arī procentuālais katra gada īpatsvars šī ziedotāja kopējā ziedojumu apjomā.",
-      "chart_subtitle": "Kopējie ziedojumi no {donor} politiskajām partijām {country}, attēloti pēc summas un datuma kopš {minYear}."
+      "chart_subtitle": "Kopējie ziedojumi no {donor} politiskajām partijām {country}, attēloti pēc summas un datuma kopš {minYear}.",
+      "toc_title": "Laika josla"
     },
     "anonymized": {
       "title": "Ieraksts anonimizēts",
@@ -742,8 +754,10 @@
       "table_intro_years": " laikā no {earliestYear}. līdz {latestYear}. gadam",
       "intermediate_entity": "Starpnieka organizācija",
       "transactions": "Darījumi",
-      "checks": "{count, plural, one {# maksājums} other {# maksājumi}}"
-    }
+      "checks": "{count, plural, one {# maksājums} other {# maksājumi}}",
+      "toc_title": "Starpnieki"
+    },
+    "toc_title": "Pārskats"
   },
   "countries": {
     "??": "Nav norādīts",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Politikas jomas un nozaru kategorijas",
       "intro": "Ziedotāji valstī {country} ir iedalīti 24 konkrētās nozaru kategorijās, kas apvienotas 6 plašās politikas jomās:",
-      "disclaimer": "Šīs kategorijas ir pēc labākās sirdsapziņas un ar mākslīgā intelekta palīdzību veidots papildu slānis, kas balstīts uz publiskiem uzņēmumu aprakstiem, nozaru reģistriem un dalību asociācijās, nevis oficiāla pārskatu klasifikācija. Tiešie uzņēmumi ir nošķirti no daudznozaru jumta organizācijām, un nekategorizētie ziedotāji tiek uzrādīti atsevišķi. Ja pamanāt nepareizi klasificētu ziedotāju vai trūkstošu saikni, lūdzu, <github>atveriet pieteikumu vietnē GitHub</github> vai rakstiet uz <emailLink>{email}</emailLink>."
+      "disclaimer": "Šīs kategorijas ir pēc labākās sirdsapziņas un ar mākslīgā intelekta palīdzību veidots papildu slānis, kas balstīts uz publiskiem uzņēmumu aprakstiem, nozaru reģistriem un dalību asociācijās, nevis oficiāla pārskatu klasifikācija. Tiešie uzņēmumi ir nošķirti no daudznozaru jumta organizācijām, un nekategorizētie ziedotāji tiek uzrādīti atsevišķi. Ja pamanāt nepareizi klasificētu ziedotāju vai trūkstošu saikni, lūdzu, <github>atveriet pieteikumu vietnē GitHub</github> vai rakstiet uz <emailLink>{email}</emailLink>.",
+      "toc_title": "Politikas jomas"
     },
     "identifiers": {
       "summary": "Katrai partijai, ziedotājam un ziedojumam ir īss, pastāvīgs ID, kas ir vienāds šajā vietnē, statiskajos datu failos, eksportos un API: {example}.",

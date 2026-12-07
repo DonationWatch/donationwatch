@@ -273,7 +273,8 @@
       "summary": "Tento seznam představuje hlavní politické strany a jejich kumulované dary v určitém období, seřazené podle výše darů.",
       "summary2": "V letech {years} obdrželo celkem {partyCount} stran od {donationCount} darů přes {minimumAmount} celkovou částku {donationSum}.",
       "most_donations": "{party} obdržela nejvíce darů s celkovým počtem {count} příspěvků a celkovou částkou {sum}.",
-      "highest_sum": "5 stran s nejvyšším celkovým objemem darů jsou {parties}."
+      "highest_sum": "5 stran s nejvyšším celkovým objemem darů jsou {parties}.",
+      "toc_title": "Největší strany"
     },
     "scatter": {
       "title": "Distribuce darů",
@@ -291,7 +292,8 @@
     "description": "Prozkoumejte podrobnou tabulku darů politickým stranám v {country} za rok {year}, pouze příspěvky nad {minAmount}, seřazené podle data transakce, s informacemi o dárci a částce.",
     "detail": {
       "title": "Dary stranám podle data transakce",
-      "summary": "Na této stránce jsou Dary stranám seřazeny podle data transakce, přičemž nejnovější dary jsou uvedeny nahoře. Jsou zde uvedeny informace o tom, kolik peněz každá strana od jakého dárce obdržela."
+      "summary": "Na této stránce jsou Dary stranám seřazeny podle data transakce, přičemž nejnovější dary jsou uvedeny nahoře. Jsou zde uvedeny informace o tom, kolik peněz každá strana od jakého dárce obdržela.",
+      "toc_title": "Podle data"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "Nejvyšší celkový dar ve výši {amount} poskytl {donor}.",
       "most_donations": "{donor} je s {count} dary (celková částka: {sum}) na prvním místě v žebříčku nejčastějších individuálních dárců.",
       "most_unique_parties": "{donor} poskytla dary celkem {count} různým stranám (celková částka: {sum}), což ukazuje největší rozmanitost mezi příjemci darů.",
-      "top_3": "V letech {years} jsou největšími {amount} dárci: {donors}."
+      "top_3": "V letech {years} jsou největšími {amount} dárci: {donors}.",
+      "toc_title": "Přehled dárců"
     },
     "list": {
       "title": "Nejlepší jednotliví dárce podle celkových příspěvků",
-      "p0": "Tato část představuje seřazený seznam všech jednotlivých dárců v rámci vybraných let, seřazený podle kumulativního součtu jejich publikovaných darů. Tím jsou zvýrazněni dárci, kteří přispěli nejvíce."
+      "p0": "Tato část představuje seřazený seznam všech jednotlivých dárců v rámci vybraných let, seřazený podle kumulativního součtu jejich publikovaných darů. Tím jsou zvýrazněni dárci, kteří přispěli nejvíce.",
+      "toc_title": "Největší dárci"
     },
     "sankey": {
       "title": "Sankeyho diagram"
@@ -322,7 +326,8 @@
       "p1": "V roce {years} byl nejvyšší počet různých stran, které podpořil jeden dárce, {max}. Pouze {donors} dárce přispěl na {max} stran. V průměru každý dárce podpořil {mean} stran (medián: {median}).",
       "p2": "Z {totalDonors} dárců přispělo {singlePartyDonors} pouze jedné straně, což představuje {percentage} dárců.",
       "tooltip": "{donors} dárců • {parties} jedinečných stran",
-      "item": "{donors} dárců přispělo na {parties} stran"
+      "item": "{donors} dárců přispělo na {parties} stran",
+      "toc_title": "Příjemci na dárce"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "Tento pohled je standardizován na roční rozlišení, protože některé záznamy v tomto rozsahu uvádějí pouze rok příspěvku. Aby bylo možné zajistit úplné a přesné srovnání bez použití odhadovaných dat, jsou všechna data agregována podle roku.",
     "detail": {
       "title": "Časový průběh darů stranám",
-      "summary": "Prohlédněte si interaktivní čárový graf níže, abyste sledovali historii darů každé politické strany v průběhu času. Osa x představuje data, zatímco osa y zobrazuje částky darů. Každá politická strana je zobrazena samostatnou čarou, která se zvyšuje s každým darem."
+      "summary": "Prohlédněte si interaktivní čárový graf níže, abyste sledovali historii darů každé politické strany v průběhu času. Osa x představuje data, zatímco osa y zobrazuje částky darů. Každá politická strana je zobrazena samostatnou čarou, která se zvyšuje s každým darem.",
+      "toc_title": "Časová osa"
     },
     "days": "V zemi {country} byly během {years} zaznamenány dary ve {n} různých dnech."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Největší dárci strany {party} podle celkových příspěvků",
-      "p0": "Prozkoumejte subjekty a jednotlivce přispívající straně {party}. Tento seznam je seřazen podle kumulativní výše darované částky a zobrazuje jak celkovou sumu, tak relativní procentuální podíl na celkovém financování strany. Každou položku lze rozbalit a zobrazit úplnou chronologickou historii jednotlivých darů z daného zdroje."
+      "p0": "Prozkoumejte subjekty a jednotlivce přispívající straně {party}. Tento seznam je seřazen podle kumulativní výše darované částky a zobrazuje jak celkovou sumu, tak relativní procentuální podíl na celkovém financování strany. Každou položku lze rozbalit a zobrazit úplnou chronologickou historii jednotlivých darů z daného zdroje.",
+      "toc_title": "Největší dárci"
     },
     "donor_types": {
       "title": "Typy dárců",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "Dary {party} podle data transakce",
-        "summary": "Tato stránka zobrazuje seznam darů {party}, které jsou seřazeny podle data transakce, přičemž nejnovější dary jsou uvedeny nahoře. Poskytuje informace o částce, kterou každý dar znamená pro {party}, a odpovídajících dárcích."
+        "summary": "Tato stránka zobrazuje seznam darů {party}, které jsou seřazeny podle data transakce, přičemž nejnovější dary jsou uvedeny nahoře. Poskytuje informace o částce, kterou každý dar znamená pro {party}, a odpovídajících dárcích.",
+        "toc_title": "Podle data"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Kumulativní podíl včetně větších dárců: {share}"
       },
       "chart_subtitle_without_public_funds": "Jmenovaní dárci seřazení podle celkové částky s jejich kumulativním podílem na všech zveřejněných darech (bez státního financování).",
-      "intro_without_public_funds": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count} největších jmenovaných dárců {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech (bez státního financování)."
+      "intro_without_public_funds": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count} největších jmenovaných dárců {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech (bez státního financování).",
+      "toc_title": "Koncentrace dárců"
     },
     "donor_churn": {
       "title": "Udrží si {party} své dárce, nebo spoléhá na nové?",
@@ -550,7 +559,8 @@
         "net_change": "Čistá změna: {net} dárců",
         "lost_sum": "{sum} předchozí rok"
       },
-      "chart_subtitle_without_public_funds": "Jmenovaní dárci za rok, bez anonymních darů, sdružených malých darů a státního financování. Šrafovaný sloupec označuje neúplný rok."
+      "chart_subtitle_without_public_funds": "Jmenovaní dárci za rok, bez anonymních darů, sdružených malých darů a státního financování. Šrafovaný sloupec označuje neúplný rok.",
+      "toc_title": "Věrnost dárců"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Dary ze zahraničí ({country})",
-      "summary": "V letech {from} až {until} byly zaznamenány dary z {countryCount} různých jiných zemí. Země s nejvyšší částkou darů je {highestCountry} s {highestSum}. Nejvíce darů, konkrétně {largesDonationCountNum}, pocházelo z {largesDonationCountState}."
+      "summary": "V letech {from} až {until} byly zaznamenány dary z {countryCount} různých jiných zemí. Země s nejvyšší částkou darů je {highestCountry} s {highestSum}. Nejvíce darů, konkrétně {largesDonationCountNum}, pocházelo z {largesDonationCountState}.",
+      "toc_title": "Mimo {country}"
     }
   },
   "state": {
@@ -708,7 +719,8 @@
       "p0": "Tato sekce ukazuje, jak se dary od {donor} od roku {year} různým politickým stranám v průběhu času měnily. Graf znázorňuje celkovou darovanou částku, přičemž podíl jednotlivých stran je zvýrazněn, takže je snadné vidět, kdy a kam byla podpora směřována.",
       "p1": "Sledujte čáry a pozorujte vzory, výkyvy nebo změny v darování. Tento přehled nabízí transparentní pohled na to, jak jsou příspěvky jednoho dárce rozloženy v politickém spektru.",
       "years": "Dary se v průběhu let měnily. Následující ukazuje celkové částky darů podle roku spolu s procentním podílem každého roku na celkových darech tohoto dárce.",
-      "chart_subtitle": "Kumulativní dary od {donor} politickým stranám v {country}, zobrazené podle částky a data od roku {minYear}."
+      "chart_subtitle": "Kumulativní dary od {donor} politickým stranám v {country}, zobrazené podle částky a data od roku {minYear}.",
+      "toc_title": "Časová osa"
     },
     "anonymized": {
       "title": "Záznam anonymizován",
@@ -742,8 +754,10 @@
       "table_intro_years": " mezi lety {earliestYear} a {latestYear}",
       "intermediate_entity": "Zprostředkovatel",
       "transactions": "Transakce",
-      "checks": "{count, plural, one {# platba} few {# platby} other {# plateb}}"
-    }
+      "checks": "{count, plural, one {# platba} few {# platby} other {# plateb}}",
+      "toc_title": "Zprostředkovatelé"
+    },
+    "toc_title": "Přehled"
   },
   "countries": {
     "??": "Neuvedeno",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Politické oblasti a odvětvové kategorie",
       "intro": "Dárci v zemi {country} jsou přiřazeni do 24 konkrétních odvětvových kategorií seskupených pod 6 širších politických oblastí:",
-      "disclaimer": "Tyto kategorie představují doplňkovou vrstvu sestavenou podle nejlepšího vědomí s asistencí AI na základě veřejných popisů společností, oborových registrů a členství ve svazech, nikoli oficiální klasifikaci úřadů. Přímé společnosti jsou odlišeny od víceodvětvových zastřešujících svazů a nezařazení dárci zůstávají uvedeni odděleně. Pokud narazíte na chybně zařazeného dárce nebo chybějící vazbu, otevřete prosím <github>issue na GitHubu</github> nebo napište na <emailLink>{email}</emailLink>."
+      "disclaimer": "Tyto kategorie představují doplňkovou vrstvu sestavenou podle nejlepšího vědomí s asistencí AI na základě veřejných popisů společností, oborových registrů a členství ve svazech, nikoli oficiální klasifikaci úřadů. Přímé společnosti jsou odlišeny od víceodvětvových zastřešujících svazů a nezařazení dárci zůstávají uvedeni odděleně. Pokud narazíte na chybně zařazeného dárce nebo chybějící vazbu, otevřete prosím <github>issue na GitHubu</github> nebo napište na <emailLink>{email}</emailLink>.",
+      "toc_title": "Politické oblasti"
     },
     "identifiers": {
       "summary": "Každá strana, dárce a dar má krátké trvalé ID, které je stejné na tomto webu, ve statických datových souborech, v exportech i v API: {example}.",

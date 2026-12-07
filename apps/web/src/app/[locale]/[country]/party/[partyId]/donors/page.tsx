@@ -204,6 +204,7 @@ export default async function DonorPage(
           listTitle={t("party.donor_list.title", {
             party: party[PartyField.Short],
           })}
+          listTocTitle={t("party.donor_list.toc_title")}
           listP0={t("party.donor_list.p0", {
             party: party[PartyField.Short],
             country: getCountryName(countryConfig, tCountries),

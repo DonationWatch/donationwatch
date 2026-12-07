@@ -178,6 +178,7 @@ export default async function OverviewPage(props: {
         parties={parties}
         partyYearSums={partyYearSums}
         sectionTitle={t("overview.detail.title")}
+        sectionTocTitle={t("overview.detail.toc_title")}
         summary={t("overview.detail.summary")}
         scatterTitle={t("overview.scatter.title")}
         scatterSummary={t("overview.scatter.summary")}

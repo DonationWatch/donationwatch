@@ -12,12 +12,14 @@ import { useYearsRouteDonations } from "@/hooks/use-route-donations";
 interface YearsChangesClientPageProps {
   years: string[];
   title: string;
+  tocTitle: string;
   summary: string;
 }
 
 export const YearsChangesClientPage = ({
   years,
   title,
+  tocTitle,
   summary,
 }: YearsChangesClientPageProps) => {
   const { donations, activeYears, pendingStatus, resetFilters } =
@@ -31,6 +33,7 @@ export const YearsChangesClientPage = ({
             as={"h1"}
             id={"sec-years-changes"}
             title={title}
+            tocTitle={tocTitle}
           />
           <p className="mb-6">{summary}</p>
         </>
@@ -45,6 +48,7 @@ export const YearsChangesClientPage = ({
           partiesIds={[]}
           donations={donations}
           title={title}
+          tocTitle={tocTitle}
           description={summary}
           titleId={"sec-years-changes"}
           titleAs={"h1"}

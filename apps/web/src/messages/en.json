@@ -263,7 +263,8 @@
       "summary": "This list presents the top political parties and their cumulative donations within a specific interval, arranged in descending order based on the sum of donations",
       "summary2": "In the years {years}, a total of {partyCount} parties received a combined total of {donationSum} through {donationCount} donations exceeding {minimumAmount}.",
       "most_donations": "The {party} received the most donations with a total of {count} contributions, amounting to {sum}.",
-      "highest_sum": "The 5 parties with the highest total donations are {parties}."
+      "highest_sum": "The 5 parties with the highest total donations are {parties}.",
+      "toc_title": "Top parties"
     },
     "scatter": {
       "title": "Donation distribution",
@@ -281,7 +282,8 @@
     "description": "Explore a detailed table of political party donations in {country} from {year}, only contributions above {minAmount}, sorted by transaction date, with donor and amount information.",
     "detail": {
       "title": "Party donations by transaction date",
-      "summary": "This page displays a list of party donations sorted by their transaction date, with the most recent donations appearing at the top. It provides information about the amount received by each party and the corresponding donors."
+      "summary": "This page displays a list of party donations sorted by their transaction date, with the most recent donations appearing at the top. It provides information about the amount received by each party and the corresponding donors.",
+      "toc_title": "By transaction date"
     }
   },
   "donors": {
@@ -296,11 +298,13 @@
       "biggest_donor": "The highest total donation of {amount} came from {donor}.",
       "most_donations": "With {count} donations (total amount: {sum}), {donor} tops the list of the most frequent individual donors.",
       "most_unique_parties": "{donor} made donations to a total of {count} different parties (total amount: {sum}), showing the greatest diversity among the donation recipients.",
-      "top_3": "In {years}, the top {amount} donors are {donors}."
+      "top_3": "In {years}, the top {amount} donors are {donors}.",
+      "toc_title": "Donor overview"
     },
     "list": {
       "title": "Top individual donors by total contributions",
-      "p0": "This section presents a ranked list of all individual donors within the selected years, sorted by the cumulative sum of their published donations. By highlighting the donors who have contributed the most."
+      "p0": "This section presents a ranked list of all individual donors within the selected years, sorted by the cumulative sum of their published donations. By highlighting the donors who have contributed the most.",
+      "toc_title": "Top donors"
     },
     "sankey": {
       "title": "Sankey diagram"
@@ -312,7 +316,8 @@
       "p1": "In {years}, the highest number of different parties supported by a single donor was {max}. Only {donors} donor contributed to {max} parties. On average, each donor supported {mean} parties (median: {median}).",
       "p2": "With {singlePartyDonors} out of {totalDonors} donors, {percentage} of donors contributed to just one party.",
       "tooltip": "{donors} donors • {parties} unique parties",
-      "item": "{donors} donors donated to {parties} parties"
+      "item": "{donors} donors donated to {parties} parties",
+      "toc_title": "Recipients per donor"
     }
   },
   "timeline": {
@@ -321,7 +326,8 @@
     "year_resolution_note": "This view is standardized to annual resolution because some records in this range provide only the year of contribution. To ensure a complete and accurate comparison without using estimated dates, all data is aggregated by year.",
     "detail": {
       "title": "Timeline of political party donations",
-      "summary": "View the interactive line chart below to track the donation history of each political party over time. The x-axis represents the dates, while the y-axis shows the amount of money donated. Each political party is represented by a distinct line that grows with each donation."
+      "summary": "View the interactive line chart below to track the donation history of each political party over time. The x-axis represents the dates, while the y-axis shows the amount of money donated. Each political party is represented by a distinct line that grows with each donation.",
+      "toc_title": "Timeline"
     },
     "days": "In {country}, throughout {years}, donations were tracked on {n} unique days."
   },
@@ -350,7 +356,8 @@
     },
     "donor_list": {
       "title": "Top donors to {party} by total contributions",
-      "p0": "Explore the entities and individuals contributing to {party}. This list is ordered by the cumulative amount donated, showing both the total sum and the relative percentage of the party’s overall funding. You can expand any entry to view a full chronological history of individual donations from that specific source."
+      "p0": "Explore the entities and individuals contributing to {party}. This list is ordered by the cumulative amount donated, showing both the total sum and the relative percentage of the party’s overall funding. You can expand any entry to view a full chronological history of individual donations from that specific source.",
+      "toc_title": "Top donors"
     },
     "donor_types": {
       "title": "Donor types",
@@ -403,7 +410,8 @@
     "changes": {
       "detail": {
         "title": "{party} Donations by Transaction Date",
-        "summary": "This page showcases a list of {party} donations sorted by their transaction date, with the most recent contributions listed at the top. It offers details about the amount received by the {party} and the respective donors."
+        "summary": "This page showcases a list of {party} donations sorted by their transaction date, with the most recent contributions listed at the top. It offers details about the amount received by the {party} and the respective donors.",
+        "toc_title": "By transaction date"
       }
     },
     "timeline": {
@@ -511,7 +519,8 @@
         "share_up_to_here": "Cumulative share including larger donors: {share}"
       },
       "chart_subtitle_without_public_funds": "Named donors ranked by total amount, with their cumulative share of all disclosed donations (excluding state funding).",
-      "intro_without_public_funds": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count} largest named donors to {party} and plots their cumulative share of all disclosed donations (excluding state funding)."
+      "intro_without_public_funds": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count} largest named donors to {party} and plots their cumulative share of all disclosed donations (excluding state funding).",
+      "toc_title": "Donor concentration"
     },
     "donor_churn": {
       "title": "Does {party} retain its donors or rely on new ones?",
@@ -540,7 +549,8 @@
         "net_change": "Net change: {net} donors",
         "lost_sum": "{sum} the year before"
       },
-      "chart_subtitle_without_public_funds": "Named donors per year, excluding anonymous donations, pooled small donations, and state funding. A hatched bar marks an incomplete year."
+      "chart_subtitle_without_public_funds": "Named donors per year, excluding anonymous donations, pooled small donations, and state funding. A hatched bar marks an incomplete year.",
+      "toc_title": "Donor retention"
     }
   },
   "origin": {
@@ -568,7 +578,8 @@
     },
     "elsewhere": {
       "title": "Donations from outside {country}",
-      "summary": "Between the years {from} and {until}, donations were recorded from {countryCount} different countries. The country with the highest donation amount is {highestCountry} with {highestSum}. The majority of donations, specifically {largesDonationCountNum}, came from {largesDonationCountState}."
+      "summary": "Between the years {from} and {until}, donations were recorded from {countryCount} different countries. The country with the highest donation amount is {highestCountry} with {highestSum}. The majority of donations, specifically {largesDonationCountNum}, came from {largesDonationCountState}.",
+      "toc_title": "Outside {country}"
     }
   },
   "donor": {
@@ -593,7 +604,8 @@
       "p0": "This section shows how donations from {donor} since {year} to different political parties have changed over time. The chart visualizes the total amount donated, with each party’s share highlighted, so it’s easy to see when and where support was directed.",
       "p1": "Follow the lines to observe patterns, spikes, or shifts in giving. This overview offers a transparent look at how one donor’s contributions are distributed across the political landscape.",
       "years": "Donations have varied over the years. The following shows the total donation amounts by year, along with the percentage each year contributes to the overall donations made by this donor.",
-      "chart_subtitle": "Cumulative donations from {donor} to political parties in {country}, displayed by amount and date since {minYear}."
+      "chart_subtitle": "Cumulative donations from {donor} to political parties in {country}, displayed by amount and date since {minYear}.",
+      "toc_title": "Timeline"
     },
     "anonymized": {
       "title": "Record Anonymized",
@@ -627,8 +639,10 @@
       "table_intro_years": " between {earliestYear} and {latestYear}",
       "intermediate_entity": "Intermediate Entity",
       "transactions": "Transactions",
-      "checks": "{count, plural, one {# check} other {# checks}}"
-    }
+      "checks": "{count, plural, one {# check} other {# checks}}",
+      "toc_title": "Conduits & routed giving"
+    },
+    "toc_title": "Overview"
   },
   "countries": {
     "??": "Not specified",
@@ -1238,7 +1252,8 @@
     "policy_domains": {
       "title": "Policy Domains & Industry Categories",
       "intro": "Donors in {country} are mapped to 24 specific industry categories grouped under 6 broad policy domains:",
-      "disclaimer": "These categories are a best-effort, AI-assisted overlay derived from public company descriptions, industry registries, and association memberships, rather than official disclosure classifications. Direct businesses are distinguished from multi-sector peak bodies, and uncategorized donors remain grouped separately. If you spot a misclassified donor or missing link, please <github>open an issue on GitHub</github> or write to <emailLink>{email}</emailLink>."
+      "disclaimer": "These categories are a best-effort, AI-assisted overlay derived from public company descriptions, industry registries, and association memberships, rather than official disclosure classifications. Direct businesses are distinguished from multi-sector peak bodies, and uncategorized donors remain grouped separately. If you spot a misclassified donor or missing link, please <github>open an issue on GitHub</github> or write to <emailLink>{email}</emailLink>.",
+      "toc_title": "Policy domains"
     },
     "identifiers": {
       "summary": "Every party, donor and donation has a short, permanent ID that is the same on this website, in the static data files, in exports and in the API: {example}.",

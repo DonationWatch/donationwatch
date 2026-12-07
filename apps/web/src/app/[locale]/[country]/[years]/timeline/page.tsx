@@ -124,6 +124,7 @@ export default async function TimelinePage(
         years={years}
         resolution={resolution}
         timelineTitle={t("timeline.detail.title")}
+        timelineTocTitle={t("timeline.detail.toc_title")}
         timelineSummary={t("timeline.detail.summary")}
         sumChartTitle={t("years.title")}
         sumChartSubtitle={t("years.subtitle", {

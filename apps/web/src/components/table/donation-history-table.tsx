@@ -108,6 +108,7 @@ export const DonationHistoryTable = ({
   donations,
   readonlyDonor = false,
   title,
+  tocTitle,
   description,
   titleId,
   titleAs,
@@ -117,6 +118,7 @@ export const DonationHistoryTable = ({
   donations: Donation[];
   readonlyDonor?: boolean;
   title?: string;
+  tocTitle?: string;
   description?: string;
   titleId?: string;
   titleAs?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
@@ -430,6 +432,7 @@ export const DonationHistoryTable = ({
         <ExpandableCard.Header
           description={description}
           titleId={titleId}
+          tocTitle={tocTitle}
           titleAs={titleAs}
         >
           <ExpandableCard.ExpandTool />

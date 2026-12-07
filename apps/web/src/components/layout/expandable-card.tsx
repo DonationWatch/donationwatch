@@ -176,6 +176,7 @@ const ExpandableCardFrame = ({
 
 const ExpandableCardHeader = ({
   title: titleProp,
+  tocTitle,
   subtitle,
   description,
   titleId,
@@ -183,6 +184,7 @@ const ExpandableCardHeader = ({
   children,
 }: PropsWithChildren<{
   title?: string;
+  tocTitle?: string;
   subtitle?: string;
   description?: string;
   titleId?: string;
@@ -204,7 +206,7 @@ const ExpandableCardHeader = ({
             !inDialog && titleId ? (
               <HeadingTag
                 id={titleId}
-                data-toc-title={title}
+                data-toc-title={tocTitle ?? title}
                 className="scroll-mt-4 text-base/5 font-semibold"
               >
                 <a href={`#${titleId}`}>{title}</a>

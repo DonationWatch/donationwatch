@@ -273,7 +273,8 @@
       "summary": "Diese Liste präsentiert die wichtigsten politischen Parteien und ihre kumulierten Spenden innerhalb eines bestimmten Zeitraums, geordnet nach der Höhe der Spendenbeiträge.",
       "summary2": "In den Jahren {years} erhielten insgesamt {partyCount} Parteien durch {donationCount} Spenden über {minimumAmount} eine Gesamtsumme von {donationSum}.",
       "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count} Zuwendungen und einer Gesamtsumme von {sum}.",
-      "highest_sum": "Die 5 Parteien mit den höchsten Gesamtsummen an Spenden sind {parties}."
+      "highest_sum": "Die 5 Parteien mit den höchsten Gesamtsummen an Spenden sind {parties}.",
+      "toc_title": "Top-Parteien"
     },
     "scatter": {
       "title": "Spendenverteilung",
@@ -291,7 +292,8 @@
     "description": "Entdecken Sie eine detaillierte Tabelle der Parteispenden in {country} aus dem Jahr {year}, nur Beiträge über {minAmount}, sortiert nach Transaktionsdatum, mit Angaben zu Spender und Betrag.",
     "detail": {
       "title": "Parteispenden nach Transaktionsdatum",
-      "summary": "Auf dieser Seite werden Parteispenden nach dem Transaktionsdatum sortiert angezeigt, wobei die neuesten Spenden oben aufgeführt sind. Es werden Informationen darüber bereitgestellt, wie viel Geld jede Partei von welchem Spender erhalten hat."
+      "summary": "Auf dieser Seite werden Parteispenden nach dem Transaktionsdatum sortiert angezeigt, wobei die neuesten Spenden oben aufgeführt sind. Es werden Informationen darüber bereitgestellt, wie viel Geld jede Partei von welchem Spender erhalten hat.",
+      "toc_title": "Nach Datum"
     }
   },
   "donors": {
@@ -306,11 +308,13 @@
       "biggest_donor": "Die höchste Gesamtspendensumme von {amount} stammt von {donor}.",
       "most_donations": "Mit {count} Zuwendungen (Gesamtsumme: {sum}) führt der {donor} die Liste der häufigsten Einzelspender an.",
       "most_unique_parties": "An insgesamt {count} verschiedene Parteien richtete {donor} seine Spenden (Gesamtsumme: {sum}) und zeigt damit die größte Vielfalt bei den Spendenempfängern.",
-      "top_3": "In {years} sind die größten {amount} Spender: {donors}."
+      "top_3": "In {years} sind die größten {amount} Spender: {donors}.",
+      "toc_title": "Spenderübersicht"
     },
     "list": {
       "title": "Top Einzelspender nach Gesamtbetrag",
-      "p0": "Dieser Abschnitt zeigt eine Rangliste aller Einzelspender innerhalb der ausgewählten Jahre, sortiert nach der kumulierten Summe ihrer veröffentlichten Spenden. Dadurch werden die Spender hervorgehoben, die am meisten beigetragen haben."
+      "p0": "Dieser Abschnitt zeigt eine Rangliste aller Einzelspender innerhalb der ausgewählten Jahre, sortiert nach der kumulierten Summe ihrer veröffentlichten Spenden. Dadurch werden die Spender hervorgehoben, die am meisten beigetragen haben.",
+      "toc_title": "Top-Spender"
     },
     "sankey": {
       "title": "Sankey-Diagramm"
@@ -322,7 +326,8 @@
       "p1": "Im Jahr {years} lag die höchste Anzahl unterschiedlicher Parteien, die von einem einzelnen Spender unterstützt wurden, bei {max}. Nur {donors} Spender unterstützte {max} Parteien. Im Durchschnitt unterstützte jeder Spender {mean} Parteien (Median: {median}).",
       "p2": "Von {totalDonors} Spendern haben {singlePartyDonors} nur an eine Partei gespendet, das entspricht {percentage} der Spender.",
       "tooltip": "{donors} Spender • {parties} eindeutige Parteien",
-      "item": "{donors} Spender haben an {parties} Parteien gespendet"
+      "item": "{donors} Spender haben an {parties} Parteien gespendet",
+      "toc_title": "Empfänger pro Spender"
     }
   },
   "timeline": {
@@ -331,7 +336,8 @@
     "year_resolution_note": "Diese Ansicht ist auf eine jährliche Auflösung standardisiert, da einige Datensätze in diesem Bereich nur das Jahr der Spende angeben. Um einen vollständigen und genauen Vergleich ohne geschätzte Daten zu gewährleisten, werden alle Daten nach Jahren aggregiert.",
     "detail": {
       "title": "Zeitverlauf der Parteispenden",
-      "summary": "Betrachten Sie das interaktive Liniendiagramm unten, um die Spendengeschichte jeder politischen Partei im Laufe der Zeit nachzuverfolgen. Die x-Achse repräsentiert die Datumsangaben, während die y-Achse den Betrag der Spenden anzeigt. Jede politische Partei wird durch eine separate Linie dargestellt, die mit jeder Spende wächst."
+      "summary": "Betrachten Sie das interaktive Liniendiagramm unten, um die Spendengeschichte jeder politischen Partei im Laufe der Zeit nachzuverfolgen. Die x-Achse repräsentiert die Datumsangaben, während die y-Achse den Betrag der Spenden anzeigt. Jede politische Partei wird durch eine separate Linie dargestellt, die mit jeder Spende wächst.",
+      "toc_title": "Zeitverlauf"
     },
     "days": "In {country} wurden in {years} an {n} verschiedenen Tagen Spenden erfasst."
   },
@@ -360,7 +366,8 @@
     },
     "donor_list": {
       "title": "Top-Spender an {party} nach Gesamtbeiträgen",
-      "p0": "Erkunden Sie die Organisationen und Einzelpersonen, die {party} unterstützen. Diese Liste ist nach dem kumulierten Spendenbetrag sortiert und zeigt sowohl die Gesamtsumme als auch den relativen Anteil an der Gesamtfinanzierung der Partei. Sie können jeden Eintrag erweitern, um eine vollständige chronologische Historie der einzelnen Spenden dieser Quelle einzusehen."
+      "p0": "Erkunden Sie die Organisationen und Einzelpersonen, die {party} unterstützen. Diese Liste ist nach dem kumulierten Spendenbetrag sortiert und zeigt sowohl die Gesamtsumme als auch den relativen Anteil an der Gesamtfinanzierung der Partei. Sie können jeden Eintrag erweitern, um eine vollständige chronologische Historie der einzelnen Spenden dieser Quelle einzusehen.",
+      "toc_title": "Top-Spender"
     },
     "donor_types": {
       "title": "Spendentypen",
@@ -413,7 +420,8 @@
     "changes": {
       "detail": {
         "title": "{party}-Spenden nach Transaktionsdatum",
-        "summary": "Diese Seite zeigt eine Liste von {party}-Spenden, die nach dem Transaktionsdatum sortiert sind, wobei die neuesten Spenden oben erscheinen. Sie bietet Informationen über den Betrag, den jede Spende für die {party} bedeutet, und die entsprechenden Spender."
+        "summary": "Diese Seite zeigt eine Liste von {party}-Spenden, die nach dem Transaktionsdatum sortiert sind, wobei die neuesten Spenden oben erscheinen. Sie bietet Informationen über den Betrag, den jede Spende für die {party} bedeutet, und die entsprechenden Spender.",
+        "toc_title": "Nach Datum"
       }
     },
     "timeline": {
@@ -521,7 +529,8 @@
         "share_up_to_here": "Kumulierter Anteil inkl. größerer Spender: {share}"
       },
       "chart_subtitle_without_public_funds": "Namentlich genannte Spender nach Spendensumme mit ihrem kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung).",
-      "intro_without_public_funds": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt die {count} größten namentlich genannten Spender von {party} und ihren kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung)."
+      "intro_without_public_funds": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt die {count} größten namentlich genannten Spender von {party} und ihren kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung).",
+      "toc_title": "Spenderkonzentration"
     },
     "donor_churn": {
       "title": "Hält {party} seine Spender oder gewinnt die Partei neue?",
@@ -550,7 +559,8 @@
         "net_change": "Nettoveränderung: {net} Spender",
         "lost_sum": "{sum} im Vorjahr"
       },
-      "chart_subtitle_without_public_funds": "Namentlich genannte Spender pro Jahr, ohne anonyme Spenden, gebündelte Kleinspenden und staatliche Finanzierung. Ein schraffierter Balken markiert ein unvollständiges Jahr."
+      "chart_subtitle_without_public_funds": "Namentlich genannte Spender pro Jahr, ohne anonyme Spenden, gebündelte Kleinspenden und staatliche Finanzierung. Ein schraffierter Balken markiert ein unvollständiges Jahr.",
+      "toc_title": "Spenderbindung"
     }
   },
   "origin": {
@@ -578,7 +588,8 @@
     },
     "elsewhere": {
       "title": "Spenden aus dem Ausland ({country})",
-      "summary": "In den Jahren {from} bis {until} wurden Spenden aus {countryCount} verschiedenen anderen Ländern erfasst. Das Land mit der höchsten Spendensumme ist {highestCountry} mit {highestSum}. Die meisten Spenden, nämlich {largesDonationCountNum}, kamen aus {largesDonationCountState}."
+      "summary": "In den Jahren {from} bis {until} wurden Spenden aus {countryCount} verschiedenen anderen Ländern erfasst. Das Land mit der höchsten Spendensumme ist {highestCountry} mit {highestSum}. Die meisten Spenden, nämlich {largesDonationCountNum}, kamen aus {largesDonationCountState}.",
+      "toc_title": "Außerhalb von {country}"
     }
   },
   "state": {
@@ -708,7 +719,8 @@
       "p0": "Dieser Abschnitt zeigt, wie sich die Spenden von {donor} seit {year} an verschiedene politische Parteien im Laufe der Zeit verändert haben. Das Diagramm visualisiert die insgesamt gespendete Summe, wobei der Anteil jeder Partei hervorgehoben wird, sodass leicht erkennbar ist, wann und wohin die Unterstützung ging.",
       "p1": "Folgen Sie den Linien, um Muster, Spitzen oder Veränderungen im Spendenverhalten zu erkennen. Dieser Überblick bietet einen transparenten Einblick, wie die Beiträge eines Spenders auf das politische Spektrum verteilt sind.",
       "years": "Die Spenden haben sich im Laufe der Jahre verändert. Folgend sehen Sie die Gesamtsummen der Spenden nach Jahr sowie den prozentualen Anteil jedes Jahres an den Gesamtdonationen dieses Spenders.",
-      "chart_subtitle": "Kumulative Spenden von {donor} an politische Parteien in {country}, angezeigt nach Betrag und Datum seit {minYear}."
+      "chart_subtitle": "Kumulative Spenden von {donor} an politische Parteien in {country}, angezeigt nach Betrag und Datum seit {minYear}.",
+      "toc_title": "Zeitverlauf"
     },
     "anonymized": {
       "title": "Eintrag anonymisiert",
@@ -742,8 +754,10 @@
       "table_intro_years": " zwischen {earliestYear} und {latestYear}",
       "intermediate_entity": "Zwischenempfänger",
       "transactions": "Transaktionen",
-      "checks": "{count, plural, one {# Spende} other {# Spenden}}"
-    }
+      "checks": "{count, plural, one {# Spende} other {# Spenden}}",
+      "toc_title": "Vermittler & Weiterleitungen"
+    },
+    "toc_title": "Übersicht"
   },
   "countries": {
     "??": "Nicht angegeben",
@@ -1254,7 +1268,8 @@
     "policy_domains": {
       "title": "Politikfelder & Branchenkategorien",
       "intro": "Spender in {country} werden 24 spezifischen Branchenkategorien zugeordnet, die in 6 übergeordneten Politikfeldern gebündelt sind:",
-      "disclaimer": "Diese Kategorien sind eine nach bestem Wissen erstellte, KI-gestützte Einordnung auf Basis öffentlicher Unternehmensbeschreibungen, Branchenregister und Verbandsmitgliedschaften und keine amtliche Klassifizierung der Offenlegungsstellen. Direkte Unternehmen werden von branchenübergreifenden Spitzenverbänden unterschieden, und nicht zugeordnete Spender bleiben gesondert ausgewiesen. Wenn Sie eine fehlerhafte Zuordnung oder einen fehlenden Zusammenhang entdecken, erstellen Sie bitte ein <github>Issue auf GitHub</github> oder schreiben Sie an <emailLink>{email}</emailLink>."
+      "disclaimer": "Diese Kategorien sind eine nach bestem Wissen erstellte, KI-gestützte Einordnung auf Basis öffentlicher Unternehmensbeschreibungen, Branchenregister und Verbandsmitgliedschaften und keine amtliche Klassifizierung der Offenlegungsstellen. Direkte Unternehmen werden von branchenübergreifenden Spitzenverbänden unterschieden, und nicht zugeordnete Spender bleiben gesondert ausgewiesen. Wenn Sie eine fehlerhafte Zuordnung oder einen fehlenden Zusammenhang entdecken, erstellen Sie bitte ein <github>Issue auf GitHub</github> oder schreiben Sie an <emailLink>{email}</emailLink>.",
+      "toc_title": "Politikfelder"
     },
     "identifiers": {
       "summary": "Jede Partei, jeder Spender und jede Spende hat eine kurze, dauerhafte ID, die auf dieser Website, in den statischen Datendateien, in Exporten und in der API gleich ist: {example}.",

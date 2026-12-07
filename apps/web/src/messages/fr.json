@@ -263,7 +263,8 @@
       "summary": "Cette liste présente les partis ayant reçu le plus de dons cumulés sur une période donnée, triés par ordre décroissant.",
       "summary2": "Durant les années {years}, un total de {partyCount} partis ont reçu {donationSum} via {donationCount} dons dépassant {minimumAmount}.",
       "most_donations": "Le {party} a reçu le plus de dons avec un total de {count} contributions, s'élevant à {sum}.",
-      "highest_sum": "Les 5 partis avec le total de dons le plus élevé sont {parties}."
+      "highest_sum": "Les 5 partis avec le total de dons le plus élevé sont {parties}.",
+      "toc_title": "Principaux partis"
     },
     "scatter": {
       "title": "Distribution des dons",
@@ -281,7 +282,8 @@
     "description": "Consultez le tableau détaillé des dons aux partis en {country} depuis {year} (uniquement contributions > {minAmount}), trié par date de transaction.",
     "detail": {
       "title": "Dons aux partis par date de transaction",
-      "summary": "Cette page affiche la liste des dons triés chronologiquement, les plus récents en premier."
+      "summary": "Cette page affiche la liste des dons triés chronologiquement, les plus récents en premier.",
+      "toc_title": "Par date"
     }
   },
   "donors": {
@@ -296,11 +298,13 @@
       "biggest_donor": "Le don cumulé le plus élevé ({amount}) provient de {donor}.",
       "most_donations": "Avec {count} dons (total : {sum}), {donor} est en tête des donateurs les plus fréquents.",
       "most_unique_parties": "{donor} a fait des dons à {count} partis différents (total : {sum}), affichant la plus grande diversité de bénéficiaires.",
-      "top_3": "En {years}, les {amount} plus gros donateurs sont {donors}."
+      "top_3": "En {years}, les {amount} plus gros donateurs sont {donors}.",
+      "toc_title": "Aperçu des donateurs"
     },
     "list": {
       "title": "Classement des donateurs par montant total",
-      "p0": "Cette section classe tous les donateurs des années sélectionnées selon la somme cumulée de leurs dons publiés."
+      "p0": "Cette section classe tous les donateurs des années sélectionnées selon la somme cumulée de leurs dons publiés.",
+      "toc_title": "Principaux donateurs"
     },
     "sankey": {
       "title": "Diagramme de Sankey"
@@ -312,7 +316,8 @@
       "p1": "En {years}, le nombre maximal de partis soutenus par un seul donateur était de {max}. Seul {donors} donateur a soutenu {max} partis. En moyenne, chaque donateur a soutenu {mean} partis (médiane : {median}).",
       "p2": "Avec {singlePartyDonors} donateurs sur {totalDonors}, soit {percentage}, la majorité n'a soutenu qu'un seul parti.",
       "tooltip": "{donors} donateurs • {parties} partis uniques",
-      "item": "{donors} donateurs ont donné à {parties} partis"
+      "item": "{donors} donateurs ont donné à {parties} partis",
+      "toc_title": "Bénéficiaires par donateur"
     }
   },
   "timeline": {
@@ -321,7 +326,8 @@
     "year_resolution_note": "Cette vue est standardisée à une résolution annuelle car certains registres ne fournissent que l'année de contribution. Pour garantir une comparaison exacte sans dates estimées, toutes les données sont agrégées par an.",
     "detail": {
       "title": "Chronologie des dons aux partis politiques",
-      "summary": "Utilisez le graphique interactif pour suivre l'historique des dons. L'axe X représente le temps et l'axe Y le montant cumulé."
+      "summary": "Utilisez le graphique interactif pour suivre l'historique des dons. L'axe X représente le temps et l'axe Y le montant cumulé.",
+      "toc_title": "Chronologie"
     },
     "days": "En {country}, sur la période {years}, des dons ont été enregistrés sur {n} jours distincts."
   },
@@ -350,7 +356,8 @@
     },
     "donor_list": {
       "title": "Principaux donateurs de {party} par contributions totales",
-      "p0": "Explorez les entités et les individus contribuant à {party}. Cette liste est classée par montant cumulé des dons et affiche à la fois la somme totale et le pourcentage relatif du financement global du parti. Vous pouvez développer chaque entrée pour consulter l'historique chronologique complet des dons individuels provenant de cette source spécifique."
+      "p0": "Explorez les entités et les individus contribuant à {party}. Cette liste est classée par montant cumulé des dons et affiche à la fois la somme totale et le pourcentage relatif du financement global du parti. Vous pouvez développer chaque entrée pour consulter l'historique chronologique complet des dons individuels provenant de cette source spécifique.",
+      "toc_title": "Principaux donateurs"
     },
     "donor_types": {
       "title": "Types de donateurs",
@@ -403,7 +410,8 @@
     "changes": {
       "detail": {
         "title": "Dons de {party} par date de transaction",
-        "summary": "Cette page présente une liste des dons reçus par {party}, classés par date de transaction, les contributions les plus récentes apparaissant en haut de la liste. Elle fournit des détails sur les montants perçus par {party} ainsi que sur les donateurs respectifs."
+        "summary": "Cette page présente une liste des dons reçus par {party}, classés par date de transaction, les contributions les plus récentes apparaissant en haut de la liste. Elle fournit des détails sur les montants perçus par {party} ainsi que sur les donateurs respectifs.",
+        "toc_title": "Par date"
       }
     },
     "timeline": {
@@ -511,7 +519,8 @@
         "share_up_to_here": "Part cumulée incluant les donateurs plus importants : {share}"
       },
       "chart_subtitle_without_public_funds": "Donateurs nommés classés par montant total, avec leur part cumulée de l'ensemble des dons déclarés (hors financement public).",
-      "intro_without_public_funds": "Un parti qui dépend d'une poignée de grands donateurs peut être plus vulnérable à leur influence. Ce graphique classe les {count} plus grands donateurs nommés de {party} et trace leur part cumulée de tous les dons déclarés (hors financement public)."
+      "intro_without_public_funds": "Un parti qui dépend d'une poignée de grands donateurs peut être plus vulnérable à leur influence. Ce graphique classe les {count} plus grands donateurs nommés de {party} et trace leur part cumulée de tous les dons déclarés (hors financement public).",
+      "toc_title": "Concentration des dons"
     },
     "donor_churn": {
       "title": "{party} fidélise-t-il ses donateurs ou dépend-il de nouveaux ?",
@@ -540,7 +549,8 @@
         "net_change": "Variation nette : {net} donateurs",
         "lost_sum": "{sum} l'année précédente"
       },
-      "chart_subtitle_without_public_funds": "Donateurs nommés par an, hors dons anonymes, petits dons regroupés et financement public. Une barre hachurée indique une année incomplète."
+      "chart_subtitle_without_public_funds": "Donateurs nommés par an, hors dons anonymes, petits dons regroupés et financement public. Une barre hachurée indique une année incomplète.",
+      "toc_title": "Fidélité des donateurs"
     }
   },
   "origin": {
@@ -568,7 +578,8 @@
     },
     "elsewhere": {
       "title": "Dons hors de {country}",
-      "summary": "Entre les années {from} et {until}, des dons ont été enregistrés en provenance de {countryCount} pays différents. Le pays ayant le montant de don le plus élevé est {highestCountry} avec {highestSum}. La majorité des dons, soit {largesDonationCountNum}, provient de {largesDonationCountState}."
+      "summary": "Entre les années {from} et {until}, des dons ont été enregistrés en provenance de {countryCount} pays différents. Le pays ayant le montant de don le plus élevé est {highestCountry} avec {highestSum}. La majorité des dons, soit {largesDonationCountNum}, provient de {largesDonationCountState}.",
+      "toc_title": "Hors {country}"
     }
   },
   "donor": {
@@ -593,7 +604,8 @@
       "p0": "Cette section montre l'évolution des dons de {donor} depuis {year}. Le graphique visualise le montant cumulé, mettant en évidence la part de chaque parti.",
       "p1": "Suivez les lignes pour observer les pics ou les changements de stratégie de soutien. C'est un regard transparent sur la distribution des fonds d'un donateur.",
       "years": "Les dons ont varié au fil des ans. Voici le détail annuel et la part relative de chaque année dans le total des dons de ce donateur.",
-      "chart_subtitle": "Dons cumulés de {donor} aux partis en {country}, par montant et date depuis {minYear}."
+      "chart_subtitle": "Dons cumulés de {donor} aux partis en {country}, par montant et date depuis {minYear}.",
+      "toc_title": "Chronologie"
     },
     "anonymized": {
       "title": "Enregistrement anonymisé",
@@ -627,8 +639,10 @@
       "table_intro_years": " entre {earliestYear} et {latestYear}",
       "intermediate_entity": "Entité intermédiaire",
       "transactions": "Transactions",
-      "checks": "{count, plural, one {# versement} other {# versements}}"
-    }
+      "checks": "{count, plural, one {# versement} other {# versements}}",
+      "toc_title": "Intermédiaires & transferts"
+    },
+    "toc_title": "Aperçu"
   },
   "countries": {
     "??": "Non spécifié",
@@ -1238,7 +1252,8 @@
     "policy_domains": {
       "title": "Domaines politiques & catégories sectorielles",
       "intro": "Les donateurs en {country} sont classés selon 24 catégories sectorielles regroupées sous 6 grands domaines politiques :",
-      "disclaimer": "Ces catégories constituent une couche d'enrichissement assistée par IA, établie au mieux à partir de descriptions publiques d'entreprises, de registres sectoriels et d'adhésions à des associations, et non une classification officielle des déclarations. Les entreprises directes sont distinguées des fédérations multisectorielles, et les donateurs non catégorisés restent regroupés séparément. Si vous repérez une erreur de classification ou un lien manquant, veuillez <github>ouvrir un ticket sur GitHub</github> ou écrire à <emailLink>{email}</emailLink>."
+      "disclaimer": "Ces catégories constituent une couche d'enrichissement assistée par IA, établie au mieux à partir de descriptions publiques d'entreprises, de registres sectoriels et d'adhésions à des associations, et non une classification officielle des déclarations. Les entreprises directes sont distinguées des fédérations multisectorielles, et les donateurs non catégorisés restent regroupés séparément. Si vous repérez une erreur de classification ou un lien manquant, veuillez <github>ouvrir un ticket sur GitHub</github> ou écrire à <emailLink>{email}</emailLink>.",
+      "toc_title": "Domaines politiques"
     },
     "identifiers": {
       "summary": "Chaque parti, donateur et don possède un identifiant court et permanent, identique sur ce site, dans les fichiers de données statiques, les exports et l’API : {example}.",

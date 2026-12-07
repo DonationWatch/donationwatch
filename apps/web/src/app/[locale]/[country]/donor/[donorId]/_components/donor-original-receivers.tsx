@@ -63,6 +63,7 @@ export const DonorOriginalReceivers = ({
       <ArticleSectionTitle
         id="sec-donor-via-table"
         title={tDonor("via.title")}
+        tocTitle={tDonor("via.toc_title")}
       />
 
       <ArticleSectionOneColumns>

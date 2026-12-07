@@ -29,11 +29,14 @@ interface YearsDonorsClientPageProps {
   histogramTitle: string;
   histogramSubtitle: string;
   sectionTitle: string;
+  sectionTocTitle: string;
   histogramSectionTitle: string;
+  histogramSectionTocTitle: string;
   summary: string;
   summary2: string;
   histogramP0: string;
   listTitle: string;
+  listTocTitle: string;
   listP0: string;
 }
 
@@ -45,11 +48,14 @@ export const YearsDonorsClientPage = ({
   histogramTitle,
   histogramSubtitle,
   sectionTitle,
+  sectionTocTitle,
   histogramSectionTitle,
+  histogramSectionTocTitle,
   summary,
   summary2,
   histogramP0,
   listTitle,
+  listTocTitle,
   listP0,
 }: YearsDonorsClientPageProps) => {
   const country = useRequiredCountryConfig();
@@ -74,6 +80,7 @@ export const YearsDonorsClientPage = ({
                 as={"h1"}
                 id={"sec-years-donors"}
                 title={sectionTitle}
+                tocTitle={sectionTocTitle}
               />
               <p className="mb-6">{summary}</p>
               <p className="mb-6">{summary2}</p>
@@ -103,6 +110,7 @@ export const YearsDonorsClientPage = ({
                 as={"h2"}
                 id={"sec-histogram"}
                 title={histogramSectionTitle}
+                tocTitle={histogramSectionTocTitle}
               />
               <p className="mb-6">{histogramP0}</p>
               <div className="mb-6">
@@ -138,6 +146,7 @@ export const YearsDonorsClientPage = ({
                 as={"h2"}
                 id={"sec-donor-list"}
                 title={listTitle}
+                tocTitle={listTocTitle}
               />
               <p className="mb-6">{listP0}</p>
               <DonorYearOverview

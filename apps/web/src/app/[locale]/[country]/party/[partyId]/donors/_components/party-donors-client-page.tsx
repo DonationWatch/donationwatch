@@ -46,6 +46,7 @@ interface PartyDonorsClientPageProps {
   donationTypesTreemapTitle: string;
   donationTypesTreemapSubtitle: string;
   listTitle: string;
+  listTocTitle: string;
   listP0: string;
 }
 
@@ -62,6 +63,7 @@ export const PartyDonorsClientPage = ({
   donationTypesTreemapTitle,
   donationTypesTreemapSubtitle,
   listTitle,
+  listTocTitle,
   listP0,
 }: PartyDonorsClientPageProps) => {
   const country = useRequiredCountryConfig();
@@ -226,7 +228,11 @@ export const PartyDonorsClientPage = ({
       <ArticleSectionWrapper id={"sec-donor-list"}>
         <ArticleSectionOneColumns>
           <ArticleSectionColumn>
-            <ArticleSectionTitle id={"sec-donor-list"} title={listTitle} />
+            <ArticleSectionTitle
+              id={"sec-donor-list"}
+              title={listTitle}
+              tocTitle={listTocTitle}
+            />
             <p className="mb-6">{listP0}</p>
             {isPendingClientDonations ? (
               <Loading />

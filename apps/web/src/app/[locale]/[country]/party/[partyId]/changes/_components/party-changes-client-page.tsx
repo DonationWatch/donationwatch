@@ -18,12 +18,14 @@ import { usePartyRouteDonations } from "@/hooks/use-route-donations";
 interface PartyChangesClientPageProps {
   party: Party;
   title: string;
+  tocTitle: string;
   summary: string;
 }
 
 export const PartyChangesClientPage = ({
   party,
   title,
+  tocTitle,
   summary,
 }: PartyChangesClientPageProps) => {
   const { donations, pendingStatus, resetFilters } =
@@ -35,7 +37,11 @@ export const PartyChangesClientPage = ({
         <ArticleSectionColumn>
           {pendingStatus !== "ready" ? (
             <>
-              <ArticleSectionTitle id={"sec-party-changes"} title={title} />
+              <ArticleSectionTitle
+                id={"sec-party-changes"}
+                title={title}
+                tocTitle={tocTitle}
+              />
               <p className="mb-6">{summary}</p>
             </>
           ) : null}
@@ -48,6 +54,7 @@ export const PartyChangesClientPage = ({
               partiesIds={[party[PartyField.Id]]}
               donations={donations}
               title={title}
+              tocTitle={tocTitle}
               description={summary}
               titleId={"sec-party-changes"}
             />

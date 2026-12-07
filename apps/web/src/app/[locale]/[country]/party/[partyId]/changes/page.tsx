@@ -84,6 +84,7 @@ export default async function ChangesPage(
         title={t("party.changes.detail.title", {
           party: party[PartyField.Short],
         })}
+        tocTitle={t("party.changes.detail.toc_title")}
         summary={t("party.changes.detail.summary", {
           party: party[PartyField.Short],
         })}

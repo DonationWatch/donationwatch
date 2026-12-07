@@ -78,6 +78,7 @@ export const DonorDonationTimeline = ({
           <ArticleSectionTitle
             id={"sec-donor-timeseries"}
             title={tDonor("timeline.title")}
+            tocTitle={tDonor("timeline.toc_title")}
           />
 
           <p className="mb-6">

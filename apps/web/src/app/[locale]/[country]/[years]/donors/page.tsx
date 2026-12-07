@@ -105,6 +105,7 @@ export default async function YearPage(
         years={years}
         donorInterests={donorInterests}
         sectionTitle={t("donors.detail.title")}
+        sectionTocTitle={t("donors.detail.toc_title")}
         summary={t("donors.detail.summary")}
         summary2={t("donors.detail.summary2")}
         treemapTitle={t("donors.detail.title")}
@@ -113,6 +114,7 @@ export default async function YearPage(
           years: formatYearsRange(years),
         })}
         histogramSectionTitle={t("donors.histogram.title")}
+        histogramSectionTocTitle={t("donors.histogram.toc_title")}
         histogramP0={t("donors.histogram.p0")}
         histogramTitle={t("donors.histogram.title")}
         histogramSubtitle={t("donors.histogram.subtitle", {
@@ -120,6 +122,7 @@ export default async function YearPage(
           years: formatYearsRange(years),
         })}
         listTitle={t("donors.list.title")}
+        listTocTitle={t("donors.list.toc_title")}
         listP0={t("donors.list.p0")}
       />
     </Article>

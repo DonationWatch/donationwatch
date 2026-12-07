@@ -100,6 +100,7 @@ export default async function ChangesPage(
       <YearsChangesClientPage
         years={years}
         title={t("changes.detail.title")}
+        tocTitle={t("changes.detail.toc_title")}
         summary={t("changes.detail.summary")}
       />
     </Article>

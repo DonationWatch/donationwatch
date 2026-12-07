@@ -181,6 +181,9 @@ const OtherCountryPart = ({
             title={t("origin.elsewhere.title", {
               country: getCountryName(country, tCountries),
             })}
+            tocTitle={t("origin.elsewhere.toc_title", {
+              country: getCountryName(country, tCountries),
+            })}
           />
 
           <p className="mb-6">
