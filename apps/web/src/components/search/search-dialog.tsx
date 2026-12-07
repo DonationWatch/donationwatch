@@ -1,16 +1,9 @@
 "use client";
-import type { ReceiverId } from "@donationwatch/core/types/donation";
-import type { ReactNode } from "react";
 
-import { PartyField } from "@donationwatch/core/types/party";
+import type { ReactNode, RefObject } from "react";
+
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { clientSha1 } from "@donationwatch/core/utils/hash";
-import { getLongName } from "@donationwatch/core/utils/party";
-import { serializeYears } from "@donationwatch/core/utils/serializers";
-import {
-  matchesSearch,
-  normalizeSearch,
-} from "@donationwatch/core/utils/string";
 import {
   Dialog,
   DialogContent,
@@ -21,7 +14,15 @@ import { cn } from "@donationwatch/ui/lib/utils";
 import { Frown, Search, X } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import { PartyDot } from "@/components/parties/party-dot";
 import {
@@ -31,22 +32,62 @@ import {
 import { useDonorNames } from "@/hooks/use-api";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-const MAX_DONOR_LEN = 15;
+import type { SearchCursor, SearchGroup, SearchItem } from "./search-engine";
 
-export const SearchDialog = ({
-  onClose,
-  isOpen,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) => {
+import { useGlobalSearch } from "./global-search";
+import {
+  buildSearchGroups,
+  getSelectedItem,
+  INITIAL_SEARCH_CURSOR,
+  moveCursorNext,
+  moveCursorPrevious,
+} from "./search-engine";
+
+interface SearchPanelState {
+  query: string;
+  groups: SearchGroup[];
+  cursor: SearchCursor;
+}
+
+interface SearchPanelActions {
+  setQuery: (query: string) => void;
+  selectItem: (item: SearchItem) => void;
+  handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  close: () => void;
+}
+
+interface SearchPanelMeta {
+  inputRef: RefObject<HTMLInputElement | null>;
+}
+
+interface SearchPanelContextValue {
+  state: SearchPanelState;
+  actions: SearchPanelActions;
+  meta: SearchPanelMeta;
+}
+
+const SearchPanelContext = createContext<SearchPanelContextValue | null>(null);
+
+function useSearchPanel(): SearchPanelContextValue {
+  const ctx = use(SearchPanelContext);
+  if (!ctx) {
+    throw new Error("useSearchPanel must be used within SearchPanel.Provider");
+  }
+  return ctx;
+}
+
+export const SearchDialog = () => {
   const t = useTranslations("search");
+  const {
+    state: { isOpen },
+    actions: { close },
+  } = useGlobalSearch();
 
   return (
     <Dialog
       open={isOpen}
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open) close();
       }}
     >
       <DialogContent
@@ -58,394 +99,282 @@ export const SearchDialog = ({
           <DialogTitle>{t("filter_description")}</DialogTitle>
         </DialogHeader>
         <div className="flex grow flex-col overflow-hidden">
-          {isOpen ? <GlobalSearch onClose={onClose} /> : null}
+          {isOpen ? (
+            <SearchPanel.Provider>
+              <SearchPanel.Frame>
+                <SearchPanel.Input />
+                <SearchPanel.Results />
+              </SearchPanel.Frame>
+            </SearchPanel.Provider>
+          ) : null}
         </div>
       </DialogContent>
     </Dialog>
   );
 };
 
-const GlobalSearch = ({ onClose }: { onClose: () => void }) => {
+function SearchPanelProvider({ children }: { children: ReactNode }) {
   const countryConfig = useRequiredCountryConfig();
   const tSearch = useTranslations("search");
   const locale = useLocale();
   const allParties = useParties();
-
   const router = useRouter();
-  const [search, setSearch] = useState("");
-  const allYears = countryConfig.years.toReversed();
-  const allLegislativeYears = countryConfig.legislativeYears ?? [];
+  const {
+    actions: { close },
+  } = useGlobalSearch();
+
+  const [query, setQueryState] = useState("");
+  const [cursor, setCursor] = useState<SearchCursor>(INITIAL_SEARCH_CURSOR);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
   const { data: donorNames, isSuccess } = useDonorNames(countryConfig);
-
-  const searchNorm = normalizeSearch(search);
-
-  const filteredParties = allParties.filter(
-    (party) =>
-      matchesSearch(party[PartyField.Id], searchNorm) ||
-      matchesSearch(getLongName(party), searchNorm) ||
-      matchesSearch(party[PartyField.Short], searchNorm),
-  );
-  const filteredYears = allYears.filter((year) =>
-    matchesSearch(year, searchNorm),
-  );
-  const filteredLegislativeYears = allLegislativeYears.filter((years) =>
-    years.some((year) => matchesSearch(year, searchNorm)),
-  );
-  const filteredDonors = isSuccess
-    ? donorNames
-        .filter(([, s]) => !searchNorm || s.includes(searchNorm))
-        .slice(0, MAX_DONOR_LEN)
-    : [];
-
-  const selectParty = (partyId: ReceiverId) => {
-    onClose();
-    router.push(`/${locale}/${countryConfig.id}/party/${partyId}`, {
-      scroll: true,
-    });
-  };
-  const selectDonor = (donorId: string) => {
-    onClose();
-    router.push(`/${locale}/${countryConfig.id}/donor/${donorId}`);
-  };
-  const selectYear = (years: string) => {
-    onClose();
-    router.push(`/${locale}/${countryConfig.id}/${years}/overview`, {
-      scroll: true,
-    });
-  };
-
-  const visibleParties = filteredParties;
-  const visibleDonors = isSuccess ? filteredDonors : [];
-  const visibleYears = filteredYears;
-  const visibleLegislativeYears = filteredLegislativeYears;
-  const groups: {
-    id: string;
-    title: string;
-    items: (YearItem | YearsItem | PartyItem | DonorItem)[];
-  }[] = [
-    {
-      id: "parties",
-      title: tSearch("parties"),
-      items: visibleParties.map((party) => ({
-        type: "party",
-        id: party[PartyField.Id],
-      })),
-    },
-    {
-      id: "year",
-      title: tSearch("years"),
-      items: visibleYears.map(
-        (year) =>
-          ({
-            type: "year",
-            id: year,
-          }) as YearItem,
-      ),
-    },
-    {
-      id: "years",
-      title: tSearch("legislative_years"),
-      items: visibleLegislativeYears.map(
-        (years) =>
-          ({
-            type: "years",
-            id: serializeYears(years),
-            years,
-          }) as YearsItem,
-      ),
-    },
-  ];
-
-  if (hasFeature(countryConfig, Features.Donors)) {
-    groups.push({
-      id: "donors",
-      title: tSearch("donors"),
-      items: visibleDonors.map(([name, search]): DonorItem => ({
-        type: "donor",
-        id: name,
-        name,
-        search,
-      })),
-    });
-  }
-
-  return (
-    <div className="flex h-full flex-col">
-      <SelectableList
-        onClose={onClose}
-        search={search}
-        onSearchChange={setSearch}
-        groups={groups}
-        render={(item) => {
-          switch (item.type) {
-            case "party": {
-              return <PartyDot party={item.id} />;
-            }
-            case "year": {
-              return <span>{item.id}</span>;
-            }
-            case "years": {
-              return <span>{item.id}</span>;
-            }
-            case "donor": {
-              return (
-                <span className="truncate" title={item.name}>
-                  {item.name}
-                </span>
-              );
-            }
-            default: {
-              return null;
-            }
-          }
-        }}
-        onSelect={(item) => {
-          switch (item.type) {
-            case "party": {
-              selectParty(item.id);
-              break;
-            }
-            case "year": {
-              selectYear(item.id);
-              break;
-            }
-            case "years": {
-              selectYear(item.id);
-              break;
-            }
-            case "donor": {
-              void clientSha1(item.name).then((donorId) =>
-                selectDonor(donorId),
-              );
-              break;
-            }
-          }
-        }}
-      />
-    </div>
-  );
-};
-
-interface BaseItem {
-  id: string;
-}
-
-interface YearsItem extends BaseItem {
-  type: "years";
-  years: string[];
-}
-
-interface DonorItem extends BaseItem {
-  type: "donor";
-  name: string;
-  search: string;
-}
-
-interface PartyItem extends BaseItem {
-  type: "party";
-  id: ReceiverId;
-}
-
-interface YearItem extends BaseItem {
-  type: "year";
-}
-
-const SelectableList = ({
-  groups,
-  render,
-  onSelect,
-  search,
-  onSearchChange,
-  onClose,
-}: {
-  groups: {
-    id: string;
-    title: string;
-    items: (YearItem | PartyItem | YearsItem | DonorItem)[];
-  }[];
-  render: (item: YearItem | PartyItem | YearsItem | DonorItem) => ReactNode;
-  onSelect: (item: YearItem | PartyItem | YearsItem | DonorItem) => void;
-  search: string;
-  onSearchChange: (search: string) => void;
-  onClose: () => void;
-}) => {
-  const t = useTranslations();
-  const tSearch = useTranslations("search");
-  const [selectedGroupIdx, setSelectedGroupIdx] = useState(0);
-  const [selectedItemIdx, setSelectedItemIdx] = useState(-1);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const itemRefs = useRef<(HTMLButtonElement | null)[][]>([]);
-
-  useEffect(() => {
-    setSelectedGroupIdx(0);
-    setSelectedItemIdx(-1);
-  }, [groups]);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    switch (e.key) {
-      case "ArrowDown":
-        e.preventDefault();
-        navigateNext();
-        break;
-      case "ArrowUp":
-        e.preventDefault();
-        navigatePrevious();
-        break;
-      case "Enter":
-        e.preventDefault();
-        selectCurrentItem();
-        break;
-    }
-  };
+  const partiesLabel = tSearch("parties");
+  const yearsLabel = tSearch("years");
+  const legislativeYearsLabel = tSearch("legislative_years");
+  const donorsLabel = tSearch("donors");
+  const includeDonors = hasFeature(countryConfig, Features.Donors);
 
-  const navigateNext = () => {
-    let nextGroupIdx = selectedGroupIdx;
-    let nextItemIdx = selectedItemIdx;
+  const groups = useMemo(
+    () =>
+      buildSearchGroups({
+        query,
+        parties: allParties,
+        years: countryConfig.years,
+        legislativeYears: countryConfig.legislativeYears ?? [],
+        donors: isSuccess ? donorNames : [],
+        includeDonors,
+        labels: {
+          parties: partiesLabel,
+          years: yearsLabel,
+          legislativeYears: legislativeYearsLabel,
+          donors: donorsLabel,
+        },
+      }),
+    [
+      query,
+      allParties,
+      countryConfig.years,
+      countryConfig.legislativeYears,
+      isSuccess,
+      donorNames,
+      includeDonors,
+      partiesLabel,
+      yearsLabel,
+      legislativeYearsLabel,
+      donorsLabel,
+    ],
+  );
 
-    do {
-      if (nextItemIdx < groups[nextGroupIdx].items.length - 1) {
-        nextItemIdx++;
-      } else {
-        nextGroupIdx++;
-        nextItemIdx = 0;
-      }
-    } while (
-      nextGroupIdx < groups.length &&
-      groups[nextGroupIdx].items.length === 0
-    );
+  const setQuery = useCallback((nextQuery: string) => {
+    setQueryState(nextQuery);
+    setCursor(INITIAL_SEARCH_CURSOR);
+  }, []);
 
-    if (nextGroupIdx < groups.length) {
-      setSelectedGroupIdx(nextGroupIdx);
-      setSelectedItemIdx(nextItemIdx);
-    }
-  };
+  const selectItem = useCallback(
+    (item: SearchItem) => {
+      const navigate = (path: string, scroll?: boolean) => {
+        close();
+        router.push(`/${locale}/${countryConfig.id}/${path}`, { scroll });
+      };
 
-  const navigatePrevious = () => {
-    let prevGroupIdx = selectedGroupIdx;
-    let prevItemIdx = selectedItemIdx;
-
-    do {
-      if (prevItemIdx > 0) {
-        prevItemIdx--;
-      } else {
-        prevGroupIdx--;
-        if (prevGroupIdx >= 0) {
-          prevItemIdx = groups[prevGroupIdx].items.length - 1;
+      switch (item.type) {
+        case "party": {
+          navigate(`party/${item.id}`, true);
+          break;
+        }
+        case "year":
+        case "legislative-years": {
+          navigate(`${item.id}/overview`, true);
+          break;
+        }
+        case "donor": {
+          void clientSha1(item.name).then((donorId) =>
+            navigate(`donor/${donorId}`),
+          );
+          break;
         }
       }
-    } while (prevGroupIdx >= 0 && groups[prevGroupIdx].items.length === 0);
-
-    if (prevGroupIdx >= 0) {
-      setSelectedGroupIdx(prevGroupIdx);
-      setSelectedItemIdx(prevItemIdx);
-    }
-  };
-
-  const selectCurrentItem = () => {
-    const currentItem = groups[selectedGroupIdx].items[selectedItemIdx];
-    onSelect(currentItem);
-  };
-
-  const element = groups.map((group, groupIdx) => {
-    if (!group.items.length) return null;
-
-    return (
-      <div role="group" key={group.id} aria-labelledby={`group-${group.id}`}>
-        <ListGroupHeader key={group.id} group={group} />
-        <div className="mb-4 flex flex-wrap gap-1">
-          {group.items.map((item, itemIdx) => {
-            const isSelected =
-              groupIdx === selectedGroupIdx && itemIdx === selectedItemIdx;
-
-            return (
-              <button
-                role="treeitem"
-                aria-selected={isSelected}
-                type="button"
-                className={cn(
-                  "inline-block max-w-64 truncate rounded-full px-4 py-2 align-middle hover:bg-gray-200 dark:hover:bg-zinc-800",
-                  isSelected
-                    ? "bg-gray-200 dark:bg-zinc-800"
-                    : "bg-gray-50 dark:bg-zinc-900",
-                )}
-                key={`${item.type}-${item.id}`}
-                onClick={() => onSelect(item)}
-                ref={(el) => {
-                  if (!itemRefs.current[groupIdx]) {
-                    itemRefs.current[groupIdx] = [];
-                  }
-                  itemRefs.current[groupIdx][itemIdx] = el;
-                }}
-              >
-                {render(item)}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    );
-  });
-
-  return (
-    <>
-      <div className="p-4">
-        <div className="flex items-center rounded-sm border px-3 text-neutral-800 dark:border-zinc-800 dark:text-white">
-          <Search className="mr-2 h-4 w-4 shrink-0" />
-          <input
-            role={"searchbox"}
-            aria-label={tSearch("filter_description")}
-            ref={inputRef}
-            placeholder={tSearch("filter_description")}
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            onKeyDown={handleKeyDown}
-            className="placeholder:text-muted-foreground flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
-          />
-          <button
-            type="button"
-            className="shrink-0 p-2 opacity-75 hover:opacity-100"
-            onClick={onClose}
-            title={t("actions.close")}
-          >
-            <X />
-          </button>
-        </div>
-      </div>
-      <div role="tree" className="grow overflow-x-hidden overflow-y-auto px-4">
-        {element.every((group) => group === null) ? (
-          <Empty>
-            <Frown size={28} className="mb-2" />
-            {tSearch("empty")}
-          </Empty>
-        ) : (
-          element
-        )}
-      </div>
-    </>
+    },
+    [close, router, locale, countryConfig.id],
   );
-};
 
-const ListGroupHeader = ({
-  group: { title, id },
-}: {
-  group: { title: string; id: string };
-}) => {
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLInputElement>) => {
+      switch (e.key) {
+        case "ArrowDown":
+          e.preventDefault();
+          setCursor((current) => moveCursorNext(groups, current));
+          break;
+        case "ArrowUp":
+          e.preventDefault();
+          setCursor((current) => moveCursorPrevious(groups, current));
+          break;
+        case "Enter": {
+          e.preventDefault();
+          const selected = getSelectedItem(groups, cursor);
+          if (selected) {
+            selectItem(selected);
+          }
+          break;
+        }
+      }
+    },
+    [groups, cursor, selectItem],
+  );
+
+  const value = useMemo<SearchPanelContextValue>(
+    () => ({
+      state: { query, groups, cursor },
+      actions: { setQuery, selectItem, handleKeyDown, close },
+      meta: { inputRef },
+    }),
+    [query, groups, cursor, setQuery, selectItem, handleKeyDown, close],
+  );
+
+  return <SearchPanelContext value={value}>{children}</SearchPanelContext>;
+}
+
+function SearchPanelFrame({ children }: { children: ReactNode }) {
+  return <div className="flex h-full flex-col">{children}</div>;
+}
+
+function SearchPanelInput() {
+  const t = useTranslations();
+  const tSearch = useTranslations("search");
+  const {
+    state: { query },
+    actions: { setQuery, handleKeyDown, close },
+    meta: { inputRef },
+  } = useSearchPanel();
+
   return (
-    <div
-      aria-hidden={true}
-      id={`group-${id}`}
-      className="mb-2 px-4 py-0.5 text-sm font-semibold text-gray-800 dark:text-gray-300"
-    >
-      {title}
+    <div className="p-4">
+      <div className="flex items-center rounded-sm border px-3 text-neutral-800 dark:border-zinc-800 dark:text-white">
+        <Search className="mr-2 h-4 w-4 shrink-0" />
+        <input
+          role="searchbox"
+          aria-label={tSearch("filter_description")}
+          ref={inputRef}
+          placeholder={tSearch("filter_description")}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyDown}
+          className="placeholder:text-muted-foreground flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+        />
+        <button
+          type="button"
+          className="shrink-0 p-2 opacity-75 hover:opacity-100"
+          onClick={close}
+          title={t("actions.close")}
+        >
+          <X />
+        </button>
+      </div>
     </div>
   );
-};
+}
 
-const Empty = ({ children }: { children: ReactNode }) => {
+function SearchPanelResults() {
+  const tSearch = useTranslations("search");
+  const {
+    state: { groups },
+  } = useSearchPanel();
+
+  const hasResults = groups.some((group) => group.items.length > 0);
+
+  return (
+    <div role="tree" className="grow overflow-x-hidden overflow-y-auto px-4">
+      {hasResults ? (
+        groups.map((group, groupIdx) =>
+          group.items.length > 0 ? (
+            <SearchGroupSection
+              key={group.id}
+              group={group}
+              groupIdx={groupIdx}
+            />
+          ) : null,
+        )
+      ) : (
+        <SearchEmpty>
+          <Frown size={28} className="mb-2" />
+          {tSearch("empty")}
+        </SearchEmpty>
+      )}
+    </div>
+  );
+}
+
+function SearchGroupSection({
+  group,
+  groupIdx,
+}: {
+  group: SearchGroup;
+  groupIdx: number;
+}) {
+  const {
+    state: { cursor },
+    actions: { selectItem },
+  } = useSearchPanel();
+
+  return (
+    <div role="group" aria-labelledby={`group-${group.id}`}>
+      <div
+        aria-hidden={true}
+        id={`group-${group.id}`}
+        className="mb-2 px-4 py-0.5 text-sm font-semibold text-gray-800 dark:text-gray-300"
+      >
+        {group.title}
+      </div>
+      <div className="mb-4 flex flex-wrap gap-1">
+        {group.items.map((item, itemIdx) => {
+          const isSelected =
+            groupIdx === cursor.groupIdx && itemIdx === cursor.itemIdx;
+
+          return (
+            <button
+              role="treeitem"
+              aria-selected={isSelected}
+              type="button"
+              className={cn(
+                "inline-block max-w-64 truncate rounded-full px-4 py-2 align-middle hover:bg-gray-200 dark:hover:bg-zinc-800",
+                isSelected
+                  ? "bg-gray-200 dark:bg-zinc-800"
+                  : "bg-gray-50 dark:bg-zinc-900",
+              )}
+              key={`${item.type}-${item.id}`}
+              onClick={() => selectItem(item)}
+            >
+              <SearchItemContent item={item} />
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function SearchItemContent({ item }: { item: SearchItem }) {
+  switch (item.type) {
+    case "party":
+      return <PartyDot party={item.id} />;
+    case "year":
+    case "legislative-years":
+      return <span>{item.id}</span>;
+    case "donor":
+      return (
+        <span className="truncate" title={item.name}>
+          {item.name}
+        </span>
+      );
+  }
+}
+
+function SearchEmpty({ children }: { children: ReactNode }) {
   return (
     <div
       role="presentation"
@@ -454,4 +383,11 @@ const Empty = ({ children }: { children: ReactNode }) => {
       {children}
     </div>
   );
+}
+
+const SearchPanel = {
+  Provider: SearchPanelProvider,
+  Frame: SearchPanelFrame,
+  Input: SearchPanelInput,
+  Results: SearchPanelResults,
 };

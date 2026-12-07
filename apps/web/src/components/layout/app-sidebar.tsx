@@ -44,7 +44,7 @@ import {
   useOptionalCountryConfig,
   useParties,
 } from "@/components/providers/country-provider";
-import { SidenavSearchTrigger } from "@/components/search/sidenav-search-trigger";
+import { GlobalSearch } from "@/components/search/global-search";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { countryFlags } from "@/utils/country-flags";
 
@@ -156,7 +156,7 @@ function CountryConfigSidebarContent({
   return (
     <>
       <SidebarGroup>
-        <SidenavSearchTrigger />
+        <GlobalSearch.SidebarTrigger />
         <SidebarGroupLabel>{tSidebar("donations")}</SidebarGroupLabel>
         <SidebarGroupContent className="text-sm">
           <SidebarMenu>

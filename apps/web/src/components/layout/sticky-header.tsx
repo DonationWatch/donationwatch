@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { SidebarTriggerButtons } from "@/components/layout/sidebar-trigger-buttons";
-import { DynamicContentSearch } from "@/components/search/dynamic-content-search";
+import { GlobalSearchHeaderTrigger } from "@/components/search/global-search";
 
 import { LangSwitch } from "./lang-switch";
 
@@ -40,7 +40,7 @@ export const StickyHeader = () => {
             <div className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white/80 p-1 shadow-sm backdrop-blur-md lg:flex-col dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:shadow-md">
               <EnterpriseApiButton />
               <LangSwitch />
-              <DynamicContentSearch />
+              <GlobalSearchHeaderTrigger />
             </div>
           </div>
         </div>

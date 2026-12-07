@@ -12,7 +12,7 @@ import { SIDENAV_PERSISTENCE_KEY } from "@donationwatch/core/utils/config";
 import { SidebarProvider } from "@donationwatch/ui/components/sidebar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
-import { createContext, useEffect, useMemo, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
 import type { LayoutMessages } from "@/utils/i18n-filter";
 
@@ -54,15 +54,6 @@ export const Providers = ({
 export const BrowserBasedLocaleContext =
   createContext<BrowserBasedLocale | null>(null);
 
-type SearchDialogContextValue = {
-  isOpen: boolean;
-  open: () => void;
-  close: () => void;
-};
-
-export const SearchDialogContext =
-  createContext<SearchDialogContextValue | null>(null);
-
 function AppUIProvider({
   children,
   locale,
@@ -77,17 +68,6 @@ function AppUIProvider({
       setBrowserBasedLocale(makeBrand<BrowserBasedLocale>(navigatorLanguage));
     }
   }, [locale]);
-
-  // Search Dialog State
-  const [searchOpen, setSearchOpen] = useState(false);
-  const searchDialogValue = useMemo(
-    () => ({
-      isOpen: searchOpen,
-      open: () => setSearchOpen(true),
-      close: () => setSearchOpen(false),
-    }),
-    [searchOpen],
-  );
 
   // Sidebar Local Storage State
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
@@ -111,15 +91,13 @@ function AppUIProvider({
 
   return (
     <BrowserBasedLocaleContext value={browserBasedLocale}>
-      <SearchDialogContext value={searchDialogValue}>
-        <SidebarProvider
-          open={sidebarOpen}
-          onOpenChange={setSidebarOpen}
-          className={!isMounted ? "![&_*]:transition-none" : ""}
-        >
-          {children}
-        </SidebarProvider>
-      </SearchDialogContext>
+      <SidebarProvider
+        open={sidebarOpen}
+        onOpenChange={setSidebarOpen}
+        className={!isMounted ? "![&_*]:transition-none" : ""}
+      >
+        {children}
+      </SidebarProvider>
     </BrowserBasedLocaleContext>
   );
 }

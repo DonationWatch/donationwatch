@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { FilterProvider } from "@/components/filter/filter-context";
 import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
 import { CountryProvider } from "@/components/providers/country-provider";
+import { GlobalSearch } from "@/components/search/global-search";
 
 export interface CountryLayoutProvidersProps {
   countryConfig: CountryConfig;
@@ -26,7 +27,10 @@ export function CountryLayoutProviders({
     <CountryProvider countryConfig={countryConfig} parties={parties}>
       <FilterProvider>
         <ScopedClientIntlProvider messages={filterMessages}>
-          {children}
+          <GlobalSearch.Provider>
+            {children}
+            <GlobalSearch.Dialog />
+          </GlobalSearch.Provider>
         </ScopedClientIntlProvider>
       </FilterProvider>
     </CountryProvider>
