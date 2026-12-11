@@ -40,6 +40,8 @@ export interface PartyDonationsContextValue {
     party: Party;
     // The precomputed stats; for the headlines that must not change with the filters
     unfilteredStats: ClientPartyDonorStats | null;
+    // The clock of the stats; charts that depend on the date read it too
+    now: number;
     latestYearInProgress: boolean;
     donorTypeAnswer: PartyDonorTypeAnswer | null;
     // Name-keyed; set only for countries with donor interests
@@ -88,8 +90,10 @@ export const PartyDonationsProvider = ({
     state: { donations, loadedDonations },
   } = useRouteDonationsContext();
   const country = useRequiredCountryConfig();
-  // Read the clock once, not on every render
-  const [now] = useState(() => Date.now());
+  // The clock of the stored stats, so churn and the running election cycle
+  // do not change after a year boundary before the data is rebuilt. Read the
+  // clock once, not on every render.
+  const [now] = useState(() => ssrStats?.computedAt ?? Date.now());
 
   const compute = useCallback(
     ({ donations }: RouteDonationsContextValue["state"]) => {
@@ -110,6 +114,7 @@ export const PartyDonationsProvider = ({
       meta: {
         party,
         unfilteredStats: ssrStats,
+        now,
         latestYearInProgress,
         donorTypeAnswer,
         donorInterests,
@@ -121,6 +126,7 @@ export const PartyDonationsProvider = ({
       stats,
       party,
       ssrStats,
+      now,
       latestYearInProgress,
       donorTypeAnswer,
       donorInterests,

@@ -9,7 +9,7 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { serializeYears } from "@donationwatch/core/utils/serializers";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
-import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
+import { getPartiesSum } from "@donationwatch/data/queries/years-overview-stats";
 import { cn } from "@donationwatch/ui/lib/utils";
 import Link from "next/link";
 

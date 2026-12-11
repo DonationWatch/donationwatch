@@ -27,8 +27,10 @@ import {
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import type { InterestsSummary } from "./aggregate-interests";
+import type { OriginalReceiversSummary } from "./original-receivers";
 
 import { summarizeDonationInterests } from "./aggregate-interests";
+import { summarizeOriginalReceivers } from "./original-receivers";
 
 const TOP_DONORS_TO_SHOW = 5;
 const TOP_LATEST_YEAR_DONORS_TO_SHOW = 3;
@@ -69,6 +71,12 @@ export type DonorTypesByYear = Record<
 >;
 
 export interface PartyDonorStats {
+  /**
+   * The clock (`now`) of the run. Churn and the election cycles depend on it;
+   * the client recomputes with the same clock, so the text does not change
+   * after a year boundary when the data is not rebuilt yet.
+   */
+  computedAt: number;
   sum: number;
   count: number;
   firstDonationDate: string;
@@ -93,6 +101,8 @@ export interface PartyDonorStats {
   electionCycles?: ElectionCyclesHeadline;
   /** Industry and lobby-group totals; lets the server render the interests text. */
   interests?: InterestsSummary;
+  /** Committees that passed donations on to the party (US); lets the server render the committee text. */
+  originalReceivers?: OriginalReceiversSummary;
 }
 
 // The stats the party donors page sends to the client. The per-year donor
@@ -240,7 +250,10 @@ export const computePartyDonorStats = (
       ? summarizeDonationInterests(partyDonations, donorInterests)
       : undefined;
 
+  const originalReceivers = summarizeOriginalReceivers(partyDonations);
+
   return {
+    computedAt: now,
     sum,
     count,
     firstDonationDate,
@@ -256,6 +269,7 @@ export const computePartyDonorStats = (
     ...(churn ? { churn } : {}),
     ...(electionCycles ? { electionCycles } : {}),
     ...(interests ? { interests } : {}),
+    ...(originalReceivers ? { originalReceivers } : {}),
   };
 };
 

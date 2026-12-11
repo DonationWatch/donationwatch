@@ -5,8 +5,11 @@ import {
   formatCountryCurrency,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
+import { computeOriginalReceivers } from "@donationwatch/data/queries/original-receivers";
+import { useMemo } from "react";
 
 import { RankBadge } from "@/components/donations/ranking-item";
+import { RouteDonationsReady } from "@/components/donations/route-donations-context";
 import { ArticleSection } from "@/components/layout/article";
 import { usePartyDonations } from "@/components/parties/party-donations-context";
 import { PercentageHint } from "@/components/percentage-hint";
@@ -14,31 +17,63 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-import { PartyViaTreemap } from "./original-receivers/party-via-treemap";
-import { usePartyViaSummary } from "./original-receivers/use-party-via-summary";
+import {
+  PartyViaTreemap,
+  PartyViaTreemapLoading,
+} from "./original-receivers/party-via-treemap";
 
 const SECTION_ID = "sec-party-via-committees";
 
-export const PartyOriginalReceivers = () => {
+interface LoadedPartyViaTreemapProps {
+  title: string;
+  subtitle: string;
+}
+
+/** Every committee of the party; render it inside `RouteDonationsReady`. */
+const LoadedPartyViaTreemap = ({
+  title,
+  subtitle,
+}: LoadedPartyViaTreemapProps) => {
   const {
     state: { donations },
+    meta: { party },
+  } = usePartyDonations();
+  const committees = useMemo(
+    () => computeOriginalReceivers(donations),
+    [donations],
+  );
+
+  return (
+    <PartyViaTreemap
+      party={party}
+      items={committees}
+      title={title}
+      subtitle={subtitle}
+    />
+  );
+};
+
+export const PartyOriginalReceivers = () => {
+  const {
+    state: { stats },
     meta: { party },
   } = usePartyDonations();
   const countryConfig = useRequiredCountryConfig();
   const browserBasedLocale = useBrowserBasedLocale();
   const tCommittees = useTranslations("party.committees");
 
-  const summary = usePartyViaSummary(party, donations);
+  // The text reads the stats; the treemap waits for the loaded donations
+  const summary = stats?.originalReceivers;
+  if (!summary) return null;
 
-  if (!summary.hasViaData) return null;
-
-  const { viaSum, committeeCount, items } = summary;
+  const { sum, committeeCount, top } = summary;
   const partyName = party[PartyField.Short];
-  const topVehicles = items.slice(0, 5);
+  const treemapTitle = tCommittees("treemap.title", { party: partyName });
+  const treemapSubtitle = tCommittees("treemap.subtitle");
 
   const formattedAmount = formatCountryCurrency(
     browserBasedLocale,
-    viaSum,
+    sum,
     countryConfig,
   );
 
@@ -57,35 +92,41 @@ export const PartyOriginalReceivers = () => {
           <p>{tCommittees("top_intro")}</p>
         </div>
 
-        <PartyViaTreemap
-          party={party}
-          items={items}
-          title={tCommittees("treemap.title", { party: partyName })}
-          subtitle={tCommittees("treemap.subtitle")}
-          height={600}
-        />
+        <RouteDonationsReady
+          fallback={
+            <PartyViaTreemapLoading
+              title={treemapTitle}
+              subtitle={treemapSubtitle}
+            />
+          }
+        >
+          <LoadedPartyViaTreemap
+            title={treemapTitle}
+            subtitle={treemapSubtitle}
+          />
+        </RouteDonationsReady>
 
         <ul className="mx-2 py-2 *:py-1">
-          {topVehicles.map((v, idx) => (
+          {top.map((committee, idx) => (
             <li
-              key={v.name}
+              key={committee.name}
               className="flex w-full items-center justify-between text-sm font-semibold"
             >
               <div className="flex items-center overflow-x-hidden">
                 <RankBadge rank={idx + 1} />
-                <span className="truncate">{v.name}</span>
+                <span className="truncate">{committee.name}</span>
               </div>
               <div className="ml-2 flex tabular-nums">
                 <span className="lg:mr-1">
                   {formatCountryCurrency(
                     browserBasedLocale,
-                    v.sum,
+                    committee.sum,
                     countryConfig,
                   )}
                 </span>
                 <PercentageHint
                   browserBasedLocale={browserBasedLocale}
-                  percentage={v.pctOfParty}
+                  percentage={committee.pctOfParty}
                 />
               </div>
             </li>

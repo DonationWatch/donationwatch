@@ -23,8 +23,8 @@ import { getCountryPeriodDonorStats } from "@donationwatch/data/loader/period-do
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
-import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
 import { getPeriodDonorStats } from "@donationwatch/data/queries/get-period-donor-stats";
+import { getPartiesSum } from "@donationwatch/data/queries/years-overview-stats";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";

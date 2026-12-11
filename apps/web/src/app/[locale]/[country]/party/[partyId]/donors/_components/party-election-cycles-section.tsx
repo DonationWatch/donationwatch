@@ -11,7 +11,7 @@ import {
   formatCompactCountryCurrency,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import {
   ElectionCycleChart,
@@ -29,13 +29,11 @@ const SECTION_ID = "sec-party-election-cycles";
 export const PartyElectionCyclesSection = () => {
   const {
     state: { donations, loadedDonations, stats },
-    meta: { party },
+    meta: { party, now },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const locale = useBrowserBasedLocale();
   const t = useTranslations("party.election_cycles");
-  // Read the clock once, not on every render
-  const [now] = useState(() => Date.now());
 
   // The chart and its footnotes need the loaded donations; the text reads the stats
   const result = useMemo(

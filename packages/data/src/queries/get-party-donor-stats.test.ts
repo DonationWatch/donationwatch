@@ -261,4 +261,81 @@ describe("computePartyDonorStats", () => {
       ).toBeUndefined();
     });
   });
+
+  describe("originalReceivers", () => {
+    const dem = "DEM" as ReceiverId;
+    const donation = (id: string, amount: number, via?: string): Donation => ({
+      [DonationField.Id]: id,
+      [DonationField.DonorName]: `Donor ${id}`,
+      [DonationField.Amount]: amount,
+      [DonationField.Date]: "2024-03-01",
+      [DonationField.Receiver]: dem,
+      [DonationField.Address]: { [AddressField.Country]: "US" },
+      ...(via ? { [DonationField.OriginalReceiver]: via } : {}),
+    });
+
+    test("sums the donations each committee passed on, largest first", () => {
+      const stats = computePartyDonorStats(dem, [
+        donation("1", 100, "Committee A"),
+        donation("2", 300, " Committee B "),
+        donation("3", 100, "Committee A"),
+        donation("4", 500),
+      ]);
+
+      expect(stats?.originalReceivers).toEqual({
+        sum: 500,
+        committeeCount: 2,
+        top: [
+          { name: "Committee B", sum: 300, pctOfParty: 0.3 },
+          { name: "Committee A", sum: 200, pctOfParty: 0.2 },
+        ],
+      });
+    });
+
+    test("keeps the top five committees and counts all of them", () => {
+      const stats = computePartyDonorStats(
+        dem,
+        [1, 2, 3, 4, 5, 6].map((n) => donation(String(n), n * 10, `C${n}`)),
+      );
+
+      expect(stats?.originalReceivers?.committeeCount).toBe(6);
+      expect(stats?.originalReceivers?.top.map((c) => c.name)).toEqual([
+        "C6",
+        "C5",
+        "C4",
+        "C3",
+        "C2",
+      ]);
+    });
+
+    test("is left out when no donation came through a committee", () => {
+      const stats = computePartyDonorStats(dem, [
+        donation("1", 100),
+        donation("2", 50, "  "),
+      ]);
+
+      expect(stats?.originalReceivers).toBeUndefined();
+    });
+  });
+
+  test("keeps the clock it used, so a later run can reuse it", () => {
+    const cdu = "CDU" as ReceiverId;
+    const now = new Date("2026-12-31T12:00:00Z").getTime();
+    const stats = computePartyDonorStats(
+      cdu,
+      [
+        {
+          [DonationField.Id]: "1",
+          [DonationField.DonorName]: "Alice",
+          [DonationField.Amount]: 100,
+          [DonationField.Date]: "2026-05-01",
+          [DonationField.Receiver]: cdu,
+          [DonationField.Address]: { [AddressField.Country]: "DE" },
+        },
+      ],
+      { now },
+    );
+
+    expect(stats?.computedAt).toBe(now);
+  });
 });

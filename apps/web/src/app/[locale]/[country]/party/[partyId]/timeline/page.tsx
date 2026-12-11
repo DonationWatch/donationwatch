@@ -8,7 +8,7 @@ import { getPartyFullAndShortName } from "@donationwatch/core/utils/party";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
-import { getSinglePartyYearAmounts } from "@donationwatch/data/queries/get-parties-sum";
+import { getSinglePartyYearAmounts } from "@donationwatch/data/queries/party-timeline-stats";
 import {
   isValidCountry,
   isValidLocale,

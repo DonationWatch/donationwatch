@@ -1,6 +1,6 @@
 "use client";
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
-import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
+import type { PartySum } from "@donationwatch/data/queries/years-overview-stats";
 import type { TreemapSeriesNodeItemOption } from "echarts/types/src/chart/treemap/TreemapSeries.js";
 
 import { PartyField } from "@donationwatch/core/types/party";

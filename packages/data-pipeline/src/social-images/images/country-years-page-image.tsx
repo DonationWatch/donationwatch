@@ -8,7 +8,7 @@ import { getCountryName } from "@donationwatch/core/utils/countries";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
-import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
+import { getPartiesSum } from "@donationwatch/data/queries/years-overview-stats";
 
 import type { CreateTranslator } from "../utils";
 

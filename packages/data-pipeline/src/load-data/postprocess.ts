@@ -254,10 +254,13 @@ const buildPartyDonorStats = (
     }
   }
 
+  // One clock for all parties; the client recomputes with it (`computedAt`)
+  const now = Date.now();
   const result: CountryPartyDonorStats = {};
   for (const party of parties) {
     const partyId = party[PartyField.Id];
     const stats = computePartyDonorStats(partyId, perParty[partyId] ?? [], {
+      now,
       country,
       donorInterests,
     });

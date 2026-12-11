@@ -2,7 +2,6 @@
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { useState } from "react";
 
 import {
   DonorChurnChart,
@@ -24,12 +23,10 @@ const SECTION_ID = "sec-party-donor-churn";
 export const PartyDonorChurnSection = () => {
   const {
     state: { loadedDonations, stats },
-    meta: { party },
+    meta: { party, now },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_churn");
-  // Read the clock once, not on every render
-  const [now] = useState(() => Date.now());
   // The chart needs the loaded donations; the text reads the stats
   const activeDonations = loadedDonations ?? undefined;
   const rows = activeDonations

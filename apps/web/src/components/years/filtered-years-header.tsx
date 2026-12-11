@@ -8,7 +8,7 @@ import type { PropsWithChildren } from "react";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { numbersAvg } from "@donationwatch/core/utils/math";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
-import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
+import { getPartiesSum } from "@donationwatch/data/queries/years-overview-stats";
 
 import {
   useParties,

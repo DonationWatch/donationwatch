@@ -21,7 +21,7 @@ import { getBuild } from "@donationwatch/data/loader/build";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
-import { getSinglePartyYearsSums } from "@donationwatch/data/queries/get-parties-sum";
+import { getSinglePartyYearsSums } from "@donationwatch/data/queries/party-timeline-stats";
 import {
   isValidCountry,
   isValidLocale,

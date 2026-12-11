@@ -3,7 +3,7 @@
 import type { Party } from "@donationwatch/core/types/party";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { sumPartyDonationsByYear } from "@donationwatch/data/queries/get-parties-sum";
+import { sumPartyDonationsByYear } from "@donationwatch/data/queries/party-timeline-stats";
 import { useCallback } from "react";
 
 import type { RouteDonationsContextValue } from "@/components/donations/route-donations-context";

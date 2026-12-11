@@ -1,6 +1,7 @@
 "use client";
 
 import type { Party } from "@donationwatch/core/types/party";
+import type { OriginalReceiverSum } from "@donationwatch/data/queries/original-receivers";
 import type { EChartsOption } from "echarts";
 
 import { PartyField } from "@donationwatch/core/types/party";
@@ -10,27 +11,49 @@ import {
 } from "@donationwatch/core/utils/formatter";
 import { useMemo } from "react";
 
-import { ExpandableReactEchart } from "@/components/charts/expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "@/components/charts/expandable-react-echart";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 
-import type { PartyViaItem } from "./types";
+const DEFAULT_TREEMAP_HEIGHT = 600;
 
 interface PartyViaTreemapProps {
   party: Party;
-  items: PartyViaItem[];
+  items: OriginalReceiverSum[];
   title?: string;
   subtitle?: string;
   height?: number;
 }
+
+/** Placeholder of the same size while the donations load. */
+export const PartyViaTreemapLoading = ({
+  title,
+  subtitle,
+  height = DEFAULT_TREEMAP_HEIGHT,
+}: Pick<PartyViaTreemapProps, "title" | "subtitle" | "height">) => {
+  const country = useRequiredCountryConfig();
+
+  return (
+    <LoadingChartCard
+      years={country.years}
+      title={title}
+      subtitle={subtitle}
+      height={height}
+      feature="treemap"
+    />
+  );
+};
 
 export const PartyViaTreemap = ({
   party,
   items,
   title = "Contributing Committees",
   subtitle = "Breakdown of contributions by recipient committee",
-  height = 600,
+  height = DEFAULT_TREEMAP_HEIGHT,
 }: PartyViaTreemapProps) => {
   const country = useRequiredCountryConfig();
   const browserBasedLocale = useBrowserBasedLocale();

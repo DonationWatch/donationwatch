@@ -4,7 +4,7 @@ import type { Party } from "@donationwatch/core/types/party";
 import type {
   PartySum,
   PartySumsStats,
-} from "@donationwatch/data/queries/get-parties-sum";
+} from "@donationwatch/data/queries/years-overview-stats";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import {
@@ -12,7 +12,7 @@ import {
   formatCountryCurrency,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
-import { sumDonationsByParty } from "@donationwatch/data/queries/get-parties-sum";
+import { sumDonationsByParty } from "@donationwatch/data/queries/years-overview-stats";
 import { useLocale } from "next-intl";
 import { useCallback, useMemo } from "react";
 

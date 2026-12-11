@@ -8,6 +8,7 @@ import { selectPartyDonorTypeAnswer } from "./party-donor-type-answer";
 const stats = (
   overrides: Partial<PartyDonorStats> & Pick<PartyDonorStats, "donorTypes">,
 ): PartyDonorStats => ({
+  computedAt: Date.UTC(2026, 0, 1),
   sum: 1000,
   count: 10,
   firstDonationDate: "2010-01-04",

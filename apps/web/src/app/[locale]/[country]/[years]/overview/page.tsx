@@ -25,11 +25,11 @@ import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-s
 import { getYearDonationStats } from "@donationwatch/data/loader/year-donation-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
+import { getBiggestDonationsInYears } from "@donationwatch/data/queries/get-year-donation-stats";
 import {
   getPartiesSum,
   type PartySum,
-} from "@donationwatch/data/queries/get-parties-sum";
-import { getBiggestDonationsInYears } from "@donationwatch/data/queries/get-year-donation-stats";
+} from "@donationwatch/data/queries/years-overview-stats";
 import { cardVariants } from "@donationwatch/ui/components/card";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
