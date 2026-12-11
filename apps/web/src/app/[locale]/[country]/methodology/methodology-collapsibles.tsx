@@ -17,10 +17,7 @@ import {
 } from "@donationwatch/ui/components/collapsible";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ChevronDownIcon } from "lucide-react";
-import {
-  useLocale,
-  useTranslations as useNextIntlTranslations,
-} from "next-intl";
+import { useLocale } from "next-intl";
 import { useRef, useState } from "react";
 
 import { FormatAnd } from "@/components/formatter";
@@ -289,7 +286,7 @@ export function MethodologyCollapsibles({
 
 export function MethodologyAnonymisationSection() {
   const countryConfig = useRequiredCountryConfig();
-  const tMethodology = useNextIntlTranslations("methodology");
+  const tMethodology = useTranslations("methodology");
   const { data } = useNormalized(countryConfig);
 
   const anonymisation = data?.anonymisation;

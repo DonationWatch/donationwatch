@@ -34,15 +34,13 @@ import { notFound, redirect } from "next/navigation";
 import type { TabItem } from "@/components/tabs";
 
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import { PageWithToc } from "@/components/layout/article";
 import { PageHeader } from "@/components/layout/page-header";
 import { LastModifiedSchema } from "@/components/schema";
 import { NavigationTabs } from "@/components/tabs";
 import { WikiQuote } from "@/components/wiki-quote";
 import { partyPath } from "@/utils/entity-routes";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 import { generateCountryTitlePart } from "@/utils/title";
@@ -130,14 +128,12 @@ export default async function PartyLayout(
 
   const { children } = props;
 
-  const [t, countryConfig, partyYearsSums, tCommon, messages] =
-    await Promise.all([
-      getTranslations({ locale }),
-      getCountryConfig(country),
-      getPartyYearStatsByYear(country),
-      getTranslations({ locale, namespace: "common" }),
-      getMessagesForLocale(locale),
-    ]);
+  const [t, countryConfig, partyYearsSums, tCommon] = await Promise.all([
+    getTranslations({ locale }),
+    getCountryConfig(country),
+    getPartyYearStatsByYear(country),
+    getTranslations({ locale, namespace: "common" }),
+  ]);
 
   if (!isValidParty(partyId, countryConfig)) {
     const correctParty = findCorrectParty(countryConfig.id, partyId);
@@ -196,30 +192,21 @@ export default async function PartyLayout(
     },
   );
 
-  const pageMessages = pick(messages, [
-    "party",
-    "changes",
-    "donors",
-    "origin",
-    "timeline",
-    "per_year_party",
-    "per_month",
-    "per_year",
-    "chart",
-    "state",
-    "countries",
-    "ref_countries",
-    "data",
-    "donor_type",
-    "years",
-    "donation_type",
-    "old_data_warning",
-    "common",
-    "interests",
-  ]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={locale}
+      namespaces={[
+        "party",
+        "changes",
+        "donors",
+        "origin",
+        "timeline",
+        "chart",
+        "state",
+        "years",
+        "interests",
+      ]}
+    >
       {lastDonation ? <LastModifiedSchema dateModified={lastDonation} /> : null}
       <AbsoluteMultipleColorsGradient
         colors={[
@@ -256,6 +243,6 @@ export default async function PartyLayout(
         </div>
         {children}
       </PageWithToc>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

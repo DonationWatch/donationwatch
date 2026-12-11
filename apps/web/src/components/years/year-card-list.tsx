@@ -5,13 +5,13 @@ import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { Card } from "@donationwatch/ui/components/card";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import type { StackedPartiesConfig } from "@/components/charts/stacked-party-line-config";
 
 import { StackedPartyDonations } from "@/components/charts/stacked-party-line";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
+import { useClientTranslations } from "@/hooks/use-client-translations";
 
 const VISIBLE_YEARS = 6;
 
@@ -69,7 +69,7 @@ export const YearCardList = ({
   country: CountryConfig;
   locale: ConstLocale;
 }) => {
-  const t = useTranslations("home");
+  const t = useClientTranslations("home");
   const browserBasedLocale = useBrowserBasedLocale();
 
   const visibleYears = years.slice(0, VISIBLE_YEARS);

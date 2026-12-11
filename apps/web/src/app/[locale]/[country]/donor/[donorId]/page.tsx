@@ -25,13 +25,11 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import { PageWithToc } from "@/components/layout/article";
 import { DonorSchema } from "@/components/schema";
 import { WikiQuote } from "@/components/wiki-quote";
 import { donorPath } from "@/utils/entity-routes";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter, generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -184,14 +182,12 @@ export default async function DonorPageLayout(
     await props.searchParams,
   );
 
-  const [donations, donorMeta, countryConfig, messages, tCommon] =
-    await Promise.all([
-      getDonationsByDonorId(params.country, donorId),
-      getDonorMeta(params.country, donorId),
-      getCountryConfig(params.country),
-      getMessagesForLocale(params.locale),
-      getTranslations({ locale: params.locale, namespace: "common" }),
-    ]);
+  const [donations, donorMeta, countryConfig, tCommon] = await Promise.all([
+    getDonationsByDonorId(params.country, donorId),
+    getDonorMeta(params.country, donorId),
+    getCountryConfig(params.country),
+    getTranslations({ locale: params.locale, namespace: "common" }),
+  ]);
 
   if (!donations?.length) {
     return notFound();
@@ -209,27 +205,21 @@ export default async function DonorPageLayout(
     ? [`https://en.wikipedia.org/wiki/Special:Redirect/page/${donorMeta.wiki}`]
     : undefined;
 
-  const pageMessages = pick(messages, [
-    "donor",
-    "biggest_donations",
-    "countries",
-    "data",
-    "chart",
-    "sort",
-    "common",
-    "search",
-    "donor_type",
-    "years",
-    "donation_type",
-    "changes",
-    "state",
-    "related",
-    "interests",
-    "party",
-  ]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={params.locale}
+      namespaces={[
+        "donor",
+        "biggest_donations",
+        "chart",
+        "years",
+        "changes",
+        "state",
+        "related",
+        "interests",
+        "party",
+      ]}
+    >
       {donorType !== DonorType.AnonymizedDonor && (
         <DonorSchema
           name={donorName}
@@ -258,6 +248,6 @@ export default async function DonorPageLayout(
         </DonorPageHead>
         <DonorClientPage donorId={donorId} initialDonations={donations} />
       </PageWithToc>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

@@ -9,7 +9,8 @@ import {
 } from "@donationwatch/ui/components/dropdown-menu";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
-import { useTranslations } from "next-intl";
+
+import { useClientTranslations } from "@/hooks/use-client-translations";
 
 export const YearRangeSelector = ({
   countryConfig,
@@ -26,8 +27,8 @@ export const YearRangeSelector = ({
   setToYear: (year: string) => void;
   showAllYears?: boolean;
 }) => {
-  const tSearch = useTranslations("search");
-  const tBarChartRace = useTranslations("bar_chart_race");
+  const tSearch = useClientTranslations("search");
+  const tBarChartRace = useClientTranslations("bar_chart_race");
 
   const handleFromYearChange = (year: string) => {
     if (year > toYear) {

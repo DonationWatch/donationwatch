@@ -6,16 +6,12 @@ import {
 } from "@donationwatch/core/utils/config";
 import { LOCALES } from "@donationwatch/core/utils/locales";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
+import { getLayoutMessages } from "@/components/i18n/scoped-intl";
 import { OrganizationSchema } from "@/components/schema";
-import { filterLayoutMessages } from "@/utils/i18n-filter";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -59,7 +55,7 @@ export default async function LangLayout(props: LayoutProps<"/[locale]">) {
   const { locale } = params;
   const { children } = props;
 
-  const messages = await getMessages({ locale });
+  const messages = await getLayoutMessages(locale);
 
   return (
     <html lang={locale} className="scroll-pt-15" suppressHydrationWarning>
@@ -91,7 +87,7 @@ export default async function LangLayout(props: LayoutProps<"/[locale]">) {
       </head>
       <body className="min-h-dvh w-full">
         <NuqsAdapter>
-          <Providers locale={locale} messages={filterLayoutMessages(messages)}>
+          <Providers locale={locale} messages={messages}>
             {children}
           </Providers>
         </NuqsAdapter>

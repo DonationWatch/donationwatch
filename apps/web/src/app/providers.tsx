@@ -14,7 +14,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import { createContext, useEffect, useState } from "react";
 
-import type { LayoutMessages } from "@/utils/i18n-filter";
+import type { LayoutMessages } from "@/i18n/scoped-messages";
 
 export const Providers = ({
   children,

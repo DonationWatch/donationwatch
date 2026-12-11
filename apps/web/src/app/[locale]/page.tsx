@@ -34,7 +34,6 @@ import {
   FormattedNumber,
 } from "@/components/browser-based-formatter";
 import { GlobalBiggestDonations } from "@/components/donations/global-biggest-donations";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
 import {
   ArticleSection,
   ArticleSectionTwoColumns,
@@ -47,8 +46,6 @@ import { MetaCard } from "@/components/meta-card";
 import { ExternalTextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { countryFlags } from "@/utils/country-flags";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter, generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -96,11 +93,10 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
   setRequestLocale(params.locale);
 
   const { locale } = params;
-  const [t, tCountries, tRoot, messages] = await Promise.all([
+  const [t, tCountries, tRoot] = await Promise.all([
     getTranslations({ locale }),
     getTranslations({ locale, namespace: "countries" }),
     getTranslations({ locale, namespace: "root" }),
-    getMessagesForLocale(locale),
   ]);
   const countriesArray = [...COUNTRIES];
 
@@ -139,170 +135,163 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
     });
   });
 
-  const pageMessages = pick(messages, ["root", "countries", "common"]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
-      <SiteShell locale={locale}>
-        <AbsoluteMultipleColorsGradient
-          colors={[{ color: BRAND_COLOR, width: 100 }]}
-        />
+    <SiteShell locale={locale}>
+      <AbsoluteMultipleColorsGradient
+        colors={[{ color: BRAND_COLOR, width: 100 }]}
+      />
 
-        <header
-          aria-labelledby="hero-title"
-          className="relative flex min-h-64 flex-row items-center justify-center p-4 pt-14 sm:py-10 sm:pt-20"
-        >
-          <div className="z-1 container mx-auto lg:text-center">
-            <h1
-              className="mb-2 text-4xl font-semibold tracking-tight sm:text-5xl"
-              id="hero-title"
-            >
-              DonationWatch
-            </h1>
-            <p className="mb-4 text-xl sm:text-2xl">{tRoot("title")}</p>
-            <p className="mx-auto mb-4 text-base sm:text-lg lg:max-w-2xl">
-              {tRoot("subtitle")}
-            </p>
-            <div className="flex justify-center">
-              <div className="inline-block text-left">
-                <DetectedCountry />
-              </div>
+      <header
+        aria-labelledby="hero-title"
+        className="relative flex min-h-64 flex-row items-center justify-center p-4 pt-14 sm:py-10 sm:pt-20"
+      >
+        <div className="z-1 container mx-auto lg:text-center">
+          <h1
+            className="mb-2 text-4xl font-semibold tracking-tight sm:text-5xl"
+            id="hero-title"
+          >
+            DonationWatch
+          </h1>
+          <p className="mb-4 text-xl sm:text-2xl">{tRoot("title")}</p>
+          <p className="mx-auto mb-4 text-base sm:text-lg lg:max-w-2xl">
+            {tRoot("subtitle")}
+          </p>
+          <div className="flex justify-center">
+            <div className="inline-block text-left">
+              <DetectedCountry />
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <WideArticle>
-          <ArticleSectionWrapper id="stats">
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              <div className="text-center">
-                <MetaCard
-                  title={tRoot("stats.countries")}
-                  value={<FormattedNumber value={trackedCountries} />}
-                />
-              </div>
-              <div className="text-center">
-                <MetaCard
-                  title={tRoot("stats.parties")}
-                  value={<FormattedNumber value={trackedParties} />}
-                />
-              </div>
-              <div className="text-center">
-                <MetaCard
-                  title={tRoot("stats.donations")}
-                  value={<FormattedNumber value={trackedDonations} />}
-                />
-              </div>
-              <div className="text-center">
-                <MetaCard
-                  title={tRoot("stats.currencies")}
-                  value={Object.keys(currencyTotals).length}
-                />
-              </div>
+      <WideArticle>
+        <ArticleSectionWrapper id="stats">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div className="text-center">
+              <MetaCard
+                title={tRoot("stats.countries")}
+                value={<FormattedNumber value={trackedCountries} />}
+              />
             </div>
-          </ArticleSectionWrapper>
+            <div className="text-center">
+              <MetaCard
+                title={tRoot("stats.parties")}
+                value={<FormattedNumber value={trackedParties} />}
+              />
+            </div>
+            <div className="text-center">
+              <MetaCard
+                title={tRoot("stats.donations")}
+                value={<FormattedNumber value={trackedDonations} />}
+              />
+            </div>
+            <div className="text-center">
+              <MetaCard
+                title={tRoot("stats.currencies")}
+                value={Object.keys(currencyTotals).length}
+              />
+            </div>
+          </div>
+        </ArticleSectionWrapper>
 
-          <ArticleSection title={tRoot("countries.title")} id="countries">
-            <p>{tRoot("countries.subtitle")}</p>
-            <nav
-              aria-label={t("header.country_selection")}
-              className="grid grid-cols-2 gap-2 lg:grid-cols-3 xl:gap-4 2xl:grid-cols-5"
-            >
-              {countriesArray
-                .toSorted((a, b) => {
-                  const nameA = getCountryName(COUNTRY_CONFIG[a], tCountries);
-                  const nameB = getCountryName(COUNTRY_CONFIG[b], tCountries);
-                  return nameA.localeCompare(nameB, locale);
-                })
-                .map((countryId) => {
-                  const config = COUNTRY_CONFIG[countryId];
-                  const countryName = getCountryName(config, tCountries);
+        <ArticleSection title={tRoot("countries.title")} id="countries">
+          <p>{tRoot("countries.subtitle")}</p>
+          <nav
+            aria-label={t("header.country_selection")}
+            className="grid grid-cols-2 gap-2 lg:grid-cols-3 xl:gap-4 2xl:grid-cols-5"
+          >
+            {countriesArray
+              .toSorted((a, b) => {
+                const nameA = getCountryName(COUNTRY_CONFIG[a], tCountries);
+                const nameB = getCountryName(COUNTRY_CONFIG[b], tCountries);
+                return nameA.localeCompare(nameB, locale);
+              })
+              .map((countryId) => {
+                const config = COUNTRY_CONFIG[countryId];
+                const countryName = getCountryName(config, tCountries);
 
-                  return (
-                    <Card
-                      variant="action"
-                      padding="none"
-                      key={countryId}
-                      className="flex gap-2 rounded-sm px-2 py-1 xl:p-2"
-                      render={
-                        <Link
-                          prefetch={false}
-                          href={`/${locale}/${countryId}`}
-                        />
-                      }
-                    >
-                      <div className="flex w-8 shrink-0 items-center justify-center 2xl:w-16">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          aria-hidden="true"
-                          className="h-4.5 max-h-full rounded-xs"
-                          src={countryFlags[countryId]}
-                          alt=""
+                return (
+                  <Card
+                    variant="action"
+                    padding="none"
+                    key={countryId}
+                    className="flex gap-2 rounded-sm px-2 py-1 xl:p-2"
+                    render={
+                      <Link prefetch={false} href={`/${locale}/${countryId}`} />
+                    }
+                  >
+                    <div className="flex w-8 shrink-0 items-center justify-center 2xl:w-16">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        aria-hidden="true"
+                        className="h-4.5 max-h-full rounded-xs"
+                        src={countryFlags[countryId]}
+                        alt=""
+                      />
+                    </div>
+                    <div className="grow overflow-hidden">
+                      <div className="truncate text-sm font-medium xl:text-base">
+                        {countryName}
+                      </div>
+                      <div className="text-muted-foreground text-xs xl:text-sm">
+                        <FormattedCompactCurrency
+                          value={sumPerCountry[countryId] ?? 0}
+                          currency={config.currency}
                         />
                       </div>
-                      <div className="grow overflow-hidden">
-                        <div className="truncate text-sm font-medium xl:text-base">
-                          {countryName}
-                        </div>
-                        <div className="text-muted-foreground text-xs xl:text-sm">
-                          <FormattedCompactCurrency
-                            value={sumPerCountry[countryId] ?? 0}
-                            currency={config.currency}
-                          />
-                        </div>
-                      </div>
-                    </Card>
-                  );
-                })}
-            </nav>
+                    </div>
+                  </Card>
+                );
+              })}
+          </nav>
+        </ArticleSection>
+
+        <ArticleSection title={tRoot("why.title")} id="why-transparency">
+          <p>{tRoot("why.p0")}</p>
+        </ArticleSection>
+
+        <GlobalBiggestDonations
+          donations={globalBiggestDonations}
+          donors={globalBiggestDonors}
+          locale={locale}
+        />
+
+        <ArticleSectionTwoColumns className="mb-0">
+          <ArticleSection
+            title={tRoot("enterprise.title")}
+            id="enterprise-api-beta"
+          >
+            <p>{tRoot("enterprise.p0")}</p>
+            <div>
+              <Button
+                variant={"outline"}
+                nativeButton={false}
+                render={
+                  <Link href={`/${locale}/enterprise`}>
+                    <Server />
+                    Join the Waitlist
+                  </Link>
+                }
+              />
+            </div>
           </ArticleSection>
-
-          <ArticleSection title={tRoot("why.title")} id="why-transparency">
-            <p>{tRoot("why.p0")}</p>
+          <ArticleSection title={tRoot("open_source.title")} id="open-source">
+            <p>
+              <Translation
+                t={tRoot}
+                translationId={"open_source.p0"}
+                variables={{
+                  github: (
+                    <ExternalTextLink href={GITHUB_URL}>
+                      GitHub
+                    </ExternalTextLink>
+                  ),
+                }}
+              />
+            </p>
           </ArticleSection>
-
-          <GlobalBiggestDonations
-            donations={globalBiggestDonations}
-            donors={globalBiggestDonors}
-            locale={locale}
-          />
-
-          <ArticleSectionTwoColumns className="mb-0">
-            <ArticleSection
-              title={tRoot("enterprise.title")}
-              id="enterprise-api-beta"
-            >
-              <p>{tRoot("enterprise.p0")}</p>
-              <div>
-                <Button
-                  variant={"outline"}
-                  nativeButton={false}
-                  render={
-                    <Link href={`/${locale}/enterprise`}>
-                      <Server />
-                      Join the Waitlist
-                    </Link>
-                  }
-                />
-              </div>
-            </ArticleSection>
-            <ArticleSection title={tRoot("open_source.title")} id="open-source">
-              <p>
-                <Translation
-                  t={tRoot}
-                  translationId={"open_source.p0"}
-                  variables={{
-                    github: (
-                      <ExternalTextLink href={GITHUB_URL}>
-                        GitHub
-                      </ExternalTextLink>
-                    ),
-                  }}
-                />
-              </p>
-            </ArticleSection>
-          </ArticleSectionTwoColumns>
-        </WideArticle>
-      </SiteShell>
-    </ScopedClientIntlProvider>
+        </ArticleSectionTwoColumns>
+      </WideArticle>
+    </SiteShell>
   );
 }

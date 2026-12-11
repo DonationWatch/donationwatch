@@ -1,15 +1,16 @@
 import { Server } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 
 import { SidebarTriggerButtons } from "@/components/layout/sidebar-trigger-buttons";
 import { GlobalSearchHeaderTrigger } from "@/components/search/global-search";
+import { useClientTranslations } from "@/hooks/use-client-translations";
 
 import { LangSwitch } from "./lang-switch";
 
 const EnterpriseApiButton = () => {
   const locale = useLocale();
-  const t = useTranslations();
+  const t = useClientTranslations();
   const label = t("navigation.enterprise");
 
   return (

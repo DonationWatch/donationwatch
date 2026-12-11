@@ -33,7 +33,7 @@ import { notFound, redirect } from "next/navigation";
 import type { TabItem } from "@/components/tabs";
 
 import { DynamicAbsoluteMultiplePartySumsGradient } from "@/components/charts/dynamic-stacked-party-line";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import { PageWithToc } from "@/components/layout/article";
 import { PageHeader } from "@/components/layout/page-header";
 import { LastModifiedSchema } from "@/components/schema";
@@ -41,8 +41,6 @@ import { NavigationTabs } from "@/components/tabs";
 import { FilteredYearsHeroHeader } from "@/components/years/filtered-years-header";
 import { YearsFilterSync } from "@/components/years/years-filter-sync";
 import { YearsFooterNav } from "@/components/years/years-footer-nav";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -142,11 +140,10 @@ export default async function YearsLayout(
   const { locale, country } = params;
   const years = deserializeYears(params.years);
 
-  const [t, countryConfig, partySums, messages] = await Promise.all([
+  const [t, countryConfig, partySums] = await Promise.all([
     getTranslations({ locale }),
     getCountryConfig(country),
     getPartyYearStatsByYear(country),
-    getMessagesForLocale(locale),
   ]);
 
   if (!years.length || !hasKnownYearRange(years, countryConfig)) {
@@ -199,27 +196,24 @@ export default async function YearsLayout(
     },
   );
 
-  const pageMessages = pick(messages, [
-    "overview",
-    "changes",
-    "donors",
-    "timeline",
-    "origin",
-    "stacked_years",
-    "years",
-    "chart",
-    "state",
-    "countries",
-    "ref_countries",
-    "data",
-    "donation_type",
-    "per_month",
-    "party",
-    "interests",
-  ]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={locale}
+      namespaces={[
+        "overview",
+        "changes",
+        "donors",
+        "timeline",
+        "origin",
+        "stacked_years",
+        "years",
+        "chart",
+        "state",
+        "per_month",
+        "party",
+        "interests",
+      ]}
+    >
       <YearsFilterSync yearsParam={params.years} />
       {lastDonation ? <LastModifiedSchema dateModified={lastDonation} /> : null}
       <DynamicAbsoluteMultiplePartySumsGradient
@@ -250,6 +244,6 @@ export default async function YearsLayout(
           <YearsFooterNav years={years} locale={locale} />
         </div>
       </PageWithToc>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

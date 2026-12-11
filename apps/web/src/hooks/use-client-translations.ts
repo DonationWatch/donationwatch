@@ -1,18 +1,14 @@
-import type {
-  Messages,
-  NamespaceKeys,
-  NestedKeyOf,
-  createTranslator,
-} from "next-intl";
+import type { NamespaceKeys, NestedKeyOf, createTranslator } from "next-intl";
 
+// eslint-disable-next-line no-restricted-imports -- the one typed wrapper around it
 import { useTranslations as useNextIntlTranslations } from "next-intl";
 
-import type { SERVER_ONLY_NAMESPACES } from "@/utils/i18n-filter";
+import type { ClientMessages } from "@/i18n/scoped-messages";
 
-type ServerOnlyNamespace = (typeof SERVER_ONLY_NAMESPACES)[number];
-
-type ClientMessages = Omit<Messages, ServerOnlyNamespace>;
-
+/**
+ * `useTranslations` limited to the namespaces that can reach the browser
+ * (`ClientMessages`). The root layout and `ScopedIntl` deliver them.
+ */
 export function useClientTranslations<
   NestedKey extends NamespaceKeys<ClientMessages, NestedKeyOf<ClientMessages>> =
     never,

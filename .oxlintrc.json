@@ -131,6 +131,11 @@
               {
                 "name": "@donationwatch/core/lib/api/donations-document",
                 "message": "Fetch static donation documents through apps/web/src/hooks/use-api.ts instead of importing donations-document directly."
+              },
+              {
+                "name": "next-intl",
+                "importNames": ["useTranslations"],
+                "message": "Use useClientTranslations from apps/web/src/hooks/use-client-translations.ts, which only accepts namespaces that reach the browser."
               }
             ],
             "patterns": [
@@ -161,6 +166,11 @@
               {
                 "name": "cn",
                 "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
+              },
+              {
+                "name": "next-intl",
+                "importNames": ["useTranslations"],
+                "message": "Use useClientTranslations from apps/web/src/hooks/use-client-translations.ts, which only accepts namespaces that reach the browser."
               }
             ],
             "patterns": [

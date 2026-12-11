@@ -5,9 +5,9 @@ import type { PropsWithChildren } from "react";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 
+import { ScopedIntl } from "@/components/i18n/scoped-intl";
 import { CountryLayoutProviders } from "@/components/providers/country-layout-providers";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
+import { COUNTRY_SCOPE_NAMESPACES } from "@/i18n/scoped-messages";
 
 /**
  * Scopes everything inside to one country: the sidebar, search, header and
@@ -23,19 +23,16 @@ export const CountryScope = async ({
   country: TrackedCountry;
   locale: ConstLocale;
 }>) => {
-  const [countryConfig, parties, messages] = await Promise.all([
+  const [countryConfig, parties] = await Promise.all([
     getCountryConfig(country),
     getParties(country),
-    getMessagesForLocale(locale),
   ]);
 
   return (
-    <CountryLayoutProviders
-      countryConfig={countryConfig}
-      parties={parties}
-      filterMessages={pick(messages, ["donation_type", "donor_type"])}
-    >
-      {children}
-    </CountryLayoutProviders>
+    <ScopedIntl locale={locale} namespaces={COUNTRY_SCOPE_NAMESPACES}>
+      <CountryLayoutProviders countryConfig={countryConfig} parties={parties}>
+        {children}
+      </CountryLayoutProviders>
+    </ScopedIntl>
   );
 };

@@ -11,7 +11,6 @@ import { serializeYears } from "@donationwatch/core/utils/serializers";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
 import { cn } from "@donationwatch/ui/lib/utils";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import {
@@ -20,6 +19,7 @@ import {
 } from "@/components/browser-based-formatter";
 import { ReadonlyTopYearDonationsItem } from "@/components/donations/top-year-donations-item";
 import { MetaCard } from "@/components/meta-card";
+import { useClientTranslations } from "@/hooks/use-client-translations";
 
 const HighscoreHeaderFrame = ({
   className,
@@ -99,7 +99,7 @@ const HighscoreHeaderAverageMeta = ({
   count: number;
   avg: number;
 }) => {
-  const t = useTranslations();
+  const t = useClientTranslations();
 
   if (!hasFeature(country, Features.Donors) || count <= 1) {
     return null;
@@ -123,7 +123,7 @@ const HighscoreHeaderMeta = ({
   count: number;
   sum: number;
 }>) => {
-  const t = useTranslations();
+  const t = useClientTranslations();
 
   return (
     <div className="mb-4">

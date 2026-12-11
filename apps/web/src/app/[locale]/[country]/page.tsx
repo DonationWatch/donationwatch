@@ -38,7 +38,7 @@ import { BiggestDonationsHero } from "@/components/donations/biggest-donations-h
 import { DonorsHero } from "@/components/donors/donors-hero";
 import { ExternalThanks } from "@/components/external-thanks";
 import { HistoryComponent } from "@/components/history-component";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import {
   ArticleSection,
   ArticleSectionTwoColumns,
@@ -51,8 +51,6 @@ import { ExternalTextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { YearsCards } from "@/components/years/years-cards";
 import { UnfilteredYearsHeader } from "@/components/years/years-header";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -98,7 +96,6 @@ export default async function YearsPage(
     partySums,
     biggestDonors,
     biggestDonations,
-    messages,
     parties,
   ] = await Promise.all([
     getTranslations({ locale, namespace: "ref_countries" }),
@@ -108,7 +105,6 @@ export default async function YearsPage(
     getPartyYearStatsByYear(country),
     getBiggestDonors(country),
     loadCountryData(country, "biggestDonations"),
-    getMessagesForLocale(locale),
     getParties(country),
   ]);
 
@@ -123,17 +119,11 @@ export default async function YearsPage(
   const currentYear = yearsWithDonations[0];
   const previousYear = yearsWithDonations[1];
 
-  const pageMessages = pick(messages, [
-    "home",
-    "biggest_donations",
-    "countries",
-    "ref_countries",
-    "stacked_years",
-    "chart",
-  ]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={locale}
+      namespaces={["home", "biggest_donations", "stacked_years", "chart"]}
+    >
       <AbsoluteMultipleColorsGradient
         colors={[{ color: BRAND_COLOR, width: 100 }]}
       />
@@ -370,6 +360,6 @@ export default async function YearsPage(
       </WideArticle>
 
       <ExternalThanks country={countryConfig} locale={locale} />
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

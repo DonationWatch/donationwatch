@@ -1,7 +1,5 @@
+import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import type { FunctionComponent, SVGAttributes } from "react";
-
-import type { formats } from "@/i18n/request";
-import type { routing } from "@/i18n/routing";
 
 import type messages from "../src/messages/en.json";
 
@@ -12,8 +10,7 @@ declare module "*.svg" {
 
 declare module "next-intl" {
   interface AppConfig {
-    Locale: (typeof routing.locales)[number];
+    Locale: ConstLocale;
     Messages: typeof messages;
-    Formats: typeof formats;
   }
 }

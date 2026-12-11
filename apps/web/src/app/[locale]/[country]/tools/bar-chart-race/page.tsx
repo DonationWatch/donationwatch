@@ -11,15 +11,13 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import {
   ArticleHeader,
   ArticleLead,
   ArticleTitle,
   WideArticle,
 } from "@/components/layout/article";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -73,20 +71,20 @@ export default async function Page(
 
   const { country } = params;
 
-  const [tBarChartRace, countryConfig, messages] = await Promise.all([
+  const [tBarChartRace, countryConfig] = await Promise.all([
     getTranslations({ locale: params.locale, namespace: "bar_chart_race" }),
     getCountryConfig(country),
-    getMessagesForLocale(params.locale),
   ]);
 
   if (!hasFeature(countryConfig, Features.Date)) {
     return notFound();
   }
 
-  const pageMessages = pick(messages, ["bar_chart_race", "chart", "actions"]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={params.locale}
+      namespaces={["bar_chart_race", "chart"]}
+    >
       <WideArticle>
         <ArticleHeader>
           <ArticleTitle>{tBarChartRace("title")}</ArticleTitle>
@@ -97,6 +95,6 @@ export default async function Page(
         </ArticleHeader>
         <RacingBars />
       </WideArticle>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

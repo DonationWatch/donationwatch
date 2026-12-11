@@ -21,7 +21,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { DataExport } from "@/components/data-export";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import {
   ArticleHeader,
   ArticleLead,
@@ -32,8 +32,6 @@ import {
 import { DatasetSchema } from "@/components/schema";
 import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -90,23 +88,19 @@ export default async function Page(
 
   const { locale, country } = params;
 
-  const [tExport, tCountries, tNavigation, countryConfig, messages] =
-    await Promise.all([
-      getTranslations({ locale, namespace: "export" }),
-      getTranslations({ locale, namespace: "countries" }),
-      getTranslations({ locale, namespace: "navigation" }),
-      getCountryConfig(country),
-      getMessagesForLocale(params.locale),
-    ]);
-
-  const pageMessages = pick(messages, ["export", "citation", "donor_type"]);
+  const [tExport, tCountries, tNavigation, countryConfig] = await Promise.all([
+    getTranslations({ locale, namespace: "export" }),
+    getTranslations({ locale, namespace: "countries" }),
+    getTranslations({ locale, namespace: "navigation" }),
+    getCountryConfig(country),
+  ]);
   const localizedCountryName = getCountryName(countryConfig, tCountries);
   const firstYear = countryConfig.years.at(0);
   const lastYear = countryConfig.years.at(-1);
   const yearsRange = formatYearsRange(countryConfig.years);
 
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl locale={params.locale} namespaces={["citation"]}>
       <DatasetSchema
         name={`${tExport("title")} - ${localizedCountryName}`}
         description={tExport("p0", {
@@ -251,6 +245,6 @@ export default async function Page(
           </div>
         </ArticleSection>
       </ArticleWithToc>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

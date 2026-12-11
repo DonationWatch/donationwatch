@@ -6,10 +6,10 @@ import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import { PartyField, type Party } from "@donationwatch/core/types/party";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { Card } from "@donationwatch/ui/components/card";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
+import { useClientTranslations } from "@/hooks/use-client-translations";
 import { partyPath } from "@/utils/entity-routes";
 
 const VISIBLE_PARTIES = 4;
@@ -62,7 +62,7 @@ export const PartyPillList = ({
   country: CountryConfig;
   locale: ConstLocale;
 }) => {
-  const tHome = useTranslations("home");
+  const tHome = useClientTranslations("home");
   const browserBasedLocale = useBrowserBasedLocale();
 
   const formatSum = (party: Party) =>

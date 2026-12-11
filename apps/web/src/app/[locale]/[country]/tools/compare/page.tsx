@@ -11,7 +11,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import {
   ArticleHeader,
   ArticleLead,
@@ -20,8 +20,6 @@ import {
 } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
 import { PartyComparison } from "@/components/parties/party-comparison";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -73,24 +71,16 @@ export default async function Page(
   if (!isValidCountry(params.country)) return notFound();
   setRequestLocale(params.locale);
 
-  const [tCompareParties, messages] = await Promise.all([
-    getTranslations({
-      locale: params.locale,
-      namespace: "compare_parties_page",
-    }),
-    getMessagesForLocale(params.locale),
-  ]);
-
-  const pageMessages = pick(messages, [
-    "compare_parties_page",
-    "compare_parties",
-    "donor_type",
-    "chart",
-    "bar_chart_race",
-  ]);
+  const tCompareParties = await getTranslations({
+    locale: params.locale,
+    namespace: "compare_parties_page",
+  });
 
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={params.locale}
+      namespaces={["compare_parties", "chart", "bar_chart_race"]}
+    >
       <WideArticle>
         <ArticleHeader>
           <ArticleTitle>{tCompareParties("title")}</ArticleTitle>
@@ -102,6 +92,6 @@ export default async function Page(
           <PartyComparison />
         </Suspense>
       </WideArticle>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }

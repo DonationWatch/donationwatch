@@ -11,7 +11,7 @@ import React from "react";
 
 import { EnterpriseContactForm } from "@/app/[locale]/enterprise/_components/enterprise-contact-form";
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { ScopedIntl } from "@/components/i18n/scoped-intl";
 import {
   ArticleHeader,
   ArticleLead,
@@ -22,8 +22,6 @@ import {
 } from "@/components/layout/article";
 import { SiteShell } from "@/components/layout/site-shell";
 import { TextLink } from "@/components/text-link";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -55,15 +53,13 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
 
   const { locale } = params;
 
-  const [tEnterprise, messages] = await Promise.all([
-    getTranslations({ locale, namespace: "enterprise" }),
-    getMessagesForLocale(locale),
-  ]);
-
-  const pageMessages = pick(messages, ["enterprise", "errors"]);
+  const tEnterprise = await getTranslations({
+    locale,
+    namespace: "enterprise",
+  });
 
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <ScopedIntl locale={locale} namespaces={["errors"]}>
       <SiteShell locale={locale}>
         <AbsoluteMultipleColorsGradient
           colors={[{ color: BRAND_COLOR, width: 100 }]}
@@ -364,6 +360,6 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
           </ArticleSection>
         </WideArticle>
       </SiteShell>
-    </ScopedClientIntlProvider>
+    </ScopedIntl>
   );
 }

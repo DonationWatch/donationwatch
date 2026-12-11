@@ -44,7 +44,7 @@ import {
   FormattedNumber,
 } from "@/components/browser-based-formatter";
 import { FormatAnd } from "@/components/formatter";
-import { ScopedClientIntlProvider } from "@/components/i18n/scoped-provider";
+import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import {
   ArticleHeader,
   ArticleLead,
@@ -60,8 +60,6 @@ import {
 import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { METHODOLOGY_IDENTIFIERS_SECTION_ID } from "@/utils/entity-routes";
-import { getMessagesForLocale } from "@/utils/i18n-loader";
-import { pick } from "@/utils/i18n-pick";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -124,7 +122,6 @@ export default async function Page(
     countryConfig,
     parties,
     partySums,
-    messages,
   ] = await Promise.all([
     getTranslations({ locale, namespace: "methodology" }),
     getTranslations({ locale, namespace: "transparency" }),
@@ -136,7 +133,6 @@ export default async function Page(
     getCountryConfig(country),
     getParties(country),
     getPartyYearStatsByYear(country),
-    getMessagesForLocale(locale),
   ]);
 
   const staticConfig = COUNTRY_CONFIG[country];
@@ -220,17 +216,11 @@ export default async function Page(
     ? tHome(`what.source.${country}`)
     : null;
 
-  const pageMessages = pick(messages, [
-    "transparency",
-    "countries",
-    "data",
-    "methodology",
-    "interests",
-    "party",
-  ]);
-
   return (
-    <ScopedClientIntlProvider messages={pageMessages}>
+    <CountryScopedIntl
+      locale={locale}
+      namespaces={["methodology", "interests", "party"]}
+    >
       <ArticleWithToc
         tocHeader={{
           label: countryName,
@@ -703,6 +693,6 @@ export default async function Page(
           <p>{tMethodology("disclaimer.text")}</p>
         </ArticleSection>
       </ArticleWithToc>
-    </ScopedClientIntlProvider>
+    </CountryScopedIntl>
   );
 }
