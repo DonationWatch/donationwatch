@@ -3,8 +3,10 @@ import { defineConfig, devices } from "@playwright/test";
 import { availableParallelism } from "node:os";
 
 const isCI = !!process.env.CI;
-/* Own port, so the tests' server can run next to a regular `pnpm dev`. */
-const PORT = "3001";
+/* Own port, so the tests' server can run next to a regular `pnpm dev`.
+ * Set E2E_PORT when another checkout already serves port 3001: a running
+ * server on the port is reused, with its code and data. */
+const PORT = process.env.E2E_PORT ?? "3001";
 const BASE_URL = `http://localhost:${PORT}`;
 
 /**

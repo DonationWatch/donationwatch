@@ -53,6 +53,10 @@ jobs:
         run: pnpm --filter @donationwatch/web exec playwright install-deps chromium
 
       - name: Run Playwright tests
+        # Spec files import country data in Node, outside Next's alias, so
+        # resolve `@donationwatch/data/countries/*` to the fake dataset.
+        env:
+          NODE_OPTIONS: --conditions=fake-dataset
         run: pnpm --filter @donationwatch/web exec playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
 
       - name: Upload blob report

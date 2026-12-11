@@ -182,6 +182,12 @@ class FakeDataLoader extends DataLoader {
                     : countryConfig.states.at(0),
                 }
               : { [AddressField.Country]: "??" },
+          // US donations come through committees: every second one names one
+          ...(countryConfig.code === "US" && j % 2 === 0
+            ? {
+                [DonationField.OriginalReceiver]: `Fake Committee ${(j % 6) / 2 + 1}`,
+              }
+            : {}),
           // if country has donationType feature, create dummy ones
           ...(hasFeature(countryConfig, Features.DonationType)
             ? { [DonationField.DonationType]: DonationType.Money }

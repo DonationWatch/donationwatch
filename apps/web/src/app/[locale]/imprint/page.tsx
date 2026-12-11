@@ -59,10 +59,12 @@ export default async function Page(props: PageProps<"/[locale]/imprint">) {
           <ArticleTitle>{tImprint("title")}</ArticleTitle>
         </ArticleHeader>
         <div className="space-y-4">
-          <p className="whitespace-pre">{IMPRINT}</p>
-          <TextAnchor href={`mailto:${CONTACT_MAIL}`} className="inline-block">
-            {CONTACT_MAIL}
-          </TextAnchor>
+          {IMPRINT ? <p className="whitespace-pre">{IMPRINT}</p> : null}
+          <p>
+            <TextAnchor href={`mailto:${CONTACT_MAIL}`}>
+              {CONTACT_MAIL}
+            </TextAnchor>
+          </p>
         </div>
       </Article>
     </SiteShell>

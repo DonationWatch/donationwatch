@@ -100,7 +100,7 @@ Page text that summarizes loaded donations and follows the filters (top donors, 
 3.  **Switch:** The page passes the stored result to its page provider, which calls `useRouteStats(ssrStats, compute)` from `route-donations-context.tsx` (returning stored stats until donations are ready, then the filtered stats). A widget with a single reader can call `useRouteStats` directly.
 4.  **Sections:** Text reads `state.stats` from the provider. Charts and opened list details read `state.loadedDonations` (null until ready) or sit inside `RouteDonationsReady` with a loading placeholder.
 
-To add a fact to the text, add a field to the stats function, read it in the section, and regenerate the data as above. Verify by comparing section text (`section[aria-labelledby^=sec-]`) with JavaScript disabled against the hydrated page for both a single year and a legislative period (`pnpm ssr:check` only checks headings and leads).
+To add a fact to the text, add a field to the stats function, read it in the section, and regenerate the data as above. Verify with `pnpm ssr:check <path> --hydration` (against `pnpm dev` or a preview URL) for both a single year and a legislative period. It compares the section text with JavaScript off against the hydrated page and fails when server text changes or a section appears only after hydration. Check a country whose data has the new fact. For a new page, add it to `PAGES` in `apps/web/e2e/hydration.spec.ts` so CI runs the same check with the fake dataset.
 
 ## Updating Donor Metadata
 
