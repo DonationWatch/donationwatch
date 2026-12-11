@@ -234,9 +234,6 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
-      tailwindcss-content-visibility:
-        specifier: ^1.0.3
-        version: 1.0.3(tailwindcss@4.3.5)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -5102,11 +5099,6 @@ packages:
 
   tailwind-merge@3.7.0:
     resolution: {integrity: sha512-XPPUyAc+cvspz3lHTcR/QgPfW2A0lv/xQNIjX3HGhLR+Nq2lHaLq5MtTesHn8GUr3W3DguT2KT5x3NVgRtYwmA==}
-
-  tailwindcss-content-visibility@1.0.3:
-    resolution: {integrity: sha512-VdBbnUnSrrjhdTvIA43J9sbSikTHqqLDqaeQ2wqrlRM9+KvQ13i6Ar0pjucCmp7QwIi6ZCLgs72xbT3jsrEMHg==}
-    peerDependencies:
-      tailwindcss: ^3.0.0 || ^4.0.0
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -10442,10 +10434,6 @@ snapshots:
       has-flag: 4.0.0
 
   tailwind-merge@3.7.0: {}
-
-  tailwindcss-content-visibility@1.0.3(tailwindcss@4.3.5):
-    dependencies:
-      tailwindcss: 4.3.5
 
   tailwindcss@4.3.5: {}
 

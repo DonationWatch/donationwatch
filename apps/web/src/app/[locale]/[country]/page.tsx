@@ -138,7 +138,7 @@ export default async function YearsPage(
 
       <section
         aria-labelledby="hero-label"
-        className="content-visibility-auto contain-intrinsic-size-[auto_1100px_auto_484px] relative flex min-h-75 flex-row items-center justify-end p-4 pt-14 sm:min-h-[350px] sm:py-10"
+        className="relative flex min-h-75 flex-row items-center justify-end p-4 pt-14 sm:min-h-[350px] sm:py-10"
       >
         <div className="z-1 container mx-auto grid items-center max-lg:gap-10 lg:grid-cols-2 lg:gap-2">
           <div className="flex flex-col">
@@ -291,7 +291,7 @@ export default async function YearsPage(
         </ArticleSection>
 
         <ArticleSection title={tHome("years.title")} id="year-donations-list">
-          <div className="content-visibility-auto @container">
+          <div className="@container">
             <div className="grid gap-8 @4xl:grid-cols-2">
               <DonationStackedYears partyYearsSums={partySums} />
               <div className="space-y-4">

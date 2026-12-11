@@ -1,2 +1,2 @@
 /_next/static/*
-  Cache-Control: public,max-age=1209600,immutable
+  Cache-Control: public,max-age=31536000,immutable

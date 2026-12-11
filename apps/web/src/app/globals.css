@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @source "../../../../packages/ui/src";
-@plugin "tailwindcss-content-visibility";
 @plugin "@tailwindcss/typography";
 
 @theme {

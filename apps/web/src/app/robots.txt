@@ -6,4 +6,3 @@ Crawl-delay: 2
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 Sitemap: https://donation.watch/sitemap_index.xml
-Link: <https://donation.watch/llms.txt>; rel="help"
