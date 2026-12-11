@@ -583,6 +583,29 @@
       },
       "chart_subtitle_without_public_funds": "Іменні донори за рік без анонімних пожертв, об'єднаних дрібних пожертв і державного фінансування. Заштрихований стовпець позначає незавершений рік.",
       "toc_title": "Утримання донорів"
+    },
+    "election_cycles": {
+      "title": "Пожертви для {party} перед кожними виборами",
+      "toc_title": "Виборчі цикли",
+      "intro": "Кожна лінія підсумовує оприлюднені пожертви, які {party} отримала між двома виборами, вирівняні за днем виборів.",
+      "intro_final": "{count, plural, one {За останній {formattedCount} день перед виборами {year} року {party} отримала {sum} в оприлюднених пожертвах понад {minSum}.} few {За останні {formattedCount} дні перед виборами {year} року {party} отримала {sum} в оприлюднених пожертвах понад {minSum}.} many {За останні {formattedCount} днів перед виборами {year} року {party} отримала {sum} в оприлюднених пожертвах понад {minSum}.} other {За останні {formattedCount} дня перед виборами {year} року {party} отримала {sum} в оприлюднених пожертвах понад {minSum}.}}",
+      "summary_cycle": "{party} отримала {sum} оприлюднених пожертв понад {minSum} напередодні виборів {year} року.",
+      "summary_cycle_record": "{party} отримала {sum} оприлюднених пожертв понад {minSum} напередодні виборів {year} року, більше, ніж у будь-якому попередньому циклі.",
+      "chart_title": "Оприлюднені пожертви для {party} за виборчими циклами",
+      "chart_subtitle": "Накопичені оприлюднені пожертви за часом до кожних виборів",
+      "estimated_election": "поточний цикл передбачає наступні вибори у {year} році",
+      "full_dates_only": "враховано лише пожертви з повною датою",
+      "chart": {
+        "cycle": "Вибори {year} року",
+        "current": "Поточний цикл",
+        "election_day": "День виборів",
+        "years_before": "{count, plural, one {За {formattedCount} рік} few {За {formattedCount} роки} many {За {formattedCount} років} other {За {formattedCount} року}}",
+        "days_before": "{count, plural, one {За {formattedCount} день до виборів} few {За {formattedCount} дні до виборів} many {За {formattedCount} днів до виборів} other {За {formattedCount} дня до виборів}}",
+        "final_stretch": "{count, plural, one {Останній {formattedCount} день:\n{sum} у {year} році} few {Останні {formattedCount} дні:\n{sum} у {year} році} many {Останні {formattedCount} днів:\n{sum} у {year} році} other {Останні {formattedCount} дня:\n{sum} у {year} році}}",
+        "final_stretch_column": "{count, plural, one {Останній {formattedCount} день} few {Останні {formattedCount} дні} many {Останні {formattedCount} днів} other {Останні {formattedCount} дня}}",
+        "by_then": "На той момент",
+        "whole_cycle": "Увесь цикл"
+      }
     }
   },
   "origin": {
@@ -638,6 +661,18 @@
       "years": "Обсяги пожертв змінювалися протягом років. Нижче наведено підсумки за роками, а також відсоток, який кожен рік складає від загальної суми пожертв цього донора.",
       "chart_subtitle": "Сукупні пожертви від {donor} партіям у {country} за сумою та датою з {minYear} року.",
       "toc_title": "Хронологія"
+    },
+    "party_weight": {
+      "title": "Яка частка пожертв кожній партії надійшла від {donor}?",
+      "toc_title": "Частка в пожертвах партіям",
+      "intro": "Кожна клітинка показує, яка частка оприлюднених пожертв партії за один рік надійшла від {donor}. Що темніша клітинка, то більше партія залежала від цього донора.",
+      "chart_title": "Частка пожертв партіям від {donor} за роками",
+      "chart_subtitle": "Річна частка оприлюднених пожертв кожній партії",
+      "legend": "Частка в оприлюднених пожертвах партії",
+      "total_given": "Усього пожертвувано",
+      "cell_title": "{sum} із {total}",
+      "peak": "<b>Найбільша частка:</b> у {year} році на {donor} припадало {share} ({sum} із {total}) оприлюднених пожертв для <party></party>.",
+      "footnote": "частки стосуються оприлюднених пожертв, а не загальних доходів"
     },
     "anonymized": {
       "title": "Запис анонімізовано",

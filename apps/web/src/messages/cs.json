@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Jmenovaní dárci za rok, bez anonymních darů, sdružených malých darů a státního financování. Šrafovaný sloupec označuje neúplný rok.",
       "toc_title": "Věrnost dárců"
+    },
+    "election_cycles": {
+      "title": "Dary straně {party} před každými volbami",
+      "toc_title": "Volební cykly",
+      "intro": "Každá čára sčítá zveřejněné dary, které {party} obdržela mezi dvěma volbami, zarovnané na den voleb.",
+      "intro_final": "{count, plural, one {V posledním {formattedCount} dni před volbami v roce {year} obdržela {party} {sum} ve zveřejněných darech nad {minSum}.} few {V posledních {formattedCount} dnech před volbami v roce {year} obdržela {party} {sum} ve zveřejněných darech nad {minSum}.} many {V posledních {formattedCount} dne před volbami v roce {year} obdržela {party} {sum} ve zveřejněných darech nad {minSum}.} other {V posledních {formattedCount} dnech před volbami v roce {year} obdržela {party} {sum} ve zveřejněných darech nad {minSum}.}}",
+      "summary_cycle": "{party} obdržela před volbami v roce {year} zveřejněné dary nad {minSum} ve výši {sum}.",
+      "summary_cycle_record": "{party} obdržela před volbami v roce {year} zveřejněné dary nad {minSum} ve výši {sum}, více než v kterémkoli dřívějším cyklu.",
+      "chart_title": "Zveřejněné dary straně {party} podle volebního cyklu",
+      "chart_subtitle": "Kumulované zveřejněné dary podle doby před každými volbami",
+      "estimated_election": "probíhající cyklus předpokládá příští volby v roce {year}",
+      "full_dates_only": "počítají se jen dary s úplným datem",
+      "chart": {
+        "cycle": "Volby {year}",
+        "current": "Probíhající cyklus",
+        "election_day": "Den voleb",
+        "years_before": "{count, plural, one {{formattedCount} rok předem} few {{formattedCount} roky předem} many {{formattedCount} roku předem} other {{formattedCount} let předem}}",
+        "days_before": "{count, plural, one {{formattedCount} den před volbami} few {{formattedCount} dny před volbami} many {{formattedCount} dne před volbami} other {{formattedCount} dní před volbami}}",
+        "final_stretch": "{count, plural, one {Poslední {formattedCount} den:\n{sum} v roce {year}} few {Poslední {formattedCount} dny:\n{sum} v roce {year}} many {Posledních {formattedCount} dne:\n{sum} v roce {year}} other {Posledních {formattedCount} dní:\n{sum} v roce {year}}}",
+        "final_stretch_column": "{count, plural, one {Poslední {formattedCount} den} few {Poslední {formattedCount} dny} many {Posledních {formattedCount} dne} other {Posledních {formattedCount} dní}}",
+        "by_then": "Do té doby",
+        "whole_cycle": "Celý cyklus"
+      }
     }
   },
   "origin": {
@@ -753,6 +776,18 @@
       "years": "Dary se v průběhu let měnily. Následující ukazuje celkové částky darů podle roku spolu s procentním podílem každého roku na celkových darech tohoto dárce.",
       "chart_subtitle": "Kumulativní dary od {donor} politickým stranám v {country}, zobrazené podle částky a data od roku {minYear}.",
       "toc_title": "Časová osa"
+    },
+    "party_weight": {
+      "title": "Jaký podíl darů jednotlivým stranám pocházel od dárce {donor}?",
+      "toc_title": "Podíl na darech stranám",
+      "intro": "Každé pole ukazuje, jaký podíl zveřejněných darů straně v jednom roce pocházel od dárce {donor}. Čím tmavší pole, tím víc strana na tomto dárci závisela.",
+      "chart_title": "Podíl dárce {donor} na darech stranám podle roku",
+      "chart_subtitle": "Roční podíl na zveřejněných darech každé straně",
+      "legend": "Podíl na zveřejněných darech straně",
+      "total_given": "Celkem darováno",
+      "cell_title": "{sum} z {total}",
+      "peak": "<b>Maximum:</b> v roce {year} připadalo na dárce {donor} {share} ({sum} z {total}) zveřejněných darů straně <party></party>.",
+      "footnote": "podíly se týkají zveřejněných darů, ne celkových příjmů"
     },
     "anonymized": {
       "title": "Záznam anonymizován",

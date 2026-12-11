@@ -12,6 +12,7 @@ import {
   formatCompactCountryCurrency,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
+import { pickPartyYearSums } from "@donationwatch/core/utils/party-weight";
 import {
   isValidCountry,
   isValidLocale,
@@ -19,6 +20,7 @@ import {
 } from "@donationwatch/core/utils/validate";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import {
@@ -198,6 +200,11 @@ export default async function DonorPageLayout(
     return notFound();
   }
 
+  const partyYearSums = pickPartyYearSums(
+    donations,
+    await getPartyYearStatsByYear(params.country),
+  );
+
   const wikiExtract = donorMeta.wiki
     ? await getWikiArticle(params.country, donorMeta.wiki)
     : undefined;
@@ -251,7 +258,11 @@ export default async function DonorPageLayout(
             </section>
           )}
         </DonorPageHead>
-        <DonorClientPage donorId={donorId} initialDonations={donations} />
+        <DonorClientPage
+          donorId={donorId}
+          initialDonations={donations}
+          partyYearSums={partyYearSums}
+        />
       </PageWithToc>
     </CountryScopedIntl>
   );

@@ -33,6 +33,7 @@ import {
   PartyDonorsOverviewFallbackSection,
   PartyDonorsOverviewSection,
 } from "./party-donors-overview-section";
+import { PartyElectionCyclesSection } from "./party-election-cycles-section";
 import { PartyOriginalReceivers } from "./party-original-receivers";
 
 interface PartyDonorsClientPageProps {
@@ -87,6 +88,20 @@ const PartyDonorsSections = ({
     <>
       <PartyDonorsOverviewSection />
 
+      {/* Who gives comes before timing and distribution: search demand is for
+          donor kinds (unions, companies) and industries */}
+      {hasFeature(country, Features.DonorType) ? (
+        <PartyDonorTypesSection />
+      ) : null}
+
+      {hasFeature(country, Features.DonorInterests) && donorInterests ? (
+        <PartyDonorInterestsSection donorInterests={donorInterests} />
+      ) : null}
+
+      {hasFeature(country, Features.Date) ? (
+        <PartyElectionCyclesSection />
+      ) : null}
+
       {hasFeature(country, Features.Donors) ? (
         <>
           <PartyDonorConcentrationSection />
@@ -94,19 +109,11 @@ const PartyDonorsSections = ({
         </>
       ) : null}
 
-      {hasFeature(country, Features.DonorType) ? (
-        <PartyDonorTypesSection />
-      ) : null}
-
       {hasFeature(country, Features.DonationType) ? (
         <PartyDonationTypesSection />
       ) : null}
 
       <PartyOriginalReceivers />
-
-      {hasFeature(country, Features.DonorInterests) && donorInterests ? (
-        <PartyDonorInterestsSection donorInterests={donorInterests} />
-      ) : null}
 
       <PartyDonorListSection />
     </>

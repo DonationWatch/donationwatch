@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Namentlich genannte Spender pro Jahr, ohne anonyme Spenden, gebündelte Kleinspenden und staatliche Finanzierung. Ein schraffierter Balken markiert ein unvollständiges Jahr.",
       "toc_title": "Spenderbindung"
+    },
+    "election_cycles": {
+      "title": "Spenden an {party} vor jeder Wahl",
+      "toc_title": "Wahlzyklen",
+      "intro": "Jede Linie summiert die veröffentlichten Spenden an {party} zwischen zwei Wahlen, ausgerichtet am Wahltag.",
+      "intro_final": "{count, plural, one {Am letzten {formattedCount} Tag vor der Wahl {year} erhielt {party} {sum} an veröffentlichten Spenden über {minSum}.} other {In den letzten {formattedCount} Tagen vor der Wahl {year} erhielt {party} {sum} an veröffentlichten Spenden über {minSum}.}}",
+      "summary_cycle": "{party} erhielt vor der Wahl {year} {sum} an veröffentlichten Spenden über {minSum}.",
+      "summary_cycle_record": "{party} erhielt vor der Wahl {year} {sum} an veröffentlichten Spenden über {minSum}, mehr als in jedem früheren Zyklus.",
+      "chart_title": "Veröffentlichte Spenden an {party} nach Wahlzyklus",
+      "chart_subtitle": "Kumulierte veröffentlichte Spenden nach Zeit vor der jeweiligen Wahl",
+      "estimated_election": "der laufende Zyklus nimmt die nächste Wahl im Jahr {year} an",
+      "full_dates_only": "nur Spenden mit vollständigem Datum werden gezählt",
+      "chart": {
+        "cycle": "Wahl {year}",
+        "current": "Laufender Zyklus",
+        "election_day": "Wahltag",
+        "years_before": "{count, plural, one {{formattedCount} Jahr vorher} other {{formattedCount} Jahre vorher}}",
+        "days_before": "{count, plural, one {{formattedCount} Tag vor dem Wahltag} other {{formattedCount} Tage vor dem Wahltag}}",
+        "final_stretch": "{count, plural, one {Letzter {formattedCount} Tag:\n{sum} im Jahr {year}} other {Letzte {formattedCount} Tage:\n{sum} im Jahr {year}}}",
+        "final_stretch_column": "{count, plural, one {Letzter {formattedCount} Tag} other {Letzte {formattedCount} Tage}}",
+        "by_then": "Bis dahin",
+        "whole_cycle": "Ganzer Zyklus"
+      }
     }
   },
   "origin": {
@@ -753,6 +776,18 @@
       "years": "Die Spenden haben sich im Laufe der Jahre verändert. Folgend sehen Sie die Gesamtsummen der Spenden nach Jahr sowie den prozentualen Anteil jedes Jahres an den Gesamtdonationen dieses Spenders.",
       "chart_subtitle": "Kumulative Spenden von {donor} an politische Parteien in {country}, angezeigt nach Betrag und Datum seit {minYear}.",
       "toc_title": "Zeitverlauf"
+    },
+    "party_weight": {
+      "title": "Welcher Anteil der Parteispenden stammte von {donor}?",
+      "toc_title": "Anteil an Parteispenden",
+      "intro": "Jedes Feld zeigt, welcher Anteil der veröffentlichten Spenden einer Partei in einem Jahr von {donor} stammte. Je dunkler das Feld, desto stärker war die Partei auf diesen Spender angewiesen.",
+      "chart_title": "Anteil von {donor} an den Parteispenden nach Jahr",
+      "chart_subtitle": "Jährlicher Anteil an den veröffentlichten Spenden jeder Partei",
+      "legend": "Anteil an den veröffentlichten Spenden der Partei",
+      "total_given": "Insgesamt gespendet",
+      "cell_title": "{sum} von {total}",
+      "peak": "<b>Höchstwert:</b> {year} entfielen {share} ({sum} von {total}) der veröffentlichten Spenden an <party></party> auf {donor}.",
+      "footnote": "Anteile beziehen sich auf veröffentlichte Spenden, nicht auf die Gesamteinnahmen"
     },
     "anonymized": {
       "title": "Eintrag anonymisiert",

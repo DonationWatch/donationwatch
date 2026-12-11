@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Imenovani donatori po godini, bez anonimnih donacija, zbirnih malih donacija i državnog financiranja. Šrafirani stupac označava nepotpunu godinu.",
       "toc_title": "Zadržavanje donatora"
+    },
+    "election_cycles": {
+      "title": "Donacije za {party} uoči svakih izbora",
+      "toc_title": "Izborni ciklusi",
+      "intro": "Svaka linija zbraja objavljene donacije koje je {party} primila između dvaju izbora, poravnate prema danu izbora.",
+      "intro_final": "{count, plural, one {U posljednjem {formattedCount} danu uoči izbora {year}. {party} je primila {sum} u objavljenim donacijama iznad {minSum}.} few {U posljednja {formattedCount} dana uoči izbora {year}. {party} je primila {sum} u objavljenim donacijama iznad {minSum}.} other {U posljednjih {formattedCount} dana uoči izbora {year}. {party} je primila {sum} u objavljenim donacijama iznad {minSum}.}}",
+      "summary_cycle": "{party} je uoči izbora {year}. primila {sum} objavljenih donacija iznad {minSum}.",
+      "summary_cycle_record": "{party} je uoči izbora {year}. primila {sum} objavljenih donacija iznad {minSum}, više nego u ijednom ranijem ciklusu.",
+      "chart_title": "Objavljene donacije za {party} po izbornom ciklusu",
+      "chart_subtitle": "Kumulativne objavljene donacije prema vremenu prije svakih izbora",
+      "estimated_election": "tekući ciklus pretpostavlja sljedeće izbore {year}.",
+      "full_dates_only": "broje se samo donacije s potpunim datumom",
+      "chart": {
+        "cycle": "Izbori {year}.",
+        "current": "Tekući ciklus",
+        "election_day": "Dan izbora",
+        "years_before": "{count, plural, one {{formattedCount} godinu prije} few {{formattedCount} godine prije} other {{formattedCount} godina prije}}",
+        "days_before": "{count, plural, one {{formattedCount} dan prije izbora} few {{formattedCount} dana prije izbora} other {{formattedCount} dana prije izbora}}",
+        "final_stretch": "{count, plural, one {Posljednji {formattedCount} dan:\n{sum} u {year}.} few {Posljednja {formattedCount} dana:\n{sum} u {year}.} other {Posljednjih {formattedCount} dana:\n{sum} u {year}.}}",
+        "final_stretch_column": "{count, plural, one {Posljednji {formattedCount} dan} few {Posljednja {formattedCount} dana} other {Posljednjih {formattedCount} dana}}",
+        "by_then": "Do tada",
+        "whole_cycle": "Cijeli ciklus"
+      }
     }
   },
   "origin": {
@@ -648,6 +671,18 @@
       "years": "Donacije su se mijenjale tijekom godina. Slijedi prikaz ukupnih iznosa donacija po godinama, kao i postotak koji svaka godina doprinosi ukupnim donacijama ovog donatora.",
       "chart_subtitle": "Kumulativne donacije od {donor} političkim strankama u {country}, prikazane prema iznosu i datumu od {minYear}.",
       "toc_title": "Vremenska crta"
+    },
+    "party_weight": {
+      "title": "Koliki je udio donacija svakoj stranci došao od donatora {donor}?",
+      "toc_title": "Udio u donacijama strankama",
+      "intro": "Svako polje pokazuje koji je udio objavljenih donacija stranci u jednoj godini došao od donatora {donor}. Što je polje tamnije, to je stranka više ovisila o ovom donatoru.",
+      "chart_title": "Udio donacija donatora {donor} strankama po godini",
+      "chart_subtitle": "Godišnji udio objavljenih donacija svakoj stranci",
+      "legend": "Udio u objavljenim donacijama stranke",
+      "total_given": "Ukupno donirano",
+      "cell_title": "{sum} od {total}",
+      "peak": "<b>Najviše:</b> u {year}. donator {donor} činio je {share} ({sum} od {total}) objavljenih donacija koje je primila <party></party>.",
+      "footnote": "udjeli se odnose na objavljene donacije, a ne na ukupne prihode"
     },
     "anonymized": {
       "title": "Zapis anonimiziran",

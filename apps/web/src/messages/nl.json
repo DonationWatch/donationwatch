@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Genoemde donateurs per jaar, exclusief anonieme donaties, gebundelde kleine donaties en overheidssubsidie. Een gearceerde balk markeert een onvolledig jaar.",
       "toc_title": "Donateurbehoud"
+    },
+    "election_cycles": {
+      "title": "Giften aan {party} voor elke verkiezing",
+      "toc_title": "Verkiezingscycli",
+      "intro": "Elke lijn telt de openbaar gemaakte giften aan {party} tussen twee verkiezingen op, uitgelijnd op de verkiezingsdag.",
+      "intro_final": "{count, plural, one {In de laatste {formattedCount} dag voor de verkiezingen van {year} ontving {party} {sum} aan openbaar gemaakte giften boven {minSum}.} other {In de laatste {formattedCount} dagen voor de verkiezingen van {year} ontving {party} {sum} aan openbaar gemaakte giften boven {minSum}.}}",
+      "summary_cycle": "{party} ontving {sum} aan openbaar gemaakte giften boven {minSum} in de aanloop naar de verkiezingen van {year}.",
+      "summary_cycle_record": "{party} ontving {sum} aan openbaar gemaakte giften boven {minSum} in de aanloop naar de verkiezingen van {year}, meer dan in elke eerdere cyclus.",
+      "chart_title": "Openbaar gemaakte giften aan {party} per verkiezingscyclus",
+      "chart_subtitle": "Cumulatieve openbaar gemaakte giften naar tijd vóór elke verkiezing",
+      "estimated_election": "de huidige cyclus gaat uit van de volgende verkiezingen in {year}",
+      "full_dates_only": "alleen giften met een volledige datum worden meegeteld",
+      "chart": {
+        "cycle": "Verkiezingen {year}",
+        "current": "Huidige cyclus",
+        "election_day": "Verkiezingsdag",
+        "years_before": "{count, plural, one {{formattedCount} jaar ervoor} other {{formattedCount} jaar ervoor}}",
+        "days_before": "{count, plural, one {{formattedCount} dag voor de verkiezingsdag} other {{formattedCount} dagen voor de verkiezingsdag}}",
+        "final_stretch": "{count, plural, one {Laatste {formattedCount} dag:\n{sum} in {year}} other {Laatste {formattedCount} dagen:\n{sum} in {year}}}",
+        "final_stretch_column": "{count, plural, one {Laatste {formattedCount} dag} other {Laatste {formattedCount} dagen}}",
+        "by_then": "Tot dan",
+        "whole_cycle": "Hele cyclus"
+      }
     }
   },
   "origin": {
@@ -753,6 +776,18 @@
       "years": "Donaties zijn door de jaren heen gevarieerd. Hieronder ziet u de totale donatiebedragen per jaar, inclusief het percentage dat elk jaar bijdraagt aan de totale donaties van deze donor.",
       "chart_subtitle": "Cumulatieve donaties van {donor} aan politieke partijen in {country}, weergegeven naar bedrag en datum sinds {minYear}.",
       "toc_title": "Tijdlijn"
+    },
+    "party_weight": {
+      "title": "Welk deel van de giften aan elke partij kwam van {donor}?",
+      "toc_title": "Aandeel in partijgiften",
+      "intro": "Elk vakje toont welk deel van de openbaar gemaakte giften aan een partij in één jaar van {donor} kwam. Hoe donkerder het vakje, hoe afhankelijker de partij van deze donor was.",
+      "chart_title": "Aandeel van {donor} in de partijgiften per jaar",
+      "chart_subtitle": "Jaarlijks aandeel in de openbaar gemaakte giften aan elke partij",
+      "legend": "Aandeel in de openbaar gemaakte giften van de partij",
+      "total_given": "Totaal gegeven",
+      "cell_title": "{sum} van {total}",
+      "peak": "<b>Hoogste aandeel:</b> in {year} was {donor} goed voor {share} ({sum} van {total}) van de openbaar gemaakte giften aan <party></party>.",
+      "footnote": "aandelen gaan over openbaar gemaakte giften, niet over het totale inkomen"
     },
     "anonymized": {
       "title": "Record geanonimiseerd",

@@ -1,5 +1,6 @@
 "use client";
 import type { Donation } from "@donationwatch/core/types/donation";
+import type { PartyYearSums } from "@donationwatch/core/utils/party-weight";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
@@ -20,13 +21,17 @@ import { DonorDonationTimeline } from "./_components/donor-donation-timeline";
 import { DonorDonationTypes } from "./_components/donor-donation-types";
 import { DonorLinkedDonation } from "./_components/donor-linked-donation";
 import { DonorOriginalReceivers } from "./_components/donor-original-receivers";
+import { DonorPartyWeight } from "./_components/donor-party-weight";
 
 export const DonorClientPage = ({
   donorId,
   initialDonations,
+  partyYearSums,
 }: {
   donorId: string;
   initialDonations?: Donation[];
+  /** Party totals for the parties and years this donor gave to. */
+  partyYearSums?: PartyYearSums;
 }) => {
   const countryConfig = useRequiredCountryConfig();
   const t = useTranslations("data");
@@ -108,6 +113,12 @@ export const DonorClientPage = ({
           <DonorLinkedDonation donations={rawDonations} />
           <DonorClientPageContent donations={activeDonations} />
           <DonorDonationTimeline donations={activeDonations} />
+          {partyYearSums ? (
+            <DonorPartyWeight
+              donations={activeDonations}
+              partyYearSums={partyYearSums}
+            />
+          ) : null}
           <DonorOriginalReceivers donations={activeDonations} />
           {hasFeature(countryConfig, Features.DonationType) ? (
             <DonorDonationTypes donations={activeDonations} />

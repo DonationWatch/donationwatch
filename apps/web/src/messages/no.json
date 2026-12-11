@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Navngitte givere per år, uten anonyme bidrag, samlede småbidrag og offentlig støtte. En skravert søyle markerer et ufullstendig år.",
       "toc_title": "Giverlojalitet"
+    },
+    "election_cycles": {
+      "title": "Bidrag til {party} før hvert valg",
+      "toc_title": "Valgsykluser",
+      "intro": "Hver linje summerer de offentliggjorte bidragene {party} mottok mellom to valg, justert etter valgdagen.",
+      "intro_final": "{count, plural, one {Den siste {formattedCount} dagen før valget i {year} mottok {party} {sum} i offentliggjorte bidrag over {minSum}.} other {De siste {formattedCount} dagene før valget i {year} mottok {party} {sum} i offentliggjorte bidrag over {minSum}.}}",
+      "summary_cycle": "{party} mottok {sum} i offentliggjorte bidrag over {minSum} i forkant av valget i {year}.",
+      "summary_cycle_record": "{party} mottok {sum} i offentliggjorte bidrag over {minSum} i forkant av valget i {year}, mer enn i noen tidligere syklus.",
+      "chart_title": "Offentliggjorte bidrag til {party} per valgsyklus",
+      "chart_subtitle": "Kumulative offentliggjorte bidrag etter tid før hvert valg",
+      "estimated_election": "den pågående syklusen antar neste valg i {year}",
+      "full_dates_only": "bare bidrag med fullstendig dato er tatt med",
+      "chart": {
+        "cycle": "Valget {year}",
+        "current": "Denne syklusen så langt",
+        "election_day": "Valgdagen",
+        "years_before": "{count, plural, one {{formattedCount} år før} other {{formattedCount} år før}}",
+        "days_before": "{count, plural, one {{formattedCount} dag før valgdagen} other {{formattedCount} dager før valgdagen}}",
+        "final_stretch": "{count, plural, one {Siste {formattedCount} dag:\n{sum} i {year}} other {Siste {formattedCount} dager:\n{sum} i {year}}}",
+        "final_stretch_column": "{count, plural, one {Siste {formattedCount} dag} other {Siste {formattedCount} dager}}",
+        "by_then": "Til da",
+        "whole_cycle": "Hele syklusen"
+      }
     }
   },
   "origin": {
@@ -648,6 +671,18 @@
       "years": "Donasjonene har variert over årene. Nedenfor vises totale donasjonsbeløp per år, sammen med prosentandelen hvert år utgjør av alle donasjoner fra denne giveren.",
       "chart_subtitle": "Akkumulerte donasjoner fra {donor} til politiske partier i {country}, vist etter beløp og dato siden {minYear}.",
       "toc_title": "Tidslinje"
+    },
+    "party_weight": {
+      "title": "Hvor stor andel av partienes bidrag kom fra {donor}?",
+      "toc_title": "Andel av partibidrag",
+      "intro": "Hver rute viser hvor stor andel av et partis offentliggjorte bidrag i ett år som kom fra {donor}. Jo mørkere ruten er, desto mer avhengig var partiet av denne giveren.",
+      "chart_title": "Andel av partibidrag fra {donor} per år",
+      "chart_subtitle": "Årlig andel av hvert partis offentliggjorte bidrag",
+      "legend": "Andel av partiets offentliggjorte bidrag",
+      "total_given": "Totalt gitt",
+      "cell_title": "{sum} av {total}",
+      "peak": "<b>Høyeste andel:</b> i {year} sto {donor} for {share} ({sum} av {total}) av de offentliggjorte bidragene til <party></party>.",
+      "footnote": "andelene gjelder offentliggjorte bidrag, ikke samlede inntekter"
     },
     "anonymized": {
       "title": "Registrering anonymisert",

@@ -583,6 +583,29 @@
       },
       "chart_subtitle_without_public_funds": "Donateurs nommés par an, hors dons anonymes, petits dons regroupés et financement public. Une barre hachurée indique une année incomplète.",
       "toc_title": "Fidélité des donateurs"
+    },
+    "election_cycles": {
+      "title": "Dons à {party} avant chaque élection",
+      "toc_title": "Cycles électoraux",
+      "intro": "Chaque ligne cumule les dons publiés reçus par {party} entre deux élections, alignés sur le jour du scrutin.",
+      "intro_final": "{count, plural, one {Au cours du dernier {formattedCount} jour avant l'élection de {year}, {party} a reçu {sum} en dons publiés supérieurs à {minSum}.} many {Au cours des {formattedCount} derniers jours avant l'élection de {year}, {party} a reçu {sum} en dons publiés supérieurs à {minSum}.} other {Au cours des {formattedCount} derniers jours avant l'élection de {year}, {party} a reçu {sum} en dons publiés supérieurs à {minSum}.}}",
+      "summary_cycle": "{party} a reçu {sum} de dons publiés supérieurs à {minSum} avant l'élection de {year}.",
+      "summary_cycle_record": "{party} a reçu {sum} de dons publiés supérieurs à {minSum} avant l'élection de {year}, plus que lors de tout cycle précédent.",
+      "chart_title": "Dons publiés à {party} par cycle électoral",
+      "chart_subtitle": "Dons publiés cumulés selon le temps restant avant chaque élection",
+      "estimated_election": "le cycle en cours suppose la prochaine élection en {year}",
+      "full_dates_only": "seuls les dons avec une date complète sont comptés",
+      "chart": {
+        "cycle": "Élection de {year}",
+        "current": "Cycle en cours",
+        "election_day": "Jour du scrutin",
+        "years_before": "{count, plural, one {{formattedCount} an avant} many {{formattedCount} ans avant} other {{formattedCount} ans avant}}",
+        "days_before": "{count, plural, one {{formattedCount} jour avant le scrutin} many {{formattedCount} jours avant le scrutin} other {{formattedCount} jours avant le scrutin}}",
+        "final_stretch": "{count, plural, one {Dernier {formattedCount} jour :\n{sum} en {year}} many {{formattedCount} derniers jours :\n{sum} en {year}} other {{formattedCount} derniers jours :\n{sum} en {year}}}",
+        "final_stretch_column": "{count, plural, one {Dernier {formattedCount} jour} many {{formattedCount} derniers jours} other {{formattedCount} derniers jours}}",
+        "by_then": "À ce stade",
+        "whole_cycle": "Cycle complet"
+      }
     }
   },
   "origin": {
@@ -638,6 +661,18 @@
       "years": "Les dons ont varié au fil des ans. Voici le détail annuel et la part relative de chaque année dans le total des dons de ce donateur.",
       "chart_subtitle": "Dons cumulés de {donor} aux partis en {country}, par montant et date depuis {minYear}.",
       "toc_title": "Chronologie"
+    },
+    "party_weight": {
+      "title": "Quelle part des dons de chaque parti provenait de {donor} ?",
+      "toc_title": "Part des dons aux partis",
+      "intro": "Chaque case indique la part des dons publiés d'un parti sur une année qui provenait de {donor}. Plus la case est foncée, plus le parti dépendait de ce donateur.",
+      "chart_title": "Part des dons aux partis provenant de {donor} par année",
+      "chart_subtitle": "Part annuelle des dons publiés de chaque parti",
+      "legend": "Part des dons publiés du parti",
+      "total_given": "Total donné",
+      "cell_title": "{sum} sur {total}",
+      "peak": "<b>Maximum :</b> en {year}, {donor} a représenté {share} ({sum} sur {total}) des dons publiés reçus par <party></party>.",
+      "footnote": "les parts portent sur les dons publiés, pas sur l'ensemble des recettes"
     },
     "anonymized": {
       "title": "Enregistrement anonymisé",

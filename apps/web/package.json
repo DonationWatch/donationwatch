@@ -17,7 +17,7 @@
     "ssr:check": "node scripts/ssr-check.ts",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:i18n": "i18n-check --source en --locales src/messages && node scripts/i18n/check-plurals.ts",
+    "test:i18n": "i18n-check --source en --locales src/messages && node scripts/i18n/check-plurals.ts && node scripts/i18n/check-rich-tags.ts",
     "test:unit": "vitest run",
     "typecheck": "next typegen && pnpm run cf:typegen && tsc --noEmit"
   },

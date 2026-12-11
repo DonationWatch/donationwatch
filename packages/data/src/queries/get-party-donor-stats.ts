@@ -1,8 +1,10 @@
+import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { Donation } from "@donationwatch/core/types/donation";
 import type {
   DonorChurnSummary,
   DonorConcentrationSummary,
 } from "@donationwatch/core/utils/donor-insights";
+import type { ElectionCyclesHeadline } from "@donationwatch/core/utils/election-cycles";
 
 import {
   DonationField,
@@ -16,6 +18,12 @@ import {
   summarizeDonorChurn,
   summarizeDonorConcentration,
 } from "@donationwatch/core/utils/donor-insights";
+import {
+  computeElectionCycles,
+  summarizeElectionCycles,
+  toElectionCyclesHeadline,
+} from "@donationwatch/core/utils/election-cycles";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 const TOP_DONORS_TO_SHOW = 5;
 const TOP_LATEST_YEAR_DONORS_TO_SHOW = 3;
@@ -77,6 +85,7 @@ export interface PartyDonorStats {
   donationTypes: Partial<Record<DonationType, { sum: number; count: number }>>;
   concentration?: DonorConcentrationSummary;
   churn?: DonorChurnSummary;
+  electionCycles?: ElectionCyclesHeadline;
 }
 
 // The stats the party donors page sends to the client. The per-year donor
@@ -90,10 +99,23 @@ export const toClientPartyDonorStats = ({
 
 export type CountryPartyDonorStats = Record<string, PartyDonorStats>;
 
+export interface PartyDonorStatsOptions {
+  /** The clock; `currentYear` and the running election cycle follow it. */
+  now?: number;
+  /** Year that counts as still in progress; defaults to the year of `now`. */
+  currentYear?: string;
+  /** Adds the election cycle headline when the country publishes full dates. */
+  country?: Pick<CountryConfig, "markers" | "minYear" | "features">;
+}
+
 export const computePartyDonorStats = (
   partyId: string,
   donations: Donation[],
-  currentYear = String(new Date().getFullYear()),
+  {
+    now = Date.now(),
+    currentYear = String(new Date(now).getFullYear()),
+    country,
+  }: PartyDonorStatsOptions = {},
 ): PartyDonorStats | null => {
   let sum = 0;
   let count = 0;
@@ -193,6 +215,15 @@ export const computePartyDonorStats = (
   const churn = summarizeDonorChurn(
     computeDonorChurn(partyDonations, currentYear),
   );
+  const cycleSummary =
+    country && hasFeature(country, Features.Date)
+      ? summarizeElectionCycles(
+          computeElectionCycles(partyDonations, country, now).cycles,
+        )
+      : undefined;
+  const electionCycles = cycleSummary
+    ? toElectionCyclesHeadline(cycleSummary)
+    : undefined;
 
   return {
     sum,
@@ -208,6 +239,7 @@ export const computePartyDonorStats = (
     donationTypes,
     ...(concentration ? { concentration } : {}),
     ...(churn ? { churn } : {}),
+    ...(electionCycles ? { electionCycles } : {}),
   };
 };
 

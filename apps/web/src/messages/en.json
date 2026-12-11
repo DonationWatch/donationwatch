@@ -583,6 +583,29 @@
       },
       "chart_subtitle_without_public_funds": "Named donors per year, excluding anonymous donations, pooled small donations, and state funding. A hatched bar marks an incomplete year.",
       "toc_title": "Donor retention"
+    },
+    "election_cycles": {
+      "title": "{party} donations before each election",
+      "toc_title": "Election cycles",
+      "intro": "Each line tracks cumulative disclosed donations to {party} between elections, aligned on election day.",
+      "intro_final": "{count, plural, one {In the final {formattedCount} day before the {year} election, {party} received {sum} in disclosed donations over {minSum}.} other {In the final {formattedCount} days before the {year} election, {party} received {sum} in disclosed donations over {minSum}.}}",
+      "summary_cycle": "{party} received {sum} in disclosed donations over {minSum} in the run-up to the {year} election.",
+      "summary_cycle_record": "{party} received {sum} in disclosed donations over {minSum} in the run-up to the {year} election, more than in any earlier cycle.",
+      "chart_title": "Disclosed donations to {party} by election cycle",
+      "chart_subtitle": "Cumulative disclosed donations by time before each election",
+      "estimated_election": "the current cycle assumes the next election in {year}",
+      "full_dates_only": "only donations with a full date are counted",
+      "chart": {
+        "cycle": "{year} election",
+        "current": "This cycle so far",
+        "election_day": "Election day",
+        "years_before": "{count, plural, one {{formattedCount} year before} other {{formattedCount} years before}}",
+        "days_before": "{count, plural, one {{formattedCount} day before election day} other {{formattedCount} days before election day}}",
+        "final_stretch": "{count, plural, one {Final {formattedCount} day:\n{sum} in {year}} other {Final {formattedCount} days:\n{sum} in {year}}}",
+        "final_stretch_column": "{count, plural, one {Final {formattedCount} day} other {Final {formattedCount} days}}",
+        "by_then": "By then",
+        "whole_cycle": "Whole cycle"
+      }
     }
   },
   "origin": {
@@ -638,6 +661,18 @@
       "years": "Donations have varied over the years. The following shows the total donation amounts by year, along with the percentage each year contributes to the overall donations made by this donor.",
       "chart_subtitle": "Cumulative donations from {donor} to political parties in {country}, displayed by amount and date since {minYear}.",
       "toc_title": "Timeline"
+    },
+    "party_weight": {
+      "title": "How much of each party's donations came from {donor}?",
+      "toc_title": "Share of party donations",
+      "intro": "Each square shows the share of a party's disclosed donations in one year that came from {donor}. Darker squares mean the party relied more on this donor.",
+      "chart_title": "Share of party donations from {donor} by year",
+      "chart_subtitle": "Annual share of each party's disclosed donations",
+      "legend": "Share of the party's disclosed donations",
+      "total_given": "Total given",
+      "cell_title": "{sum} of {total}",
+      "peak": "<b>Peak:</b> in {year}, {donor} accounted for {share} ({sum} of {total}) of <party></party>'s disclosed donations.",
+      "footnote": "shares refer to disclosed donations, not total income"
     },
     "anonymized": {
       "title": "Record Anonymized",

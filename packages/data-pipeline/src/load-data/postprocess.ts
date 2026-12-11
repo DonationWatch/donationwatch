@@ -234,6 +234,7 @@ const buildPartySums = (
 };
 
 const buildPartyDonorStats = (
+  country: CountryConfig,
   parties: Party[],
   donations: Donation[],
 ): CountryPartyDonorStats => {
@@ -251,7 +252,9 @@ const buildPartyDonorStats = (
   const result: CountryPartyDonorStats = {};
   for (const party of parties) {
     const partyId = party[PartyField.Id];
-    const stats = computePartyDonorStats(partyId, perParty[partyId] ?? []);
+    const stats = computePartyDonorStats(partyId, perParty[partyId] ?? [], {
+      country,
+    });
     if (stats) {
       result[partyId] = stats;
     }
@@ -914,7 +917,7 @@ const postprocess = async (
     fs.writeFile(
       path.join(dataDir, "party-donor-stats.ts"),
       jsonAsTsModuleWithType(
-        JSON.stringify(buildPartyDonorStats(parties, donations)),
+        JSON.stringify(buildPartyDonorStats(countryConfig, parties, donations)),
         {
           name: "CountryPartyDonorStats",
           import:

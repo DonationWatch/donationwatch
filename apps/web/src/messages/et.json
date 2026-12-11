@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Nimelised annetajad aasta kaupa, välja arvatud anonüümsed annetused, koondatud väikeannetused ja riiklik toetus. Viirutatud tulp tähistab pooleliolevat aastat.",
       "toc_title": "Annetajate püsivus"
+    },
+    "election_cycles": {
+      "title": "Annetused erakonnale {party} enne igaid valimisi",
+      "toc_title": "Valimistsüklid",
+      "intro": "Iga joon liidab kokku avalikustatud annetused, mille {party} sai kahe valimise vahel, joondatuna valimispäevale.",
+      "intro_final": "{count, plural, one {Viimase {formattedCount} päeva jooksul enne {year}. aasta valimisi sai {party} {sum} avalikustatud annetustena (üle {minSum}).} other {Viimase {formattedCount} päeva jooksul enne {year}. aasta valimisi sai {party} {sum} avalikustatud annetustena (üle {minSum}).}}",
+      "summary_cycle": "{party} sai enne {year}. aasta valimisi avalikustatud annetusi (üle {minSum}) {sum} väärtuses.",
+      "summary_cycle_record": "{party} sai enne {year}. aasta valimisi avalikustatud annetusi (üle {minSum}) {sum} väärtuses, rohkem kui üheski varasemas tsüklis.",
+      "chart_title": "Avalikustatud annetused erakonnale {party} valimistsüklite kaupa",
+      "chart_subtitle": "Avalikustatud annetused kumulatiivselt, aja järgi enne iga valimist",
+      "estimated_election": "käimasolev tsükkel eeldab järgmisi valimisi aastal {year}",
+      "full_dates_only": "arvesse on võetud ainult täieliku kuupäevaga annetused",
+      "chart": {
+        "cycle": "{year}. aasta valimised",
+        "current": "Käimasolev tsükkel",
+        "election_day": "Valimispäev",
+        "years_before": "{count, plural, one {{formattedCount} aasta enne} other {{formattedCount} aastat enne}}",
+        "days_before": "{count, plural, one {{formattedCount} päev enne valimispäeva} other {{formattedCount} päeva enne valimispäeva}}",
+        "final_stretch": "{count, plural, one {Viimane {formattedCount} päev:\n{sum} aastal {year}} other {Viimased {formattedCount} päeva:\n{sum} aastal {year}}}",
+        "final_stretch_column": "{count, plural, one {Viimane {formattedCount} päev} other {Viimased {formattedCount} päeva}}",
+        "by_then": "Selleks ajaks",
+        "whole_cycle": "Kogu tsükkel"
+      }
     }
   },
   "origin": {
@@ -753,6 +776,18 @@
       "years": "Annetused on aastate jooksul kõikunud. Järgneb iga aasta kogusumma koos protsendiga sellest, kui palju see aasta annab annetuste kogusummast antud annetaja puhul.",
       "chart_subtitle": "Kumulatiivsed annetused {donor} poolt poliitilistele parteidele riigis {country}, kuvatud summa ja kuupäeva järgi alates {minYear}.",
       "toc_title": "Ajajoon"
+    },
+    "party_weight": {
+      "title": "Kui suur osa erakondade annetustest tuli annetajalt {donor}?",
+      "toc_title": "Osa erakondade annetustest",
+      "intro": "Iga ruut näitab, kui suur osa erakonna ühe aasta avalikustatud annetustest tuli annetajalt {donor}. Mida tumedam ruut, seda rohkem sõltus erakond sellest annetajast.",
+      "chart_title": "Annetaja {donor} osakaal erakondade annetustest aastate kaupa",
+      "chart_subtitle": "Iga erakonna avalikustatud annetuste aastane osa",
+      "legend": "Osa erakonna avalikustatud annetustest",
+      "total_given": "Kokku annetatud",
+      "cell_title": "{sum} summast {total}",
+      "peak": "<b>Suurim osa:</b> {year}. aastal moodustas annetaja {donor} {share} ({sum} summast {total}) erakonna <party></party> avalikustatud annetustest.",
+      "footnote": "osad põhinevad avalikustatud annetustel, mitte kogutuludel"
     },
     "anonymized": {
       "title": "Kirje anonümiseeritud",

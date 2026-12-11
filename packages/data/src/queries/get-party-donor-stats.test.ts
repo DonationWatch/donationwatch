@@ -6,9 +6,13 @@ import {
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
+import { Features } from "@donationwatch/core/utils/features";
 import { describe, expect, test } from "vitest";
 
-import { computePartyDonorStats } from "./get-party-donor-stats";
+import {
+  type PartyDonorStatsOptions,
+  computePartyDonorStats,
+} from "./get-party-donor-stats";
 
 describe("computePartyDonorStats", () => {
   test("aggregates party donor statistics accurately", () => {
@@ -191,6 +195,70 @@ describe("computePartyDonorStats", () => {
           topDonor: { name: "Unknown", sum: 10 },
         },
       },
+    });
+  });
+
+  describe("electionCycles", () => {
+    const cdu = "CDU" as ReceiverId;
+    const donation = (
+      id: string,
+      amount: number,
+      date: Donation[DonationField.Date],
+    ): Donation => ({
+      [DonationField.Id]: id,
+      [DonationField.DonorName]: `Donor ${id}`,
+      [DonationField.DonorType]: DonorType.Individual,
+      [DonationField.DonationType]: DonationType.Money,
+      [DonationField.Amount]: amount,
+      [DonationField.Date]: date,
+      [DonationField.Receiver]: cdu,
+      [DonationField.Address]: { [AddressField.Country]: "DE" },
+    });
+    const donations = [
+      donation("1", 100, "2017-01-10"),
+      donation("2", 150, "2020-01-10"),
+      donation("3", 200, "2021-09-01"),
+    ];
+    const country: PartyDonorStatsOptions["country"] & {} = {
+      minYear: "2000",
+      markers: { label: "Election", dates: ["2017-09-24", "2021-09-26"] },
+      features: Features.Date,
+    };
+    const now = new Date("2024-06-01").getTime();
+
+    test("adds the headline of the latest completed cycle", () => {
+      const stats = computePartyDonorStats(cdu, donations, { country, now });
+
+      expect(stats?.electionCycles).toEqual({
+        latestYear: "2021",
+        latestSum: 350,
+        finalStretchSum: 200,
+        isRecord: true,
+      });
+    });
+
+    test("is left out when the country has no full dates", () => {
+      const stats = computePartyDonorStats(cdu, donations, {
+        country: { ...country, features: 0 },
+        now,
+      });
+
+      expect(stats?.electionCycles).toBeUndefined();
+    });
+
+    test("is left out when there is only one cycle to show", () => {
+      const stats = computePartyDonorStats(cdu, donations.slice(0, 1), {
+        country,
+        now,
+      });
+
+      expect(stats?.electionCycles).toBeUndefined();
+    });
+
+    test("is left out without a country", () => {
+      expect(
+        computePartyDonorStats(cdu, donations)?.electionCycles,
+      ).toBeUndefined();
     });
   });
 });

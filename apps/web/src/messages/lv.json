@@ -593,6 +593,29 @@
       },
       "chart_subtitle_without_public_funds": "Vārdā nosauktie ziedotāji gadā, neieskaitot anonīmos ziedojumus, apvienotos mazos ziedojumus un valsts finansējumu. Švīkots stabiņš apzīmē nepabeigtu gadu.",
       "toc_title": "Ziedotāju noturība"
+    },
+    "election_cycles": {
+      "title": "Ziedojumi partijai {party} pirms katrām vēlēšanām",
+      "toc_title": "Vēlēšanu cikli",
+      "intro": "Katra līnija summē publiskotos ziedojumus, ko {party} saņēma starp divām vēlēšanām, izlīdzinot tos pēc vēlēšanu dienas.",
+      "intro_final": "{count, plural, zero {Pēdējās {formattedCount} dienās pirms {year}. gada vēlēšanām {party} saņēma {sum} publiskotos ziedojumos virs {minSum}.} one {Pēdējā {formattedCount} dienā pirms {year}. gada vēlēšanām {party} saņēma {sum} publiskotos ziedojumos virs {minSum}.} other {Pēdējās {formattedCount} dienās pirms {year}. gada vēlēšanām {party} saņēma {sum} publiskotos ziedojumos virs {minSum}.}}",
+      "summary_cycle": "{party} pirms {year}. gada vēlēšanām saņēma publiskotus ziedojumus (virs {minSum}) {sum} apmērā.",
+      "summary_cycle_record": "{party} pirms {year}. gada vēlēšanām saņēma publiskotus ziedojumus (virs {minSum}) {sum} apmērā, vairāk nekā jebkurā agrākā ciklā.",
+      "chart_title": "Publiskotie ziedojumi partijai {party} pa vēlēšanu cikliem",
+      "chart_subtitle": "Kumulatīvie publiskotie ziedojumi pēc laika pirms katrām vēlēšanām",
+      "estimated_election": "pašreizējais cikls pieņem nākamās vēlēšanas {year}. gadā",
+      "full_dates_only": "ieskaitīti tikai ziedojumi ar pilnu datumu",
+      "chart": {
+        "cycle": "{year}. gada vēlēšanas",
+        "current": "Pašreizējais cikls",
+        "election_day": "Vēlēšanu diena",
+        "years_before": "{count, plural, zero {{formattedCount} gadus iepriekš} one {{formattedCount} gadu iepriekš} other {{formattedCount} gadus iepriekš}}",
+        "days_before": "{count, plural, zero {{formattedCount} dienas pirms vēlēšanām} one {{formattedCount} dienu pirms vēlēšanām} other {{formattedCount} dienas pirms vēlēšanām}}",
+        "final_stretch": "{count, plural, zero {Pēdējās {formattedCount} dienas:\n{sum} {year}. gadā} one {Pēdējā {formattedCount} diena:\n{sum} {year}. gadā} other {Pēdējās {formattedCount} dienas:\n{sum} {year}. gadā}}",
+        "final_stretch_column": "{count, plural, zero {Pēdējās {formattedCount} dienas} one {Pēdējā {formattedCount} diena} other {Pēdējās {formattedCount} dienas}}",
+        "by_then": "Līdz tam",
+        "whole_cycle": "Viss cikls"
+      }
     }
   },
   "origin": {
@@ -753,6 +776,18 @@
       "years": "Ziedojumi ir mainījušies gadu gaitā. Tālāk parādītas kopējās ziedojumu summas pēc gadiem, kā arī procentuālais katra gada īpatsvars šī ziedotāja kopējā ziedojumu apjomā.",
       "chart_subtitle": "Kopējie ziedojumi no {donor} politiskajām partijām {country}, attēloti pēc summas un datuma kopš {minYear}.",
       "toc_title": "Laika josla"
+    },
+    "party_weight": {
+      "title": "Cik liela daļa no partiju ziedojumiem nāca no ziedotāja {donor}?",
+      "toc_title": "Daļa partiju ziedojumos",
+      "intro": "Katrs lauciņš rāda, cik liela daļa no partijas publiskotajiem ziedojumiem vienā gadā nāca no ziedotāja {donor}. Jo tumšāks lauciņš, jo vairāk partija bija atkarīga no šī ziedotāja.",
+      "chart_title": "Ziedotāja {donor} daļa partiju ziedojumos pa gadiem",
+      "chart_subtitle": "Ikgadējā daļa no katras partijas publiskotajiem ziedojumiem",
+      "legend": "Daļa no partijas publiskotajiem ziedojumiem",
+      "total_given": "Kopā ziedots",
+      "cell_title": "{sum} no {total}",
+      "peak": "<b>Lielākā daļa:</b> {year}. gadā ziedotājs {donor} veidoja {share} ({sum} no {total}) no <party></party> publiskotajiem ziedojumiem.",
+      "footnote": "daļas attiecas uz publiskotajiem ziedojumiem, nevis kopējiem ienākumiem"
     },
     "anonymized": {
       "title": "Ieraksts anonimizēts",
