@@ -6,8 +6,11 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 
-import { DonationYearsTreemap } from "@/components/charts/donation-years-treemap";
-import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
+import {
+  DonationYearsTreemap,
+  DonationYearsTreemapLoading,
+} from "@/components/charts/donation-years-treemap";
+import { RouteDonationsReady } from "@/components/donations/route-donations-context";
 import { ArticleSection } from "@/components/layout/article";
 import { usePartyDonations } from "@/components/parties/party-donations-context";
 import {
@@ -22,7 +25,7 @@ const SECTION_ID = "sec-party-donors";
 /** Overview treemap and Q&A findings of a party's donors. */
 export const PartyDonorsOverviewSection = () => {
   const {
-    state: { donations, isPending },
+    state: { donations },
     meta: { party, ssrStats },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
@@ -47,14 +50,11 @@ export const PartyDonorsOverviewSection = () => {
     <ArticleSection id={SECTION_ID} title={title}>
       <div className="mb-8 flex min-w-0 flex-col gap-6">
         <PartyDonorPageIntro stats={stats} />
-        {isPending ? (
-          <LoadingChartCard
-            height={600}
-            title={title}
-            subtitle={subtitle}
-            feature="treemap"
-          />
-        ) : (
+        <RouteDonationsReady
+          fallback={
+            <DonationYearsTreemapLoading title={title} subtitle={subtitle} />
+          }
+        >
           <DonationYearsTreemap
             parties={[party]}
             tooSmallAreaColor={party[PartyField.Color]}
@@ -62,7 +62,7 @@ export const PartyDonorsOverviewSection = () => {
             subtitle={subtitle}
             donations={donations}
           />
-        )}
+        </RouteDonationsReady>
         <PartyDonorPageFindings stats={stats} />
       </div>
     </ArticleSection>

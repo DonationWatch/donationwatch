@@ -29,8 +29,24 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 
+import { DonationYearsTreemapLoading } from "@/components/charts/donation-years-treemap";
+import { DonorReceiverHistogramLoading } from "@/components/charts/donor-receiver-histogram";
+import {
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+  YearsRouteDonationsProvider,
+} from "@/components/donations/route-donations-context";
 import { YearsDonorsSummary } from "@/components/donors/years-donors-summary";
-import { Article } from "@/components/layout/article";
+import {
+  Article,
+  ArticleSectionColumn,
+  ArticleSectionOneColumns,
+  ArticleSectionTitle,
+  ArticleSectionTwoColumns,
+  ArticleSectionWrapper,
+} from "@/components/layout/article";
+import Loading from "@/components/loading/loading";
 import {
   fitMetaDescription,
   generateAlternates,
@@ -38,7 +54,13 @@ import {
 } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import { YearsDonorsClientPage } from "./_components/years-donors-client-page";
+import {
+  YearsDonorsHistogram,
+  YearsDonorsInterests,
+  YearsDonorsLeadText,
+  YearsDonorsList,
+  YearsDonorsTreemap,
+} from "./_components/years-donors-widgets";
 
 /** The period's totals, shared by the meta description and the page lead. */
 const loadYearsDonorsData = cache(
@@ -179,45 +201,140 @@ export default async function YearPage(
     ? await getCountryDonorInterests(countryConfig.id)
     : undefined;
   const countryName = getCountryName(countryConfig, tCountries);
+  const yearsRange = formatYearsRange(years);
+  const treemapTitle = t("donors.detail.title");
+  const treemapSubtitle = t("donors.detail.subtitle", {
+    country: countryName,
+    years: yearsRange,
+  });
+  const histogramTitle = t("donors.histogram.title");
+  const histogramSubtitle = t("donors.histogram.subtitle", {
+    country: countryName,
+    years: yearsRange,
+  });
+
+  // Every state keeps the h1 and the server-rendered summary: neither depends
+  // on the filters or the client data.
+  const sectionLead = (
+    <>
+      <ArticleSectionTitle
+        as={"h1"}
+        id={"sec-years-donors"}
+        title={t("donors.detail.heading", {
+          country: countryName,
+          years: yearsRange,
+        })}
+        tocTitle={t("donors.detail.toc_title")}
+      />
+      <YearsDonorsSummary
+        years={years}
+        countryName={countryName}
+        inProgress={isYearInProgress(years)}
+        sum={sum}
+        count={count}
+        donorStats={donorStats}
+      />
+    </>
+  );
 
   return (
     <Article>
-      <YearsDonorsClientPage
-        years={years}
-        donorInterests={donorInterests}
-        sectionTitle={t("donors.detail.heading", {
-          country: countryName,
-          years: formatYearsRange(years),
-        })}
-        sectionTocTitle={t("donors.detail.toc_title")}
-        summary={t("donors.detail.summary")}
-        summary2={t("donors.detail.summary2")}
-        treemapTitle={t("donors.detail.title")}
-        treemapSubtitle={t("donors.detail.subtitle", {
-          country: countryName,
-          years: formatYearsRange(years),
-        })}
-        histogramSectionTitle={t("donors.histogram.title")}
-        histogramSectionTocTitle={t("donors.histogram.toc_title")}
-        histogramP0={t("donors.histogram.p0")}
-        histogramTitle={t("donors.histogram.title")}
-        histogramSubtitle={t("donors.histogram.subtitle", {
-          country: countryName,
-          years: formatYearsRange(years),
-        })}
-        listTitle={t("donors.list.title")}
-        listTocTitle={t("donors.list.toc_title")}
-        listP0={t("donors.list.p0")}
-      >
-        <YearsDonorsSummary
-          years={years}
-          countryName={countryName}
-          inProgress={isYearInProgress(years)}
-          sum={sum}
-          count={count}
-          donorStats={donorStats}
-        />
-      </YearsDonorsClientPage>
+      <YearsRouteDonationsProvider years={years}>
+        <RouteDonationsGate
+          fallback={
+            <ArticleSectionWrapper id={"sec-years-donors"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  {sectionLead}
+                  <RouteDonationsAlert className="mb-6" />
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          }
+        >
+          <ArticleSectionWrapper id={"sec-years-donors"}>
+            <ArticleSectionTwoColumns>
+              <ArticleSectionColumn>
+                {sectionLead}
+                <p className="mb-6">{t("donors.detail.summary")}</p>
+                <p className="mb-6">{t("donors.detail.summary2")}</p>
+                <RouteDonationsReady fallback={null}>
+                  <YearsDonorsLeadText />
+                </RouteDonationsReady>
+              </ArticleSectionColumn>
+              <ArticleSectionColumn>
+                <RouteDonationsReady
+                  fallback={
+                    <DonationYearsTreemapLoading
+                      title={treemapTitle}
+                      subtitle={treemapSubtitle}
+                      years={years}
+                    />
+                  }
+                >
+                  <YearsDonorsTreemap
+                    title={treemapTitle}
+                    subtitle={treemapSubtitle}
+                  />
+                </RouteDonationsReady>
+              </ArticleSectionColumn>
+            </ArticleSectionTwoColumns>
+          </ArticleSectionWrapper>
+
+          <ArticleSectionWrapper id={"sec-histogram"}>
+            <ArticleSectionOneColumns>
+              <ArticleSectionColumn>
+                <ArticleSectionTitle
+                  as={"h2"}
+                  id={"sec-histogram"}
+                  title={histogramTitle}
+                  tocTitle={t("donors.histogram.toc_title")}
+                />
+                <p className="mb-6">{t("donors.histogram.p0")}</p>
+                <RouteDonationsReady
+                  fallback={
+                    <div className="mb-6">
+                      <DonorReceiverHistogramLoading
+                        title={histogramTitle}
+                        subtitle={histogramSubtitle}
+                        years={years}
+                      />
+                    </div>
+                  }
+                >
+                  <YearsDonorsHistogram
+                    title={histogramTitle}
+                    subtitle={histogramSubtitle}
+                  />
+                </RouteDonationsReady>
+              </ArticleSectionColumn>
+            </ArticleSectionOneColumns>
+          </ArticleSectionWrapper>
+
+          {donorInterests ? (
+            <YearsDonorsInterests donorInterests={donorInterests} />
+          ) : null}
+
+          <ArticleSectionWrapper id={"sec-donor-list"}>
+            <ArticleSectionOneColumns>
+              <ArticleSectionColumn>
+                <ArticleSectionTitle
+                  as={"h2"}
+                  id={"sec-donor-list"}
+                  title={t("donors.list.title")}
+                  tocTitle={t("donors.list.toc_title")}
+                />
+                <p className="mb-6">{t("donors.list.p0")}</p>
+                <RouteDonationsReady
+                  fallback={<Loading heightClass="h-[400px]" />}
+                >
+                  <YearsDonorsList />
+                </RouteDonationsReady>
+              </ArticleSectionColumn>
+            </ArticleSectionOneColumns>
+          </ArticleSectionWrapper>
+        </RouteDonationsGate>
+      </YearsRouteDonationsProvider>
     </Article>
   );
 }

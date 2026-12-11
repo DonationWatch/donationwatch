@@ -3,8 +3,11 @@
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 
-import { DonationTypesTreemap } from "@/components/charts/donation-types-treemap";
-import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
+import {
+  DonationTypesTreemap,
+  DonationTypesTreemapLoading,
+} from "@/components/charts/donation-types-treemap";
+import { RouteDonationsReady } from "@/components/donations/route-donations-context";
 import { ArticleSection } from "@/components/layout/article";
 import {
   PartyDonationTypeFindings,
@@ -20,7 +23,7 @@ const SECTION_ID = "sec-party-donation-types";
 /** Breakdown of a party's donations by donation type. */
 export const PartyDonationTypesSection = () => {
   const {
-    state: { donations, isPending },
+    state: { donations },
     meta: { party, ssrStats },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
@@ -48,21 +51,21 @@ export const PartyDonationTypesSection = () => {
           entries={entries}
           totalSum={totalSum}
         />
-        {isPending ? (
-          <LoadingChartCard
-            height={600}
-            title={treemapTitle}
-            subtitle={treemapSubtitle}
-            feature="treemap"
-          />
-        ) : (
+        <RouteDonationsReady
+          fallback={
+            <DonationTypesTreemapLoading
+              title={treemapTitle}
+              subtitle={treemapSubtitle}
+            />
+          }
+        >
           <DonationTypesTreemap
             parties={[party]}
             title={treemapTitle}
             subtitle={treemapSubtitle}
             donations={donations}
           />
-        )}
+        </RouteDonationsReady>
         <PartyDonationTypeFindings entries={entries} totalSum={totalSum} />
       </div>
     </ArticleSection>

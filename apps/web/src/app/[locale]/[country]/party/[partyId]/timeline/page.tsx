@@ -15,12 +15,30 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { Article } from "@/components/layout/article";
+import { DonationPerMonthChartLoading } from "@/components/charts/donation-per-month-chart";
+import { DonationSumChartLoading } from "@/components/charts/donation-sum-chart";
+import {
+  PartyRouteDonationsProvider,
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+} from "@/components/donations/route-donations-context";
+import {
+  Article,
+  ArticleSectionColumn,
+  ArticleSectionOneColumns,
+  ArticleSectionTitle,
+  ArticleSectionWrapper,
+} from "@/components/layout/article";
 import { PartyStructuredData } from "@/components/schema";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import { PartyTimelineClientPage } from "./_components/party-timeline-client-page";
+import {
+  PartyTimelinePerYearChart,
+  PartyTimelineSumChart,
+  PartyTimelineYearList,
+} from "./_components/party-timeline-widgets";
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/party/[partyId]/timeline">,
@@ -92,6 +110,31 @@ export default async function TimelinePage(
     return notFound();
   }
 
+  const hasDate = hasFeature(countryConfig, Features.Date);
+  const countryName = getCountryName(countryConfig, tCountries);
+  const partyShort = party[PartyField.Short];
+  const timelineTitle = t("party.timeline.detail.title", {
+    party: partyShort,
+  });
+  const timelineSummary = t("party.timeline.detail.summary", {
+    party: partyShort,
+  });
+  const chartTitle = t("party.timeline.chart_title", {
+    party: partyShort,
+  });
+  const chartSubtitle = t("party.timeline.subtitle", {
+    party: partyShort,
+    country: countryName,
+  });
+  const perYearTitle = t("per_year_party.title", {
+    party: partyShort,
+  });
+  const perYearSubtitle = t("per_year_party.subtitle", {
+    country: countryName,
+    years: formatYearsRange(countryConfig.years),
+    party: partyShort,
+  });
+
   return (
     <>
       {!hasFeature(countryConfig, Features.Donors) ? (
@@ -99,34 +142,101 @@ export default async function TimelinePage(
           party={party}
           countryConfig={countryConfig}
           locale={locale}
-          countryName={getCountryName(countryConfig, tCountries)}
+          countryName={countryName}
         />
       ) : null}
       <Article>
-        <PartyTimelineClientPage
-          party={party}
-          timelineTitle={t("party.timeline.detail.title", {
-            party: party[PartyField.Short],
-          })}
-          timelineSummary={t("party.timeline.detail.summary", {
-            party: party[PartyField.Short],
-          })}
-          chartTitle={t("party.timeline.chart_title", {
-            party: party[PartyField.Short],
-          })}
-          chartSubtitle={t("party.timeline.subtitle", {
-            party: party[PartyField.Short],
-            country: getCountryName(countryConfig, tCountries),
-          })}
-          perYearTitle={t("per_year_party.title", {
-            party: party[PartyField.Short],
-          })}
-          perYearSubtitle={t("per_year_party.subtitle", {
-            country: getCountryName(countryConfig, tCountries),
-            years: formatYearsRange(countryConfig.years),
-            party: party[PartyField.Short],
-          })}
-        />
+        <PartyRouteDonationsProvider party={party}>
+          <RouteDonationsGate
+            fallback={
+              <ArticleSectionWrapper id={"sec-timeline"}>
+                <ArticleSectionOneColumns>
+                  <ArticleSectionColumn>
+                    <ArticleSectionTitle
+                      id={"sec-timeline"}
+                      title={timelineTitle}
+                    />
+                    {hasDate ? <p>{timelineSummary}</p> : null}
+                    <RouteDonationsAlert className="mb-6" />
+                  </ArticleSectionColumn>
+                </ArticleSectionOneColumns>
+              </ArticleSectionWrapper>
+            }
+          >
+            {hasDate ? (
+              <ArticleSectionWrapper id={"sec-timeline"}>
+                <ArticleSectionOneColumns>
+                  <ArticleSectionColumn>
+                    <ArticleSectionTitle
+                      id={"sec-timeline"}
+                      title={timelineTitle}
+                    />
+                    <p>{timelineSummary}</p>
+                  </ArticleSectionColumn>
+                  <ArticleSectionColumn>
+                    <RouteDonationsReady
+                      fallback={
+                        <DonationSumChartLoading
+                          title={chartTitle}
+                          subtitle={chartSubtitle}
+                          years={countryConfig.years}
+                        />
+                      }
+                    >
+                      <PartyTimelineSumChart
+                        party={party}
+                        title={chartTitle}
+                        subtitle={chartSubtitle}
+                      />
+                    </RouteDonationsReady>
+                  </ArticleSectionColumn>
+                </ArticleSectionOneColumns>
+              </ArticleSectionWrapper>
+            ) : null}
+            <ArticleSectionWrapper id={"sec-per-year"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  {hasDate ? (
+                    <ArticleSectionTitle
+                      id={"sec-per-year"}
+                      title={perYearTitle}
+                    />
+                  ) : (
+                    <ArticleSectionTitle
+                      id={"sec-timeline"}
+                      title={timelineTitle}
+                    />
+                  )}
+                  <p className="mb-6">
+                    {t("party.timeline.detail.per_year", {
+                      party: partyShort,
+                    })}
+                  </p>
+                  <RouteDonationsReady
+                    fallback={
+                      <div className="mb-6">
+                        <DonationPerMonthChartLoading
+                          title={perYearTitle}
+                          subtitle={perYearSubtitle}
+                          years={countryConfig.years}
+                        />
+                      </div>
+                    }
+                  >
+                    <PartyTimelinePerYearChart
+                      party={party}
+                      title={perYearTitle}
+                      subtitle={perYearSubtitle}
+                    />
+                  </RouteDonationsReady>
+                  <RouteDonationsReady fallback={null}>
+                    <PartyTimelineYearList party={party} />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          </RouteDonationsGate>
+        </PartyRouteDonationsProvider>
       </Article>
     </>
   );

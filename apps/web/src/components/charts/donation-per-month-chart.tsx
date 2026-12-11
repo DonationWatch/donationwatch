@@ -9,13 +9,36 @@ import {
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
 import {
   type DonationPerMonthResolution,
   buildDonationPerMonthBarOption,
 } from "./options/bar-options";
 
 export type { DonationPerMonthResolution };
+
+const DONATION_PER_MONTH_CHART_HEIGHT = 350;
+
+export const DonationPerMonthChartLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONATION_PER_MONTH_CHART_HEIGHT}
+    feature="bar"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonationPerMonthChart = ({
   title: chartTitle,
@@ -55,7 +78,7 @@ export const DonationPerMonthChart = ({
 
   return (
     <ExpandableReactEchart
-      height={350}
+      height={DONATION_PER_MONTH_CHART_HEIGHT}
       feature="bar"
       option={option}
       title={chartTitle}

@@ -10,8 +10,12 @@ import { useMemo } from "react";
 import type { InterestsScope } from "@/components/interests/interests-context";
 import type { PartyDonorTypeAnswer } from "@/components/parties/party-donor-type-answer";
 
-import { ErrorAlert } from "@/components/alert";
-import { FilterEmptyState } from "@/components/filter/filter-empty-state";
+import {
+  PartyRouteDonationsProvider,
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+} from "@/components/donations/route-donations-context";
 import { InterestsSection } from "@/components/interests/party-interests-section";
 import Loading from "@/components/loading/loading";
 import {
@@ -19,8 +23,6 @@ import {
   usePartyDonations,
 } from "@/components/parties/party-donations-context";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
-import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import { usePartyRouteDonations } from "@/hooks/use-route-donations";
 
 import { PartyDonationTypesSection } from "./party-donation-types-section";
 import { PartyDonorChurnSection } from "./party-donor-churn-section";
@@ -47,7 +49,7 @@ const PartyDonorInterestsSection = ({
   donorInterests: DonorInterestMap;
 }) => {
   const {
-    state: { donations, isPending },
+    state: { donations },
     meta: { party },
   } = usePartyDonations();
 
@@ -64,11 +66,9 @@ const PartyDonorInterestsSection = ({
     >
       <InterestsSection.Frame>
         <InterestsSection.Intro />
-        {isPending ? (
-          <InterestsSection.LoadingChart />
-        ) : (
+        <RouteDonationsReady fallback={<InterestsSection.LoadingChart />}>
           <InterestsSection.Chart />
-        )}
+        </RouteDonationsReady>
         <InterestsSection.Findings />
       </InterestsSection.Frame>
     </InterestsSection.Provider>
@@ -113,47 +113,48 @@ const PartyDonorsSections = ({
   );
 };
 
+const PartyDonorsContent = ({
+  donorInterests,
+}: {
+  donorInterests?: DonorInterestMap;
+}) => {
+  const {
+    state: { isPending },
+    meta: { ssrStats },
+  } = usePartyDonations();
+
+  if (!ssrStats && isPending) {
+    return <Loading heightClass="h-[80vh]" />;
+  }
+
+  return (
+    <RouteDonationsGate
+      fallback={
+        <PartyDonorsOverviewFallbackSection>
+          <RouteDonationsAlert />
+        </PartyDonorsOverviewFallbackSection>
+      }
+    >
+      <PartyDonorsSections donorInterests={donorInterests} />
+    </RouteDonationsGate>
+  );
+};
+
 export const PartyDonorsClientPage = ({
   party,
   ssrStats,
   latestYearInProgress,
   donorTypeAnswer,
   donorInterests,
-}: PartyDonorsClientPageProps) => {
-  const tData = useTranslations("data");
-  const {
-    donations: filteredDonations,
-    isPending: isPendingClientDonations,
-    pendingStatus,
-    resetFilters,
-  } = usePartyRouteDonations(party);
-
-  if (!ssrStats && isPendingClientDonations) {
-    return <Loading heightClass="h-[80vh]" />;
-  }
-
-  return (
+}: PartyDonorsClientPageProps) => (
+  <PartyRouteDonationsProvider party={party}>
     <PartyDonationsProvider
       party={party}
-      donations={filteredDonations}
-      isPending={isPendingClientDonations}
       ssrStats={ssrStats ?? null}
       latestYearInProgress={latestYearInProgress}
       donorTypeAnswer={donorTypeAnswer}
     >
-      {/* Only the filtered content is replaced; the section title and the
-          unfiltered summary stay. */}
-      {pendingStatus === "error" ? (
-        <PartyDonorsOverviewFallbackSection>
-          <ErrorAlert>{tData("error")}</ErrorAlert>
-        </PartyDonorsOverviewFallbackSection>
-      ) : pendingStatus === "empty" ? (
-        <PartyDonorsOverviewFallbackSection>
-          <FilterEmptyState onReset={resetFilters} />
-        </PartyDonorsOverviewFallbackSection>
-      ) : (
-        <PartyDonorsSections donorInterests={donorInterests} />
-      )}
+      <PartyDonorsContent donorInterests={donorInterests} />
     </PartyDonationsProvider>
-  );
-};
+  </PartyRouteDonationsProvider>
+);

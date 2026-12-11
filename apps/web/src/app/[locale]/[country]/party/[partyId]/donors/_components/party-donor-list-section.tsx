@@ -3,6 +3,7 @@
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 
+import { RouteDonationsReady } from "@/components/donations/route-donations-context";
 import { DonorOverviewList } from "@/components/donors/donor-overview-list";
 import { ArticleSection } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
@@ -15,7 +16,7 @@ const SECTION_ID = "sec-donor-list";
 /** Searchable list of all donors to a party. */
 export const PartyDonorListSection = () => {
   const {
-    state: { donations, isPending },
+    state: { donations },
     meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
@@ -37,15 +38,13 @@ export const PartyDonorListSection = () => {
             country: getCountryName(country, tCountries),
           })}
         </p>
-        {isPending ? (
-          <Loading />
-        ) : (
+        <RouteDonationsReady fallback={<Loading heightClass="h-[400px]" />}>
           <DonorOverviewList
             countryConfig={country}
             party={party}
             donations={donations}
           />
-        )}
+        </RouteDonationsReady>
       </div>
     </ArticleSection>
   );

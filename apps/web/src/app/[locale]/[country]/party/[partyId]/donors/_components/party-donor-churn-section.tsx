@@ -4,8 +4,10 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { useState } from "react";
 
-import { DonorChurnChart } from "@/components/charts/donor-churn-chart";
-import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
+import {
+  DonorChurnChart,
+  DonorChurnChartLoading,
+} from "@/components/charts/donor-churn-chart";
 import {
   computeDonorChurn,
   summarizeDonorChurn,
@@ -60,12 +62,7 @@ export const PartyDonorChurnSection = () => {
             rows={rows}
           />
         ) : (
-          <LoadingChartCard
-            height={420}
-            title={chartTitle}
-            subtitle={chartSubtitle}
-            feature="bar"
-          />
+          <DonorChurnChartLoading title={chartTitle} subtitle={chartSubtitle} />
         )}
         <PartyDonorChurnText party={party} summary={summary} />
       </div>

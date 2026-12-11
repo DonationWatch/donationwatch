@@ -18,9 +18,32 @@ import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { donorPath } from "@/utils/entity-routes";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
 import { extractTreemapClickTarget } from "./options/shared";
 import { buildDonationTypesTreemapOption } from "./options/treemap-options";
+
+const DONATION_TYPES_TREEMAP_HEIGHT = 600;
+
+export const DonationTypesTreemapLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONATION_TYPES_TREEMAP_HEIGHT}
+    feature="treemap"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonationTypesTreemap = ({
   title,
@@ -64,7 +87,7 @@ export const DonationTypesTreemap = ({
 
   return (
     <ExpandableReactEchart
-      height={600}
+      height={DONATION_TYPES_TREEMAP_HEIGHT}
       title={title}
       subtitle={subtitle}
       years={resolvedYears}

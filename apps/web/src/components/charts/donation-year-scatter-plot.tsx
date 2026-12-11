@@ -24,8 +24,42 @@ import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 import { Translation } from "../translation";
-import { StaticReactEchart } from "./expandable-react-echart";
+import { LoadingChartCard, StaticReactEchart } from "./expandable-react-echart";
 import { renderPartyDotHeader } from "./options/tooltip-html";
+
+const SCATTER_HEIGHT_PER_ROW = 86;
+const SCATTER_GRID = {
+  top: 20,
+  right: 20,
+  bottom: 20,
+  left: 20,
+};
+
+export const DonationYearScatterPlotLoading = ({
+  partyCount,
+  title,
+  subtitle,
+  years,
+}: {
+  partyCount: number;
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={Math.max(
+      200,
+      partyCount * SCATTER_HEIGHT_PER_ROW +
+        SCATTER_GRID.top +
+        SCATTER_GRID.bottom,
+    )}
+    heightMode="fixed"
+    feature="scatter"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonationYearScatterPlot = ({
   title: chartTitle,
@@ -114,15 +148,10 @@ export const DonationYearScatterPlot = ({
     }
   });
 
-  const heightPerRow = 86;
+  const heightPerRow = SCATTER_HEIGHT_PER_ROW;
   const axisTitleOffset = 26;
   const partiesCount = Object.keys(partyDonations).length;
-  const grid = {
-    top: 20,
-    right: 20,
-    bottom: 20,
-    left: 20,
-  };
+  const grid = SCATTER_GRID;
 
   Object.entries(partyDonations)
     .filter(([, { donations }]) => donations.length > 0)

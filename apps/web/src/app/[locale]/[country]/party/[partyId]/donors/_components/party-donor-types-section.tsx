@@ -13,6 +13,7 @@ import type { ChartFeature } from "@/components/charts/echart";
 import { DonorTypesPerYearChart } from "@/components/charts/donor-types-per-year-chart";
 import { DonorTypesTreemap } from "@/components/charts/donor-types-treemap";
 import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
+import { RouteDonationsReady } from "@/components/donations/route-donations-context";
 import { ArticleSection } from "@/components/layout/article";
 import { NavigationTab } from "@/components/layout/navigation-tab";
 import {
@@ -46,7 +47,7 @@ interface ChartViewConfig {
 /** Breakdown of a party's donations by donor type. */
 export const PartyDonorTypesSection = () => {
   const {
-    state: { donations, isPending },
+    state: { donations },
     meta: { party, ssrStats },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
@@ -125,16 +126,18 @@ export const PartyDonorTypesSection = () => {
             })}
           </TabList>
           <div className="mt-4">
-            {isPending ? (
-              <LoadingChartCard
-                height={CHART_HEIGHT}
-                title={active.title}
-                subtitle={active.subtitle}
-                feature={active.feature}
-              />
-            ) : (
-              active.chart
-            )}
+            <RouteDonationsReady
+              fallback={
+                <LoadingChartCard
+                  height={CHART_HEIGHT}
+                  title={active.title}
+                  subtitle={active.subtitle}
+                  feature={active.feature}
+                />
+              }
+            >
+              {active.chart}
+            </RouteDonationsReady>
           </div>
         </div>
         <PartyDonorTypeFindings entries={entries} totalSum={totalSum} />

@@ -36,11 +36,22 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
+import { DonationYearScatterPlotLoading } from "@/components/charts/donation-year-scatter-plot";
 import { DynamicStackedPartyDonations } from "@/components/charts/dynamic-stacked-party-line";
+import {
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+  YearsRouteDonationsProvider,
+} from "@/components/donations/route-donations-context";
 import {
   Article,
   ArticleHeader,
   ArticleLead,
+  ArticleSectionColumn,
+  ArticleSectionOneColumns,
+  ArticleSectionTitle,
+  ArticleSectionWrapper,
   ArticleTitle,
 } from "@/components/layout/article";
 import { FilteredYearsCard } from "@/components/years/filtered-years-header";
@@ -52,7 +63,10 @@ import {
 } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import { YearsOverviewClientPage } from "./_components/years-overview-client-page";
+import {
+  YearsOverviewScatterPlot,
+  YearsOverviewStats,
+} from "./_components/years-overview-widgets";
 
 /** Parties that received at least one donation in the selected years. */
 const withDonations = (sums: PartySum[]) =>
@@ -259,35 +273,97 @@ export default async function OverviewPage(props: {
   }
 
   const countryName = getCountryName(countryConfig, tCountries);
+  const yearsRange = formatYearsRange(years);
+  const fundedPartyCount = withDonations(sums).length;
+  const scatterTitle = t("overview.scatter.title");
+  const scatterSubtitle = t("overview.scatter.subtitle", {
+    country: countryName,
+    years: yearsRange,
+  });
+
+  // Every state keeps the h1 and the server-rendered summary: neither depends
+  // on the filters or the client data.
+  const sectionLead = (
+    <>
+      <ArticleSectionTitle
+        as={"h1"}
+        id={"sec-years-overview"}
+        title={t("overview.detail.title", {
+          country: countryName,
+          years: yearsRange,
+        })}
+        tocTitle={t("overview.detail.toc_title")}
+      />
+      <YearsOverviewSummary
+        years={years}
+        countryName={countryName}
+        inProgress={isYearInProgress(years)}
+        partyCount={fundedPartyCount}
+        sum={sum}
+        count={count}
+        biggestDonations={biggestDonations}
+      />
+    </>
+  );
 
   return (
     <Article>
-      <YearsOverviewClientPage
-        years={years}
-        parties={parties}
-        partyYearSums={partyYearSums}
-        sectionTitle={t("overview.detail.title", {
-          country: countryName,
-          years: formatYearsRange(years),
-        })}
-        sectionTocTitle={t("overview.detail.toc_title")}
-        scatterTitle={t("overview.scatter.title")}
-        scatterSummary={t("overview.scatter.summary")}
-        scatterSubtitle={t("overview.scatter.subtitle", {
-          country: countryName,
-          years: formatYearsRange(years),
-        })}
-      >
-        <YearsOverviewSummary
-          years={years}
-          countryName={countryName}
-          inProgress={isYearInProgress(years)}
-          partyCount={withDonations(sums).length}
-          sum={sum}
-          count={count}
-          biggestDonations={biggestDonations}
-        />
-      </YearsOverviewClientPage>
+      <YearsRouteDonationsProvider years={years}>
+        <RouteDonationsGate
+          fallback={
+            <ArticleSectionWrapper id={"sec-years-overview"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  {sectionLead}
+                  <RouteDonationsAlert className="mb-6" />
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          }
+        >
+          <ArticleSectionWrapper id={"sec-years-overview"}>
+            <ArticleSectionOneColumns>
+              <ArticleSectionColumn>
+                {sectionLead}
+                <YearsOverviewStats
+                  parties={parties}
+                  partyYearSums={partyYearSums}
+                />
+              </ArticleSectionColumn>
+            </ArticleSectionOneColumns>
+          </ArticleSectionWrapper>
+
+          {count > 0 ? (
+            <ArticleSectionWrapper id={"sec-scatter"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  <ArticleSectionTitle
+                    as={"h2"}
+                    id={"sec-scatter"}
+                    title={scatterTitle}
+                  />
+                  <p className="mb-6">{t("overview.scatter.summary")}</p>
+                  <RouteDonationsReady
+                    fallback={
+                      <DonationYearScatterPlotLoading
+                        partyCount={fundedPartyCount}
+                        title={scatterTitle}
+                        subtitle={scatterSubtitle}
+                        years={years}
+                      />
+                    }
+                  >
+                    <YearsOverviewScatterPlot
+                      title={scatterTitle}
+                      subtitle={scatterSubtitle}
+                    />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          ) : null}
+        </RouteDonationsGate>
+      </YearsRouteDonationsProvider>
     </Article>
   );
 }

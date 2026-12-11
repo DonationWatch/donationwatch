@@ -8,8 +8,31 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
 import { buildDonorReceiverHistogramOption } from "./options/bar-options";
+
+const DONOR_RECEIVER_HISTOGRAM_HEIGHT = 400;
+
+export const DonorReceiverHistogramLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONOR_RECEIVER_HISTOGRAM_HEIGHT}
+    feature="bar"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonorReceiverHistogram = ({
   title,
@@ -46,7 +69,7 @@ export const DonorReceiverHistogram = ({
 
   return (
     <ExpandableReactEchart
-      height={400}
+      height={DONOR_RECEIVER_HISTOGRAM_HEIGHT}
       title={title}
       subtitle={subtitle}
       years={resolvedYears}

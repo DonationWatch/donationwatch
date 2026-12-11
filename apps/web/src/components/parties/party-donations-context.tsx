@@ -7,6 +7,8 @@ import type { ReactNode } from "react";
 
 import { createContext, use, useMemo } from "react";
 
+import { useRouteDonationsContext } from "@/components/donations/route-donations-context";
+
 import type { PartyDonorTypeAnswer } from "./party-donor-type-answer";
 
 export interface PartyDonationsContextValue {
@@ -38,24 +40,24 @@ export function usePartyDonations(): PartyDonationsContextValue {
 
 interface PartyDonationsProviderProps {
   party: Party;
-  donations: Donation[];
-  isPending: boolean;
   ssrStats: ClientPartyDonorStats | null;
   latestYearInProgress: boolean;
   donorTypeAnswer: PartyDonorTypeAnswer | null;
   children: ReactNode;
 }
 
-/** Provides party donations, loading state, and SSR metadata to sections on the party donors page. */
+/** Provides party donations (from RouteDonationsProvider), loading state, and SSR metadata to sections on the party donors page. */
 export const PartyDonationsProvider = ({
   party,
-  donations,
-  isPending,
   ssrStats,
   latestYearInProgress,
   donorTypeAnswer,
   children,
 }: PartyDonationsProviderProps) => {
+  const {
+    state: { donations, isPending },
+  } = useRouteDonationsContext();
+
   const value = useMemo<PartyDonationsContextValue>(
     () => ({
       state: { donations, isPending },

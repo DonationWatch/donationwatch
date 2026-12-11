@@ -2,7 +2,6 @@
 
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { ReactNode } from "react";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
@@ -14,19 +13,15 @@ import {
 
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
-import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 export const PartyTimelineText = ({
   party,
   donations,
-  chart,
 }: {
   party: Party;
   donations: Donation[];
-  chart?: ReactNode;
 }) => {
   const country = useRequiredCountryConfig();
-  const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
 
   let sum = 0;
@@ -42,37 +37,29 @@ export const PartyTimelineText = ({
   });
 
   return (
-    <>
-      <p className="mb-6">
-        {t("party.timeline.detail.per_year", {
-          party: party[PartyField.Short],
-        })}
-      </p>
-      {chart ? <div className="mb-6">{chart}</div> : null}
-      <ul className="mx-2 py-2 text-sm *:py-1">
-        {Object.entries(perYearSums).map(([year, yearSum]) => {
-          return (
-            <li
-              key={year}
-              className="flex w-full items-center justify-between text-sm font-semibold"
-            >
-              <span>{year}</span>
-              <span className="tabular-nums">
-                <span>
-                  {formatCountryCurrency(browserBasedLocale, yearSum, country)}
-                </span>{" "}
-                <span
-                  className={
-                    "text-muted-foreground hidden w-14 text-right lg:inline-block"
-                  }
-                >
-                  ({formatPercentFormat(browserBasedLocale, yearSum / sum)})
-                </span>
+    <ul className="mx-2 py-2 text-sm *:py-1">
+      {Object.entries(perYearSums).map(([year, yearSum]) => {
+        return (
+          <li
+            key={year}
+            className="flex w-full items-center justify-between text-sm font-semibold"
+          >
+            <span>{year}</span>
+            <span className="tabular-nums">
+              <span>
+                {formatCountryCurrency(browserBasedLocale, yearSum, country)}
+              </span>{" "}
+              <span
+                className={
+                  "text-muted-foreground hidden w-14 text-right lg:inline-block"
+                }
+              >
+                ({formatPercentFormat(browserBasedLocale, yearSum / sum)})
               </span>
-            </li>
-          );
-        })}
-      </ul>
-    </>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 };

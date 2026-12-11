@@ -12,8 +12,32 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 
 import type { DonorConcentration } from "./options/donor-concentration-options";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
 import { buildDonorParetoOption } from "./options/donor-concentration-options";
+
+const DONOR_PARETO_CHART_HEIGHT = 420;
+
+export const DonorParetoChartLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONOR_PARETO_CHART_HEIGHT}
+    heightMode="fixed"
+    feature="bar"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonorParetoChart = ({
   title,
@@ -37,7 +61,7 @@ export const DonorParetoChart = ({
 
   return (
     <ExpandableReactEchart
-      height={420}
+      height={DONOR_PARETO_CHART_HEIGHT}
       heightMode="fixed"
       title={title}
       subtitle={subtitle}

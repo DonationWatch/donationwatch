@@ -4,8 +4,10 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
-import { DonorParetoChart } from "@/components/charts/donor-pareto-chart";
-import { LoadingChartCard } from "@/components/charts/expandable-react-echart";
+import {
+  DonorParetoChart,
+  DonorParetoChartLoading,
+} from "@/components/charts/donor-pareto-chart";
 import {
   PARETO_TOP_DONORS,
   computeDonorConcentration,
@@ -70,11 +72,9 @@ export const PartyDonorConcentrationSection = () => {
             years={years}
           />
         ) : (
-          <LoadingChartCard
-            height={420}
+          <DonorParetoChartLoading
             title={chartTitle}
             subtitle={chartSubtitle}
-            feature="bar"
           />
         )}
         <PartyDonorConcentrationText party={party} summary={summary} />

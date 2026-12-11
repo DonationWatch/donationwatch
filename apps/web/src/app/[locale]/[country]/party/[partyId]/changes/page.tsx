@@ -13,10 +13,23 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { Article } from "@/components/layout/article";
+import {
+  PartyRouteDonationsProvider,
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+} from "@/components/donations/route-donations-context";
+import {
+  Article,
+  ArticleSectionColumn,
+  ArticleSectionOneColumns,
+  ArticleSectionTitle,
+  ArticleSectionWrapper,
+} from "@/components/layout/article";
+import Loading from "@/components/loading/loading";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import { PartyChangesClientPage } from "./_components/party-changes-client-page";
+import { PartyChangesTable } from "./_components/party-changes-table";
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/party/[partyId]/changes">,
@@ -77,18 +90,59 @@ export default async function ChangesPage(
 
   const party = getParty(countryConfig.id, partyId);
 
+  const title = t("party.changes.detail.title", {
+    party: party[PartyField.Short],
+  });
+  const tocTitle = t("party.changes.detail.toc_title");
+  const summary = t("party.changes.detail.summary", {
+    party: party[PartyField.Short],
+  });
+
+  const lead = (
+    <>
+      <ArticleSectionTitle
+        id={"sec-party-changes"}
+        title={title}
+        tocTitle={tocTitle}
+      />
+      <p className="mb-6">{summary}</p>
+    </>
+  );
+
   return (
     <Article>
-      <PartyChangesClientPage
-        party={party}
-        title={t("party.changes.detail.title", {
-          party: party[PartyField.Short],
-        })}
-        tocTitle={t("party.changes.detail.toc_title")}
-        summary={t("party.changes.detail.summary", {
-          party: party[PartyField.Short],
-        })}
-      />
+      <PartyRouteDonationsProvider party={party}>
+        <ArticleSectionWrapper id={"sec-party-changes"}>
+          <ArticleSectionOneColumns>
+            <ArticleSectionColumn>
+              <RouteDonationsGate
+                fallback={
+                  <>
+                    {lead}
+                    <RouteDonationsAlert className="mb-6" />
+                  </>
+                }
+              >
+                <RouteDonationsReady
+                  fallback={
+                    <>
+                      {lead}
+                      <Loading heightClass="h-[80vh]" />
+                    </>
+                  }
+                >
+                  <PartyChangesTable
+                    party={party}
+                    title={title}
+                    tocTitle={tocTitle}
+                    description={summary}
+                  />
+                </RouteDonationsReady>
+              </RouteDonationsGate>
+            </ArticleSectionColumn>
+          </ArticleSectionOneColumns>
+        </ArticleSectionWrapper>
+      </PartyRouteDonationsProvider>
     </Article>
   );
 }

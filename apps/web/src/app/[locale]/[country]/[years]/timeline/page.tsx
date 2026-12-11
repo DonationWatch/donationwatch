@@ -18,11 +18,32 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
-import { Article } from "@/components/layout/article";
+import { InfoAlert } from "@/components/alert";
+import { DonationPerMonthChartLoading } from "@/components/charts/donation-per-month-chart";
+import { DonationSumChartLoading } from "@/components/charts/donation-sum-chart";
+import {
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+  YearsRouteDonationsProvider,
+} from "@/components/donations/route-donations-context";
+import {
+  Article,
+  ArticleSectionColumn,
+  ArticleSectionOneColumns,
+  ArticleSectionTitle,
+  ArticleSectionTwoColumns,
+  ArticleSectionWrapper,
+} from "@/components/layout/article";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import { YearsTimelineClientPage } from "./_components/years-timeline-client-page";
+import {
+  YearsTimelinePerMonthChart,
+  YearsTimelinePeriodText,
+  YearsTimelineSumChart,
+  YearsTimelineTimeseriesText,
+} from "./_components/years-timeline-widgets";
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/[years]/timeline">,
@@ -101,10 +122,8 @@ export default async function TimelinePage(
     years,
   );
 
-  const resolution =
-    !hasYearOnlyDonations && hasFeature(countryConfig, Features.Date)
-      ? "month"
-      : "year";
+  const hasDate = hasFeature(countryConfig, Features.Date);
+  const resolution = !hasYearOnlyDonations && hasDate ? "month" : "year";
   const chartStrings =
     resolution === "month"
       ? {
@@ -118,27 +137,125 @@ export default async function TimelinePage(
           description: "per_year.description" as const,
         };
 
+  const countryName = getCountryName(countryConfig, tCountries);
+  const yearsRange = formatYearsRange(years);
+  const timelineTitle = t("timeline.detail.title");
+  const timelineTocTitle = t("timeline.detail.toc_title");
+  const timelineSummary = t("timeline.detail.summary");
+  const sumChartTitle = t("years.title");
+  const sumChartSubtitle = t("years.subtitle", {
+    country: countryName,
+    years: yearsRange,
+  });
+  const perMonthTitle = t(chartStrings.title);
+  const perMonthDescription = t(chartStrings.description);
+  const perMonthSubtitle = t(chartStrings.subtitle, {
+    country: countryName,
+    years: yearsRange,
+  });
+
+  const timelineLead = (
+    <>
+      <ArticleSectionTitle
+        as={"h1"}
+        id={"sec-timeline"}
+        title={timelineTitle}
+        tocTitle={timelineTocTitle}
+      />
+      <p className="mb-6">{timelineSummary}</p>
+    </>
+  );
+
+  const perMonthLead = (
+    <>
+      <ArticleSectionTitle
+        as={resolution === "month" ? "h2" : "h1"}
+        id={"sec-per-month"}
+        title={perMonthTitle}
+      />
+      {resolution === "year" && hasDate ? (
+        <div className="mb-6">
+          <InfoAlert>{t("timeline.year_resolution_note")}</InfoAlert>
+        </div>
+      ) : null}
+      <p className="mb-6">{perMonthDescription}</p>
+    </>
+  );
+
   return (
     <Article>
-      <YearsTimelineClientPage
-        years={years}
-        resolution={resolution}
-        timelineTitle={t("timeline.detail.title")}
-        timelineTocTitle={t("timeline.detail.toc_title")}
-        timelineSummary={t("timeline.detail.summary")}
-        sumChartTitle={t("years.title")}
-        sumChartSubtitle={t("years.subtitle", {
-          country: getCountryName(countryConfig, tCountries),
-          years: formatYearsRange(years),
-        })}
-        perMonthTitle={t(chartStrings.title)}
-        perMonthDescription={t(chartStrings.description)}
-        perMonthSubtitle={t(chartStrings.subtitle, {
-          country: getCountryName(countryConfig, tCountries),
-          years: formatYearsRange(years),
-        })}
-        yearResolutionNote={t("timeline.year_resolution_note")}
-      />
+      <YearsRouteDonationsProvider years={years}>
+        <RouteDonationsGate
+          fallback={
+            <ArticleSectionWrapper
+              id={resolution === "month" ? "sec-timeline" : "sec-per-month"}
+            >
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  {resolution === "month" ? timelineLead : perMonthLead}
+                  <RouteDonationsAlert className="mb-6" />
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          }
+        >
+          {resolution === "month" ? (
+            <ArticleSectionWrapper id={"sec-timeline"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  {timelineLead}
+                  <RouteDonationsReady fallback={null}>
+                    <YearsTimelineTimeseriesText />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+                <ArticleSectionColumn>
+                  <RouteDonationsReady
+                    fallback={
+                      <DonationSumChartLoading
+                        title={sumChartTitle}
+                        subtitle={sumChartSubtitle}
+                        years={years}
+                      />
+                    }
+                  >
+                    <YearsTimelineSumChart
+                      title={sumChartTitle}
+                      subtitle={sumChartSubtitle}
+                    />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          ) : null}
+          <ArticleSectionWrapper id={"sec-per-month"}>
+            <ArticleSectionTwoColumns>
+              <ArticleSectionColumn>
+                {perMonthLead}
+                <RouteDonationsReady fallback={null}>
+                  <YearsTimelinePeriodText resolution={resolution} />
+                </RouteDonationsReady>
+              </ArticleSectionColumn>
+              <ArticleSectionColumn>
+                <RouteDonationsReady
+                  fallback={
+                    <DonationPerMonthChartLoading
+                      title={perMonthTitle}
+                      subtitle={perMonthSubtitle}
+                      years={years}
+                    />
+                  }
+                >
+                  <YearsTimelinePerMonthChart
+                    resolution={resolution}
+                    title={perMonthTitle}
+                    subtitle={perMonthSubtitle}
+                  />
+                </RouteDonationsReady>
+              </ArticleSectionColumn>
+            </ArticleSectionTwoColumns>
+          </ArticleSectionWrapper>
+        </RouteDonationsGate>
+      </YearsRouteDonationsProvider>
     </Article>
   );
 }

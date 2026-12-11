@@ -82,7 +82,6 @@ const PAGES: Record<string, PageCheck> = {
   "[locale]/[country]/[years]/donors": { path: `/${COUNTRY}/${YEAR}/donors` },
   "[locale]/[country]/[years]/timeline": {
     path: `/${COUNTRY}/${YEAR}/timeline`,
-    fixme: "the h1 and lead render only on the client",
   },
   "[locale]/[country]/[years]/origin": {
     path: `/${COUNTRY}/${YEAR}/origin`,

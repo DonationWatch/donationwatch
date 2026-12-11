@@ -17,11 +17,22 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
-import { Article } from "@/components/layout/article";
+import {
+  RouteDonationsAlert,
+  RouteDonationsGate,
+  RouteDonationsReady,
+  YearsRouteDonationsProvider,
+} from "@/components/donations/route-donations-context";
+import {
+  Article,
+  ArticleSectionTitle,
+  ArticleSectionWrapper,
+} from "@/components/layout/article";
+import Loading from "@/components/loading/loading";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import { YearsChangesClientPage } from "./_components/years-changes-client-page";
+import { YearsChangesTable } from "./_components/years-changes-table";
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/[years]/changes">,
@@ -95,14 +106,51 @@ export default async function ChangesPage(
     );
   }
 
+  const title = t("changes.detail.title");
+  const tocTitle = t("changes.detail.toc_title");
+  const summary = t("changes.detail.summary");
+
+  const lead = (
+    <>
+      <ArticleSectionTitle
+        as={"h1"}
+        id={"sec-years-changes"}
+        title={title}
+        tocTitle={tocTitle}
+      />
+      <p className="mb-6">{summary}</p>
+    </>
+  );
+
   return (
     <Article>
-      <YearsChangesClientPage
-        years={years}
-        title={t("changes.detail.title")}
-        tocTitle={t("changes.detail.toc_title")}
-        summary={t("changes.detail.summary")}
-      />
+      <YearsRouteDonationsProvider years={years}>
+        <ArticleSectionWrapper id={"sec-years-changes"}>
+          <RouteDonationsGate
+            fallback={
+              <>
+                {lead}
+                <RouteDonationsAlert className="mb-6" />
+              </>
+            }
+          >
+            <RouteDonationsReady
+              fallback={
+                <>
+                  {lead}
+                  <Loading heightClass="h-[80vh]" />
+                </>
+              }
+            >
+              <YearsChangesTable
+                title={title}
+                tocTitle={tocTitle}
+                description={summary}
+              />
+            </RouteDonationsReady>
+          </RouteDonationsGate>
+        </ArticleSectionWrapper>
+      </YearsRouteDonationsProvider>
     </Article>
   );
 }

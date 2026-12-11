@@ -5,7 +5,10 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { resolveCssVarColor, useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
 import {
   buildDonorChurnOption,
   type DonorChurnColors,
@@ -30,6 +33,27 @@ const churnColors = (isDark: boolean): DonorChurnColors =>
         lost: resolveCssVarColor("--color-rose-500", "#ff2056"),
       };
 
+const DONOR_CHURN_CHART_HEIGHT = 420;
+
+export const DonorChurnChartLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONOR_CHURN_CHART_HEIGHT}
+    heightMode="fixed"
+    feature="bar"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
+
 export const DonorChurnChart = ({
   title,
   subtitle,
@@ -48,7 +72,7 @@ export const DonorChurnChart = ({
 
   return (
     <ExpandableReactEchart
-      height={420}
+      height={DONOR_CHURN_CHART_HEIGHT}
       heightMode="fixed"
       title={title}
       subtitle={subtitle}

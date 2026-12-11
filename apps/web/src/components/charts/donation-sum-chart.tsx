@@ -13,11 +13,34 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations } from "@/hooks/use-client-translations";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
 import {
   buildDonationStackedTimeseriesOption,
   buildDonationSumTimeseriesOption,
 } from "./options/timeseries-options";
+
+const DONATION_SUM_CHART_HEIGHT = 550;
+
+export const DonationSumChartLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONATION_SUM_CHART_HEIGHT}
+    feature="line"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonationSumChart = ({
   title: chartTitle,
@@ -76,7 +99,7 @@ export const DonationSumChart = ({
 
   return (
     <ExpandableReactEchart
-      height={550}
+      height={DONATION_SUM_CHART_HEIGHT}
       feature="line"
       option={option}
       title={chartTitle}
@@ -128,7 +151,7 @@ export const DonationStackedTimeseriesChart = ({
 
   return (
     <ExpandableReactEchart
-      height={550}
+      height={DONATION_SUM_CHART_HEIGHT}
       feature="line"
       option={option}
       title={chartTitle}
