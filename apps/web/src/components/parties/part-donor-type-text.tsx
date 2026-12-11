@@ -1,10 +1,8 @@
 "use client";
 
-import type { Donation } from "@donationwatch/core/types/donation";
+import type { DonorType } from "@donationwatch/core/types/donor";
 import type { Party } from "@donationwatch/core/types/party";
 
-import { DonationField } from "@donationwatch/core/types/donation";
-import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
@@ -25,38 +23,21 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 
 export type PartyDonorTypeEntry = [DonorType, { sum: number; count: number }];
 
+/** The donor types of the stats, biggest first, and their total. */
 export function summarizePartyDonorTypes(
-  party: Party,
-  donations: Donation[],
-  ssrDonorTypes?: Partial<Record<DonorType, { sum: number; count: number }>>,
+  donorTypes?: Partial<Record<DonorType, { sum: number; count: number }>>,
 ): { entries: PartyDonorTypeEntry[]; totalSum: number } {
-  const sumByType: Partial<Record<DonorType, { sum: number; count: number }>> =
-    {};
-  let totalSum = 0;
-
-  if (donations.length > 0) {
-    donations.forEach((donation) => {
-      if (donation[DonationField.Receiver] !== party[PartyField.Id]) return;
-
-      const donorType = donation[DonationField.DonorType] ?? DonorType.Other;
-
-      sumByType[donorType] ??= { sum: 0, count: 0 };
-      sumByType[donorType].sum += donation[DonationField.Amount];
-      sumByType[donorType].count++;
-
-      totalSum += donation[DonationField.Amount];
-    });
-  } else if (ssrDonorTypes) {
-    for (const [type, stats] of Object.entries(ssrDonorTypes)) {
-      if (!stats) continue;
-      sumByType[type as unknown as DonorType] = stats;
-      totalSum += stats.sum;
-    }
-  }
-
-  const entries = (
-    Object.entries(sumByType) as unknown as PartyDonorTypeEntry[]
-  ).toSorted(([, a], [, b]) => b.sum - a.sum);
+  const entries = Object.entries(donorTypes ?? {})
+    .filter(
+      (entry): entry is [string, { sum: number; count: number }] =>
+        entry[1] !== undefined,
+    )
+    .map(([type, stats]): PartyDonorTypeEntry => [
+      Number(type) as DonorType,
+      stats,
+    ])
+    .toSorted(([, a], [, b]) => b.sum - a.sum);
+  const totalSum = entries.reduce((acc, [, stats]) => acc + stats.sum, 0);
 
   return { entries, totalSum };
 }

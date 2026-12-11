@@ -12,13 +12,16 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { DonationOriginBreakdownLoading } from "@/components/donations/donation-origin";
+import {
+  DonationOriginBreakdown,
+  DonationOriginSumText,
+} from "@/components/donations/donation-origin";
 import { DonationOriginLead } from "@/components/donations/donation-origin-lead";
+import { OriginStatsProvider } from "@/components/donations/origin-stats-context";
 import {
   PartyRouteDonationsProvider,
   RouteDonationsAlert,
   RouteDonationsGate,
-  RouteDonationsReady,
 } from "@/components/donations/route-donations-context";
 import {
   Article,
@@ -26,11 +29,6 @@ import {
   ArticleSectionOneColumns,
   ArticleSectionWrapper,
 } from "@/components/layout/article";
-
-import {
-  PartyOriginBreakdown,
-  PartyOriginSumText,
-} from "./_components/party-origin-widgets";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -73,37 +71,29 @@ export default async function OverviewPage(
   return (
     <Article>
       <PartyRouteDonationsProvider party={party}>
-        <ArticleSectionWrapper id={"sec-origin"}>
-          <ArticleSectionOneColumns>
-            <ArticleSectionColumn>
-              <DonationOriginLead
-                locale={params.locale}
-                countryConfig={countryConfig}
-                as={"h2"}
-              >
-                <RouteDonationsGate
-                  fallback={<RouteDonationsAlert className="mb-6" />}
+        {/* No precomputed party stats: the widgets wait for the donations */}
+        <OriginStatsProvider parties={[party]}>
+          <ArticleSectionWrapper id={"sec-origin"}>
+            <ArticleSectionOneColumns>
+              <ArticleSectionColumn>
+                <DonationOriginLead
+                  locale={params.locale}
+                  countryConfig={countryConfig}
+                  as={"h2"}
                 >
-                  <RouteDonationsReady fallback={null}>
-                    <PartyOriginSumText party={party} />
-                  </RouteDonationsReady>
-                </RouteDonationsGate>
-              </DonationOriginLead>
-            </ArticleSectionColumn>
-          </ArticleSectionOneColumns>
-        </ArticleSectionWrapper>
-        <RouteDonationsGate fallback={null}>
-          <RouteDonationsReady
-            fallback={
-              <DonationOriginBreakdownLoading
-                subtitle={breakdownSubtitle}
-                years={countryConfig.years}
-              />
-            }
-          >
-            <PartyOriginBreakdown party={party} subtitle={breakdownSubtitle} />
-          </RouteDonationsReady>
-        </RouteDonationsGate>
+                  <RouteDonationsGate
+                    fallback={<RouteDonationsAlert className="mb-6" />}
+                  >
+                    <DonationOriginSumText />
+                  </RouteDonationsGate>
+                </DonationOriginLead>
+              </ArticleSectionColumn>
+            </ArticleSectionOneColumns>
+          </ArticleSectionWrapper>
+          <RouteDonationsGate fallback={null}>
+            <DonationOriginBreakdown subtitle={breakdownSubtitle} />
+          </RouteDonationsGate>
+        </OriginStatsProvider>
       </PartyRouteDonationsProvider>
     </Article>
   );

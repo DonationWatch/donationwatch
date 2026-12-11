@@ -342,3 +342,141 @@ export const aggregateDonationInterests = (
     unionStats,
   };
 };
+
+/** Amounts and donor counts of one tag or macro-domain in an `InterestsSummary`. */
+export interface InterestAmounts {
+  core: number;
+  partial: number;
+  coreCount: number;
+  partialCount: number;
+  donors: number;
+}
+
+/**
+ * Compact, precomputed form of the interests aggregation for one recipient.
+ * The pipeline stores it, so the server can render the interests text before
+ * the client loads the donations; the client summarizes the loaded donations
+ * the same way. Tags and domains without a match are left out.
+ */
+export interface InterestsSummary {
+  total: number;
+  /** Deduplicated amounts across all tracked tags. */
+  tracked: { core: number; partial: number };
+  tags: Partial<Record<PolicyInterestTag, InterestAmounts>>;
+  domains: Partial<
+    Record<
+      PolicyMacroDomain,
+      Omit<InterestAmounts, "coreCount" | "partialCount">
+    >
+  >;
+}
+
+/** Aggregates donations into an `InterestsSummary`. */
+export const summarizeDonationInterests = (
+  donations: readonly Donation[],
+  interestMap: DonorInterestMap,
+): InterestsSummary => {
+  const { totalPartyDonations: total, tagStats } = aggregateDonationInterests(
+    donations,
+    interestMap,
+  );
+  const union = aggregateInterestUnion(
+    ALL_POLICY_INTEREST_TAGS,
+    donations,
+    interestMap,
+    total,
+  );
+  const tags: InterestsSummary["tags"] = {};
+  for (const stat of tagStats) {
+    if (stat.uniqueDonorsCount === 0) continue;
+    tags[stat.tag] = {
+      core: stat.coreAmount,
+      partial: stat.partialAmount,
+      coreCount: stat.coreCount,
+      partialCount: stat.partialCount,
+      donors: stat.uniqueDonorsCount,
+    };
+  }
+
+  const domains: InterestsSummary["domains"] = {};
+  for (const stat of aggregateMacroDomainStats(donations, interestMap, total)) {
+    if (stat.uniqueDonorsCount === 0) continue;
+    domains[stat.domain] = {
+      core: stat.coreAmount,
+      partial: stat.partialAmount,
+      donors: stat.uniqueDonorsCount,
+    };
+  }
+
+  return {
+    total,
+    tracked: { core: union.coreAmount, partial: union.partialAmount },
+    tags,
+    domains,
+  };
+};
+
+/** Expands an `InterestsSummary` back into the stats shape that `aggregateDonationInterests` returns. */
+export const expandInterestsSummary = (
+  summary: InterestsSummary,
+): {
+  totalPartyDonations: number;
+  tagStats: TagExposureStats[];
+  macroDomainStats: MacroDomainExposureStats[];
+  tracked: InterestsSummary["tracked"];
+} => {
+  const { total } = summary;
+  const share = (amount: number) => (total > 0 ? amount / total : 0);
+
+  const tagStats = ALL_POLICY_INTEREST_TAGS.map((tag): TagExposureStats => {
+    const meta = POLICY_INTEREST_TAG_METADATA[tag];
+    const amounts = summary.tags[tag];
+    const core = amounts?.core ?? 0;
+    const partial = amounts?.partial ?? 0;
+    return {
+      tag,
+      label: meta.label,
+      slug: meta.slug,
+      description: meta.description,
+      macroDomain: meta.macroDomain,
+      macroDomainLabel: meta.macroDomainLabel,
+      color: meta.color,
+      coreAmount: core,
+      partialAmount: partial,
+      totalExposureAmount: core + partial,
+      coreCount: amounts?.coreCount ?? 0,
+      partialCount: amounts?.partialCount ?? 0,
+      uniqueDonorsCount: amounts?.donors ?? 0,
+      shareOfTotalPartyDonations: share(core + partial),
+      coreShareOfTotalPartyDonations: share(core),
+    };
+  });
+
+  const macroDomainStats = ALL_POLICY_MACRO_DOMAINS.map(
+    (domain): MacroDomainExposureStats => {
+      const amounts = summary.domains[domain];
+      const core = amounts?.core ?? 0;
+      const partial = amounts?.partial ?? 0;
+      return {
+        domain,
+        label: POLICY_MACRO_DOMAIN_LABELS[domain],
+        slug: POLICY_MACRO_DOMAIN_SLUGS[domain],
+        description: POLICY_MACRO_DOMAIN_DESCRIPTIONS[domain],
+        color: POLICY_MACRO_DOMAIN_COLORS[domain],
+        coreAmount: core,
+        partialAmount: partial,
+        totalExposureAmount: core + partial,
+        uniqueDonorsCount: amounts?.donors ?? 0,
+        shareOfTotalPartyDonations: share(core + partial),
+        coreShareOfTotalPartyDonations: share(core),
+      };
+    },
+  );
+
+  return {
+    totalPartyDonations: total,
+    tagStats,
+    macroDomainStats,
+    tracked: summary.tracked,
+  };
+};

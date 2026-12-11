@@ -45,6 +45,7 @@ const createContextValue = (
     },
     isPending: pendingStatus === "loading",
     pendingStatus,
+    loadedDonations: pendingStatus === "ready" ? [] : null,
   },
   actions: {
     resetFilters: vi.fn(),

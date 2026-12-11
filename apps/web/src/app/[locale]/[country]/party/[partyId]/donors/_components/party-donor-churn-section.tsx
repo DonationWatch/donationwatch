@@ -8,10 +8,7 @@ import {
   DonorChurnChart,
   DonorChurnChartLoading,
 } from "@/components/charts/donor-churn-chart";
-import {
-  computeDonorChurn,
-  summarizeDonorChurn,
-} from "@/components/charts/options/donor-churn-options";
+import { computeDonorChurn } from "@/components/charts/options/donor-churn-options";
 import { ArticleSection } from "@/components/layout/article";
 import { usePartyDonations } from "@/components/parties/party-donations-context";
 import {
@@ -26,18 +23,19 @@ const SECTION_ID = "sec-party-donor-churn";
 /** New, returning and lost donors of a party per year. */
 export const PartyDonorChurnSection = () => {
   const {
-    state: { donations, isPending },
-    meta: { party, ssrStats },
+    state: { loadedDonations, stats },
+    meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_churn");
   // Read the clock once, not on every render
   const [now] = useState(() => Date.now());
-  const activeDonations = isPending ? undefined : donations;
+  // The chart needs the loaded donations; the text reads the stats
+  const activeDonations = loadedDonations ?? undefined;
   const rows = activeDonations
     ? computeDonorChurn(activeDonations, String(new Date(now).getFullYear()))
     : null;
-  const summary = rows ? summarizeDonorChurn(rows) : ssrStats?.churn;
+  const summary = stats?.churn;
 
   if (!summary) return null;
 

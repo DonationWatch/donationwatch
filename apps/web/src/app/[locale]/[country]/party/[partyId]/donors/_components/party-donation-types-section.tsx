@@ -23,17 +23,15 @@ const SECTION_ID = "sec-party-donation-types";
 /** Breakdown of a party's donations by donation type. */
 export const PartyDonationTypesSection = () => {
   const {
-    state: { donations },
-    meta: { party, ssrStats },
+    state: { donations, stats },
+    meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donation_types");
   const tCountries = useTranslations("countries");
 
   const { entries, totalSum } = summarizePartyDonationTypes(
-    party,
-    donations,
-    ssrStats?.donationTypes,
+    stats?.donationTypes,
   );
 
   const partyName = party[PartyField.Short];

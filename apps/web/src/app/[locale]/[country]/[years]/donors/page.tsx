@@ -54,8 +54,10 @@ import {
 } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
+import { YearsDonorsStatsProvider } from "./_components/years-donors-stats-context";
 import {
   YearsDonorsHistogram,
+  YearsDonorsHistogramText,
   YearsDonorsInterests,
   YearsDonorsLeadText,
   YearsDonorsList,
@@ -240,100 +242,102 @@ export default async function YearPage(
   return (
     <Article>
       <YearsRouteDonationsProvider years={years}>
-        <RouteDonationsGate
-          fallback={
+        <YearsDonorsStatsProvider
+          ssrStats={donorStats?.yearsDonors}
+          donorInterests={donorInterests}
+        >
+          <RouteDonationsGate
+            fallback={
+              <ArticleSectionWrapper id={"sec-years-donors"}>
+                <ArticleSectionOneColumns>
+                  <ArticleSectionColumn>
+                    {sectionLead}
+                    <RouteDonationsAlert className="mb-6" />
+                  </ArticleSectionColumn>
+                </ArticleSectionOneColumns>
+              </ArticleSectionWrapper>
+            }
+          >
             <ArticleSectionWrapper id={"sec-years-donors"}>
-              <ArticleSectionOneColumns>
+              <ArticleSectionTwoColumns>
                 <ArticleSectionColumn>
                   {sectionLead}
-                  <RouteDonationsAlert className="mb-6" />
+                  <p className="mb-6">{t("donors.detail.summary")}</p>
+                  <p className="mb-6">{t("donors.detail.summary2")}</p>
+                  <YearsDonorsLeadText />
+                </ArticleSectionColumn>
+                <ArticleSectionColumn>
+                  <RouteDonationsReady
+                    fallback={
+                      <DonationYearsTreemapLoading
+                        title={treemapTitle}
+                        subtitle={treemapSubtitle}
+                        years={years}
+                      />
+                    }
+                  >
+                    <YearsDonorsTreemap
+                      title={treemapTitle}
+                      subtitle={treemapSubtitle}
+                    />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+              </ArticleSectionTwoColumns>
+            </ArticleSectionWrapper>
+
+            <ArticleSectionWrapper id={"sec-histogram"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  <ArticleSectionTitle
+                    as={"h2"}
+                    id={"sec-histogram"}
+                    title={histogramTitle}
+                    tocTitle={t("donors.histogram.toc_title")}
+                  />
+                  <p className="mb-6">{t("donors.histogram.p0")}</p>
+                  <RouteDonationsReady
+                    fallback={
+                      <div className="mb-6">
+                        <DonorReceiverHistogramLoading
+                          title={histogramTitle}
+                          subtitle={histogramSubtitle}
+                          years={years}
+                        />
+                      </div>
+                    }
+                  >
+                    <YearsDonorsHistogram
+                      title={histogramTitle}
+                      subtitle={histogramSubtitle}
+                    />
+                  </RouteDonationsReady>
+                  <YearsDonorsHistogramText />
                 </ArticleSectionColumn>
               </ArticleSectionOneColumns>
             </ArticleSectionWrapper>
-          }
-        >
-          <ArticleSectionWrapper id={"sec-years-donors"}>
-            <ArticleSectionTwoColumns>
-              <ArticleSectionColumn>
-                {sectionLead}
-                <p className="mb-6">{t("donors.detail.summary")}</p>
-                <p className="mb-6">{t("donors.detail.summary2")}</p>
-                <RouteDonationsReady fallback={null}>
-                  <YearsDonorsLeadText />
-                </RouteDonationsReady>
-              </ArticleSectionColumn>
-              <ArticleSectionColumn>
-                <RouteDonationsReady
-                  fallback={
-                    <DonationYearsTreemapLoading
-                      title={treemapTitle}
-                      subtitle={treemapSubtitle}
-                      years={years}
-                    />
-                  }
-                >
-                  <YearsDonorsTreemap
-                    title={treemapTitle}
-                    subtitle={treemapSubtitle}
+
+            <YearsDonorsInterests />
+
+            <ArticleSectionWrapper id={"sec-donor-list"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  <ArticleSectionTitle
+                    as={"h2"}
+                    id={"sec-donor-list"}
+                    title={t("donors.list.title")}
+                    tocTitle={t("donors.list.toc_title")}
                   />
-                </RouteDonationsReady>
-              </ArticleSectionColumn>
-            </ArticleSectionTwoColumns>
-          </ArticleSectionWrapper>
-
-          <ArticleSectionWrapper id={"sec-histogram"}>
-            <ArticleSectionOneColumns>
-              <ArticleSectionColumn>
-                <ArticleSectionTitle
-                  as={"h2"}
-                  id={"sec-histogram"}
-                  title={histogramTitle}
-                  tocTitle={t("donors.histogram.toc_title")}
-                />
-                <p className="mb-6">{t("donors.histogram.p0")}</p>
-                <RouteDonationsReady
-                  fallback={
-                    <div className="mb-6">
-                      <DonorReceiverHistogramLoading
-                        title={histogramTitle}
-                        subtitle={histogramSubtitle}
-                        years={years}
-                      />
-                    </div>
-                  }
-                >
-                  <YearsDonorsHistogram
-                    title={histogramTitle}
-                    subtitle={histogramSubtitle}
-                  />
-                </RouteDonationsReady>
-              </ArticleSectionColumn>
-            </ArticleSectionOneColumns>
-          </ArticleSectionWrapper>
-
-          {donorInterests ? (
-            <YearsDonorsInterests donorInterests={donorInterests} />
-          ) : null}
-
-          <ArticleSectionWrapper id={"sec-donor-list"}>
-            <ArticleSectionOneColumns>
-              <ArticleSectionColumn>
-                <ArticleSectionTitle
-                  as={"h2"}
-                  id={"sec-donor-list"}
-                  title={t("donors.list.title")}
-                  tocTitle={t("donors.list.toc_title")}
-                />
-                <p className="mb-6">{t("donors.list.p0")}</p>
-                <RouteDonationsReady
-                  fallback={<Loading heightClass="h-[400px]" />}
-                >
-                  <YearsDonorsList />
-                </RouteDonationsReady>
-              </ArticleSectionColumn>
-            </ArticleSectionOneColumns>
-          </ArticleSectionWrapper>
-        </RouteDonationsGate>
+                  <p className="mb-6">{t("donors.list.p0")}</p>
+                  <RouteDonationsReady
+                    fallback={<Loading heightClass="h-[400px]" />}
+                  >
+                    <YearsDonorsList />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          </RouteDonationsGate>
+        </YearsDonorsStatsProvider>
       </YearsRouteDonationsProvider>
     </Article>
   );

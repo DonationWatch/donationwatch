@@ -6,7 +6,6 @@ import {
   ELECTION_CYCLE_FINAL_DAYS,
   computeElectionCycles,
   summarizeElectionCycles,
-  toElectionCyclesHeadline,
 } from "@donationwatch/core/utils/election-cycles";
 import {
   formatCompactCountryCurrency,
@@ -29,8 +28,8 @@ const SECTION_ID = "sec-party-election-cycles";
 /** How a party's disclosed donations build up from one election to the next. */
 export const PartyElectionCyclesSection = () => {
   const {
-    state: { donations, isPending },
-    meta: { party, ssrStats },
+    state: { donations, loadedDonations, stats },
+    meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const locale = useBrowserBasedLocale();
@@ -38,17 +37,16 @@ export const PartyElectionCyclesSection = () => {
   // Read the clock once, not on every render
   const [now] = useState(() => Date.now());
 
+  // The chart and its footnotes need the loaded donations; the text reads the stats
   const result = useMemo(
     () =>
-      isPending ? undefined : computeElectionCycles(donations, country, now),
-    [donations, country, now, isPending],
+      loadedDonations
+        ? computeElectionCycles(loadedDonations, country, now)
+        : undefined,
+    [loadedDonations, country, now],
   );
   const summary = result ? summarizeElectionCycles(result.cycles) : undefined;
-  const headline = summary
-    ? toElectionCyclesHeadline(summary)
-    : isPending
-      ? ssrStats?.electionCycles
-      : undefined;
+  const headline = stats?.electionCycles;
   const years = useMemo(
     () => [...new Set(donations.map((d) => donationYear(d)))].toSorted(),
     [donations],

@@ -9,7 +9,10 @@ import type {
   DonorMetaSource,
   DonorMetaRelation,
 } from "@donationwatch/core/types/donor";
-import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
+import type {
+  DonorInterestAttribution,
+  DonorInterestMap,
+} from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
 import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
 import type { TransparencyData } from "@donationwatch/core/types/transparency";
@@ -41,6 +44,7 @@ import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { convertToEur } from "@donationwatch/core/utils/currency";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { donorIdFor, donorShard } from "@donationwatch/core/utils/entity-id";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { sumPartySums } from "@donationwatch/core/utils/math";
 import { getLongName } from "@donationwatch/core/utils/party";
 import { donationDateSorter } from "@donationwatch/core/utils/sort";
@@ -237,6 +241,7 @@ const buildPartyDonorStats = (
   country: CountryConfig,
   parties: Party[],
   donations: Donation[],
+  donorInterests: DonorInterestMap,
 ): CountryPartyDonorStats => {
   const perParty: Record<string, Donation[]> = {};
   for (const party of parties) {
@@ -254,6 +259,7 @@ const buildPartyDonorStats = (
     const partyId = party[PartyField.Id];
     const stats = computePartyDonorStats(partyId, perParty[partyId] ?? [], {
       country,
+      donorInterests,
     });
     if (stats) {
       result[partyId] = stats;
@@ -917,7 +923,14 @@ const postprocess = async (
     fs.writeFile(
       path.join(dataDir, "party-donor-stats.ts"),
       jsonAsTsModuleWithType(
-        JSON.stringify(buildPartyDonorStats(countryConfig, parties, donations)),
+        JSON.stringify(
+          buildPartyDonorStats(
+            countryConfig,
+            parties,
+            donations,
+            donorInterests,
+          ),
+        ),
         {
           name: "CountryPartyDonorStats",
           import:
@@ -949,6 +962,15 @@ const postprocess = async (
             years: countryConfig.years,
             legislativeYears: countryConfig.legislativeYears,
             parties: partyIds,
+            pageStats: {
+              partyList: parties,
+              ...(hasFeature(countryConfig, Features.DonorInterests)
+                ? { donorInterests }
+                : {}),
+              ...(hasFeature(countryConfig, Features.Origin)
+                ? { originCountry: countryConfig }
+                : {}),
+            },
           }),
         ),
         {

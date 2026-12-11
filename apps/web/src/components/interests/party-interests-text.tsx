@@ -57,6 +57,7 @@ const filterActiveTags = (sortedTags: TagExposureStats[], viewMode: ViewMode) =>
 export const PartyInterestsIntro = () => {
   const {
     state: {
+      hasSummary,
       totalPartyDonations,
       totalTrackedExposure,
       sortedTags,
@@ -187,43 +188,46 @@ export const PartyInterestsIntro = () => {
         </div>
       </div>
 
-      <p>
-        {partyDisplayName
-          ? t(viewMode === "exposure" ? "summary.exposure" : "summary.core", {
-              total: formatCountryCurrency(
-                locale,
-                totalPartyDonations,
-                country,
-              ),
-              party: partyDisplayName,
-              tracked: formatCountryCurrency(
-                locale,
-                totalTrackedExposure,
-                country,
-              ),
-              percent: formatPercent(exposureRatio),
-            })
-          : t(
-              viewMode === "exposure"
-                ? "summary.exposure_years"
-                : "summary.core_years",
-              {
+      {/* No totals yet: a year range without precomputed stats, while the donations load */}
+      {hasSummary ? (
+        <p>
+          {partyDisplayName
+            ? t(viewMode === "exposure" ? "summary.exposure" : "summary.core", {
                 total: formatCountryCurrency(
                   locale,
                   totalPartyDonations,
                   country,
                 ),
-                years: yearsLabel,
+                party: partyDisplayName,
                 tracked: formatCountryCurrency(
                   locale,
                   totalTrackedExposure,
                   country,
                 ),
                 percent: formatPercent(exposureRatio),
-              },
-            )}
-        {topIndustriesSentence ? ` ${topIndustriesSentence}` : ""}
-      </p>
+              })
+            : t(
+                viewMode === "exposure"
+                  ? "summary.exposure_years"
+                  : "summary.core_years",
+                {
+                  total: formatCountryCurrency(
+                    locale,
+                    totalPartyDonations,
+                    country,
+                  ),
+                  years: yearsLabel,
+                  tracked: formatCountryCurrency(
+                    locale,
+                    totalTrackedExposure,
+                    country,
+                  ),
+                  percent: formatPercent(exposureRatio),
+                },
+              )}
+          {topIndustriesSentence ? ` ${topIndustriesSentence}` : ""}
+        </p>
+      ) : null}
     </div>
   );
 };

@@ -91,6 +91,17 @@ A new dataset touches four places (see `period-donor-stats` as an example):
 
 Then run `pnpm data:postprocess` (and `pnpm data:fake --force` for the e2e dataset): the web app cannot import the module until it has been generated. Generated modules under `packages/data/src/countries/` are gitignored, except for a few tracked ones (`git ls-files packages/data/src/countries/germany` lists them), so a new dataset is not committed.
 
+### Text That Follows the Filters
+
+Page text that summarizes loaded donations and follows the filters (top donors, industry shares, origin totals) must render on the server so server HTML matches hydrated text without layout shift. Use one stats function per page scope (see `YearsDonorsStatsProvider` and `computeYearsDonorsStats` as a reference):
+
+1.  **Stats function:** A pure function in `packages/data/src/queries/` takes donations and returns the stats behind the text. Postprocess and the client call the same function so server and client text agree.
+2.  **Stored result:** Postprocess stores the result for each precomputable page (a field of `period-donor-stats` or `party-donor-stats`). Year ranges without an entry keep `stats` null until the donations load; render the text only when `stats` is set so the server HTML omits zero totals.
+3.  **Switch:** The page passes the stored result to its page provider, which calls `useRouteStats(ssrStats, compute)` from `route-donations-context.tsx` (returning stored stats until donations are ready, then the filtered stats). A widget with a single reader can call `useRouteStats` directly.
+4.  **Sections:** Text reads `state.stats` from the provider. Charts and opened list details read `state.loadedDonations` (null until ready) or sit inside `RouteDonationsReady` with a loading placeholder.
+
+To add a fact to the text, add a field to the stats function, read it in the section, and regenerate the data as above. Verify by comparing section text (`section[aria-labelledby^=sec-]`) with JavaScript disabled against the hydrated page for both a single year and a legislative period (`pnpm ssr:check` only checks headings and leads).
+
 ## Updating Donor Metadata
 
 We maintain a metadata file for each country to link donors to Wikipedia and define relationships between donors (e.g., family members, subsidiaries).

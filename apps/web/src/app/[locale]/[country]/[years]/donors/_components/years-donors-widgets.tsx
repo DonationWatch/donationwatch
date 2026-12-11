@@ -1,7 +1,5 @@
 "use client";
 
-import type { DonorInterestMap } from "@donationwatch/core/types/interests";
-
 import { useMemo } from "react";
 
 import type { InterestsScope } from "@/components/interests/interests-context";
@@ -17,18 +15,18 @@ import { YearsDonorHistogramText } from "@/components/donors/years-donor-histogr
 import { YearsDonorPageText } from "@/components/donors/years-donor-page-text";
 import { InterestsSection } from "@/components/interests/party-interests-section";
 
+import { useYearsDonorsStats } from "./years-donors-stats-context";
+
+/** The donor facts of the lead. */
 export const YearsDonorsLeadText = () => {
   const {
-    state: { donations, activeYears, activeParties },
-  } = useRouteDonationsContext();
+    state: { stats },
+    meta: { years },
+  } = useYearsDonorsStats();
 
-  return (
-    <YearsDonorPageText
-      years={activeYears}
-      parties={activeParties}
-      donations={donations}
-    />
-  );
+  if (!stats) return null;
+
+  return <YearsDonorPageText years={years} highlights={stats.highlights} />;
 };
 
 export const YearsDonorsTreemap = ({
@@ -67,42 +65,56 @@ export const YearsDonorsHistogram = ({
   } = useRouteDonationsContext();
 
   return (
-    <>
-      <div className="mb-6">
-        <DonorReceiverHistogram
-          years={activeYears}
-          parties={activeParties}
-          title={title}
-          subtitle={subtitle}
-          donations={donations}
-        />
-      </div>
-      <YearsDonorHistogramText
+    <div className="mb-6">
+      <DonorReceiverHistogram
         years={activeYears}
         parties={activeParties}
+        title={title}
+        subtitle={subtitle}
         donations={donations}
       />
-    </>
+    </div>
   );
 };
 
-export const YearsDonorsInterests = ({
-  donorInterests,
-}: {
-  donorInterests: DonorInterestMap;
-}) => {
+/** The text below the histogram; the donor lists of its rows need the loaded donations. */
+export const YearsDonorsHistogramText = () => {
   const {
-    state: { donations, activeYears },
+    state: { stats, donorSumsByPartyCount },
+    meta: { years },
+  } = useYearsDonorsStats();
+
+  if (!stats) return null;
+
+  return (
+    <YearsDonorHistogramText
+      years={years}
+      buckets={stats.highlights.partyCountBuckets}
+      donorSumsByPartyCount={donorSumsByPartyCount}
+    />
+  );
+};
+
+export const YearsDonorsInterests = () => {
+  const {
+    state: { stats },
+    meta: { years, donorInterests },
+  } = useYearsDonorsStats();
+  const {
+    state: { donations },
   } = useRouteDonationsContext();
 
   const scope = useMemo<InterestsScope>(
-    () => ({ kind: "years", years: activeYears }),
-    [activeYears],
+    () => ({ kind: "years", years }),
+    [years],
   );
+
+  if (!donorInterests) return null;
 
   return (
     <InterestsSection.Provider
       scope={scope}
+      summary={stats?.interests ?? null}
       donations={donations}
       donorInterests={donorInterests}
     >

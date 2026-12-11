@@ -6,7 +6,9 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { getPartyFullAndShortName } from "@donationwatch/core/utils/party";
 import { getParty } from "@donationwatch/data/config/parties";
+import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
+import { getSinglePartyYearAmounts } from "@donationwatch/data/queries/get-parties-sum";
 import {
   isValidCountry,
   isValidLocale,
@@ -97,10 +99,11 @@ export default async function TimelinePage(
 
   const { locale, country, partyId } = params;
 
-  const [t, tCountries, countryConfig] = await Promise.all([
+  const [t, tCountries, countryConfig, partyYearSums] = await Promise.all([
     getTranslations({ locale }),
     getTranslations({ locale, namespace: "countries" }),
     getCountryConfig(country),
+    getPartyYearStatsByYear(country),
   ]);
 
   if (!isValidParty(partyId, countryConfig)) return notFound();
@@ -229,9 +232,13 @@ export default async function TimelinePage(
                       subtitle={perYearSubtitle}
                     />
                   </RouteDonationsReady>
-                  <RouteDonationsReady fallback={null}>
-                    <PartyTimelineYearList party={party} />
-                  </RouteDonationsReady>
+                  <PartyTimelineYearList
+                    party={party}
+                    ssrYearSums={getSinglePartyYearAmounts(
+                      partyYearSums,
+                      party[PartyField.Id],
+                    )}
+                  />
                 </ArticleSectionColumn>
               </ArticleSectionOneColumns>
             </ArticleSectionWrapper>

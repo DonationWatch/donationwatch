@@ -12,7 +12,6 @@ import {
 import {
   PARETO_TOP_DONORS,
   computeDonorConcentration,
-  summarizeDonorConcentration,
 } from "@/components/charts/options/donor-concentration-options";
 import { ArticleSection } from "@/components/layout/article";
 import { usePartyDonations } from "@/components/parties/party-donations-context";
@@ -29,21 +28,20 @@ const SECTION_ID = "sec-party-donor-concentration";
 /** How much of a party's disclosed donations comes from its biggest donors. */
 export const PartyDonorConcentrationSection = () => {
   const {
-    state: { donations, isPending },
-    meta: { party, ssrStats },
+    state: { loadedDonations, stats },
+    meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_concentration");
   const browserBasedLocale = useBrowserBasedLocale();
   const name = party[PartyField.Short];
 
-  const activeDonations = isPending ? undefined : donations;
+  // The chart needs the loaded donations; the text reads the stats
+  const activeDonations = loadedDonations ?? undefined;
   const concentration = activeDonations
     ? computeDonorConcentration(activeDonations)
     : null;
-  const summary = concentration
-    ? summarizeDonorConcentration(concentration)
-    : ssrStats?.concentration;
+  const summary = stats?.concentration;
 
   if (!summary) return null;
 

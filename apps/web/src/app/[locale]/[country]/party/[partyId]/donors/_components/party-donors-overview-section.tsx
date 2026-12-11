@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
-import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 
 import {
   DonationYearsTreemap,
@@ -25,17 +24,12 @@ const SECTION_ID = "sec-party-donors";
 /** Overview treemap and Q&A findings of a party's donors. */
 export const PartyDonorsOverviewSection = () => {
   const {
-    state: { donations },
-    meta: { party, ssrStats },
+    state: { donations, stats },
+    meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donors");
   const tCountries = useTranslations("countries");
-
-  const stats =
-    donations.length > 0
-      ? computePartyDonorStats(party[PartyField.Id], donations)
-      : ssrStats;
 
   if (!stats) return null;
 
@@ -81,7 +75,7 @@ export const PartyDonorsOverviewFallbackSection = ({
   children: ReactNode;
 }) => {
   const {
-    meta: { party, ssrStats },
+    meta: { party, unfilteredStats },
   } = usePartyDonations();
   const t = useTranslations("party.donors");
 
@@ -91,7 +85,9 @@ export const PartyDonorsOverviewFallbackSection = ({
       title={t("title", { party: party[PartyField.Short] })}
     >
       <div className="mb-8 flex min-w-0 flex-col gap-6">
-        {ssrStats ? <PartyDonorPageIntro stats={ssrStats} /> : null}
+        {unfilteredStats ? (
+          <PartyDonorPageIntro stats={unfilteredStats} />
+        ) : null}
         {children}
       </div>
     </ArticleSection>

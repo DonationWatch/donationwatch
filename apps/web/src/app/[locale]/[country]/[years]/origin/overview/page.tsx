@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 
-import { getCountryName } from "@donationwatch/core/utils/countries";
-import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { deserializeYears } from "@donationwatch/core/utils/serializers";
 import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
+import { getCountryPeriodDonorStats } from "@donationwatch/data/loader/period-donor-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getPeriodDonorStats } from "@donationwatch/data/queries/get-period-donor-stats";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { DonationOriginBreakdownLoading } from "@/components/donations/donation-origin";
+import { DonationOriginSumText } from "@/components/donations/donation-origin";
 import { DonationOriginLead } from "@/components/donations/donation-origin-lead";
+import { OriginStatsProvider } from "@/components/donations/origin-stats-context";
 import {
   RouteDonationsAlert,
   RouteDonationsGate,
-  RouteDonationsReady,
   YearsRouteDonationsProvider,
 } from "@/components/donations/route-donations-context";
 import {
@@ -28,10 +28,7 @@ import {
 import { generateAlternates, isCanonicalYearRange } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import {
-  YearsOriginBreakdown,
-  YearsOriginSumText,
-} from "./_components/years-origin-widgets";
+import { YearsOriginBreakdown } from "./_components/years-origin-widgets";
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/[years]/origin/overview">,
@@ -67,50 +64,38 @@ export default async function OverviewPage(
   setRequestLocale(params.locale);
 
   const years = deserializeYears(params.years);
-  const [t, tCountries, countryConfig] = await Promise.all([
-    getTranslations({ locale: params.locale }),
-    getTranslations({ locale: params.locale, namespace: "countries" }),
-    getCountryConfig(params.country),
-  ]);
-  const breakdownSubtitle = t("origin.country.subtitle", {
-    country: getCountryName(countryConfig, tCountries),
-    years: formatYearsRange(years),
-  });
+  const countryConfig = await getCountryConfig(params.country);
+  // Only single years and legislative periods have precomputed stats
+  const originStats = getPeriodDonorStats(
+    await getCountryPeriodDonorStats(params.country),
+    years,
+  )?.origin;
 
   return (
     <Article>
       <YearsRouteDonationsProvider years={years}>
-        <ArticleSectionWrapper id={"sec-origin"}>
-          <ArticleSectionOneColumns>
-            <ArticleSectionColumn>
-              <DonationOriginLead
-                locale={params.locale}
-                countryConfig={countryConfig}
-                as={"h1"}
-              >
-                <RouteDonationsGate
-                  fallback={<RouteDonationsAlert className="mb-6" />}
+        <OriginStatsProvider ssrStats={originStats}>
+          <ArticleSectionWrapper id={"sec-origin"}>
+            <ArticleSectionOneColumns>
+              <ArticleSectionColumn>
+                <DonationOriginLead
+                  locale={params.locale}
+                  countryConfig={countryConfig}
+                  as={"h1"}
                 >
-                  <RouteDonationsReady fallback={null}>
-                    <YearsOriginSumText />
-                  </RouteDonationsReady>
-                </RouteDonationsGate>
-              </DonationOriginLead>
-            </ArticleSectionColumn>
-          </ArticleSectionOneColumns>
-        </ArticleSectionWrapper>
-        <RouteDonationsGate fallback={null}>
-          <RouteDonationsReady
-            fallback={
-              <DonationOriginBreakdownLoading
-                subtitle={breakdownSubtitle}
-                years={years}
-              />
-            }
-          >
+                  <RouteDonationsGate
+                    fallback={<RouteDonationsAlert className="mb-6" />}
+                  >
+                    <DonationOriginSumText />
+                  </RouteDonationsGate>
+                </DonationOriginLead>
+              </ArticleSectionColumn>
+            </ArticleSectionOneColumns>
+          </ArticleSectionWrapper>
+          <RouteDonationsGate fallback={null}>
             <YearsOriginBreakdown />
-          </RouteDonationsReady>
-        </RouteDonationsGate>
+          </RouteDonationsGate>
+        </OriginStatsProvider>
       </YearsRouteDonationsProvider>
     </Article>
   );

@@ -1,14 +1,24 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
+import {
+  AddressField,
+  DonationField,
+} from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { describe, expect, test } from "vitest";
 
 import type { PartyYearStatsByYear } from "../loader/party-year-stats";
 
-import { getPartiesSum, getSinglePartyYearsSums } from "./get-parties-sum";
+import {
+  getPartiesSum,
+  getSinglePartyYearAmounts,
+  getSinglePartyYearsSums,
+  sumDonationsByParty,
+  sumPartyDonationsByYear,
+} from "./get-parties-sum";
 
 const makeParty = (id: string): Party => ({
   [PartyField.Id]: id as ReceiverId,
@@ -116,5 +126,58 @@ describe("getSinglePartyYearsSums", () => {
     expect(
       getSinglePartyYearsSums(partyYearSums, "UNKNOWN" as ReceiverId),
     ).toEqual({});
+  });
+});
+
+describe("sumDonationsByParty", () => {
+  // The donations behind the 2022 and 2023 party year sums
+  const donation = (
+    id: string,
+    receiver: ReceiverId,
+    amount: number,
+    date: string,
+  ): Donation => ({
+    [DonationField.Id]: id,
+    [DonationField.DonorName]: `Donor ${id}`,
+    [DonationField.Amount]: amount,
+    [DonationField.Date]: date,
+    [DonationField.Receiver]: receiver,
+    [DonationField.Address]: { [AddressField.Country]: "DE" },
+  });
+  const donations = [
+    donation("1", cdu, 60_000, "2022-01-01"),
+    donation("2", cdu, 40_000, "2022-06-01"),
+    donation("3", spd, 40_000, "2022-04-01"),
+    donation("4", cdu, 50_000, "2023-03-01"),
+    ...[1, 2, 3, 4].map((i) => donation(`s${i}`, spd, 50_000, "2023-11-01")),
+    donation("x", "AFD" as ReceiverId, 10_000, "2023-01-01"),
+  ];
+  const parties = [makeParty(cdu), makeParty(spd), makeParty(fdp)];
+  const years = ["2022", "2023"];
+
+  test("matches getPartiesSum over the same donations", () => {
+    const fromYearSums = getPartiesSum(
+      { years } as CountryConfig,
+      partyYearSums,
+      parties,
+      years,
+    );
+
+    expect(sumDonationsByParty(donations, parties)).toEqual({
+      sum: fromYearSums.sum,
+      sums: fromYearSums.sums,
+    });
+  });
+
+  test("per-year totals match the party year sums", () => {
+    for (const party of [cdu, spd]) {
+      expect(sumPartyDonationsByYear(donations, party)).toEqual(
+        getSinglePartyYearAmounts(partyYearSums, party),
+      );
+    }
+    expect(getSinglePartyYearAmounts(partyYearSums, cdu)).toEqual({
+      "2022": 100_000,
+      "2023": 50_000,
+    });
   });
 });

@@ -47,19 +47,15 @@ interface ChartViewConfig {
 /** Breakdown of a party's donations by donor type. */
 export const PartyDonorTypesSection = () => {
   const {
-    state: { donations },
-    meta: { party, ssrStats },
+    state: { donations, stats },
+    meta: { party },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_types");
   const tCountries = useTranslations("countries");
   const [view, setView] = useState<ChartView>(DEFAULT_VIEW);
 
-  const { entries, totalSum } = summarizePartyDonorTypes(
-    party,
-    donations,
-    ssrStats?.donorTypes,
-  );
+  const { entries, totalSum } = summarizePartyDonorTypes(stats?.donorTypes);
 
   const partyName = party[PartyField.Short];
   const subtitleVariables = {

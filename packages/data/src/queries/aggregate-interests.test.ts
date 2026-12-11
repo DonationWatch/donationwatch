@@ -7,6 +7,7 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import {
+  ALL_POLICY_INTEREST_TAGS,
   AttributionRole,
   PolicyMacroDomain,
   PolicyInterestTag,
@@ -18,9 +19,11 @@ import {
   aggregateInterestUnion,
   aggregateMacroDomainStats,
   aggregateSingleTagStats,
+  expandInterestsSummary,
   getActiveMacroDomainStats,
   getActiveTagStats,
   groupTagStatsByMacroDomain,
+  summarizeDonationInterests,
 } from "./aggregate-interests";
 
 // Helper to construct test donations
@@ -328,5 +331,57 @@ describe("aggregate-interests (24-Tag International Taxonomy & Set-Union Logic)"
     expect(active).toHaveLength(2);
     expect(active[0].domain).toBe(PolicyMacroDomain.RegulatedConsumer);
     expect(active[1].domain).toBe(PolicyMacroDomain.FinanceAdvisory);
+  });
+
+  it("expands a stored summary into the same stats as a live aggregation", () => {
+    const donations: Donation[] = [
+      createDonation("Australian Hotels Association", 100_000),
+      createDonation("Tabcorp", 50_000),
+      createDonation("Multi Sector Group", 25_000),
+      createDonation("Commonwealth Bank of Australia", 10_000),
+      createDonation("Independent Citizen", 40_000),
+    ];
+
+    const summary = summarizeDonationInterests(donations, testInterestMap);
+    expect(summary).toBeDefined();
+    // Stored as JSON by the pipeline, so the numeric enum keys become strings
+    const expanded = expandInterestsSummary(
+      JSON.parse(JSON.stringify(summary)),
+    );
+
+    const live = aggregateDonationInterests(donations, testInterestMap);
+    const union = aggregateInterestUnion(
+      ALL_POLICY_INTEREST_TAGS,
+      donations,
+      testInterestMap,
+      live.totalPartyDonations,
+    );
+    expect(expanded.totalPartyDonations).toBe(live.totalPartyDonations);
+    expect(expanded.tagStats).toEqual(live.tagStats);
+    expect(expanded.macroDomainStats).toEqual(
+      aggregateMacroDomainStats(
+        donations,
+        testInterestMap,
+        live.totalPartyDonations,
+      ),
+    );
+    expect(expanded.tracked).toEqual({
+      core: union.coreAmount,
+      partial: union.partialAmount,
+    });
+  });
+
+  it("keeps the total when no donor has a tracked interest", () => {
+    expect(
+      summarizeDonationInterests(
+        [createDonation("Independent Citizen", 40_000)],
+        testInterestMap,
+      ),
+    ).toEqual({
+      total: 40_000,
+      tracked: { core: 0, partial: 0 },
+      tags: {},
+      domains: {},
+    });
   });
 });

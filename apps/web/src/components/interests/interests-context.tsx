@@ -7,13 +7,11 @@ import type {
   TagExposureStats,
 } from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
+import type { InterestsSummary } from "@donationwatch/data/queries/aggregate-interests";
 
-import { ALL_POLICY_INTEREST_TAGS } from "@donationwatch/core/types/interests";
 import {
-  aggregateDonationInterests,
-  aggregateInterestUnion,
-  aggregateMacroDomainStats,
   buildDonorInterestLookup,
+  expandInterestsSummary,
   getActiveMacroDomainStats,
   getActiveTagStats,
 } from "@donationwatch/data/queries/aggregate-interests";
@@ -32,6 +30,8 @@ export interface InterestsContextValue {
     viewMode: ViewMode;
     isGrouped: boolean;
     donations: readonly Donation[];
+    // False while a scope without precomputed totals loads its donations
+    hasSummary: boolean;
     totalPartyDonations: number;
     totalTrackedExposure: number;
     sortedTags: TagExposureStats[];
@@ -64,14 +64,29 @@ export function useInterestsContext(): InterestsContextValue {
 
 interface InterestsProviderProps {
   scope: InterestsScope;
+  /**
+   * The totals behind the text. The page decides where they come from:
+   * precomputed for the server render, then summarized from the loaded
+   * donations. Null while a scope without precomputed totals loads.
+   */
+  summary: InterestsSummary | null;
+  // The loaded donations, for the chart
   donations: readonly Donation[];
   donorInterests: DonorInterestMap;
   children: React.ReactNode;
 }
 
+const EMPTY_SUMMARY: InterestsSummary = {
+  total: 0,
+  tracked: { core: 0, partial: 0 },
+  tags: {},
+  domains: {},
+};
+
 /** Provides aggregated industry/lobby-group state and display controls for a party or year-range scope. */
 export const InterestsProvider = ({
   scope,
+  summary,
   donations,
   donorInterests,
   children,
@@ -85,30 +100,13 @@ export const InterestsProvider = ({
     [countryConfig, donorInterests],
   );
 
-  const { totalPartyDonations, tagStats } = useMemo(() => {
-    return aggregateDonationInterests(donations, interestMap);
-  }, [donations, interestMap]);
+  const { totalPartyDonations, tagStats, macroDomainStats, tracked } = useMemo(
+    () => expandInterestsSummary(summary ?? EMPTY_SUMMARY),
+    [summary],
+  );
 
-  const macroDomainStats = useMemo(() => {
-    return aggregateMacroDomainStats(
-      donations,
-      interestMap,
-      totalPartyDonations,
-    );
-  }, [donations, interestMap, totalPartyDonations]);
-
-  // Overall deduplicated footprint across all tracked tags
-  const totalTrackedExposure = useMemo(() => {
-    const allUnion = aggregateInterestUnion(
-      ALL_POLICY_INTEREST_TAGS,
-      donations,
-      interestMap,
-      totalPartyDonations,
-    );
-    return viewMode === "exposure"
-      ? allUnion.totalExposureAmount
-      : allUnion.coreAmount;
-  }, [donations, interestMap, totalPartyDonations, viewMode]);
+  const totalTrackedExposure =
+    viewMode === "exposure" ? tracked.core + tracked.partial : tracked.core;
 
   const sortedTags = useMemo(() => {
     return getActiveTagStats(tagStats, viewMode);
@@ -124,6 +122,7 @@ export const InterestsProvider = ({
         viewMode,
         isGrouped,
         donations,
+        hasSummary: summary !== null,
         totalPartyDonations,
         totalTrackedExposure,
         sortedTags,
@@ -142,6 +141,7 @@ export const InterestsProvider = ({
       viewMode,
       isGrouped,
       donations,
+      summary,
       totalPartyDonations,
       totalTrackedExposure,
       sortedTags,

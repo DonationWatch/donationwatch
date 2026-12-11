@@ -10,8 +10,11 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { numbersSum } from "@donationwatch/core/utils/math";
 
+/** Where donations come from: `s.<state>` for a state of the country, `c.<country>` otherwise. */
+export type OriginKey = `s.${string}` | `c.${string}`;
+
 export const getOriginDonations = (
-  country: CountryConfig,
+  country: Pick<CountryConfig, "years">,
   donations: Donation[],
   parties: Party[],
   years?: string[],
@@ -23,9 +26,8 @@ export const getOriginDonations = (
 } => {
   years ??= country.years;
 
-  const sums: Record<
-    string,
-    { state?: string; sum: number; donations: Donation[] }
+  const sums: Partial<
+    Record<OriginKey, { state?: string; sum: number; donations: Donation[] }>
   > = {};
   const sum: number[] = [];
   let donationsCount = 0;
@@ -37,22 +39,23 @@ export const getOriginDonations = (
     if (!partiesSet.has(donation[DonationField.Receiver])) return;
 
     // we prefix state/country due to possible name collisions
-    const source = donation[DonationField.Address][AddressField.State]
+    const source: OriginKey = donation[DonationField.Address][
+      AddressField.State
+    ]
       ? `s.${donation[DonationField.Address][AddressField.State]}`
       : `c.${donation[DonationField.Address][AddressField.Country]}`;
-    sums[source] ??= {
+    const bucket = (sums[source] ??= {
       state: donation[DonationField.Address][AddressField.State],
       sum: 0,
       donations: [],
-    };
-
-    sums[source].donations.push(donation);
-    sums[source].sum += donation[DonationField.Amount];
+    });
+    bucket.donations.push(donation);
+    bucket.sum += donation[DonationField.Amount];
     donationsCount++;
     sum.push(donation[DonationField.Amount]);
   });
 
-  const sortedSums = Object.entries(sums).toSorted(
+  const sortedSums = (Object.entries(sums) as OriginPartySum[]).toSorted(
     ([, dataA], [, dataB]) => dataB.sum - dataA.sum,
   );
 
@@ -65,7 +68,7 @@ export const getOriginDonations = (
 };
 
 export type OriginPartySum = [
-  string,
+  OriginKey,
   {
     state?: string;
     sum: number;

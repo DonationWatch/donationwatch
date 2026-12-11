@@ -29,6 +29,8 @@ export interface RouteDonationsContextValue {
     activeFilters: FilterState;
     isPending: boolean;
     pendingStatus: RouteDonationsStatus;
+    // The donations once they are ready, else null; read this rather than `pendingStatus`
+    loadedDonations: Donation[] | null;
   };
   actions: {
     resetFilters: () => void;
@@ -47,6 +49,35 @@ export function useRouteDonationsContext(): RouteDonationsContextValue {
     );
   }
   return ctx;
+}
+
+/**
+ * The stats behind a page's text: the precomputed `ssrStats` until the route
+ * donations are ready, so the server renders the text, then `compute` over the
+ * loaded, filtered donations. The pipeline and `compute` must call the same
+ * stats function. Pass a stable `compute` (`useCallback`). Without `ssrStats`
+ * (a range or page with no precomputed stats) the result is null until ready.
+ */
+// Always-present stats (every range has them): never null
+export function useRouteStats<T extends object>(
+  ssrStats: T,
+  compute: (state: RouteDonationsContextValue["state"]) => T,
+): T;
+export function useRouteStats<T>(
+  ssrStats: T | null | undefined,
+  compute: (state: RouteDonationsContextValue["state"]) => T | null,
+): T | null;
+export function useRouteStats<T>(
+  ssrStats: T | null | undefined,
+  compute: (state: RouteDonationsContextValue["state"]) => T | null,
+): T | null {
+  const { state } = useRouteDonationsContext();
+  const isReady = state.loadedDonations !== null;
+
+  return useMemo(
+    () => (isReady ? compute(state) : (ssrStats ?? null)),
+    [isReady, compute, state, ssrStats],
+  );
 }
 
 const useRouteDonationsContextValue = (
@@ -71,6 +102,7 @@ const useRouteDonationsContextValue = (
         activeFilters,
         isPending,
         pendingStatus,
+        loadedDonations: pendingStatus === "ready" ? donations : null,
       },
       actions: {
         resetFilters,

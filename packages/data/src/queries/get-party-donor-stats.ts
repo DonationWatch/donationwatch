@@ -1,5 +1,6 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { Donation } from "@donationwatch/core/types/donation";
+import type { DonorInterestMap } from "@donationwatch/core/types/interests";
 import type {
   DonorChurnSummary,
   DonorConcentrationSummary,
@@ -24,6 +25,10 @@ import {
   toElectionCyclesHeadline,
 } from "@donationwatch/core/utils/election-cycles";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
+
+import type { InterestsSummary } from "./aggregate-interests";
+
+import { summarizeDonationInterests } from "./aggregate-interests";
 
 const TOP_DONORS_TO_SHOW = 5;
 const TOP_LATEST_YEAR_DONORS_TO_SHOW = 3;
@@ -86,6 +91,8 @@ export interface PartyDonorStats {
   concentration?: DonorConcentrationSummary;
   churn?: DonorChurnSummary;
   electionCycles?: ElectionCyclesHeadline;
+  /** Industry and lobby-group totals; lets the server render the interests text. */
+  interests?: InterestsSummary;
 }
 
 // The stats the party donors page sends to the client. The per-year donor
@@ -106,6 +113,8 @@ export interface PartyDonorStatsOptions {
   currentYear?: string;
   /** Adds the election cycle headline when the country publishes full dates. */
   country?: Pick<CountryConfig, "markers" | "minYear" | "features">;
+  /** Name-keyed donor interests; adds the interests summary when the country has them. */
+  donorInterests?: DonorInterestMap;
 }
 
 export const computePartyDonorStats = (
@@ -115,6 +124,7 @@ export const computePartyDonorStats = (
     now = Date.now(),
     currentYear = String(new Date(now).getFullYear()),
     country,
+    donorInterests,
   }: PartyDonorStatsOptions = {},
 ): PartyDonorStats | null => {
   let sum = 0;
@@ -225,6 +235,11 @@ export const computePartyDonorStats = (
     ? toElectionCyclesHeadline(cycleSummary)
     : undefined;
 
+  const interests =
+    country && donorInterests && hasFeature(country, Features.DonorInterests)
+      ? summarizeDonationInterests(partyDonations, donorInterests)
+      : undefined;
+
   return {
     sum,
     count,
@@ -240,6 +255,7 @@ export const computePartyDonorStats = (
     ...(concentration ? { concentration } : {}),
     ...(churn ? { churn } : {}),
     ...(electionCycles ? { electionCycles } : {}),
+    ...(interests ? { interests } : {}),
   };
 };
 

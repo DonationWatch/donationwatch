@@ -1,9 +1,15 @@
 import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
+import type { Party } from "@donationwatch/core/types/party";
 
 import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
+import {
+  AttributionRole,
+  PolicyInterestTag,
+} from "@donationwatch/core/types/interests";
+import { PartyField } from "@donationwatch/core/types/party";
 import { describe, expect, test } from "vitest";
 
 import {
@@ -108,6 +114,78 @@ describe("computePeriodDonorStats", () => {
 
     expect(stats["2023"]).toBeUndefined();
     expect(stats["2024-2025"]).toBeUndefined();
+  });
+});
+
+const party = (id: string, years: [string, string]): Party => ({
+  [PartyField.Id]: id as ReceiverId,
+  [PartyField.Short]: id,
+  [PartyField.Sum]: 0,
+  [PartyField.Color]: "#000",
+  [PartyField.Years]: years,
+});
+
+describe("computePeriodDonorStats pageStats", () => {
+  test("counts only the parties active in the period, as the page does", () => {
+    const stats = computePeriodDonorStats(
+      [
+        donation("1", "A", 100, "2025-01-05"),
+        donation("2", "B", 400, "2025-02-01", "SPD"),
+        donation("3", "C", 50, "2024-03-01", "SPD"),
+      ],
+      {
+        ...scope,
+        pageStats: {
+          partyList: [
+            party("CDU", ["2020", "2026"]),
+            party("SPD", ["2020", "2024"]),
+          ],
+        },
+      },
+    );
+
+    expect(stats["2025"].yearsDonors?.highlights.topDonors).toEqual([
+      { donor: "A", amount: 100 },
+    ]);
+    expect(stats["2024-2025"].yearsDonors?.highlights.donorCount).toBe(3);
+    expect(stats["2025"].yearsDonors?.interests).toBeUndefined();
+  });
+
+  test("summarizes the interests over every receiver of the period", () => {
+    const stats = computePeriodDonorStats(
+      [
+        donation("1", "A", 100, "2025-01-05"),
+        donation("2", "A", 50, "2025-02-01", "Other"),
+        donation("3", "B", 400, "2025-03-01"),
+      ],
+      {
+        ...scope,
+        pageStats: {
+          partyList: [party("CDU", ["2020", "2026"])],
+          donorInterests: {
+            A: [
+              {
+                tag: PolicyInterestTag.BankingLending,
+                role: AttributionRole.core,
+              },
+            ],
+          },
+        },
+      },
+    );
+
+    expect(stats["2025"].yearsDonors?.interests).toMatchObject({
+      total: 550,
+      tracked: { core: 150, partial: 0 },
+    });
+  });
+
+  test("adds no page stats without the pageStats option", () => {
+    const stats = computePeriodDonorStats(
+      [donation("1", "A", 100, "2025-01-05")],
+      scope,
+    );
+    expect(stats["2025"].yearsDonors).toBeUndefined();
   });
 });
 

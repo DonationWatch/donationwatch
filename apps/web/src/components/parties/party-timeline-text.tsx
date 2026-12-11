@@ -1,11 +1,5 @@
 "use client";
 
-import type { Donation } from "@donationwatch/core/types/donation";
-import type { Party } from "@donationwatch/core/types/party";
-
-import { DonationField } from "@donationwatch/core/types/donation";
-import { PartyField } from "@donationwatch/core/types/party";
-import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
   formatPercentFormat,
@@ -14,31 +8,19 @@ import {
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 
+/** A party's donation total per year, with each year's share of all years. */
 export const PartyTimelineText = ({
-  party,
-  donations,
+  yearSums,
 }: {
-  party: Party;
-  donations: Donation[];
+  yearSums: Record<string, number>;
 }) => {
   const country = useRequiredCountryConfig();
   const browserBasedLocale = useBrowserBasedLocale();
-
-  let sum = 0;
-  const perYearSums: Record<string, number> = {};
-
-  donations.forEach((donation) => {
-    if (donation[DonationField.Receiver] !== party[PartyField.Id]) return;
-
-    const year = donationYear(donation);
-    sum += donation[DonationField.Amount];
-    perYearSums[year] ??= 0;
-    perYearSums[year] += donation[DonationField.Amount];
-  });
+  const sum = Object.values(yearSums).reduce((acc, value) => acc + value, 0);
 
   return (
     <ul className="mx-2 py-2 text-sm *:py-1">
-      {Object.entries(perYearSums).map(([year, yearSum]) => {
+      {Object.entries(yearSums).map(([year, yearSum]) => {
         return (
           <li
             key={year}

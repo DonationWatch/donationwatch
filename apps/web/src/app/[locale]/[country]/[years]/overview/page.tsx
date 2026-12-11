@@ -329,7 +329,7 @@ export default async function OverviewPage(props: {
                 {sectionLead}
                 <YearsOverviewStats
                   parties={parties}
-                  partyYearSums={partyYearSums}
+                  ssrStats={{ sum, sums }}
                 />
               </ArticleSectionColumn>
             </ArticleSectionOneColumns>

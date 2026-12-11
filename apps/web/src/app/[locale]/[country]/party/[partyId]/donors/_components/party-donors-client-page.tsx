@@ -44,14 +44,10 @@ interface PartyDonorsClientPageProps {
   donorInterests?: DonorInterestMap;
 }
 
-const PartyDonorInterestsSection = ({
-  donorInterests,
-}: {
-  donorInterests: DonorInterestMap;
-}) => {
+const PartyDonorInterestsSection = () => {
   const {
-    state: { donations },
-    meta: { party },
+    state: { donations, stats },
+    meta: { party, donorInterests },
   } = usePartyDonations();
 
   const scope = useMemo<InterestsScope>(
@@ -59,9 +55,12 @@ const PartyDonorInterestsSection = ({
     [party],
   );
 
+  if (!donorInterests) return null;
+
   return (
     <InterestsSection.Provider
       scope={scope}
+      summary={stats?.interests ?? null}
       donations={donations}
       donorInterests={donorInterests}
     >
@@ -77,11 +76,7 @@ const PartyDonorInterestsSection = ({
 };
 
 /** All donor sections of the party, for the loaded (filtered) donations. */
-const PartyDonorsSections = ({
-  donorInterests,
-}: {
-  donorInterests?: DonorInterestMap;
-}) => {
+const PartyDonorsSections = () => {
   const country = useRequiredCountryConfig();
 
   return (
@@ -94,8 +89,8 @@ const PartyDonorsSections = ({
         <PartyDonorTypesSection />
       ) : null}
 
-      {hasFeature(country, Features.DonorInterests) && donorInterests ? (
-        <PartyDonorInterestsSection donorInterests={donorInterests} />
+      {hasFeature(country, Features.DonorInterests) ? (
+        <PartyDonorInterestsSection />
       ) : null}
 
       {hasFeature(country, Features.Date) ? (
@@ -120,19 +115,11 @@ const PartyDonorsSections = ({
   );
 };
 
-const PartyDonorsContent = ({
-  donorInterests,
-}: {
-  donorInterests?: DonorInterestMap;
-}) => {
+const PartyDonorsContent = () => {
   const {
-    state: { isPending },
-    meta: { ssrStats },
+    state: { loadedDonations },
+    meta: { unfilteredStats },
   } = usePartyDonations();
-
-  if (!ssrStats && isPending) {
-    return <Loading heightClass="h-[80vh]" />;
-  }
 
   return (
     <RouteDonationsGate
@@ -142,7 +129,12 @@ const PartyDonorsContent = ({
         </PartyDonorsOverviewFallbackSection>
       }
     >
-      <PartyDonorsSections donorInterests={donorInterests} />
+      {/* No precomputed stats: nothing to render until the donations load */}
+      {!unfilteredStats && !loadedDonations ? (
+        <Loading heightClass="h-[80vh]" />
+      ) : (
+        <PartyDonorsSections />
+      )}
     </RouteDonationsGate>
   );
 };
@@ -160,8 +152,9 @@ export const PartyDonorsClientPage = ({
       ssrStats={ssrStats ?? null}
       latestYearInProgress={latestYearInProgress}
       donorTypeAnswer={donorTypeAnswer}
+      donorInterests={donorInterests}
     >
-      <PartyDonorsContent donorInterests={donorInterests} />
+      <PartyDonorsContent />
     </PartyDonationsProvider>
   </PartyRouteDonationsProvider>
 );

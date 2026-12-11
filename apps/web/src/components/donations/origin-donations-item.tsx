@@ -1,54 +1,54 @@
 "use client";
 
 import type { Donation } from "@donationwatch/core/types/donation";
-
-import {
-  AddressField,
-  DonationField,
-} from "@donationwatch/core/types/donation";
+import type { OriginBucket } from "@donationwatch/data/queries/origin-stats";
 
 import { CurrencyRankingItem } from "@/components/donations/ranking-item";
 import { TopDonationsItemDetailWithParty } from "@/components/donations/top-year-donations-item-detail";
+import Loading from "@/components/loading/loading";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 export const OriginDonationsItem = ({
-  amount,
+  bucket,
   rank,
   sum,
   donations,
   expanded,
   onToggleExpanded,
 }: {
-  amount: number;
+  bucket: OriginBucket;
   rank: number;
   sum: number;
-  donations: Donation[];
+  // The bucket's donations, once loaded; the detail shows a loader until then
+  donations?: Donation[];
   expanded: boolean;
   onToggleExpanded: (expanded: boolean) => void;
 }) => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
-  const address = donations.at(0)?.[DonationField.Address];
-
-  if (!address) return null;
 
   return (
     <li>
       <CurrencyRankingItem
-        amount={amount}
+        amount={bucket.sum}
         rank={rank}
         sum={sum}
         country={country}
         expanded={expanded}
         onToggleExpanded={onToggleExpanded}
-        detail={<TopDonationsItemDetailWithParty donations={donations} />}
+        detail={
+          donations ? (
+            <TopDonationsItemDetailWithParty donations={donations} />
+          ) : (
+            <Loading heightClass="h-20" />
+          )
+        }
       >
-        {address[AddressField.State] &&
-        address[AddressField.State] !== address[AddressField.Country]
+        {bucket.state && bucket.state !== bucket.country
           ? // @ts-expect-error - The translation key is dynamic, but we ensure that it exists by checking the presence of the state and country fields.
-            t(`state.${country.id}.${address[AddressField.State]}`)
-          : t(`countries.${address[AddressField.Country]}`)}
+            t(`state.${country.id}.${bucket.state}`)
+          : t(`countries.${bucket.country}`)}
       </CurrencyRankingItem>
     </li>
   );

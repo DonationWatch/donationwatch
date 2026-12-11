@@ -1,6 +1,7 @@
 "use client";
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
+import type { PartyCountBucket } from "@donationwatch/data/queries/years-donor-highlights";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
@@ -17,15 +18,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { UnrankedRankingItem } from "@/components/donations/ranking-item";
 import { DonorLink } from "@/components/donors/donor-link";
-import {
-  usePartiesMap,
-  useRequiredCountryConfig,
-} from "@/components/providers/country-provider";
+import Loading from "@/components/loading/loading";
+import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useBreakpoint } from "@/hooks/use-media-query";
-
-type DonorHistogram = Record<number, Record<string, number>>;
 
 const HistogramItemDetailLine = ({
   amount,
@@ -104,49 +101,49 @@ export const HistogramItemDetail = ({
   );
 };
 
+interface DonorSumRow {
+  donor: string;
+  sum: number;
+}
+
+/** The donor count at `index` of all donors sorted by their party count. */
+const partyCountAt = (buckets: PartyCountBucket[], index: number) => {
+  let seen = 0;
+  for (const bucket of buckets) {
+    seen += bucket.donors;
+    if (index < seen) return bucket.parties;
+  }
+  return 0;
+};
+
 const DonorHistogramTextText = ({
-  histogram,
-  donorReceivers,
+  buckets,
   years,
 }: {
-  donorReceivers: Record<string, Set<string>>;
-  histogram: DonorHistogram;
+  buckets: PartyCountBucket[];
   years: string[];
 }) => {
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
 
-  const sortedBuckets = Object.entries(histogram)
-    .map(([receiversCount, donors]) => ({
-      receiversCount: Number(receiversCount),
-      donorCount: Object.keys(donors).length,
-    }))
-    .toSorted((a, b) => a.receiversCount - b.receiversCount);
-
-  const donorsCount = Object.keys(donorReceivers).length;
-  const maxBucket = sortedBuckets.at(-1);
-  const maxParties = maxBucket?.receiversCount ?? 0;
-  const maxPartiesDonors = maxBucket?.donorCount ?? 0;
-  const justOne = sortedBuckets.find((b) => b.receiversCount === 1);
-
-  // compute per-donor counts array, mean and median
-  const counts: number[] = Object.values(donorReceivers)
-    .map((s) => s.size)
-    .toSorted((a, b) => a - b);
+  const donorsCount = buckets.reduce((acc, b) => acc + b.donors, 0);
+  const maxBucket = buckets.at(-1);
+  const maxParties = maxBucket?.parties ?? 0;
+  const maxPartiesDonors = maxBucket?.donors ?? 0;
+  const justOne = buckets.find((b) => b.parties === 1);
 
   const mean =
-    counts.length > 0
-      ? counts.reduce((acc, v) => acc + v, 0) / counts.length
+    donorsCount > 0
+      ? buckets.reduce((acc, b) => acc + b.parties * b.donors, 0) / donorsCount
       : 0;
 
   let median = 0;
-  if (counts.length > 0) {
-    const mid = Math.floor(counts.length / 2);
-    if (counts.length % 2 === 1) {
-      median = counts[mid];
-    } else {
-      median = (counts[mid - 1] + counts[mid]) / 2;
-    }
+  if (donorsCount > 0) {
+    const mid = Math.floor(donorsCount / 2);
+    median =
+      donorsCount % 2 === 1
+        ? partyCountAt(buckets, mid)
+        : (partyCountAt(buckets, mid - 1) + partyCountAt(buckets, mid)) / 2;
   }
 
   return (
@@ -170,11 +167,11 @@ const DonorHistogramTextText = ({
           {t("donors.histogram.p2", {
             percentage: formatPercentFormat(
               browserBasedLocale,
-              justOne.donorCount / donorsCount,
+              justOne.donors / donorsCount,
             ),
             formattedSinglePartyDonors: formatNumber(
               browserBasedLocale,
-              justOne.donorCount,
+              justOne.donors,
             ),
             totalDonors: donorsCount,
             formattedTotalDonors: formatNumber(browserBasedLocale, donorsCount),
@@ -186,47 +183,46 @@ const DonorHistogramTextText = ({
 };
 
 const DonorHistogramTextList = ({
-  countDonorSums,
+  buckets,
+  donorSumsByPartyCount,
 }: {
-  countDonorSums: {
-    receiversCount: string;
-    donorSums: {
-      donor: string;
-      sum: number;
-    }[];
-  }[];
+  buckets: PartyCountBucket[];
+  donorSumsByPartyCount: DonorSumsByPartyCount | null;
 }) => {
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
-  const [expandedBuckets, setExpandedBuckets] = useState<string[]>([]);
-  const onToggleExpanded = (state: string) => {
+  const [expandedBuckets, setExpandedBuckets] = useState<number[]>([]);
+  const onToggleExpanded = (partyCount: number) => {
     setExpandedBuckets((prev) =>
-      prev.includes(state)
-        ? prev.filter((id) => id !== state)
-        : [...prev, state],
+      prev.includes(partyCount)
+        ? prev.filter((id) => id !== partyCount)
+        : [...prev, partyCount],
     );
   };
 
   return (
     <ul className="mb-6 space-y-1">
-      {countDonorSums.map(({ receiversCount, donorSums }, idx) => {
-        const partyCount = Number(receiversCount);
+      {buckets.map(({ parties, donors }, idx) => {
+        const donorSums = donorSumsByPartyCount?.get(parties);
         return (
-          <li key={receiversCount}>
+          <li key={parties}>
             <UnrankedRankingItem
               rank={idx + 1}
-              expanded={expandedBuckets.includes(receiversCount)}
-              onToggleExpanded={() => onToggleExpanded(receiversCount)}
-              detail={<HistogramItemDetail sums={donorSums} />}
+              expanded={expandedBuckets.includes(parties)}
+              onToggleExpanded={() => onToggleExpanded(parties)}
+              detail={
+                donorSums ? (
+                  <HistogramItemDetail sums={donorSums} />
+                ) : (
+                  <Loading heightClass="h-20" />
+                )
+              }
             >
               {t("donors.histogram.item", {
-                donors: donorSums.length,
-                formattedDonors: formatNumber(
-                  browserBasedLocale,
-                  donorSums.length,
-                ),
-                parties: partyCount,
-                formattedParties: formatNumber(browserBasedLocale, partyCount),
+                donors,
+                formattedDonors: formatNumber(browserBasedLocale, donors),
+                parties,
+                formattedParties: formatNumber(browserBasedLocale, parties),
               })}
             </UnrankedRankingItem>
           </li>
@@ -236,98 +232,67 @@ const DonorHistogramTextList = ({
   );
 };
 
-const LoadedYearsDonorHistogramText = ({
+/** Party count → the donors who gave to that many parties, biggest first. */
+export type DonorSumsByPartyCount = ReadonlyMap<number, DonorSumRow[]>;
+
+/** The donors of `years` and `parties`, biggest first, by the number of parties they gave to. */
+export const groupDonorSumsByPartyCount = (
+  donations: readonly Donation[],
+  years: readonly string[],
+  parties: readonly Party[],
+): Map<number, DonorSumRow[]> => {
+  const yearsSet = new Set<string>(years);
+  const partyIdsSet = new Set<string>(parties.map((p) => p[PartyField.Id]));
+  const donorSums = new Map<string, number>();
+  const donorReceivers = new Map<string, Set<string>>();
+
+  for (const donation of donations) {
+    if (!yearsSet.has(donationYear(donation))) continue;
+    if (!partyIdsSet.has(donation[DonationField.Receiver])) continue;
+
+    const donor = donation[DonationField.DonorName];
+    donorSums.set(
+      donor,
+      (donorSums.get(donor) ?? 0) + donation[DonationField.Amount],
+    );
+    const receivers = donorReceivers.get(donor) ?? new Set<string>();
+    receivers.add(donation[DonationField.Receiver]);
+    donorReceivers.set(donor, receivers);
+  }
+
+  const byPartyCount = new Map<number, DonorSumRow[]>();
+  for (const [donor, receivers] of donorReceivers) {
+    const list = byPartyCount.get(receivers.size) ?? [];
+    list.push({ donor, sum: donorSums.get(donor) ?? 0 });
+    byPartyCount.set(receivers.size, list);
+  }
+  for (const list of byPartyCount.values()) {
+    list.sort((a, b) => b.sum - a.sum);
+  }
+
+  return byPartyCount;
+};
+
+/** The histogram summary and the expandable donor list per party count. */
+export const YearsDonorHistogramText = ({
   years,
-  parties,
-  donations,
+  buckets,
+  donorSumsByPartyCount,
 }: {
   years: string[];
-  parties: Party[];
-  donations: Donation[];
+  buckets: PartyCountBucket[];
+  // Null until the donations are loaded; the rows show a loader until then
+  donorSumsByPartyCount: DonorSumsByPartyCount | null;
 }) => {
-  const partiesMap = usePartiesMap();
-  const yearsSet = new Set<string>(years);
-  const partiesSet = new Set<Party>(parties);
-
-  const donorReceivers: Record<string, Set<string>> = {};
-
-  donations.forEach((donation) => {
-    if (!years.length) {
-      yearsSet.add(donationYear(donation));
-    }
-    if (!parties.length) {
-      partiesSet.add(partiesMap[donation[DonationField.Receiver]]);
-    }
-  });
-
-  years = years.length ? years : Array.from(yearsSet);
-  parties = parties.length ? parties : Array.from(partiesSet);
-
-  if (!donations.length) return null;
-
-  const partyIdsSet = new Set<string>(parties.map((p) => p[PartyField.Id]));
-
-  const donorSums: Record<string, number> = {};
-
-  donations.forEach((donation) => {
-    if (!yearsSet.has(donationYear(donation))) return;
-    if (!partyIdsSet.has(donation[DonationField.Receiver])) return;
-
-    donorSums[donation[DonationField.DonorName]] ??= 0;
-    donorSums[donation[DonationField.DonorName]] +=
-      donation[DonationField.Amount];
-
-    donorReceivers[donation[DonationField.DonorName]] ??= new Set();
-    donorReceivers[donation[DonationField.DonorName]].add(
-      donation[DonationField.Receiver],
-    );
-  });
-
-  // count each bucket
-  const buckets: DonorHistogram = {};
-  Object.entries(donorReceivers).forEach(([donor, receiversSet]) => {
-    const receiversCount = receiversSet.size;
-    buckets[receiversCount] ??= {};
-    buckets[receiversCount][donor] ??= donorSums[donor] ?? 0;
-  });
-
-  const countDonorSums = Object.entries(buckets).map(
-    ([receiversCount, donors]) => {
-      return {
-        receiversCount,
-        donorSums: Object.entries(donors)
-          .map(([donor, sum]) => ({ donor, sum }))
-          .toSorted((a, b) => b.sum - a.sum),
-      };
-    },
-  );
+  if (buckets.length === 0) return null;
 
   return (
     <>
-      <DonorHistogramTextText
-        donorReceivers={donorReceivers}
-        histogram={buckets}
-        years={years}
+      <DonorHistogramTextText buckets={buckets} years={years} />
+      <DonorHistogramTextList
+        buckets={buckets}
+        donorSumsByPartyCount={donorSumsByPartyCount}
       />
-      <DonorHistogramTextList countDonorSums={countDonorSums} />
     </>
-  );
-};
-
-export const YearsDonorHistogramText = ({
-  years,
-  parties,
-  donations,
-}: {
-  years: string[];
-  parties: Party[];
-  donations: Donation[];
-}) => {
-  return (
-    <LoadedYearsDonorHistogramText
-      donations={donations}
-      parties={parties}
-      years={years}
-    />
   );
 };

@@ -234,7 +234,7 @@ const DonorSumList = ({ donors }: { donors: DonorSum[] }) => {
  */
 const PartyLatestYearSummary = () => {
   const {
-    meta: { party, ssrStats: stats, latestYearInProgress: inProgress },
+    meta: { party, unfilteredStats: stats, latestYearInProgress: inProgress },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations();

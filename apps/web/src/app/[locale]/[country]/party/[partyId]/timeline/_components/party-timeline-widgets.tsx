@@ -2,9 +2,18 @@
 
 import type { Party } from "@donationwatch/core/types/party";
 
+import { PartyField } from "@donationwatch/core/types/party";
+import { sumPartyDonationsByYear } from "@donationwatch/data/queries/get-parties-sum";
+import { useCallback } from "react";
+
+import type { RouteDonationsContextValue } from "@/components/donations/route-donations-context";
+
 import { DonationPerMonthChart } from "@/components/charts/donation-per-month-chart";
 import { DonationSumChart } from "@/components/charts/donation-sum-chart";
-import { useRouteDonationsContext } from "@/components/donations/route-donations-context";
+import {
+  useRouteDonationsContext,
+  useRouteStats,
+} from "@/components/donations/route-donations-context";
 import { PartyTimelineText } from "@/components/parties/party-timeline-text";
 
 export const PartyTimelineSumChart = ({
@@ -59,10 +68,20 @@ export const PartyTimelinePerYearChart = ({
   );
 };
 
-export const PartyTimelineYearList = ({ party }: { party: Party }) => {
-  const {
-    state: { donations },
-  } = useRouteDonationsContext();
+/** The per-year totals: precomputed until the donations are ready, then from the filtered donations. */
+export const PartyTimelineYearList = ({
+  party,
+  ssrYearSums,
+}: {
+  party: Party;
+  ssrYearSums: Record<string, number>;
+}) => {
+  const compute = useCallback(
+    ({ donations }: RouteDonationsContextValue["state"]) =>
+      sumPartyDonationsByYear(donations, party[PartyField.Id]),
+    [party],
+  );
+  const yearSums = useRouteStats(ssrYearSums, compute);
 
-  return <PartyTimelineText party={party} donations={donations} />;
+  return <PartyTimelineText yearSums={yearSums} />;
 };

@@ -1,21 +1,15 @@
 "use client";
-import type { Donation } from "@donationwatch/core/types/donation";
-import type { Party } from "@donationwatch/core/types/party";
-import type { OriginPartySum } from "@donationwatch/data/queries/get-origin-donations";
+import type { OriginBucket } from "@donationwatch/data/queries/origin-stats";
 
 import { TrackedCountry } from "@donationwatch/core/types/country";
-import {
-  AddressField,
-  DonationField,
-} from "@donationwatch/core/types/donation";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
   formatCountryCurrency,
   formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
-import { getOriginDonations } from "@donationwatch/data/queries/get-origin-donations";
-import { useMemo, useState } from "react";
+import { sumOriginBuckets } from "@donationwatch/data/queries/origin-stats";
+import { useState } from "react";
 
 import {
   ArticleSectionColumn,
@@ -32,48 +26,45 @@ import {
   DonationOriginVisualLoading,
 } from "./donation-origin-visual";
 import { OriginDonationsItem } from "./origin-donations-item";
+import { useOriginStats } from "./origin-stats-context";
 
-const CurrentCountryPart = ({
-  sums,
-  donations,
-  sum,
-  years,
-  parties,
-  subtitle,
-}: {
-  sums: OriginPartySum[];
-  donations: Donation[];
-  years: string[];
-  parties: Party[];
-  sum: number;
-  subtitle: string;
-}) => {
+// The bucket with the most donations; the first one wins a tie
+const mostDonationsBucket = (buckets: OriginBucket[]) =>
+  buckets.reduce((most, bucket) => (most.count < bucket.count ? bucket : most));
+
+const useExpandedKeys = () => {
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const toggle = (key: string) => {
+    setExpanded((prev) =>
+      prev.includes(key) ? prev.filter((id) => id !== key) : [...prev, key],
+    );
+  };
+  return [expanded, toggle] as const;
+};
+
+const CurrentCountryPart = ({ subtitle }: { subtitle: string }) => {
+  const {
+    state: { stats, loadedDonations, donationsByBucket },
+    meta: { years, parties },
+  } = useOriginStats();
+  const buckets = stats?.inCountry ?? [];
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const browserBasedLocale = useBrowserBasedLocale();
-  const [expandedDonors, setExpandedDonors] = useState<string[]>([]);
-  const onToggleExpanded = (state: string) => {
-    setExpandedDonors((prev) =>
-      prev.includes(state)
-        ? prev.filter((id) => id !== state)
-        : [...prev, state],
-    );
-  };
+  const [expandedKeys, toggleExpanded] = useExpandedKeys();
 
-  if (sums.length === 0) return null;
+  if (!stats || buckets.length === 0) return null;
 
-  const largestDonationSum: OriginPartySum | undefined = sums[0];
-  let largesDonationCount: OriginPartySum | undefined = sums[0];
-
-  sums.forEach((sum) => {
-    if (
-      (largesDonationCount?.[1].donations.length ?? 0) < sum[1].donations.length
-    )
-      largesDonationCount = sum;
-  });
-
+  const largestSum = buckets[0];
+  const largestCount = mostDonationsBucket(buckets);
   const isEU = country.id === TrackedCountry.europeanunion;
+  const stateName = (bucket: OriginBucket) =>
+    isEU
+      ? // @ts-expect-error - we know that state is defined because it is used in the bucket
+        t(`countries.${bucket.state!}`)
+      : // @ts-expect-error - we know that state is defined because it is used in the bucket
+        t(`state.${country.id}.${bucket.state!}`);
   const title = t("origin.country.title", {
     country: getCountryName(country, tCountries),
   });
@@ -91,50 +82,50 @@ const CurrentCountryPart = ({
             {t("origin.country.summary", {
               from: years.at(0)!,
               until: years.at(-1)!,
-              stateCount: sums.length,
+              stateCount: buckets.length,
               formattedStateCount: formatNumber(
                 browserBasedLocale,
-                sums.length,
+                buckets.length,
               ),
-              highestState: isEU
-                ? // @ts-expect-error - we know that state is defined because it is used in the bucket
-                  t(`countries.${largestDonationSum[1].state!}`)
-                : // @ts-expect-error - we know that state is defined because it is used in the bucket
-                  t(`state.${country.id}.${largestDonationSum[1].state!}`),
+              highestState: stateName(largestSum),
               highestSum: formatCountryCurrency(
                 browserBasedLocale,
-                largestDonationSum[1].sum,
+                largestSum.sum,
                 country,
               ),
-              largesDonationCountNum: largesDonationCount[1].donations.length,
-              largesDonationCountState: isEU
-                ? // @ts-expect-error - we know that state is defined because it is used in the bucket
-                  t(`countries.${largesDonationCount[1].state!}`)
-                : // @ts-expect-error - we know that state is defined because it is used in the bucket
-                  t(`state.${country.id}.${largesDonationCount[1].state!}`),
+              largesDonationCountNum: largestCount.count,
+              largesDonationCountState: stateName(largestCount),
             })}
           </p>
 
           <div className="mb-6">
-            <DonationOriginVisual
-              donations={donations}
-              years={years}
-              parties={parties}
-              title={title}
-              subtitle={subtitle}
-            />
+            {loadedDonations ? (
+              <DonationOriginVisual
+                donations={loadedDonations}
+                years={years}
+                parties={parties}
+                title={title}
+                subtitle={subtitle}
+              />
+            ) : (
+              <DonationOriginVisualLoading
+                title={title}
+                subtitle={subtitle}
+                years={years}
+              />
+            )}
           </div>
 
           <ul className="mb-6 space-y-1">
-            {sums.map(([bucket, data], idx) => (
+            {buckets.map((bucket, idx) => (
               <OriginDonationsItem
                 rank={idx + 1}
-                key={bucket}
-                amount={data.sum}
-                sum={sum}
-                donations={data.donations}
-                expanded={expandedDonors.includes(data.state!)}
-                onToggleExpanded={() => onToggleExpanded(data.state!)}
+                key={bucket.key}
+                bucket={bucket}
+                sum={stats.sum}
+                donations={donationsByBucket?.get(bucket.key)}
+                expanded={expandedKeys.includes(bucket.key)}
+                onToggleExpanded={() => toggleExpanded(bucket.key)}
               />
             ))}
           </ul>
@@ -144,40 +135,22 @@ const CurrentCountryPart = ({
   );
 };
 
-const OtherCountryPart = ({
-  sums,
-  sum,
-  years,
-}: {
-  sums: OriginPartySum[];
-  years: string[];
-  sum: number;
-}) => {
+const OtherCountryPart = () => {
+  const {
+    state: { stats, donationsByBucket },
+    meta: { years },
+  } = useOriginStats();
+  const buckets = stats?.abroad ?? [];
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const browserBasedLocale = useBrowserBasedLocale();
-  const [expandedCountries, setExpandedCountries] = useState<string[]>([]);
-  const onToggleExpanded = (state: string) => {
-    setExpandedCountries((prev) =>
-      prev.includes(state)
-        ? prev.filter((id) => id !== state)
-        : [...prev, state],
-    );
-  };
+  const [expandedKeys, toggleExpanded] = useExpandedKeys();
 
-  if (sums.length === 0) return null;
+  if (!stats || buckets.length === 0) return null;
 
-  const largesOtherDonationSum: OriginPartySum | undefined = sums[0];
-  let largesOtherDonationCount: OriginPartySum | undefined = sums[0];
-
-  sums.forEach((sum) => {
-    if (
-      (largesOtherDonationCount?.[1].donations.length ?? 0) <
-      sum[1].donations.length
-    )
-      largesOtherDonationCount = sum;
-  });
+  const largestSum = buckets[0];
+  const largestCount = mostDonationsBucket(buckets);
 
   return (
     <ArticleSectionWrapper id={"sec-other-country"}>
@@ -198,55 +171,32 @@ const OtherCountryPart = ({
             {t("origin.elsewhere.summary", {
               from: years.at(0)!,
               until: years.at(-1)!,
-              countryCount: sums.length,
+              countryCount: buckets.length,
               formattedCountryCount: formatNumber(
                 browserBasedLocale,
-                sums.length,
+                buckets.length,
               ),
-              highestCountry: t(
-                `countries.${
-                  largesOtherDonationSum[1].donations[0][DonationField.Address][
-                    AddressField.Country
-                  ]!
-                }`,
-              ),
+              highestCountry: t(`countries.${largestSum.country}`),
               highestSum: formatCountryCurrency(
                 browserBasedLocale,
-                largesOtherDonationSum[1].sum,
+                largestSum.sum,
                 country,
               ),
-              largesDonationCountNum:
-                largesOtherDonationCount[1].donations.length,
-              largesDonationCountState: t(
-                `countries.${
-                  largesOtherDonationCount[1].donations[0][
-                    DonationField.Address
-                  ][AddressField.Country]
-                }`,
-              ),
+              largesDonationCountNum: largestCount.count,
+              largesDonationCountState: t(`countries.${largestCount.country}`),
             })}
           </p>
 
           <ul className="mb-6 space-y-1">
-            {sums.map(([bucket, data], idx) => (
+            {buckets.map((bucket, idx) => (
               <OriginDonationsItem
                 rank={idx + 1}
-                key={bucket}
-                amount={data.sum}
-                sum={sum}
-                donations={data.donations}
-                expanded={expandedCountries.includes(
-                  data.donations.at(0)![DonationField.Address][
-                    AddressField.Country
-                  ],
-                )}
-                onToggleExpanded={() =>
-                  onToggleExpanded(
-                    data.donations.at(0)![DonationField.Address][
-                      AddressField.Country
-                    ],
-                  )
-                }
+                key={bucket.key}
+                bucket={bucket}
+                sum={stats.sum}
+                donations={donationsByBucket?.get(bucket.key)}
+                expanded={expandedKeys.includes(bucket.key)}
+                onToggleExpanded={() => toggleExpanded(bucket.key)}
               />
             ))}
           </ul>
@@ -256,61 +206,18 @@ const OtherCountryPart = ({
   );
 };
 
-interface DonationOriginProps {
-  years: string[];
-  parties: Party[];
-  donations: Donation[];
-}
-
-const useOriginDonationSums = ({
-  years,
-  parties,
-  donations,
-}: DonationOriginProps) => {
-  const country = useRequiredCountryConfig();
-
-  return useMemo(() => {
-    const { sum, sums } = getOriginDonations(
-      country,
-      donations,
-      parties,
-      years,
-    );
-    const isEu = country.id === TrackedCountry.europeanunion;
-    const isCountryDonation = (originSum: OriginPartySum) => {
-      const address = originSum[1].donations[0][DonationField.Address];
-      return isEu
-        ? country.states.includes(address[AddressField.State]!)
-        : address[AddressField.Country] === country.code &&
-            Boolean(address[AddressField.State]);
-    };
-
-    const countryDonationSums = sums.filter(isCountryDonation);
-    const otherDonationSums = sums.filter(
-      (originSum) => !isCountryDonation(originSum),
-    );
-
-    return {
-      sum,
-      countryDonationSums,
-      otherDonationSums,
-      sumCountry: countryDonationSums.reduce(
-        (all, [, { sum }]) => all + sum,
-        0,
-      ),
-      sumOthers: otherDonationSums.reduce((all, [, { sum }]) => all + sum, 0),
-    };
-  }, [country, donations, parties, years]);
-};
-
 /** The sentence comparing donation sums from inside and outside the country. */
-export const DonationOriginSumText = (props: DonationOriginProps) => {
-  const { years } = props;
+export const DonationOriginSumText = () => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const browserBasedLocale = useBrowserBasedLocale();
-  const { sumCountry, sumOthers } = useOriginDonationSums(props);
+  const {
+    state: { stats },
+    meta: { years },
+  } = useOriginStats();
+
+  if (!stats) return null;
 
   return (
     <p>
@@ -320,12 +227,12 @@ export const DonationOriginSumText = (props: DonationOriginProps) => {
         country: getCountryName(country, tCountries),
         sumCountry: formatCountryCurrency(
           browserBasedLocale,
-          sumCountry,
+          sumOriginBuckets(stats.inCountry),
           country,
         ),
         sumOthers: formatCountryCurrency(
           browserBasedLocale,
-          sumOthers,
+          sumOriginBuckets(stats.abroad),
           country,
         ),
       })}
@@ -333,26 +240,26 @@ export const DonationOriginSumText = (props: DonationOriginProps) => {
   );
 };
 
-/** Donations grouped by state within the country (with map) and by country abroad. */
-export const DonationOriginBreakdown = ({
-  subtitle,
-  ...props
-}: DonationOriginProps & { subtitle: string }) => {
-  const { years, parties, donations } = props;
-  const { sum, countryDonationSums, otherDonationSums } =
-    useOriginDonationSums(props);
+/**
+ * Donations grouped by state within the country (with map) and by country
+ * abroad, from `OriginStatsProvider`. The text and the rows come from the
+ * stats; the map and the opened rows show a loader until the donations load.
+ */
+export const DonationOriginBreakdown = ({ subtitle }: { subtitle: string }) => {
+  const {
+    state: { stats },
+    meta: { years },
+  } = useOriginStats();
+
+  // A year range without precomputed stats, while the donations load
+  if (!stats) {
+    return <DonationOriginBreakdownLoading subtitle={subtitle} years={years} />;
+  }
 
   return (
     <>
-      <CurrentCountryPart
-        donations={donations}
-        sums={countryDonationSums}
-        years={years}
-        parties={parties}
-        sum={sum}
-        subtitle={subtitle}
-      />
-      <OtherCountryPart sums={otherDonationSums} years={years} sum={sum} />
+      <CurrentCountryPart subtitle={subtitle} />
+      <OtherCountryPart />
     </>
   );
 };

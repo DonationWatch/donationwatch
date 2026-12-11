@@ -1,24 +1,29 @@
 "use client";
 
-import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
-import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
+import type {
+  PartySum,
+  PartySumsStats,
+} from "@donationwatch/data/queries/get-parties-sum";
 
-import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
   formatCountryCurrency,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
-import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
+import { sumDonationsByParty } from "@donationwatch/data/queries/get-parties-sum";
 import { useLocale } from "next-intl";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
+
+import type { RouteDonationsContextValue } from "@/components/donations/route-donations-context";
 
 import { DonationYearScatterPlot } from "@/components/charts/donation-year-scatter-plot";
 import { DonationsPieChart } from "@/components/charts/donations-pie-chart";
-import { useRouteDonationsContext } from "@/components/donations/route-donations-context";
+import {
+  useRouteDonationsContext,
+  useRouteStats,
+} from "@/components/donations/route-donations-context";
 import { FormatAnd } from "@/components/formatter";
 import { TextPartyLink } from "@/components/parties/text-party-link";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
@@ -29,12 +34,13 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 
 interface YearsOverviewStatsProps {
   parties: Party[];
-  partyYearSums: PartyYearStatsByYear;
+  // The unfiltered sums of `parties`, from the precomputed party year sums
+  ssrStats: PartySumsStats;
 }
 
 export const YearsOverviewStats = ({
-  parties: initialParties,
-  partyYearSums,
+  parties,
+  ssrStats,
 }: YearsOverviewStatsProps) => {
   const countryConfig = useRequiredCountryConfig();
   const t = useTranslations();
@@ -42,66 +48,20 @@ export const YearsOverviewStats = ({
   const browserBasedLocale = useBrowserBasedLocale();
 
   const {
-    state: {
-      donations: filteredDonations,
-      activeYears,
-      activeParties,
-      activeFilters,
-    },
+    state: { donations, activeYears },
   } = useRouteDonationsContext();
 
-  const ssrStats = useMemo(
-    () =>
-      getPartiesSum(countryConfig, partyYearSums, activeParties, activeYears),
-    [countryConfig, partyYearSums, activeParties, activeYears],
+  const compute = useCallback(
+    ({ donations, activeFilters }: RouteDonationsContextValue["state"]) =>
+      sumDonationsByParty(
+        donations,
+        parties.filter((party) =>
+          activeFilters.activePartyIds.has(party[PartyField.Id]),
+        ),
+      ),
+    [parties],
   );
-
-  const { sum, sums } = useMemo(() => {
-    if (filteredDonations.length > 0) {
-      const partyStatsMap: Record<ReceiverId, { sum: number; count: number }> =
-        {};
-
-      initialParties.forEach((party) => {
-        const partyId = party[PartyField.Id];
-        if (activeFilters.activePartyIds.has(partyId)) {
-          partyStatsMap[partyId] = { sum: 0, count: 0 };
-        }
-      });
-
-      let totalSum = 0;
-
-      for (let i = 0; i < filteredDonations.length; i++) {
-        const d = filteredDonations[i];
-        const partyId = d[DonationField.Receiver];
-        const stats = partyStatsMap[partyId];
-        if (stats) {
-          const amount = d[DonationField.Amount];
-          stats.sum += amount;
-          stats.count += 1;
-          totalSum += amount;
-        }
-      }
-
-      const sortedSums = (Object.entries(partyStatsMap) as PartySum[]).toSorted(
-        ([, dataA], [, dataB]) => dataB.sum - dataA.sum,
-      );
-
-      return {
-        sum: totalSum,
-        sums: sortedSums,
-      };
-    }
-
-    return {
-      sum: ssrStats.sum,
-      sums: ssrStats.sums,
-    };
-  }, [
-    filteredDonations,
-    ssrStats,
-    initialParties,
-    activeFilters.activePartyIds,
-  ]);
+  const { sum, sums } = useRouteStats(ssrStats, compute);
 
   const mostDonations = useMemo(() => {
     let most: PartySum | undefined;
@@ -167,15 +127,11 @@ export const YearsOverviewStats = ({
         </p>
       ) : null}
       <div className="mb-6">
-        <DonationsPieChart
-          years={activeYears}
-          partyYearsSums={partyYearSums}
-          sums={sums}
-        />
+        <DonationsPieChart years={activeYears} sums={sums} />
       </div>
       <LoadedTopPartyDonations
         locale={locale}
-        donations={filteredDonations}
+        donations={donations}
         sums={sums}
         sum={sum}
       />
