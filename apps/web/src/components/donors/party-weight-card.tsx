@@ -89,10 +89,9 @@ const PartyWeightFrame = ({ children }: PropsWithChildren) => {
           <ExpandableCard.ExpandTool />
         </ExpandableCard.Header>
         <div className="min-w-0 px-4 py-4">{children}</div>
-        <ExpandableCard.Footer
-          years={summary.years}
-          extraNote={t("footnote")}
-        />
+        <ExpandableCard.Footer years={summary.years}>
+          <ExpandableCard.FooterNote>{t("footnote")}</ExpandableCard.FooterNote>
+        </ExpandableCard.Footer>
       </ExpandableCard.Frame>
     </ExpandableCard.Provider>
   );

@@ -4,6 +4,7 @@ import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ImageLocale } from "@donationwatch/core/utils/locales";
 
 import { PartyField } from "@donationwatch/core/types/party";
+import { preliminaryPeriod } from "@donationwatch/core/utils/date";
 import {
   formatCompactCountryCurrency,
   formatDate,
@@ -225,16 +226,13 @@ export const buildLocalizedCountryFooter = (
     );
   }
 
-  if (country.preliminaryDataSince) {
-    secondaryParts.push(
-      t("prelim_data", {
-        year: country.preliminaryDataSince,
-      }),
-    );
+  const period = preliminaryPeriod(country.years, country.preliminaryDataSince);
+  if (period) {
+    secondaryParts.push(t("prelim_data", { period }));
   }
 
   return {
     footerPrimary: `${buildText} · ${publishedText}`,
-    footerSecondary: secondaryParts.join(", "),
+    footerSecondary: secondaryParts.join(" · "),
   };
 };

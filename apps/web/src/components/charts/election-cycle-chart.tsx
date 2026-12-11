@@ -44,15 +44,15 @@ interface ElectionCycleChartFrameProps {
   title: string;
   subtitle: string;
   years: string[];
-  /** Lower-case note appended to the footer. */
-  footnote?: string;
+  /** Sentence-case notes, one footer part each. */
+  footnotes?: readonly string[];
 }
 
 export const ElectionCycleChartLoading = ({
   title,
   subtitle,
   years,
-  footnote,
+  footnotes,
 }: ElectionCycleChartFrameProps) => (
   <LoadingChartCard
     height={ELECTION_CYCLE_CHART_HEIGHT}
@@ -61,7 +61,7 @@ export const ElectionCycleChartLoading = ({
     title={title}
     subtitle={subtitle}
     years={years}
-    extraNote={footnote}
+    footnotes={footnotes}
   />
 );
 
@@ -70,7 +70,7 @@ export const ElectionCycleChart = ({
   title,
   subtitle,
   years,
-  footnote,
+  footnotes,
   cycles,
 }: ElectionCycleChartFrameProps & {
   cycles: ElectionCycle[];
@@ -129,7 +129,11 @@ export const ElectionCycleChart = ({
           feature="line"
           option={option}
         />
-        <ChartCard.Footer extraNote={footnote} />
+        <ChartCard.Footer>
+          {footnotes?.map((note) => (
+            <ChartCard.FooterNote key={note}>{note}</ChartCard.FooterNote>
+          ))}
+        </ChartCard.Footer>
       </ChartCard.Frame>
     </ChartCard.Provider>
   );

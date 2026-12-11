@@ -86,11 +86,11 @@
     "save_as_image": "Saglabāt kā attēlu",
     "toggle_fullscreen": "Pārslēgšanās uz pilnekrāna režīmu",
     "reset_zoom": "Atiestatīt tālummaiņu",
-    "filtered": "filtrēts datu kopums"
+    "filtered": "Filtrēts datu kopums"
   },
-  "over_min_public_amount": "vairāk nekā {amount}",
-  "over_threshold": "{type, select, count {tikai partijas ar ≥ {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojumu} other {{formattedCount} ziedojumiem}}} sum {tikai partijas ar ≥ {sum}} other {tikai partijas ar ≥ {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojumu} other {{formattedCount} ziedojumiem}} vai ≥ {sum}}}",
-  "prelim_data": "provizoriskie dati kopš {year}. gada",
+  "over_min_public_amount": "Ziedojumi virs {amount}",
+  "over_threshold": "{type, select, count {Tikai partijas ar ≥ {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojumu} other {{formattedCount} ziedojumiem}}} sum {Tikai partijas ar ≥ {sum}} other {Tikai partijas ar ≥ {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojumu} other {{formattedCount} ziedojumiem}} vai ≥ {sum}}}",
+  "prelim_data": "{period} provizoriski",
   "common": {
     "date": "datums",
     "party": "Puse",
@@ -603,8 +603,8 @@
       "summary_cycle_record": "{party} pirms {year}. gada vēlēšanām saņēma publiskotus ziedojumus (virs {minSum}) {sum} apmērā, vairāk nekā jebkurā agrākā ciklā.",
       "chart_title": "Publiskotie ziedojumi partijai {party} pa vēlēšanu cikliem",
       "chart_subtitle": "Kumulatīvie publiskotie ziedojumi pēc laika pirms katrām vēlēšanām",
-      "estimated_election": "pašreizējais cikls pieņem nākamās vēlēšanas {year}. gadā",
-      "full_dates_only": "ieskaitīti tikai ziedojumi ar pilnu datumu",
+      "estimated_election": "Pašreizējais cikls pieņem nākamās vēlēšanas {year}. gadā",
+      "full_dates_only": "Ieskaitīti tikai ziedojumi ar pilnu datumu",
       "chart": {
         "cycle": "{year}. gada vēlēšanas",
         "current": "Pašreizējais cikls",
@@ -787,7 +787,7 @@
       "total_given": "Kopā ziedots",
       "cell_title": "{sum} no {total}",
       "peak": "<b>Lielākā daļa:</b> {year}. gadā ziedotājs {donor} veidoja {share} ({sum} no {total}) no <party></party> publiskotajiem ziedojumiem.",
-      "footnote": "daļas attiecas uz publiskotajiem ziedojumiem, nevis kopējiem ienākumiem"
+      "footnote": "Daļas attiecas uz publiskotajiem ziedojumiem, nevis kopējiem ienākumiem"
     },
     "anonymized": {
       "title": "Ieraksts anonimizēts",

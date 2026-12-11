@@ -86,11 +86,11 @@
     "save_as_image": "Als Bild speichern",
     "toggle_fullscreen": "Vollbildmodus umschalten",
     "reset_zoom": "Zoom zurücksetzen",
-    "filtered": "gefilterter Datensatz"
+    "filtered": "Gefilterter Datensatz"
   },
-  "over_min_public_amount": "über {amount}",
-  "over_threshold": "{type, select, count {nur Parteien mit ≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}} sum {nur Parteien mit ≥ {sum}} other {nur Parteien mit ≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} oder ≥ {sum}}}",
-  "prelim_data": "vorläufige Daten seit {year}",
+  "over_min_public_amount": "Spenden über {amount}",
+  "over_threshold": "{type, select, count {Nur Parteien mit ≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}} sum {Nur Parteien mit ≥ {sum}} other {Nur Parteien mit ≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} oder ≥ {sum}}}",
+  "prelim_data": "{period} vorläufig",
   "common": {
     "date": "Datum",
     "party": "Partei",
@@ -603,8 +603,8 @@
       "summary_cycle_record": "{party} erhielt vor der Wahl {year} {sum} an veröffentlichten Spenden über {minSum}, mehr als in jedem früheren Zyklus.",
       "chart_title": "Veröffentlichte Spenden an {party} nach Wahlzyklus",
       "chart_subtitle": "Kumulierte veröffentlichte Spenden nach Zeit vor der jeweiligen Wahl",
-      "estimated_election": "der laufende Zyklus nimmt die nächste Wahl im Jahr {year} an",
-      "full_dates_only": "nur Spenden mit vollständigem Datum werden gezählt",
+      "estimated_election": "Der laufende Zyklus nimmt die nächste Wahl im Jahr {year} an",
+      "full_dates_only": "Nur Spenden mit vollständigem Datum werden gezählt",
       "chart": {
         "cycle": "Wahl {year}",
         "current": "Laufender Zyklus",

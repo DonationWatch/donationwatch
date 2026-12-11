@@ -50,3 +50,23 @@ export const fillYears = (from: string, to: string): string[] => {
   }
   return filled;
 };
+
+/**
+ * The preliminary part of `years` as a label: `"2026"` for one year,
+ * `"2024–2026"` for more. `undefined` when none of `years` is preliminary.
+ */
+export const preliminaryPeriod = (
+  years: readonly string[],
+  preliminaryDataSince: string | undefined,
+): string | undefined => {
+  if (preliminaryDataSince === undefined) return undefined;
+
+  const preliminaryYears = years
+    .filter((year) => year >= preliminaryDataSince)
+    .toSorted();
+  const first = preliminaryYears.at(0);
+  const last = preliminaryYears.at(-1);
+
+  if (first === undefined || last === undefined) return undefined;
+  return first === last ? first : `${first}–${last}`;
+};

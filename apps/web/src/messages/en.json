@@ -86,11 +86,11 @@
     "save_as_image": "Save as image",
     "toggle_fullscreen": "Toggle fullscreen",
     "reset_zoom": "Reset zoom",
-    "filtered": "filtered dataset"
+    "filtered": "Filtered dataset"
   },
-  "over_min_public_amount": "over {amount}",
-  "over_threshold": "{type, select, count {only parties ≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {only parties ≥ {sum}} other {only parties ≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or ≥ {sum}}}",
-  "prelim_data": "preliminary data since {year}",
+  "over_min_public_amount": "Donations over {amount}",
+  "over_threshold": "{type, select, count {Only parties ≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {Only parties ≥ {sum}} other {Only parties ≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or ≥ {sum}}}",
+  "prelim_data": "{period} preliminary",
   "common": {
     "date": "Date",
     "party": "Party",
@@ -593,8 +593,8 @@
       "summary_cycle_record": "{party} received {sum} in disclosed donations over {minSum} in the run-up to the {year} election, more than in any earlier cycle.",
       "chart_title": "Disclosed donations to {party} by election cycle",
       "chart_subtitle": "Cumulative disclosed donations by time before each election",
-      "estimated_election": "the current cycle assumes the next election in {year}",
-      "full_dates_only": "only donations with a full date are counted",
+      "estimated_election": "The current cycle assumes the next election in {year}",
+      "full_dates_only": "Only donations with a full date are counted",
       "chart": {
         "cycle": "{year} election",
         "current": "This cycle so far",
@@ -672,7 +672,7 @@
       "total_given": "Total given",
       "cell_title": "{sum} of {total}",
       "peak": "<b>Peak:</b> in {year}, {donor} accounted for {share} ({sum} of {total}) of <party></party>'s disclosed donations.",
-      "footnote": "shares refer to disclosed donations, not total income"
+      "footnote": "Shares refer to disclosed donations, not total income"
     },
     "anonymized": {
       "title": "Record Anonymized",

@@ -1,6 +1,7 @@
 "use client";
 
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import { preliminaryPeriod } from "@donationwatch/core/utils/date";
 import {
   formatCompactCountryCurrency,
   formatNumber,
@@ -292,72 +293,111 @@ const ExpandableCardScrollArea = ({
   );
 };
 
+// Each part starts with its separator in its left padding. The negative
+// margin on the list moves the separator at the start of each line into the
+// clipped area, so no line starts with a dot. Wrapped lines of a long part
+// start after the padding, so they stay visible.
+const FooterItem = ({
+  canWrap = false,
+  children,
+}: PropsWithChildren<{ canWrap?: boolean }>) => (
+  <li
+    className={cn("relative pl-3", canWrap ? "min-w-0" : "whitespace-nowrap")}
+  >
+    <span aria-hidden="true" className="absolute left-0 w-3 text-center">
+      ·
+    </span>
+    {children}
+  </li>
+);
+
+/** A chart-specific caveat in the footer. Long notes can wrap. */
+const ExpandableCardFooterNote = ({ children }: PropsWithChildren) => (
+  <FooterItem canWrap>{children}</FooterItem>
+);
+
+/**
+ * The provenance line: build date, disclosure threshold, party threshold,
+ * preliminary years and the filtered note. Chart-specific caveats go in as
+ * `ExpandableCard.FooterNote` children.
+ */
 const ExpandableCardFooter = ({
   years,
   isFiltered = false,
-  extraNote,
-}: {
+  children,
+}: PropsWithChildren<{
   years?: string[];
   isFiltered?: boolean;
-  extraNote?: string;
-}) => {
+}>) => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tChart = useTranslations("chart");
   const browserBasedLocale = useBrowserBasedLocale();
 
-  const hasPreliminaryData =
-    country.preliminaryDataSince !== undefined &&
-    Boolean(years?.some((year) => year >= country.preliminaryDataSince!));
+  const preliminary = preliminaryPeriod(
+    years ?? [],
+    country.preliminaryDataSince,
+  );
 
-  return (
-    <footer className="w-full shrink-0 items-center justify-between space-y-2 px-4 pt-2 pb-4 text-xs">
-      <div className="opacity-80">
-        {t("footer.build", {
-          date: formatTwoDigitDate(
-            browserBasedLocale,
-            new Date(getBuild(country.id).t),
-          ),
-        })}
-        <br />
-        {[
-          t("over_min_public_amount", {
-            amount: formatCompactCountryCurrency(
+  // Short parts stay on one line. Long notes can wrap on narrow screens.
+  const segments: { text: string; canWrap?: boolean }[] = [
+    {
+      text: t("footer.build", {
+        date: formatTwoDigitDate(
+          browserBasedLocale,
+          new Date(getBuild(country.id).t),
+        ),
+      }),
+    },
+    {
+      text: t("over_min_public_amount", {
+        amount: formatCompactCountryCurrency(
+          browserBasedLocale,
+          country.minPublicDonationAmount,
+          country,
+        ),
+      }),
+    },
+    country.knownPartyRequirements
+      ? {
+          text: t("over_threshold", {
+            type:
+              country.knownPartyRequirements.count === -1
+                ? "sum"
+                : country.knownPartyRequirements.sum === -1
+                  ? "count"
+                  : "both",
+            count: country.knownPartyRequirements.count,
+            formattedCount: formatNumber(
               browserBasedLocale,
-              country.minPublicDonationAmount,
+              country.knownPartyRequirements.count,
+            ),
+            sum: formatCompactCountryCurrency(
+              browserBasedLocale,
+              Math.max(0, country.knownPartyRequirements.sum),
               country,
             ),
           }),
-          country.knownPartyRequirements
-            ? t("over_threshold", {
-                type:
-                  country.knownPartyRequirements.count === -1
-                    ? "sum"
-                    : country.knownPartyRequirements.sum === -1
-                      ? "count"
-                      : "both",
-                count: country.knownPartyRequirements.count,
-                formattedCount: formatNumber(
-                  browserBasedLocale,
-                  country.knownPartyRequirements.count,
-                ),
-                sum: formatCompactCountryCurrency(
-                  browserBasedLocale,
-                  Math.max(0, country.knownPartyRequirements.sum),
-                  country,
-                ),
-              })
-            : undefined,
-          hasPreliminaryData
-            ? t("prelim_data", {
-                year: country.preliminaryDataSince!,
-              })
-            : undefined,
-          isFiltered ? tChart("filtered") : undefined,
-          extraNote,
-        ]
-          .filter(isNotNullandNotUndefined)
-          .join(", ")}
+          canWrap: true,
+        }
+      : undefined,
+    preliminary
+      ? { text: t("prelim_data", { period: preliminary }) }
+      : undefined,
+    isFiltered ? { text: tChart("filtered") } : undefined,
+  ].filter(isNotNullandNotUndefined);
+
+  return (
+    <footer className="w-full shrink-0 px-4 pt-2 pb-4 text-xs">
+      <div className="overflow-x-clip">
+        <ul className="-ml-3 flex flex-wrap opacity-80">
+          {segments.map(({ text, canWrap }) => (
+            <FooterItem key={text} canWrap={canWrap}>
+              {text}
+            </FooterItem>
+          ))}
+          {children}
+        </ul>
       </div>
     </footer>
   );
@@ -372,4 +412,5 @@ export const ExpandableCard = {
   ExpandTool: ExpandableCardExpandTool,
   ScrollArea: ExpandableCardScrollArea,
   Footer: ExpandableCardFooter,
+  FooterNote: ExpandableCardFooterNote,
 };

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import type { IsoDate } from "../types/brand";
 
-import { adjustDays, isYearInProgress } from "./date";
+import { adjustDays, isYearInProgress, preliminaryPeriod } from "./date";
 
 describe("adjustDays", () => {
   test(`works`, async () => {
@@ -29,5 +29,32 @@ describe("isYearInProgress", () => {
   test("is true when a range reaches the current year", () => {
     expect(isYearInProgress(["2025", "2026", "2027"], now)).toBe(true);
     expect(isYearInProgress(["2024", "2025"], now)).toBe(false);
+  });
+});
+
+describe("preliminaryPeriod", () => {
+  test("is undefined when the country has no preliminary data", () => {
+    expect(preliminaryPeriod(["2025", "2026"], undefined)).toBeUndefined();
+  });
+
+  test("is undefined when no shown year is preliminary", () => {
+    expect(preliminaryPeriod(["2022", "2023"], "2024")).toBeUndefined();
+    expect(preliminaryPeriod([], "2024")).toBeUndefined();
+  });
+
+  test("names the single preliminary year", () => {
+    expect(preliminaryPeriod(["2024", "2025", "2026"], "2026")).toBe("2026");
+  });
+
+  test("names the range of preliminary years with an en dash", () => {
+    expect(
+      preliminaryPeriod(["2022", "2023", "2024", "2025", "2026"], "2024"),
+    ).toBe("2024–2026");
+  });
+
+  test("does not depend on the order of the years", () => {
+    expect(preliminaryPeriod(["2026", "2023", "2025"], "2024")).toBe(
+      "2025–2026",
+    );
   });
 });

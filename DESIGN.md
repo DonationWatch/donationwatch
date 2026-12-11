@@ -263,7 +263,7 @@ Charts are Apache ECharts on canvas, loaded lazily per chart type.
 - **Axes and tooltips** format through the shared builders in `options/shared.ts` and `options/tooltip-html.ts`: compact country currency on value axes, locale dates on time axes.
 - **Height:** pass a pixel `height`; the default `heightMode="screen"` keeps the whole card within the viewport.
 - **Empty data:** return `null` so the section collapses.
-- **Footer:** `ChartCard.Footer` prints build date, disclosure threshold, preliminary-data and filtered notes. Pass `years`; a chart-specific caveat goes in `extraNote` on `ChartCard.Footer` or `LoadingChartCard` (`ExpandableReactEchart` has no such prop).
+- **Footer:** `ChartCard.Footer` prints build date, disclosure threshold, preliminary-data and filtered notes on one `·`-separated line. Each part is in Sentence case. Pass `years`; a chart-specific caveat goes in a `ChartCard.FooterNote` child of `ChartCard.Footer`, or in `footnotes` on `LoadingChartCard` (`ExpandableReactEchart` has no such prop).
 
 ## Do's and Don'ts
 

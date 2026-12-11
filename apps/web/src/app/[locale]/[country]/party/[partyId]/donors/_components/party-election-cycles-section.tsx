@@ -88,7 +88,9 @@ export const PartyElectionCyclesSection = () => {
     ? t("estimated_election", { year: summary.current.year })
     : undefined;
   const yearOnlyNote = result?.yearOnlyCount ? t("full_dates_only") : undefined;
-  const notes = [footnote, yearOnlyNote].filter(Boolean).join(", ");
+  const footnotes = [footnote, yearOnlyNote].filter(
+    (note) => note !== undefined,
+  );
 
   return (
     <ArticleSection
@@ -106,7 +108,7 @@ export const PartyElectionCyclesSection = () => {
             title={chartTitle}
             subtitle={subtitle}
             years={years}
-            footnote={notes || undefined}
+            footnotes={footnotes}
             cycles={result.cycles}
           />
         ) : (

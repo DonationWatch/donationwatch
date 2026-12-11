@@ -136,7 +136,7 @@ export const PartyInterestsLoadingChart = () => {
       height={480}
       heightMode="fixed"
       feature="treemap"
-      extraNote={footerNote}
+      footnotes={[footerNote]}
     >
       <TreemapPatternLegend />
     </LoadingChartCard>
@@ -883,7 +883,9 @@ export const PartyInterestsChart = () => {
             router.push(donorPath(routeLocale, country.id, donorId));
           }}
         />
-        <ChartCard.Footer extraNote={footerNote} />
+        <ChartCard.Footer>
+          <ChartCard.FooterNote>{footerNote}</ChartCard.FooterNote>
+        </ChartCard.Footer>
       </ChartCard.Frame>
     </ChartCard.Provider>
   );

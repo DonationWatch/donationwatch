@@ -86,11 +86,11 @@
     "save_as_image": "Lagre som bilde",
     "toggle_fullscreen": "Bytt fullskjerm",
     "reset_zoom": "Tilbakestill zoom",
-    "filtered": "filtrert datasett"
+    "filtered": "Filtrert datasett"
   },
-  "over_min_public_amount": "over {amount}",
-  "over_threshold": "{type, select, count {bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {bare partier med ≥ {sum}} other {bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller ≥ {sum}}}",
-  "prelim_data": "foreløpige data siden {year}",
+  "over_min_public_amount": "Donasjoner over {amount}",
+  "over_threshold": "{type, select, count {Bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {Bare partier med ≥ {sum}} other {Bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller ≥ {sum}}}",
+  "prelim_data": "{period} foreløpig",
   "common": {
     "date": "Dato",
     "party": "Parti",
@@ -603,8 +603,8 @@
       "summary_cycle_record": "{party} mottok {sum} i offentliggjorte bidrag over {minSum} i forkant av valget i {year}, mer enn i noen tidligere syklus.",
       "chart_title": "Offentliggjorte bidrag til {party} per valgsyklus",
       "chart_subtitle": "Kumulative offentliggjorte bidrag etter tid før hvert valg",
-      "estimated_election": "den pågående syklusen antar neste valg i {year}",
-      "full_dates_only": "bare bidrag med fullstendig dato er tatt med",
+      "estimated_election": "Den pågående syklusen antar neste valg i {year}",
+      "full_dates_only": "Bare bidrag med fullstendig dato er tatt med",
       "chart": {
         "cycle": "Valget {year}",
         "current": "Denne syklusen så langt",
@@ -682,7 +682,7 @@
       "total_given": "Totalt gitt",
       "cell_title": "{sum} av {total}",
       "peak": "<b>Høyeste andel:</b> i {year} sto {donor} for {share} ({sum} av {total}) av de offentliggjorte bidragene til <party></party>.",
-      "footnote": "andelene gjelder offentliggjorte bidrag, ikke samlede inntekter"
+      "footnote": "Andelene gjelder offentliggjorte bidrag, ikke samlede inntekter"
     },
     "anonymized": {
       "title": "Registrering anonymisert",

@@ -86,11 +86,11 @@
     "save_as_image": "Uložit jako obrázek",
     "toggle_fullscreen": "Přepnutí na celou obrazovku",
     "reset_zoom": "Obnovení zoomu",
-    "filtered": "filtrovaná datová sada"
+    "filtered": "Filtrovaná datová sada"
   },
-  "over_min_public_amount": "více než {amount}",
-  "over_threshold": "{type, select, count {pouze strany s ≥ {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}}} sum {pouze strany s ≥ {sum}} other {pouze strany s ≥ {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}} nebo ≥ {sum}}}",
-  "prelim_data": "předběžná data od roku {year}",
+  "over_min_public_amount": "Dary nad {amount}",
+  "over_threshold": "{type, select, count {Pouze strany s ≥ {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}}} sum {Pouze strany s ≥ {sum}} other {Pouze strany s ≥ {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}} nebo ≥ {sum}}}",
+  "prelim_data": "{period} předběžně",
   "common": {
     "date": "Datum",
     "party": "Strana",
@@ -603,8 +603,8 @@
       "summary_cycle_record": "{party} obdržela před volbami v roce {year} zveřejněné dary nad {minSum} ve výši {sum}, více než v kterémkoli dřívějším cyklu.",
       "chart_title": "Zveřejněné dary straně {party} podle volebního cyklu",
       "chart_subtitle": "Kumulované zveřejněné dary podle doby před každými volbami",
-      "estimated_election": "probíhající cyklus předpokládá příští volby v roce {year}",
-      "full_dates_only": "počítají se jen dary s úplným datem",
+      "estimated_election": "Probíhající cyklus předpokládá příští volby v roce {year}",
+      "full_dates_only": "Počítají se jen dary s úplným datem",
       "chart": {
         "cycle": "Volby {year}",
         "current": "Probíhající cyklus",
@@ -787,7 +787,7 @@
       "total_given": "Celkem darováno",
       "cell_title": "{sum} z {total}",
       "peak": "<b>Maximum:</b> v roce {year} připadalo na dárce {donor} {share} ({sum} z {total}) zveřejněných darů straně <party></party>.",
-      "footnote": "podíly se týkají zveřejněných darů, ne celkových příjmů"
+      "footnote": "Podíly se týkají zveřejněných darů, ne celkových příjmů"
     },
     "anonymized": {
       "title": "Záznam anonymizován",

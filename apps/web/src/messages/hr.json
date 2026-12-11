@@ -86,11 +86,11 @@
     "save_as_image": "Spremi kao sliku",
     "toggle_fullscreen": "Prebaci na puni zaslon",
     "reset_zoom": "Resetiraj zum",
-    "filtered": "filtrirani skup podataka"
+    "filtered": "Filtrirani skup podataka"
   },
-  "over_min_public_amount": "preko {amount}",
-  "over_threshold": "{type, select, count {samo stranke s ≥ {count, plural, one {{formattedCount} donacijom} few {{formattedCount} donacije} other {{formattedCount} donacija}}} sum {samo stranke s ≥ {sum}} other {samo stranke s ≥ {count, plural, one {{formattedCount} donacijom} few {{formattedCount} donacije} other {{formattedCount} donacija}} ili ≥ {sum}}}",
-  "prelim_data": "preliminarni podaci od {year}. godine",
+  "over_min_public_amount": "Donacije preko {amount}",
+  "over_threshold": "{type, select, count {Samo stranke s ≥ {count, plural, one {{formattedCount} donacijom} few {{formattedCount} donacije} other {{formattedCount} donacija}}} sum {Samo stranke s ≥ {sum}} other {Samo stranke s ≥ {count, plural, one {{formattedCount} donacijom} few {{formattedCount} donacije} other {{formattedCount} donacija}} ili ≥ {sum}}}",
+  "prelim_data": "{period} preliminarno",
   "common": {
     "date": "Datum",
     "party": "Stranka",
@@ -603,8 +603,8 @@
       "summary_cycle_record": "{party} je uoči izbora {year}. primila {sum} objavljenih donacija iznad {minSum}, više nego u ijednom ranijem ciklusu.",
       "chart_title": "Objavljene donacije za {party} po izbornom ciklusu",
       "chart_subtitle": "Kumulativne objavljene donacije prema vremenu prije svakih izbora",
-      "estimated_election": "tekući ciklus pretpostavlja sljedeće izbore {year}.",
-      "full_dates_only": "broje se samo donacije s potpunim datumom",
+      "estimated_election": "Tekući ciklus pretpostavlja sljedeće izbore {year}.",
+      "full_dates_only": "Broje se samo donacije s potpunim datumom",
       "chart": {
         "cycle": "Izbori {year}.",
         "current": "Tekući ciklus",
@@ -682,7 +682,7 @@
       "total_given": "Ukupno donirano",
       "cell_title": "{sum} od {total}",
       "peak": "<b>Najviše:</b> u {year}. donator {donor} činio je {share} ({sum} od {total}) objavljenih donacija koje je primila <party></party>.",
-      "footnote": "udjeli se odnose na objavljene donacije, a ne na ukupne prihode"
+      "footnote": "Udjeli se odnose na objavljene donacije, a ne na ukupne prihode"
     },
     "anonymized": {
       "title": "Zapis anonimiziran",

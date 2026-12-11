@@ -141,6 +141,7 @@ describe("buildLocalizedCountryFooter", () => {
     id: TrackedCountry.germany,
     currency: "EUR",
     minYear: "2010",
+    years: ["2023", "2024", "2025", "2026"],
     minPublicDonationAmount: 35_000,
     source: { name: "Deutscher Bundestag", url: "https://example.com" },
   } as CountryConfig;
@@ -163,7 +164,7 @@ describe("buildLocalizedCountryFooter", () => {
     },
   );
 
-  test("includes preliminaryDataSince only when configured", () => {
+  test("names the preliminary period only when the country has one", () => {
     const withoutPrelim = buildLocalizedCountryFooter(
       EN,
       mockGetTranslations,
@@ -171,12 +172,42 @@ describe("buildLocalizedCountryFooter", () => {
     );
     expect(withoutPrelim.footerSecondary).not.toContain("prelim_data(");
 
-    const withPrelim = buildLocalizedCountryFooter(EN, mockGetTranslations, {
+    const oneYear = buildLocalizedCountryFooter(EN, mockGetTranslations, {
       ...baseCountry,
       preliminaryDataSince: "2026",
     });
-    expect(withPrelim.footerSecondary).toContain(
-      'prelim_data({"year":"2026"})',
+    expect(oneYear.footerSecondary).toContain('prelim_data({"period":"2026"})');
+
+    const manyYears = buildLocalizedCountryFooter(EN, mockGetTranslations, {
+      ...baseCountry,
+      preliminaryDataSince: "2024",
+    });
+    expect(manyYears.footerSecondary).toContain(
+      'prelim_data({"period":"2024–2026"})',
     );
+  });
+
+  test("leaves the preliminary note out when no tracked year is preliminary", () => {
+    const { footerSecondary } = buildLocalizedCountryFooter(
+      EN,
+      mockGetTranslations,
+      { ...baseCountry, preliminaryDataSince: "2027" },
+    );
+    expect(footerSecondary).not.toContain("prelim_data(");
+  });
+
+  test("joins the secondary footer parts with a middle dot", () => {
+    const { footerSecondary } = buildLocalizedCountryFooter(
+      EN,
+      mockGetTranslations,
+      {
+        ...baseCountry,
+        knownPartyRequirements: { count: 5, sum: -1 },
+        preliminaryDataSince: "2026",
+      },
+    );
+    expect(
+      footerSecondary.split(" · ").map((part) => part.split("(")[0]),
+    ).toEqual(["over_min_public_amount", "over_threshold", "prelim_data"]);
   });
 });

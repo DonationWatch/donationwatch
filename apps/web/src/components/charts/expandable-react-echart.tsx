@@ -230,12 +230,11 @@ const ChartCardLoadingCanvas = ({
 };
 
 const ChartCardFooter = ({
-  extraNote,
   isFiltered: isFilteredProp,
-}: {
-  extraNote?: string;
+  children,
+}: PropsWithChildren<{
   isFiltered?: boolean;
-}) => {
+}>) => {
   const {
     state: { isFiltered: providerIsFiltered },
     meta: { years },
@@ -245,8 +244,9 @@ const ChartCardFooter = ({
     <ExpandableCard.Footer
       years={years}
       isFiltered={isFilteredProp ?? providerIsFiltered}
-      extraNote={extraNote}
-    />
+    >
+      {children}
+    </ExpandableCard.Footer>
   );
 };
 
@@ -260,6 +260,7 @@ export const ChartCard = {
   Canvas: ChartCardCanvas,
   LoadingCanvas: ChartCardLoadingCanvas,
   Footer: ChartCardFooter,
+  FooterNote: ExpandableCard.FooterNote,
 };
 
 export const LoadingChartCard = ({
@@ -269,7 +270,7 @@ export const LoadingChartCard = ({
   height,
   heightMode = "screen",
   feature,
-  extraNote,
+  footnotes = [],
   isFiltered,
   children,
 }: PropsWithChildren<{
@@ -279,7 +280,8 @@ export const LoadingChartCard = ({
   height: number;
   heightMode?: ChartHeightMode;
   feature?: ChartFeature;
-  extraNote?: string;
+  /** Chart-specific caveats, one footer part each. */
+  footnotes?: readonly string[];
   isFiltered?: boolean;
 }>): JSX.Element => {
   return (
@@ -292,7 +294,11 @@ export const LoadingChartCard = ({
           heightMode={heightMode}
           feature={feature}
         />
-        <ChartCard.Footer extraNote={extraNote} />
+        <ChartCard.Footer>
+          {footnotes.map((note) => (
+            <ChartCard.FooterNote key={note}>{note}</ChartCard.FooterNote>
+          ))}
+        </ChartCard.Footer>
       </ChartCard.Frame>
     </ChartCard.Provider>
   );

@@ -86,11 +86,11 @@
     "save_as_image": "Enregistrer comme image",
     "toggle_fullscreen": "Plein écran",
     "reset_zoom": "Réinitialiser le zoom",
-    "filtered": "ensemble de données filtré"
+    "filtered": "Ensemble de données filtré"
   },
-  "over_min_public_amount": "plus de {amount}",
-  "over_threshold": "{type, select, count {uniquement partis avec ≥ {count, plural, one {{formattedCount} don} other {{formattedCount} dons}}} sum {uniquement partis avec ≥ {sum}} other {uniquement partis avec ≥ {count, plural, one {{formattedCount} don} other {{formattedCount} dons}} ou ≥ {sum}}}",
-  "prelim_data": "données préliminaires depuis {year}",
+  "over_min_public_amount": "Dons de plus de {amount}",
+  "over_threshold": "{type, select, count {Uniquement partis avec ≥ {count, plural, one {{formattedCount} don} other {{formattedCount} dons}}} sum {Uniquement partis avec ≥ {sum}} other {Uniquement partis avec ≥ {count, plural, one {{formattedCount} don} other {{formattedCount} dons}} ou ≥ {sum}}}",
+  "prelim_data": "{period} préliminaire",
   "common": {
     "date": "Date",
     "party": "Parti",
@@ -593,8 +593,8 @@
       "summary_cycle_record": "{party} a reçu {sum} de dons publiés supérieurs à {minSum} avant l'élection de {year}, plus que lors de tout cycle précédent.",
       "chart_title": "Dons publiés à {party} par cycle électoral",
       "chart_subtitle": "Dons publiés cumulés selon le temps restant avant chaque élection",
-      "estimated_election": "le cycle en cours suppose la prochaine élection en {year}",
-      "full_dates_only": "seuls les dons avec une date complète sont comptés",
+      "estimated_election": "Le cycle en cours suppose la prochaine élection en {year}",
+      "full_dates_only": "Seuls les dons avec une date complète sont comptés",
       "chart": {
         "cycle": "Élection de {year}",
         "current": "Cycle en cours",
@@ -672,7 +672,7 @@
       "total_given": "Total donné",
       "cell_title": "{sum} sur {total}",
       "peak": "<b>Maximum :</b> en {year}, {donor} a représenté {share} ({sum} sur {total}) des dons publiés reçus par <party></party>.",
-      "footnote": "les parts portent sur les dons publiés, pas sur l'ensemble des recettes"
+      "footnote": "Les parts portent sur les dons publiés, pas sur l'ensemble des recettes"
     },
     "anonymized": {
       "title": "Enregistrement anonymisé",

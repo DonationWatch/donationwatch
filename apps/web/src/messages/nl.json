@@ -86,11 +86,11 @@
     "save_as_image": "Opslaan als afbeelding",
     "toggle_fullscreen": "Volledig scherm inschakelen",
     "reset_zoom": "Zoom zurücksetzen",
-    "filtered": "gefilterde dataset"
+    "filtered": "Gefilterde dataset"
   },
-  "over_min_public_amount": "meer dan {amount}",
-  "over_threshold": "{type, select, count {alleen partijen met ≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}}} sum {alleen partijen met ≥ {sum}} other {alleen partijen met ≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} of ≥ {sum}}}",
-  "prelim_data": "voorlopige gegevens sinds {year}",
+  "over_min_public_amount": "Donaties van meer dan {amount}",
+  "over_threshold": "{type, select, count {Alleen partijen met ≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}}} sum {Alleen partijen met ≥ {sum}} other {Alleen partijen met ≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} of ≥ {sum}}}",
+  "prelim_data": "{period} voorlopig",
   "common": {
     "date": "Datum",
     "party": "Partij",
@@ -603,8 +603,8 @@
       "summary_cycle_record": "{party} ontving {sum} aan openbaar gemaakte giften boven {minSum} in de aanloop naar de verkiezingen van {year}, meer dan in elke eerdere cyclus.",
       "chart_title": "Openbaar gemaakte giften aan {party} per verkiezingscyclus",
       "chart_subtitle": "Cumulatieve openbaar gemaakte giften naar tijd vóór elke verkiezing",
-      "estimated_election": "de huidige cyclus gaat uit van de volgende verkiezingen in {year}",
-      "full_dates_only": "alleen giften met een volledige datum worden meegeteld",
+      "estimated_election": "De huidige cyclus gaat uit van de volgende verkiezingen in {year}",
+      "full_dates_only": "Alleen giften met een volledige datum worden meegeteld",
       "chart": {
         "cycle": "Verkiezingen {year}",
         "current": "Huidige cyclus",
@@ -787,7 +787,7 @@
       "total_given": "Totaal gegeven",
       "cell_title": "{sum} van {total}",
       "peak": "<b>Hoogste aandeel:</b> in {year} was {donor} goed voor {share} ({sum} van {total}) van de openbaar gemaakte giften aan <party></party>.",
-      "footnote": "aandelen gaan over openbaar gemaakte giften, niet over het totale inkomen"
+      "footnote": "Aandelen gaan over openbaar gemaakte giften, niet over het totale inkomen"
     },
     "anonymized": {
       "title": "Record geanonimiseerd",
