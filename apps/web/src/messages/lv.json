@@ -59,6 +59,8 @@
       "overview": "Politiskie ziedojumi {country} ({year}) – Gada pārskats un finansējums",
       "changes": "Jaunākās izmaiņas politisko partiju ziedojumos {country} gadā {year}",
       "donors": "Politisko partiju ziedotāju saraksts un lielākie ziedotāji {country} ({year})",
+      "donors_description": "{partial, select, true {{country}, {year}: līdz šim partijas saņēmušas {sum} {donorCount, plural, one {(ziedotāji: {donors})} other {(ziedotāji: {donors})}}.} other {{country}, {year}: partijas saņēma {sum} {donorCount, plural, one {(ziedotāji: {donors})} other {(ziedotāji: {donors})}}.}}",
+      "top_donors": "Lielākie ziedotāji: {donors}.",
       "timeline": "Politisko partiju ziedojumu laika grafiks {country} gadā {year}",
       "origin": "Ģeogrāfiskais politisko partiju ziedojumu pārskats {country} gadā {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Skatiet pilnu {year}. gada politisko partiju ziedotāju sarakstu {country}. Uzziniet, kurš ziedoja visvairāk un cik katrs ir ziedojis.",
     "detail": {
       "title": "Ziedotāju ziedojumi politiskajām partijām",
+      "heading": "Partiju ziedotāji – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: līdz šim partijas ir saņēmušas {sum} no {count, plural, one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.} other {{country}, {years}: partijas saņēma {sum} no {count, plural, one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Naudu ziedoja {formattedDonorCount} ziedotājs.} other {Naudu ziedoja {formattedDonorCount} ziedotāji.}}",
+      "lead_top_donors": "{count, plural, one {Lielākais ziedotājs bija {donors}.} other {Lielākie ziedotāji bija {donors}.}}",
       "subtitle": "Kopējais publicēto individuālo ziedotāju ieguldījums katrai politiskajai partijai {country}, {years}.",
       "summary": "Koku karte vizualizē partiju ziedojumus skaidri strukturētā veidā. Augšējā līmenī parādīti individuālie ziedotāji, kas attēloti ar taisnstūriem, kuru izmērs ir proporcionāls ziedojumu summai.",
       "summary2": "Zem katra ziedotāja ir vēl citi taisnstūri, kas attēlo attiecīgās saņēmējas partijas. Šis hierarhiskais izkārtojums nodrošina ātru pārskatu par ziedojumu sadalījumu un uzreiz parāda, cik saņēmējus katrs ziedotājs ir atbalstījis.",

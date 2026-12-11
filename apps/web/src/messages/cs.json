@@ -59,6 +59,8 @@
       "overview": "Politické dary v {country} ({year}) – Roční přehled a financování",
       "changes": "Nedávné změny v politických stranových darech v {country} pro rok {year}",
       "donors": "Seznam dárců politických stran a největší dárci v {country} ({year})",
+      "donors_description": "{partial, select, true {{country}, {year}: strany zatím obdržely {sum} od {donorCount, plural, one {{donors} dárce} other {{donors} dárců}}.} other {{country}, {year}: strany obdržely {sum} od {donorCount, plural, one {{donors} dárce} other {{donors} dárců}}.}}",
+      "top_donors": "Největší dárci: {donors}.",
       "timeline": "Časová osa politických stranových darů v {country} pro rok {year}",
       "origin": "Geografický přehled darů stran v {country} pro rok {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Zobrazte si úplný seznam dárců za rok {year} politickým stranám v {country}. Zjistěte, kdo daroval nejvíce a kolik každý přispěl.",
     "detail": {
       "title": "Dary od dárců politickým stranám",
+      "heading": "Dárci politických stran – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: politické strany zatím obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: politické strany obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Peníze pocházejí od {formattedDonorCount} dárce.} other {Peníze pocházejí od {formattedDonorCount} dárců.}}",
+      "lead_top_donors": "{count, plural, one {Nejvíce daroval: {donors}.} other {Nejvíce darovali: {donors}.}}",
       "subtitle": "Celkové zveřejněné příspěvky jednotlivých dárců každé politické straně v {country}, {years}.",
       "summary": "Mapa stromů vizualizuje dary stran v přehledném zobrazení. Na nejvyšší úrovni jsou zobrazeni jednotliví dárci, kteří jsou znázorněni obdélníky, jejichž velikost je úměrná výši jejich darů.",
       "summary2": "Pod každým dárcem jsou další obdélníky představující příslušné strany, které jsou příjemci daru. Toto hierarchické uspořádání poskytuje rychlý přehled o rozložení darů a na první pohled ukazuje, kolik příjemců jednotliví dárci podpořili.",

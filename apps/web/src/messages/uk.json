@@ -59,6 +59,8 @@
       "overview": "Політичні пожертви в {country} ({year}) – Річний огляд та фінансування",
       "changes": "Останні зміни у пожертвах політичним партіям у {country} за {year} рік",
       "donors": "Список донорів політичних партій та найбільші вкладники у {country} ({year})",
+      "donors_description": "{partial, select, true {{country}, {year}: наразі партії отримали {sum} від {donorCount, plural, one {{donors} донора} other {{donors} донорів}}.} other {{country}, {year}: партії отримали {sum} від {donorCount, plural, one {{donors} донора} other {{donors} донорів}}.}}",
+      "top_donors": "Найбільші донори: {donors}.",
       "timeline": "Хронологія пожертв політичним партіям у {country} за {year} рік",
       "origin": "Географічний огляд пожертв партіям у {country} за {year} рік"
     },
@@ -296,6 +298,10 @@
     "description": "Перегляньте повний список донорів політичних партій за {year} рік у {country}. Дізнайтеся, хто дав найбільше.",
     "detail": {
       "title": "Внески донорів політичним партіям",
+      "heading": "Донори політичних партій – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: наразі політичні партії отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: політичні партії отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Кошти надійшли від {formattedDonorCount} донора.} other {Кошти надійшли від {formattedDonorCount} донорів.}}",
+      "lead_top_donors": "{count, plural, one {Найбільший донор: {donors}.} other {Найбільші донори: {donors}.}}",
       "subtitle": "Загальна сума опублікованих внесків індивідуальних донорів кожній політичній партії у {country}, {years}.",
       "summary": "Деревовидна карта (Treemap) візуалізує пожертви у структурованому вигляді. Верхній рівень показує окремих донорів, представлених прямокутниками, розмір яких пропорційний сумі їхніх пожертв.",
       "summary2": "Під кожним донором розташовані прямокутники, що представляють партії-одержувачі. Це дозволяє швидко побачити, скільки отримувачів підтримав кожен донор.",

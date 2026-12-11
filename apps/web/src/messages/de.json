@@ -59,6 +59,8 @@
       "overview": "Parteispenden {year} ({country}) – Übersicht & Parteienfinanzierung",
       "changes": "Aktuelle Änderungen bei politischen Parteispenden in {country} für {year}",
       "donors": "Parteispenden-Liste & Top-Spender in {country} ({year})",
+      "donors_description": "{partial, select, true {{year}: Bisher haben Parteien in {country} {sum} von {donorCount, plural, one {{donors} Spender} other {{donors} Spendern}} erhalten.} other {{year}: Parteien in {country} erhielten {sum} von {donorCount, plural, one {{donors} Spender} other {{donors} Spendern}}.}}",
+      "top_donors": "Top-Spender: {donors}.",
       "timeline": "Zeitstrahl der politischen Parteispenden in {country} für {year}",
       "origin": "Geografische Übersicht der Parteispenden in {country} für {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Sehen Sie die vollständige Liste der Spender im Jahr {year} an politische Parteien in {country}. Finden Sie heraus, wer am meisten gespendet hat und wie viel jeder beigetragen hat.",
     "detail": {
       "title": "Beiträge von Spendern an politische Parteien",
+      "heading": "Spender politischer Parteien in {country} {years}",
+      "lead": "{partial, select, true {{years}: Bisher haben politische Parteien in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten.} other {{years}: Politische Parteien in {country} erhielten insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Das Geld stammt von {formattedDonorCount} Spender.} other {Das Geld stammt von {formattedDonorCount} Spendern.}}",
+      "lead_top_donors": "{count, plural, one {Der größte Spender war {donors}.} other {Die größten Spender waren {donors}.}}",
       "subtitle": "Gesamtsumme der veröffentlichten Beiträge von Einzelspendern an jede Partei in {country}, {years}.",
       "summary": "Die Treemap visualisiert die Parteispenden in einer klar strukturierten Darstellung. Auf der obersten Ebene sind die einzelnen Spender abgebildet, die durch Rechtecke repräsentiert werden, deren Größe proportional zur Höhe ihrer Spenden ist.",
       "summary2": "Unterhalb jedes Spenders befinden sich weitere Rechtecke, die die jeweiligen Empfängerparteien darstellen. Diese hierarchische Anordnung ermöglicht einen schnellen Überblick über die Verteilung der Spenden und zeigt auf einen Blick, wie viele Empfänger jeder Spender unterstützt hat.",

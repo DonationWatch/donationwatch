@@ -59,6 +59,8 @@
       "overview": "Dons aux partis politiques en {country} ({year}) – Vue d'ensemble annuelle et financement",
       "changes": "Changements récents dans les dons aux partis en {country} pour {year}",
       "donors": "Liste des donateurs de partis politiques et principaux contributeurs en {country} ({year})",
+      "donors_description": "{partial, select, true {{year} : jusqu'à présent, les partis ({country}) ont reçu {sum} de {donorCount, plural, one {{donors} donateur} other {{donors} donateurs}}.} other {{year} : les partis ({country}) ont reçu {sum} de {donorCount, plural, one {{donors} donateur} other {{donors} donateurs}}.}}",
+      "top_donors": "Principaux donateurs : {donors}.",
       "timeline": "Chronologie des dons aux partis politiques en {country} pour {year}",
       "origin": "Aperçu géographique des dons aux partis en {country} pour {year}"
     },
@@ -296,6 +298,10 @@
     "description": "Liste complète des donateurs pour {year} en {country}. Découvrez qui a donné le plus.",
     "detail": {
       "title": "Contributions des donateurs aux partis",
+      "heading": "Donateurs des partis politiques : {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years} : jusqu'à présent, les partis politiques ont reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}.} other {{country}, {years} : les partis politiques ont reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Cet argent provient de {formattedDonorCount} donateur.} other {Cet argent provient de {formattedDonorCount} donateurs.}}",
+      "lead_top_donors": "{count, plural, one {Le plus gros donateur était {donors}.} other {Les plus gros donateurs étaient {donors}.}}",
       "subtitle": "Total des contributions publiées par donateur individuel pour chaque parti en {country}, {years}.",
       "summary": "Cette carte proportionnelle (Treemap) structure les dons : le niveau supérieur représente les donateurs par des rectangles dont la taille est proportionnelle au montant total versé.",
       "summary2": "Sous chaque donateur, des rectangles indiquent les partis bénéficiaires. Cela permet de visualiser rapidement la diversité du soutien d'un donateur.",

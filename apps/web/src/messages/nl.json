@@ -59,6 +59,8 @@
       "overview": "Politieke donaties in {country} ({year}) – Jaaroverzicht & financiering",
       "changes": "Recente veranderingen in donaties aan politieke partijen in {country} voor {year}",
       "donors": "Lijst van partijdonoren & topdonateurs in {country} ({year})",
+      "donors_description": "{partial, select, true {{year}: tot nu toe hebben partijen in {country} {sum} ontvangen van {donorCount, plural, one {{donors} donateur} other {{donors} donateurs}}.} other {{year}: partijen in {country} ontvingen {sum} van {donorCount, plural, one {{donors} donateur} other {{donors} donateurs}}.}}",
+      "top_donors": "Grootste donateurs: {donors}.",
       "timeline": "Tijdlijn van donaties aan politieke partijen in {country} voor {year}",
       "origin": "Geografisch overzicht van partijdonaties in {country} voor {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Bekijk de volledige lijst van donoren uit {year} aan politieke partijen in {country}. Ontdek wie het meest heeft gegeven en hoeveel ieder heeft bijgedragen.",
     "detail": {
       "title": "Giften van gevers aan politieke partijen",
+      "heading": "Donateurs van politieke partijen in {country}, {years}",
+      "lead": "{partial, select, true {{years}: tot nu toe hebben politieke partijen in {country} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.} other {{years}: politieke partijen in {country} ontvingen {sum} uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Het geld kwam van {formattedDonorCount} donateur.} other {Het geld kwam van {formattedDonorCount} donateurs.}}",
+      "lead_top_donors": "{count, plural, one {De grootste donateur was {donors}.} other {De grootste donateurs waren {donors}.}}",
       "subtitle": "Totale gepubliceerde bijdragen van individuele donateurs aan elke politieke partij in {country}, {years}.",
       "summary": "De Treemap visualiseert partijdonaties in een duidelijk gestructureerde weergave. Het bovenste niveau toont de individuele donoren, die worden weergegeven door rechthoeken waarvan de grootte evenredig is met het bedrag van hun donaties.",
       "summary2": "Onder elke donor staan rechthoeken die de respectievelijke ontvangende partijen vertegenwoordigen. Deze hiërarchische indeling biedt een snel overzicht van de verdeling van donaties en laat in één oogopslag zien hoeveel ontvangers elke donor heeft gesteund.",

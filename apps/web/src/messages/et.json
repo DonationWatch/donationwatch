@@ -59,6 +59,8 @@
       "overview": "Poliitilised annetused {country} ({year}) – Aastaülevaade ja rahastamine",
       "changes": "Viimased muudatused poliitiliste parteide annetustes {country} aastal {year}",
       "donors": "Erakondade annetajate nimekiri ja suurimad toetajad riigis {country} ({year})",
+      "donors_description": "{partial, select, true {{country}, {year}: seni on erakonnad saanud {sum} {donorCount, plural, one {{donors} annetajalt} other {{donors} annetajalt}}.} other {{country}, {year}: erakonnad said kokku {sum} {donorCount, plural, one {{donors} annetajalt} other {{donors} annetajalt}}.}}",
+      "top_donors": "Suurimad annetajad: {donors}.",
       "timeline": "Ajaline joon poliitiliste parteide annetustest {country} aastal {year}",
       "origin": "Geograafiline ülevaade parteiannetustest {country} aastal {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Vaadake täielikku nimekirja {year}. aasta poliitilistele parteidele annetajatest riigis {country}. Uurige, kes annetas kõige rohkem ja kui palju igaüks panustas.",
     "detail": {
       "title": "Doonorite annetused erakondadele",
+      "heading": "Erakondade annetajad – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: seni on erakonnad saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.} other {{country}, {years}: erakonnad said {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Raha tuli {formattedDonorCount} annetajalt.} other {Raha tuli {formattedDonorCount} annetajalt.}}",
+      "lead_top_donors": "{count, plural, one {Suurim annetaja oli {donors}.} other {Suurimad annetajad olid {donors}.}}",
       "subtitle": "Kokku avaldatud individuaalsete annetajate panused igale erakonnale riigis {country}, {years}.",
       "summary": "Treemap visualiseerib erakondade annetusi selgelt struktureeritud kujul. Ülemisel tasandil on esitatud üksikud annetajad, kes on kujutatud ristkülikutena, mille suurus on proportsionaalne nende annetuste summaga.",
       "summary2": "Iga annetaja all on veel ristkülikud, mis kujutavad vastavaid vastuvõtvaid erakondi. Selline hierarhiline paigutus annab kiire ülevaate annetuste jaotusest ja näitab ühe pilguga, kui palju abisaajaid iga annetaja on toetanud.",

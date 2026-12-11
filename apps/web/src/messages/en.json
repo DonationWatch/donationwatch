@@ -59,6 +59,8 @@
       "overview": "Political Party Donations in {country} ({year}) – Annual Overview & Funding Breakdown",
       "changes": "Recent changes in political party donations in {country} for {year}",
       "donors": "Political Party Donors List & Top Contributors in {country} ({year})",
+      "donors_description": "{partial, select, true {So far in {year}, political parties in {country} have received {sum} from {donorCount, plural, one {{donors} donor} other {{donors} donors}}.} other {In {year}, political parties in {country} received {sum} from {donorCount, plural, one {{donors} donor} other {{donors} donors}}.}}",
+      "top_donors": "Top donors: {donors}.",
       "timeline": "Timeline of political party donations in {country} for {year}",
       "origin": "Geographical overview of party donations in {country} for {year}"
     },
@@ -296,6 +298,10 @@
     "description": "View the full list of {year} donors to political parties in {country}. Find out who gave the most and how much each contributed.",
     "detail": {
       "title": "Donor contributions to political parties",
+      "heading": "Donors to political parties in {country}, {years}",
+      "lead": "{partial, select, true {So far in {years}, political parties in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.} other {In {years}, political parties in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {The money came from {formattedDonorCount} donor.} other {The money came from {formattedDonorCount} donors.}}",
+      "lead_top_donors": "{count, plural, one {The largest donor was {donors}.} other {The largest donors were {donors}.}}",
       "subtitle": "Total published contributions by individual donors to each political party in {country}, {years}.",
       "summary": "The Treemap visualizes the party donations in a clearly structured display. The top level shows the individual donors, who are represented by rectangles whose size is proportional to the amount of their donations.",
       "summary2": "Below each donor are further rectangles representing the respective recipient parties. This hierarchical arrangement provides a quick overview of the distribution of donations and shows at a glance how many recipients each donor has supported.",

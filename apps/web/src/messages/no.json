@@ -59,6 +59,8 @@
       "overview": "Politiske donasjoner i {country} ({year}) – Årsoversikt og finansiering",
       "changes": "Siste endringer i politiske partidonasjoner i {country} for {year}",
       "donors": "Partidonorliste og største bidragsytere i {country} ({year})",
+      "donors_description": "{partial, select, true {{year}: så langt har partier i {country} mottatt {sum} fra {donorCount, plural, one {{donors} giver} other {{donors} givere}}.} other {{year}: partier i {country} mottok {sum} fra {donorCount, plural, one {{donors} giver} other {{donors} givere}}.}}",
+      "top_donors": "Største givere: {donors}.",
       "timeline": "Tidslinje for politiske partidonasjoner i {country} for {year}",
       "origin": "Geografisk oversikt over partidonasjoner i {country} for {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Se hele listen over givere i {year} til politiske partier i {country}. Finn ut hvem som ga mest og hvor mye hver bidro med.",
     "detail": {
       "title": "Giverbidrag til politiske partier",
+      "heading": "Givere til politiske partier i {country}, {years}",
+      "lead": "{partial, select, true {{years}: så langt har politiske partier i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.} other {{years}: politiske partier i {country} mottok {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Pengene kom fra {formattedDonorCount} giver.} other {Pengene kom fra {formattedDonorCount} givere.}}",
+      "lead_top_donors": "{count, plural, one {Den største giveren var {donors}.} other {De største giverne var {donors}.}}",
       "subtitle": "Totale publiserte bidrag per giver til hvert politisk parti i {country}, {years}.",
       "summary": "Treemapet visualiserer partidonasjonene på en tydelig strukturert måte. Øverste nivå viser giverne, representert ved rektangler der størrelsen er proporsjonal med donasjonsbeløpet.",
       "summary2": "Under hver giver vises videre rektangler som representerer de respektive mottakerpartiene. Denne hierarkiske visningen gir en rask oversikt over donasjonsfordelingen og viser med et blikk hvor mange mottakere hver giver har støttet.",

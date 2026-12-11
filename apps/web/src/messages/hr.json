@@ -59,6 +59,8 @@
       "overview": "Političke donacije u {country} ({year}) – Godišnji pregled i financiranje",
       "changes": "Nedavne promjene u donacijama političkim strankama u {country} za {year}",
       "donors": "Popis donatora političkih stranaka i najveći donatori u {country} ({year})",
+      "donors_description": "{partial, select, true {{country}, {year}: stranke su dosad primile {sum} od {donorCount, plural, one {{donors} donatora} other {{donors} donatora}}.} other {{country}, {year}: stranke su primile {sum} od {donorCount, plural, one {{donors} donatora} other {{donors} donatora}}.}}",
+      "top_donors": "Najveći donatori: {donors}.",
       "timeline": "Vremenska crta donacija političkim strankama u {country} za {year}",
       "origin": "Geografski pregled donacija strankama u {country} za {year}"
     },
@@ -306,6 +308,10 @@
     "description": "Pogledajte potpuni popis donatora političkim strankama u {country} za {year}. Saznajte tko je dao najviše i koliko je svatko pridonio.",
     "detail": {
       "title": "Doprinosi donatora političkim strankama",
+      "heading": "Donatori političkih stranaka – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: političke stranke dosad su primile {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.} other {{country}, {years}: političke stranke primile su {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Novac je došao od {formattedDonorCount} donatora.} other {Novac je došao od {formattedDonorCount} donatora.}}",
+      "lead_top_donors": "{count, plural, one {Najveći donator: {donors}.} other {Najveći donatori: {donors}.}}",
       "subtitle": "Ukupni objavljeni doprinosi pojedinačnih donatora svakoj političkoj stranci u {country}, {years}.",
       "summary": "Treemap vizualizira donacije strankama u jasno strukturiranom prikazu. Gornja razina prikazuje pojedinačne donatore, koji su predstavljeni pravokutnicima čija je veličina proporcionalna iznosu njihovih donacija.",
       "summary2": "Ispod svakog donatora nalaze se daljnji pravokutnici koji predstavljaju odgovarajuće stranke primatelje. Ovaj hijerarhijski raspored pruža brz pregled raspodjele donacija i na prvi pogled pokazuje koliko je primatelja svaki donator podržao.",

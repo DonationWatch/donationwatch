@@ -48,6 +48,7 @@ import { getWikiArticles } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getHistory } from "@donationwatch/data/queries/get-history";
 import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
+import { computePeriodDonorStats } from "@donationwatch/data/queries/get-period-donor-stats";
 import { computeYearDonationStats } from "@donationwatch/data/queries/get-year-donation-stats";
 import assert from "assert";
 import fs from "fs/promises";
@@ -883,6 +884,7 @@ const postprocess = async (
   }
   const donorInterests = buildDonorInterests(sourceDonorMeta);
   const parties = await getPartiesForCountry(countryConfig.id);
+  const partyIds = new Set(parties.map((party) => party[PartyField.Id]));
   const dataDir = path.join(DATA_COUNTRIES_DIR, countryConfig.id);
 
   await Promise.all([
@@ -926,13 +928,30 @@ const postprocess = async (
         JSON.stringify(
           computeYearDonationStats(donations, {
             years: countryConfig.years,
-            parties: new Set(parties.map((party) => party[PartyField.Id])),
+            parties: partyIds,
           }),
         ),
         {
           name: "CountryYearDonationStats",
           import:
             "import type {CountryYearDonationStats} from '../../loader/year-donation-stats';",
+        },
+      ),
+    ),
+    fs.writeFile(
+      path.join(dataDir, "period-donor-stats.ts"),
+      jsonAsTsModuleWithType(
+        JSON.stringify(
+          computePeriodDonorStats(donations, {
+            years: countryConfig.years,
+            legislativeYears: countryConfig.legislativeYears,
+            parties: partyIds,
+          }),
+        ),
+        {
+          name: "CountryPeriodDonorStats",
+          import:
+            "import type {CountryPeriodDonorStats} from '../../loader/period-donor-stats';",
         },
       ),
     ),
