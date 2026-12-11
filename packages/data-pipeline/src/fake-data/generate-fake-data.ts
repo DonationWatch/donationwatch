@@ -21,7 +21,7 @@ import type { ExtractedYearData, PartyConfig } from "../load-data/data-loader";
 import { DataLoader } from "../load-data/data-loader";
 import { getLoader } from "../load-data/loaders";
 import { RANDOM_COLOR_MARKER, generatePartyColor } from "../load-data/util";
-import { promptCountries } from "../utils";
+import { getCliFlag, promptCountries } from "../utils";
 import { writeWikipediaArticles } from "../wikipedia/util";
 import {
   DONOR_WITH_REL_A,
@@ -71,9 +71,10 @@ class FakeDataLoader extends DataLoader {
       }
     : { donors: {}, relations: [] };
 
-  private pickRandomParty(): string {
+  // Rotates through the parties by year and row, so every run generates the same dataset.
+  private pickParty(year: string, idx: number): string {
     const partyKeys = Object.keys(this.parties);
-    return partyKeys[Math.floor(Math.random() * partyKeys.length)];
+    return partyKeys[(Number(year) + idx) % partyKeys.length];
   }
 
   cacheFile(): string {
@@ -107,7 +108,7 @@ class FakeDataLoader extends DataLoader {
       [DonationField.DonorName]: DONOR_WITH_WIKIPEDIA_ARTICLE,
       [DonationField.Date]: `${year}-01-01`,
       [DonationField.Amount]: countryConfig.minPublicDonationAmount + 1,
-      [DonationField.Receiver]: this.pickRandomParty(),
+      [DonationField.Receiver]: this.pickParty(year, idx),
       [DonationField.Address]: { [AddressField.Country]: "??" },
     } as ExtractedYearData);
 
@@ -118,7 +119,7 @@ class FakeDataLoader extends DataLoader {
       [DonationField.UBOs]: ["Fake UBO 1", "Fake UBO 2"],
       [DonationField.Date]: `${year}-01-01`,
       [DonationField.Amount]: countryConfig.minPublicDonationAmount + 1,
-      [DonationField.Receiver]: this.pickRandomParty(),
+      [DonationField.Receiver]: this.pickParty(year, idx),
       [DonationField.Address]: { [AddressField.Country]: "??" },
     } as ExtractedYearData);
 
@@ -130,7 +131,7 @@ class FakeDataLoader extends DataLoader {
           [DonationField.DonorName]: donorName,
           [DonationField.Date]: `${year}-01-01`,
           [DonationField.Amount]: countryConfig.minPublicDonationAmount + 1,
-          [DonationField.Receiver]: this.pickRandomParty(),
+          [DonationField.Receiver]: this.pickParty(year, idx),
           [DonationField.Address]: { [AddressField.Country]: "??" },
         } as ExtractedYearData);
       });
@@ -193,6 +194,14 @@ class FakeDataLoader extends DataLoader {
   }
 }
 
+// `--dataset=real` replaces real data with fake data (CI's fresh checkout has
+// none), so it is never the default
+if (!getCliFlag("dataset")) {
+  throw new Error(
+    "Pass --dataset explicitly: `pnpm data:fake` uses --dataset=fake, --dataset=real overwrites real data.",
+  );
+}
+
 const useCountries = await promptCountries(
   "What country to generate fake data for?",
 );
@@ -238,4 +247,4 @@ const main = async () => {
   }
 };
 
-void main();
+await main();

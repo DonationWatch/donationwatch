@@ -41,23 +41,23 @@ interface CountryLoaders {
 // Note: anything that's imported here will be bundled in the server bundle
 const loaders: CountryLoaders = {
   partySums: (country: TrackedCountry) =>
-    import(`../countries/${country}/party-sums.ts`),
+    import(`@donationwatch/data/countries/${country}/party-sums`),
   partyDonorStats: (country: TrackedCountry) =>
-    import(`../countries/${country}/party-donor-stats.ts`),
+    import(`@donationwatch/data/countries/${country}/party-donor-stats`),
   mostRecent: (country: TrackedCountry) =>
-    import(`../countries/${country}/most-recent.ts`),
+    import(`@donationwatch/data/countries/${country}/most-recent`),
   biggestDonors: (country: TrackedCountry) =>
-    import(`../countries/${country}/biggest-donors.ts`),
+    import(`@donationwatch/data/countries/${country}/biggest-donors`),
   wikiDonors: (country: TrackedCountry) =>
-    import(`../countries/${country}/wiki-donors.ts`),
+    import(`@donationwatch/data/countries/${country}/wiki-donors`),
   countryConfig: (country: TrackedCountry) =>
-    import(`../countries/${country}/country-config.ts`),
+    import(`@donationwatch/data/countries/${country}/country-config`),
   parties: (country: TrackedCountry) =>
-    import(`../countries/${country}/parties.ts`),
+    import(`@donationwatch/data/countries/${country}/parties`),
   biggestDonations: (country: TrackedCountry) =>
-    import(`../countries/${country}/biggest-donations.ts`),
+    import(`@donationwatch/data/countries/${country}/biggest-donations`),
   yearDonationStats: (country: TrackedCountry) =>
-    import(`../countries/${country}/year-donation-stats.ts`),
+    import(`@donationwatch/data/countries/${country}/year-donation-stats`),
 };
 
 export const loadCountryData = async <KIND extends keyof CountryLoaders>(

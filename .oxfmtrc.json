@@ -4,7 +4,9 @@
   "ignorePatterns": [
     "**/node_modules/**",
     "packages/data/src/countries",
+    "packages/data/src/countries-fake",
     "packages/data-pipeline/src/data/**/*.ts",
+    "packages/data-pipeline/src/data-fake/**/*.ts",
     "**/geojson/**/*",
     "apps/web/cloudflare-env.d.ts"
   ],

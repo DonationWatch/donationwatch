@@ -3,15 +3,9 @@ import type { Donation } from "@donationwatch/core/types/donation";
 
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import fs from "fs/promises";
-import path from "path";
-import { fileURLToPath } from "url";
 
+import { taskDataFile } from "./paths";
 import { parseJsonTsModule } from "./utils";
-
-const DATA_DIR = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "data",
-);
 
 const loaded = new Map<TrackedCountry, Promise<Donation[]>>();
 
@@ -23,11 +17,7 @@ const loaded = new Map<TrackedCountry, Promise<Donation[]>>();
 export const loadDonations = async (
   country: TrackedCountry,
 ): Promise<Donation[]> => {
-  const file = path.join(
-    DATA_DIR,
-    COUNTRY_CONFIG[country].code.toLowerCase(),
-    "donations.ts",
-  );
+  const file = taskDataFile(COUNTRY_CONFIG[country].code, "donations.ts");
   const source = await fs.readFile(file, "utf8");
   return parseJsonTsModule<Donation[]>(source);
 };

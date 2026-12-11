@@ -1,9 +1,9 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 
 import {
+  type DonationType,
   type Donation,
   DonationField,
-  DonationType,
   type ReceiverId,
 } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";

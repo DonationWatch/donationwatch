@@ -6,7 +6,7 @@
   "scripts": {
     "country:info": "tsx src/country-info.ts",
     "data:ai-documentation": "tsx src/ai-documentation/index.ts",
-    "data:fake": "tsx src/fake-data/generate-fake-data.ts",
+    "data:fake": "tsx --conditions=fake-dataset src/fake-data/index.ts --dataset=fake --countries=all",
     "data:postprocess": "tsx src/load-data/postprocess.ts && pnpm run data:ai-documentation",
     "data:rebuild": "FETCH_FROM_REMOTE=true tsx src/load-data/index.ts",
     "data:rebuild:cached": "FETCH_FROM_REMOTE=false tsx src/load-data/index.ts",

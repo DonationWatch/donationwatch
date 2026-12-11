@@ -4,7 +4,7 @@ import type { TrackedCountry } from "@donationwatch/core/types/country";
 export const getWikiArticles = (
   country: TrackedCountry,
 ): Promise<{ articles: Record<number, string> }> =>
-  import(`../countries/${country}/wikipedia-articles.ts`).then(
+  import(`@donationwatch/data/countries/${country}/wikipedia-articles`).then(
     (module) => module.default,
   );
 

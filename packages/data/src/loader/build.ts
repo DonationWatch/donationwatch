@@ -1,25 +1,24 @@
 import { TrackedCountry } from "@donationwatch/core/types/country";
-
-import BuildAustralia from "../countries/australia/build";
-import BuildAustria from "../countries/austria/build";
-import BuildCanada from "../countries/canada/build";
-import BuildCroatia from "../countries/croatia/build";
-import BuildCzechRepublic from "../countries/czechrepublic/build";
-import BuildEstonia from "../countries/estonia/build";
-import BuildEuropeanUnion from "../countries/europeanunion/build";
-import BuildFrance from "../countries/france/build";
-import BuildGeorgia from "../countries/georgia/build";
-import BuildGermany from "../countries/germany/build";
-import BuildLatvia from "../countries/latvia/build";
-import BuildNetherlands from "../countries/netherlands/build";
-import BuildNorway from "../countries/norway/build";
-import BuildSerbia from "../countries/serbia/build";
-import BuildSouthAfrica from "../countries/southafrica/build";
-import BuildSweden from "../countries/sweden/build";
-import BuildSwitzerland from "../countries/switzerland/build";
-import BuildUkraine from "../countries/ukraine/build";
-import BuildUnitedKingdom from "../countries/unitedkingdom/build";
-import BuildUnitedStates from "../countries/unitedstates/build";
+import BuildAustralia from "@donationwatch/data/countries/australia/build";
+import BuildAustria from "@donationwatch/data/countries/austria/build";
+import BuildCanada from "@donationwatch/data/countries/canada/build";
+import BuildCroatia from "@donationwatch/data/countries/croatia/build";
+import BuildCzechRepublic from "@donationwatch/data/countries/czechrepublic/build";
+import BuildEstonia from "@donationwatch/data/countries/estonia/build";
+import BuildEuropeanUnion from "@donationwatch/data/countries/europeanunion/build";
+import BuildFrance from "@donationwatch/data/countries/france/build";
+import BuildGeorgia from "@donationwatch/data/countries/georgia/build";
+import BuildGermany from "@donationwatch/data/countries/germany/build";
+import BuildLatvia from "@donationwatch/data/countries/latvia/build";
+import BuildNetherlands from "@donationwatch/data/countries/netherlands/build";
+import BuildNorway from "@donationwatch/data/countries/norway/build";
+import BuildSerbia from "@donationwatch/data/countries/serbia/build";
+import BuildSouthAfrica from "@donationwatch/data/countries/southafrica/build";
+import BuildSweden from "@donationwatch/data/countries/sweden/build";
+import BuildSwitzerland from "@donationwatch/data/countries/switzerland/build";
+import BuildUkraine from "@donationwatch/data/countries/ukraine/build";
+import BuildUnitedKingdom from "@donationwatch/data/countries/unitedkingdom/build";
+import BuildUnitedStates from "@donationwatch/data/countries/unitedstates/build";
 
 export interface BuildMeta {
   // Timestamp of last build that changed donation data or metadata

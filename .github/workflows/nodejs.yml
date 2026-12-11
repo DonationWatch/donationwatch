@@ -42,7 +42,8 @@ jobs:
         run: pnpm run test:i18n
       - name: Prepare data
         run: |
-          pnpm run data:fake
+          # a fresh checkout has no real data, so fake data goes in its place
+          pnpm -C packages/data-pipeline exec tsx src/fake-data/generate-fake-data.ts --dataset=real --countries=all
           pnpm run data:postprocess
           pnpm --filter @donationwatch/web exec next typegen
           pnpm run cf:typegen

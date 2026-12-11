@@ -46,7 +46,7 @@ import { format } from "node:util";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { DATA_COUNTRIES_DIR } from "../paths";
+import { DATA_COUNTRIES_DIR, TASK_DATA_DIR } from "../paths";
 import {
   jsonAsTsModule,
   jsonAsTsModuleWithType,
@@ -302,11 +302,7 @@ export abstract class DataLoader {
       ".donations-cache",
     );
     this.dataDir = path.join(DATA_COUNTRIES_DIR, country);
-    this.taskDataDir = path.join(
-      __dirname,
-      "../data",
-      countryCode.toLowerCase(),
-    );
+    this.taskDataDir = path.join(TASK_DATA_DIR, countryCode.toLowerCase());
 
     this.donationsDataPath = path.join(this.taskDataDir, "donations.ts");
     this.donorMetaPath = path.join(this.taskDataDir, "donor-meta.ts");

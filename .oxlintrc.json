@@ -17,11 +17,14 @@
   },
   "ignorePatterns": [
     "**/node_modules/**",
-    "**/data/**/*",
+    "packages/data-pipeline/src/data/**/*",
     "**/countries/**/*",
+    "**/data-fake/**/*",
+    "**/countries-fake/**/*",
     "**/geojson/**/*",
     "**/.donations-cache/**/*",
     "**/.next/**",
+    "**/.next-fake/**",
     "stubs/**"
   ],
   "rules": {
@@ -68,6 +71,12 @@
             "name": "cn",
             "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
           }
+        ],
+        "patterns": [
+          {
+            "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+            "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
+          }
         ]
       }
     ]
@@ -98,6 +107,10 @@
                   "**/data-pipeline/**"
                 ],
                 "message": "Do not import @donationwatch/data-pipeline into apps or shared packages."
+              },
+              {
+                "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+                "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
               }
             ]
           }
@@ -128,6 +141,10 @@
                   "**/data-pipeline/**"
                 ],
                 "message": "Do not import @donationwatch/data-pipeline into apps or shared packages."
+              },
+              {
+                "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+                "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
               }
             ]
           }
@@ -154,6 +171,10 @@
                   "**/data-pipeline/**"
                 ],
                 "message": "Do not import @donationwatch/data-pipeline into apps or shared packages."
+              },
+              {
+                "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+                "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
               }
             ]
           }
@@ -260,6 +281,10 @@
                   "next/*"
                 ],
                 "message": "@donationwatch/data may only depend on @donationwatch/core."
+              },
+              {
+                "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+                "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
               }
             ]
           }

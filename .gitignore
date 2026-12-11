@@ -64,6 +64,7 @@ next-env.d.ts
 # app specific data which we don't want to ship
 /apps/web/public/*.txt
 /apps/web/public/data
+/apps/web/public/data-fake
 /apps/web/public/thumbnails
 /apps/web/public/.well-known
 /apps/web/public/schema
@@ -73,4 +74,9 @@ next-env.d.ts
 /packages/data-pipeline/src/data/**/donations.ts
 /packages/data-pipeline/src/data/**/*.ts
 /packages/data/src/countries/**/*.ts
+
+# fake dataset (`pnpm data:fake`), served by `FAKE=true next dev`
+/packages/data-pipeline/src/data-fake
+/packages/data/src/countries-fake
+**/.next-fake/
 /packages/data-pipeline/src/load-data/**/anonymized-donors.json

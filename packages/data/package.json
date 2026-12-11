@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./countries/*": "./src/countries/*.ts",
+    "./countries/*": {
+      "fake-dataset": "./src/countries-fake/*.ts",
+      "default": "./src/countries/*.ts"
+    },
     "./loader/*": "./src/loader/*.ts",
     "./queries/*": "./src/queries/*.ts",
     "./config/*": "./src/config/*.ts"

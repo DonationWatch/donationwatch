@@ -5,10 +5,14 @@ export const IS_TEST = process.env.NODE_ENV === "test";
 
 export const PROD_URL = "https://donation.watch";
 
-export const BASE_URL = IS_PROD || IS_TEST ? PROD_URL : "http://localhost:3000";
+// The dev server's origin. The Playwright tests run their own server on
+// another port and announce it with NEXT_PUBLIC_DEV_PORT.
+const DEV_URL = `http://localhost:${process.env.NEXT_PUBLIC_DEV_PORT ?? "3000"}`;
+
+export const BASE_URL = IS_PROD || IS_TEST ? PROD_URL : DEV_URL;
 
 export const THUMBNAIL_PREFIX =
-  IS_PROD || IS_TEST ? "https://thumb.donation.watch" : "http://localhost:3000";
+  IS_PROD || IS_TEST ? "https://thumb.donation.watch" : DEV_URL;
 
 export const TWITTER_SITE = "@donation_watch";
 

@@ -1,22 +1,29 @@
 import { DEFAULT_LOCALE } from "@donationwatch/core/utils/locales";
 import { defineConfig, devices } from "@playwright/test";
+import { availableParallelism } from "node:os";
 
 const isCI = !!process.env.CI;
-const BASE_URL = "http://localhost:3000";
+/* Own port, so the tests' server can run next to a regular `pnpm dev`. */
+const PORT = "3001";
+const BASE_URL = `http://localhost:${PORT}`;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
   testDir: "./e2e",
+  /* Compile every route on the dev server before tests start */
+  globalSetup: "./e2e/global-setup.ts",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: isCI,
   /* Retry on CI only */
   retries: isCI ? 2 : 0,
-  /* Opt out of parallel tests on CI, utilize CPU cores locally */
-  workers: isCI ? 2 : undefined,
+  /* Opt out of parallel tests on CI, utilize CPU cores locally.
+   * On small machines (e.g. a Raspberry Pi) two browsers plus `next dev`
+   * saturate the CPU and tests time out, so run serially there. */
+  workers: isCI ? 2 : availableParallelism() <= 4 ? 1 : undefined,
 
   // In CI we increase the timeout to 60s
   timeout: isCI ? 60 * 1000 : undefined,
@@ -46,13 +53,13 @@ export default defineConfig({
     },
   ],
 
-  /* Run your local dev server before starting the tests */
-  webServer: isCI
-    ? {
-        command: "pnpm run dev:turbo",
-        url: "http://127.0.0.1:3000",
-        reuseExistingServer: !isCI,
-        timeout: 120 * 1000,
-      }
-    : undefined,
+  /* Generate the fake dataset if it is out of date, then serve it from its own
+   * dev server. Real data is never touched. */
+  webServer: {
+    command: `pnpm --dir ../.. run data:fake && pnpm run dev:turbo --port ${PORT}`,
+    env: { FAKE: "true", NEXT_PUBLIC_DEV_PORT: PORT },
+    url: BASE_URL,
+    reuseExistingServer: !isCI,
+    timeout: 5 * 60 * 1000,
+  },
 });

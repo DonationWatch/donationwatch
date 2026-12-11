@@ -70,12 +70,15 @@ export const resolveCountryInput = (raw: string): TrackedCountry => {
 };
 
 // Non-interactive override for scripting/agents: skips the checkbox prompt entirely.
-// Example: pnpm run data:rebuild:cached -- --countries=UK,DE
+// Example: pnpm run data:rebuild:cached -- --countries=UK,DE (or --countries=all)
 export const promptCountries = async (
   message: string,
   autoSelectAll: boolean = process.env["CI"] === "true",
 ) => {
   const rawCountries = getCliFlag(["countries", "country"]);
+  if (rawCountries?.trim().toLowerCase() === "all") {
+    return [...COUNTRIES];
+  }
   if (rawCountries) {
     return rawCountries
       .split(",")

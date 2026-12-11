@@ -34,13 +34,15 @@ export interface GlobalBiggestDonor {
 export const getGlobalBiggestDonations = async (): Promise<
   GlobalBiggestDonation[]
 > => {
-  const dataModule = await import("../countries/global/biggest-donations");
+  const dataModule =
+    await import("@donationwatch/data/countries/global/biggest-donations");
   return dataModule.default;
 };
 
 export const getGlobalBiggestDonors = async (): Promise<
   GlobalBiggestDonor[]
 > => {
-  const dataModule = await import("../countries/global/biggest-donors");
+  const dataModule =
+    await import("@donationwatch/data/countries/global/biggest-donors");
   return dataModule.default;
 };

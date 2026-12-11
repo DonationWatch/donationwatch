@@ -33,11 +33,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Prepare data
-        run: |
-          pnpm run data:fake
-          pnpm run data:postprocess
-
       - name: Get Playwright version
         id: playwright-version
         run: echo "version=$(pnpm --filter @donationwatch/web exec playwright --version)" >> $GITHUB_OUTPUT

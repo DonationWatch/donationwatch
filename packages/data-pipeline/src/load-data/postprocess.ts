@@ -56,7 +56,12 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import { loadDonations } from "../load-donations";
-import { DATA_COUNTRIES_DIR, WEB_PUBLIC_DIR } from "../paths";
+import {
+  DATA_COUNTRIES_DIR,
+  WEB_PUBLIC_DATA_DIR,
+  WEB_PUBLIC_DIR,
+  taskDataFile,
+} from "../paths";
 import { jsonAsTsModuleWithType, parseJsonTsModule } from "../utils";
 import { runCountryWorkers, serveCountryWorker } from "./country-workers";
 import { buildLegacyDonorIdTable } from "./entity-ids";
@@ -148,7 +153,7 @@ const getPartiesForCountry = async (
   country: TrackedCountry,
 ): Promise<Party[]> => {
   const partiesModule = await import(
-    `../../../../packages/data/src/countries/${country}/parties.ts`
+    path.join(DATA_COUNTRIES_DIR, country, "parties.ts")
   );
   return partiesModule.default;
 };
@@ -512,7 +517,7 @@ const writeGlobalBiggestFiles = async (
 };
 
 const prebuildWikipediaJsons = async (country: CountryConfig) => {
-  const publicDataDir = path.join(WEB_PUBLIC_DIR, "data", country.id);
+  const publicDataDir = path.join(WEB_PUBLIC_DATA_DIR, country.id);
   const byPageId = path.join(publicDataDir, "wikipedia/by-pageId");
 
   await fs.mkdir(byPageId, { recursive: true });
@@ -532,7 +537,7 @@ const prebuildWikipediaJsons = async (country: CountryConfig) => {
 };
 
 const buildDataIndex = async (countries: TrackedCountry[]) => {
-  const dataDir = path.join(WEB_PUBLIC_DIR, "data");
+  const dataDir = WEB_PUBLIC_DATA_DIR;
 
   // load all country configs
   const configs: {
@@ -588,11 +593,8 @@ const postprocessGeojson = async () => {
 };
 
 const prebuildStaticNormalizationJsons = async (country: CountryConfig) => {
-  const dataDir = path.join(WEB_PUBLIC_DIR, "data", country.id);
-  const transparencyPath = path.join(
-    __dirname,
-    `../data/${country.code.toLowerCase()}/transparency.ts`,
-  );
+  const dataDir = path.join(WEB_PUBLIC_DATA_DIR, country.id);
+  const transparencyPath = taskDataFile(country.code, "transparency.ts");
   const normalized = parseJsonTsModule<TransparencyData>(
     await fs.readFile(transparencyPath, "utf8"),
   );
@@ -607,7 +609,7 @@ const prebuiltDonorIds = async (
   country: CountryConfig,
   donations: Donation[],
 ) => {
-  const publicDataDir = path.join(WEB_PUBLIC_DIR, "data", country.id);
+  const publicDataDir = path.join(WEB_PUBLIC_DATA_DIR, country.id);
   const fileName = path.join(publicDataDir, "donor-ids.json");
   const donorSums: Record<string, number> = {};
 
@@ -632,12 +634,7 @@ const prebuildDonorMeta = async (
   donations: Donation[],
   donorMeta: DonorMetaSource,
 ) => {
-  const donorMetaDir = path.join(
-    WEB_PUBLIC_DIR,
-    "data",
-    country.id,
-    "donor-meta",
-  );
+  const donorMetaDir = path.join(WEB_PUBLIC_DATA_DIR, country.id, "donor-meta");
 
   await fs.mkdir(donorMetaDir, { recursive: true });
 
@@ -753,7 +750,7 @@ const prebuildStaticDonationJsons = async (
   parties: Party[],
   donations: Donation[],
 ) => {
-  const publicDataDir = path.join(WEB_PUBLIC_DIR, "data", country.id);
+  const publicDataDir = path.join(WEB_PUBLIC_DATA_DIR, country.id);
   const byYearDataDir = path.join(publicDataDir, "donations/by-year");
   const byPartyDataDir = path.join(publicDataDir, "donations/by-party");
   const byDonorShardDataDir = path.join(publicDataDir, "donations/by-donor");
@@ -834,7 +831,7 @@ const prebuildLegacyDonorIds = async (
   country: CountryConfig,
   donations: Donation[],
 ) => {
-  const dir = path.join(WEB_PUBLIC_DIR, "data", country.id, "legacy-donor-ids");
+  const dir = path.join(WEB_PUBLIC_DATA_DIR, country.id, "legacy-donor-ids");
   await fs.mkdir(dir, { recursive: true });
 
   const table = buildLegacyDonorIdTable(
@@ -865,10 +862,7 @@ const postprocess = async (
   countryConfig: CountryConfig,
   donations: Donation[],
 ) => {
-  const donorMetaPath = path.join(
-    __dirname,
-    `../data/${countryConfig.code.toLowerCase()}/donor-meta.ts`,
-  );
+  const donorMetaPath = taskDataFile(countryConfig.code, "donor-meta.ts");
   const { default: donorMeta }: { default: DonorMetaSource } = await import(
     donorMetaPath
   );
@@ -987,7 +981,7 @@ const postprocess = async (
       : []),
   ]);
 
-  const publicDataDir = path.join(WEB_PUBLIC_DIR, "data", countryConfig.id);
+  const publicDataDir = path.join(WEB_PUBLIC_DATA_DIR, countryConfig.id);
   await fs.rm(publicDataDir, { force: true, recursive: true });
   await fs.mkdir(publicDataDir, { recursive: true });
 

@@ -1,11 +1,12 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { Party } from "@donationwatch/core/types/party";
 
 import {
   AddressField,
   type Donation,
   DonationField,
 } from "@donationwatch/core/types/donation";
-import { Party, PartyField } from "@donationwatch/core/types/party";
+import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { numbersSum } from "@donationwatch/core/utils/math";
 

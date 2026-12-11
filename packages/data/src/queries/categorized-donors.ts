@@ -12,11 +12,11 @@ const COUNTRY_DONOR_INTEREST_LOADERS: Partial<
   Record<TrackedCountry, () => Promise<{ default: DonorInterestMap }>>
 > = {
   [TrackedCountry.australia]: () =>
-    import("../countries/australia/donor-interests"),
+    import("@donationwatch/data/countries/australia/donor-interests"),
   [TrackedCountry.germany]: () =>
-    import("../countries/germany/donor-interests"),
+    import("@donationwatch/data/countries/germany/donor-interests"),
   [TrackedCountry.unitedkingdom]: () =>
-    import("../countries/unitedkingdom/donor-interests"),
+    import("@donationwatch/data/countries/unitedkingdom/donor-interests"),
 };
 
 /**

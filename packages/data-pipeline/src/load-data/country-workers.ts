@@ -5,6 +5,8 @@ import { statSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { parentPort, Worker, workerData } from "node:worker_threads";
 
+import { taskDataFile } from "../paths";
+
 /** Stage before a worker has reported anything for a country. */
 export const STARTING_STAGE = "starting";
 
@@ -21,13 +23,9 @@ export const groupCountries = (
   groupCount: number,
 ): TrackedCountry[][] => {
   const previousSize = (country: TrackedCountry) =>
-    statSync(
-      new URL(
-        `../data/${COUNTRY_CONFIG[country].code.toLowerCase()}/donations.ts`,
-        import.meta.url,
-      ),
-      { throwIfNoEntry: false },
-    )?.size ?? 0;
+    statSync(taskDataFile(COUNTRY_CONFIG[country].code, "donations.ts"), {
+      throwIfNoEntry: false,
+    })?.size ?? 0;
   // every country has some fixed cost, however little data it has
   const FIXED_COST = 2_000_000;
 
@@ -111,7 +109,9 @@ export const runCountryWorkers = async <Input, Result>(
     onStage,
     onCountryDone,
     onWorkerPostFinishError,
-    spawnWorker = (url, data) => new Worker(url, { workerData: data }),
+    spawnWorker = (url, data) =>
+      // forward CLI flags (e.g. `--dataset`), which workers don't inherit
+      new Worker(url, { workerData: data, argv: process.argv.slice(2) }),
   } = options;
 
   const results = new Map<TrackedCountry, Result>();

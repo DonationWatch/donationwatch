@@ -39,18 +39,17 @@ _Note: This is purely a voluntary tip to keep the servers running. There are no 
 
 ### Local Development
 
-This repository does not include cached data assets from governmental or third-party sources to avoid licensing issues. To run the project locally, you must first generate fake data.
+This repository does not include cached data assets from governmental or third-party sources to avoid licensing issues. To run the project locally, generate a fake dataset and start the app on it.
 
 ```bash
 # Install dependencies
 pnpm install
 
-# Generate fake data for development and postprocess it
+# Generate the fake dataset (kept apart from real data)
 pnpm data:fake
-pnpm data:postprocess
 
-# Run the development server (with Turbopack)
-pnpm dev:turbo
+# Run the development server (with Turbopack) on the fake dataset
+FAKE=true pnpm dev:turbo
 
 # Or run with Node inspector for debugging
 pnpm dev:debug
@@ -58,13 +57,17 @@ pnpm dev:debug
 
 The app will be available at `http://localhost:3000`.
 
+`pnpm build`, `pnpm typecheck` and the unit tests read the real dataset in `packages/data/src/countries/` and `apps/web/public/data/`, so they need real data (`pnpm data:rebuild`). CI fills those directories with fake data instead, see `.github/workflows/nodejs.yml`.
+
 ### Other Commands
 
 ```bash
 # Build for production
 pnpm build
 
-# Run E2E tests (run 'pnpm exec playwright install chromium' first if not installed)
+# Run E2E tests (run 'pnpm exec playwright install chromium' first if not installed).
+# They generate their own fake dataset and start their own dev server (port
+# 3001), so real data and a running `pnpm dev:turbo` are left alone.
 pnpm test:e2e
 
 # Run E2E tests in interactive UI mode
@@ -73,7 +76,7 @@ pnpm test:e2e:ui
 # Run unit tests
 pnpm test:unit
 
-# Run unit tests with fake data (required if no real data is present)
+# Run unit tests, skipping the ones that only hold for real data
 pnpm test:unit:fake
 
 # Run translation integrity tests

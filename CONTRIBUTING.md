@@ -18,7 +18,7 @@ The main application is a [Next.js](https://nextjs.org/) app located in `apps/we
 
 1.  **Setup**: Follow the [README](./README.md) to install dependencies.
 2.  **Run**: Use `pnpm dev:turbo` to start the development server.
-3.  **Data**: The app relies on generated modules in `packages/data/src/countries/` and JSON files in `apps/web/public/data/`. Running `pnpm data:fake && pnpm data:postprocess` gives you sample data to work with immediately.
+3.  **Data**: The app relies on generated modules in `packages/data/src/countries/` and JSON files in `apps/web/public/data/`. Without real data, run `pnpm data:fake` and start the app with `FAKE=true pnpm dev:turbo` to work on a fake dataset.
 4.  **Standards**: Follow [CODING_STANDARDS.md](./CODING_STANDARDS.md) for UI copy, page layout, and PR review conventions.
 
 ## Adding a New Country

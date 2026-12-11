@@ -4,27 +4,26 @@ import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
 import { PartyField } from "@donationwatch/core/types/party";
-
-import australia from "../countries/australia/parties";
-import austria from "../countries/austria/parties";
-import canada from "../countries/canada/parties";
-import croatia from "../countries/croatia/parties";
-import czechrepublic from "../countries/czechrepublic/parties";
-import estonia from "../countries/estonia/parties";
-import europeanunion from "../countries/europeanunion/parties";
-import france from "../countries/france/parties";
-import georgia from "../countries/georgia/parties";
-import germany from "../countries/germany/parties";
-import latvia from "../countries/latvia/parties";
-import netherlands from "../countries/netherlands/parties";
-import norway from "../countries/norway/parties";
-import serbia from "../countries/serbia/parties";
-import southafrica from "../countries/southafrica/parties";
-import sweden from "../countries/sweden/parties";
-import switzerland from "../countries/switzerland/parties";
-import ukraine from "../countries/ukraine/parties";
-import unitedkingdom from "../countries/unitedkingdom/parties";
-import unitedstates from "../countries/unitedstates/parties";
+import australia from "@donationwatch/data/countries/australia/parties";
+import austria from "@donationwatch/data/countries/austria/parties";
+import canada from "@donationwatch/data/countries/canada/parties";
+import croatia from "@donationwatch/data/countries/croatia/parties";
+import czechrepublic from "@donationwatch/data/countries/czechrepublic/parties";
+import estonia from "@donationwatch/data/countries/estonia/parties";
+import europeanunion from "@donationwatch/data/countries/europeanunion/parties";
+import france from "@donationwatch/data/countries/france/parties";
+import georgia from "@donationwatch/data/countries/georgia/parties";
+import germany from "@donationwatch/data/countries/germany/parties";
+import latvia from "@donationwatch/data/countries/latvia/parties";
+import netherlands from "@donationwatch/data/countries/netherlands/parties";
+import norway from "@donationwatch/data/countries/norway/parties";
+import serbia from "@donationwatch/data/countries/serbia/parties";
+import southafrica from "@donationwatch/data/countries/southafrica/parties";
+import sweden from "@donationwatch/data/countries/sweden/parties";
+import switzerland from "@donationwatch/data/countries/switzerland/parties";
+import ukraine from "@donationwatch/data/countries/ukraine/parties";
+import unitedkingdom from "@donationwatch/data/countries/unitedkingdom/parties";
+import unitedstates from "@donationwatch/data/countries/unitedstates/parties";
 
 export const PARTIES: Record<TrackedCountry, Party[]> = {
   australia,

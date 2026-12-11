@@ -61,7 +61,7 @@ export async function getDonationsByDonorId(
       donorShardPath(country, parsed.shard),
     );
     return data ? findDonorDonationsInShard(data, parsed.canonical) : [];
-  } catch (error) {
+  } catch {
     console.error("Error fetching donations by donor id:", donorId);
     return [];
   }
@@ -75,7 +75,7 @@ export async function getDonorMeta(
     const path = `/data/${country}/donor-meta/${donorId}.json`;
     const data = await loadServerData<DonorMeta>(path);
     return data ?? {};
-  } catch (error) {
+  } catch {
     console.error("Error fetching donor meta:", donorId);
     return {};
   }
@@ -96,7 +96,7 @@ export async function getDonationById(
       donorShardPath(parsed.country, parsed.shard),
     );
     return data ? findDonationInShard(data, parsed.canonical) : null;
-  } catch (error) {
+  } catch {
     console.error("Error fetching donation by id:", txnId);
     return null;
   }
@@ -116,7 +116,7 @@ export async function resolveLegacyDonor(
       `/data/${country}/legacy-donor-ids/${file}.json`,
     );
     return legacyDonorIdFromTable(country, sha1, table);
-  } catch (error) {
+  } catch {
     console.error("Error resolving legacy donor id:", sha1);
     return null;
   }
