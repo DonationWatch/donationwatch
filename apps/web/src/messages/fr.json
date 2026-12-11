@@ -66,7 +66,9 @@
       "timeline": "{party} : Chronologie et historique du financement ({country})",
       "origin": "Aperçu géographique des dons pour {party} ({country})",
       "description": "{party} ({country}) : {sum} sur {count} dons supérieurs à {minimumAmount} depuis {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}) : {yearSum} de dons depuis le début de {year}, {sum} depuis {firstYear}.} other {{party} ({country}) : {yearSum} de dons en {year}, {sum} depuis {firstYear}.}}",
       "top_donors": "Principaux donateurs : {donors}.",
+      "top_donors_year": "Principaux donateurs en {year} : {donors}.",
       "timeline_description": "Suivez les dons politiques déclarés et l'historique du financement de {party} en {country} : totaux cumulés, tendances historiques et jalons annuels.",
       "changes_description": "Derniers dons politiques et mises à jour du financement pour {party} en {country} : flux chronologique des déclarations récentes, dates et montants.",
       "origin_description": "Origine géographique des dons politiques pour {party} en {country} : répartition transparente par région, État et sources étrangères."
@@ -352,7 +354,11 @@
     "donors": {
       "title": "Donateurs de {party}",
       "subtitle": "Contributions totales publiées par les donateurs individuels pour le {party} en {country}.",
-      "summary": "Cette page présente tous les dons officiellement déclarés supérieurs à {minSum} pour {party} depuis {minYear}. Les chiffres sont basés sur les publications de {source}."
+      "summary": "Cette page présente tous les dons officiellement déclarés supérieurs à {minSum} pour {party} depuis {minYear}. Les chiffres sont basés sur les publications de {source}.",
+      "latest_year": "{partial, select, true {Depuis le début de l'année {year}, {party} a reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}}.} other {En {year}, {party} a reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}}.}}",
+      "latest_year_total": "{partial, select, true {Depuis le début de l'année {year}, {party} a reçu {sum} en dons déclarés.} other {En {year}, {party} a reçu {sum} en dons déclarés.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Son principal donateur en {year} est {donors}.} other {Ses principaux donateurs en {year} sont {donors}.}}} other {{count, plural, one {Son principal donateur en {year} était {donors}.} other {Ses principaux donateurs en {year} étaient {donors}.}}}}",
+      "all_time_total": "Depuis {firstYear}, {party} a reçu {sum} au total."
     },
     "donor_list": {
       "title": "Principaux donateurs de {party} par contributions totales",

@@ -66,7 +66,9 @@
       "timeline": "{party} Funding Timeline & Donation History ({country})",
       "origin": "Geographical overview of {party} donations ({country})",
       "description": "{party} ({country}): {sum} from {count} donations over {minimumAmount} since {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}) has received {yearSum} in donations so far in {year} and {sum} since {firstYear}.} other {{party} ({country}) received {yearSum} in donations in {year} and {sum} since {firstYear}.}}",
       "top_donors": "Top donors: {donors}.",
+      "top_donors_year": "Top donors in {year}: {donors}.",
       "timeline_description": "Track declared political donations and funding history for {party} in {country}. Explore cumulative revenue milestones, trends over time, and annual totals.",
       "changes_description": "Latest declared political donations and funding updates for {party} in {country}. Chronological feed of newly reported contributions, transaction dates, and disclosure amounts.",
       "origin_description": "Geographical origin of political donations to {party} in {country}. Transparent breakdown of regional, state, and foreign contributions."
@@ -352,7 +354,11 @@
     "donors": {
       "title": "Donors for {party}",
       "subtitle": "Total published contributions by individual donors to the {party} in {country}.",
-      "summary": "This page presents all officially disclosed donations over {minSum} to {party} since {minYear}, grouped by donor to show total contributions over time. All figures are based on official disclosures published by the {source}, shown both as a treemap for visual comparison and as an expandable list of the underlying transactions."
+      "summary": "This page presents all officially disclosed donations over {minSum} to {party} since {minYear}, grouped by donor to show total contributions over time. All figures are based on official disclosures published by the {source}, shown both as a treemap for visual comparison and as an expandable list of the underlying transactions.",
+      "latest_year": "{partial, select, true {So far in {year}, {party} has received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}}.} other {In {year}, {party} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}}.}}",
+      "latest_year_total": "{partial, select, true {So far in {year}, {party} has received {sum} in disclosed donations.} other {In {year}, {party} received {sum} in disclosed donations.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Its largest donor in {year} is {donors}.} other {Its largest donors in {year} are {donors}.}}} other {{count, plural, one {Its largest donor in {year} was {donors}.} other {Its largest donors in {year} were {donors}.}}}}",
+      "all_time_total": "Since {firstYear}, {party} has received {sum} in total."
     },
     "donor_list": {
       "title": "Top donors to {party} by total contributions",

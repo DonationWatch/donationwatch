@@ -66,7 +66,9 @@
       "timeline": "{party}: Časová osa financování a historie darů ({country})",
       "origin": "Geografický přehled darů pro {party} ({country})",
       "description": "{party} ({country}): {sum} z {count} darů nad {minimumAmount} od roku {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}): {yearSum} na darech zatím v roce {year}, {sum} od roku {firstYear}.} other {{party} ({country}): {yearSum} na darech v roce {year}, {sum} od roku {firstYear}.}}",
       "top_donors": "Největší dárci: {donors}.",
+      "top_donors_year": "Největší dárci v roce {year}: {donors}.",
       "timeline_description": "Sledujte přiznané politické dary a historii financování pro {party} v {country}: kumulativní součty, historické trendy a roční přehledy.",
       "changes_description": "Poslední politické dary a novinky ve financování pro {party} v {country}: chronologický přehled nově nahlášených příspěvků, dat a částek.",
       "origin_description": "Geografický původ politických darů pro {party} v {country}: transparentní rozdělení podle států, regionů a zahraničních zdrojů."
@@ -362,7 +364,11 @@
     "donors": {
       "title": "Dárci pro {party}",
       "subtitle": "Celkové zveřejněné příspěvky jednotlivých dárců straně {party} v {country}.",
-      "summary": "Tato stránka prezentuje všechny oficiálně zveřejněné dary nad {minSum} pro {party} od roku {minYear}, seskupené podle dárců pro zobrazení celkových příspěvků v čase. Všechny údaje jsou založeny na oficiálních zveřejněních publikovaných {source}, zobrazené jak jako treemap pro vizuální srovnání, tak jako rozbalitelný seznam podkladových transakcí."
+      "summary": "Tato stránka prezentuje všechny oficiálně zveřejněné dary nad {minSum} pro {party} od roku {minYear}, seskupené podle dárců pro zobrazení celkových příspěvků v čase. Všechny údaje jsou založeny na oficiálních zveřejněních publikovaných {source}, zobrazené jak jako treemap pro vizuální srovnání, tak jako rozbalitelný seznam podkladových transakcí.",
+      "latest_year": "{partial, select, true {V roce {year} zatím strana {party} obdržela {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}}.} other {V roce {year} obdržela strana {party} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}}.}}",
+      "latest_year_total": "{partial, select, true {V roce {year} zatím strana {party} obdržela {sum} ve zveřejněných darech.} other {V roce {year} obdržela strana {party} {sum} ve zveřejněných darech.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Největším dárcem v roce {year} je {donors}.} other {Největšími dárci v roce {year} jsou {donors}.}}} other {{count, plural, one {Největším dárcem v roce {year} byl {donors}.} other {Největšími dárci v roce {year} byli {donors}.}}}}",
+      "all_time_total": "Od roku {firstYear} obdržela strana {party} celkem {sum}."
     },
     "donor_list": {
       "title": "Největší dárci strany {party} podle celkových příspěvků",

@@ -66,7 +66,9 @@
       "timeline": "{party}: Spendenentwicklung & Finanzierungshistorie ({country})",
       "origin": "Geografische Übersicht der {party}-Spenden ({country})",
       "description": "{party} ({country}): {sum} aus {count} Spenden über {minimumAmount} seit {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}): {yearSum} an Spenden bisher im Jahr {year}, {sum} seit {firstYear}.} other {{party} ({country}): {yearSum} an Spenden im Jahr {year}, {sum} seit {firstYear}.}}",
       "top_donors": "Top-Spender: {donors}.",
+      "top_donors_year": "Top-Spender {year}: {donors}.",
       "timeline_description": "Verfolgen Sie gemeldete Parteispenden und die Finanzierungshistorie von {party} in {country}: Jährliche Einnahmen, Entwicklungstrends und historische Spendenspitzen.",
       "changes_description": "Neueste Parteispenden und Finanzierungs-Updates für {party} in {country}: Chronologische Übersicht aller aktuell gemeldeten Großspenden, Buchungsdaten und Beträge.",
       "origin_description": "Geografische Herkunft der Parteispenden an {party} in {country}: Transparente Aufschlüsselung nach Bundesländern, Regionen und ausländischen Quellen."
@@ -362,7 +364,11 @@
     "donors": {
       "title": "Spender für {party}",
       "subtitle": "Gesamtsumme der veröffentlichten Beiträge von Einzelspendern an die {party} in {country}.",
-      "summary": "Diese Seite zeigt alle offiziell gemeldeten Spenden über {minSum} an {party} seit {minYear}, gruppiert nach Spendern, um die Gesamtbeiträge über die Zeit zu zeigen. Alle Zahlen basieren auf offiziellen Veröffentlichungen der {source} und werden sowohl als Treemap für den visuellen Vergleich als auch als erweiterbare Liste der zugrundeliegenden Transaktionen dargestellt."
+      "summary": "Diese Seite zeigt alle offiziell gemeldeten Spenden über {minSum} an {party} seit {minYear}, gruppiert nach Spendern, um die Gesamtbeiträge über die Zeit zu zeigen. Alle Zahlen basieren auf offiziellen Veröffentlichungen der {source} und werden sowohl als Treemap für den visuellen Vergleich als auch als erweiterbare Liste der zugrundeliegenden Transaktionen dargestellt.",
+      "latest_year": "{partial, select, true {Bisher hat {party} im Jahr {year} {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} erhalten.} other {Im Jahr {year} erhielt {party} {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}}.}}",
+      "latest_year_total": "{partial, select, true {Bisher hat {party} im Jahr {year} {sum} an offengelegten Spenden erhalten.} other {Im Jahr {year} erhielt {party} {sum} an offengelegten Spenden.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Größter Spender im Jahr {year} ist {donors}.} other {Die größten Spender im Jahr {year} sind {donors}.}}} other {{count, plural, one {Größter Spender im Jahr {year} war {donors}.} other {Die größten Spender im Jahr {year} waren {donors}.}}}}",
+      "all_time_total": "Seit {firstYear} hat {party} insgesamt {sum} erhalten."
     },
     "donor_list": {
       "title": "Top-Spender an {party} nach Gesamtbeiträgen",

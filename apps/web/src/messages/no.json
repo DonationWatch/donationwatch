@@ -66,7 +66,9 @@
       "timeline": "{party}: Tidslinje for finansiering og donasjonshistorikk ({country})",
       "origin": "Geografisk oversikt over donasjoner til {party} ({country})",
       "description": "{party} ({country}): {sum} fra {count} donasjoner over {minimumAmount} siden {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}): {yearSum} i donasjoner så langt i {year}, {sum} siden {firstYear}.} other {{party} ({country}): {yearSum} i donasjoner i {year}, {sum} siden {firstYear}.}}",
       "top_donors": "Største givere: {donors}.",
+      "top_donors_year": "Største givere i {year}: {donors}.",
       "timeline_description": "Følg innrapporterte politiske donasjoner og finansieringshistorikk for {party} i {country}: kumulative totaler, historiske trender og årlige milepæler.",
       "changes_description": "Siste politiske donasjoner og finansieringsoppdateringer for {party} i {country}: kronologisk oversikt over nylig innrapporterte bidrag, datoer og beløp.",
       "origin_description": "Geografisk opprinnelse for politiske donasjoner til {party} i {country}: oversikt over delstater, regioner og utenlandske kilder."
@@ -362,7 +364,11 @@
     "donors": {
       "title": "Givere til {party}",
       "subtitle": "Totale publiserte bidrag fra givere til {party} i {country}.",
-      "summary": "Denne siden viser alle offisielt offentliggjorte donasjoner over {minSum} til {party} siden {minYear}, gruppert etter giver for å vise totalbidrag over tid. Alle tall er basert på offisielle offentliggjøringer publisert av {source}, vist både som treemap for visuell sammenligning og som en utvidbar liste over de underliggende transaksjonene."
+      "summary": "Denne siden viser alle offisielt offentliggjorte donasjoner over {minSum} til {party} siden {minYear}, gruppert etter giver for å vise totalbidrag over tid. Alle tall er basert på offisielle offentliggjøringer publisert av {source}, vist både som treemap for visuell sammenligning og som en utvidbar liste over de underliggende transaksjonene.",
+      "latest_year": "{partial, select, true {Så langt i {year} har {party} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}}.} other {I {year} mottok {party} {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}}.}}",
+      "latest_year_total": "{partial, select, true {Så langt i {year} har {party} mottatt {sum} i offentliggjorte donasjoner.} other {I {year} mottok {party} {sum} i offentliggjorte donasjoner.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Største giver i {year} er {donors}.} other {De største giverne i {year} er {donors}.}}} other {{count, plural, one {Største giver i {year} var {donors}.} other {De største giverne i {year} var {donors}.}}}}",
+      "all_time_total": "Siden {firstYear} har {party} mottatt totalt {sum}."
     },
     "donor_list": {
       "title": "Største givere til {party} etter totale bidrag",

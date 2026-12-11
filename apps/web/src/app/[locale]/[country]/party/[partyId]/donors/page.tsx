@@ -15,6 +15,7 @@ import { getPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
+import { isLatestYearInProgress } from "@donationwatch/data/queries/get-party-donor-stats";
 import {
   isValidCountry,
   isValidLocale,
@@ -79,32 +80,64 @@ export async function generateMetadata(
   const firstYear = party[PartyField.Years]?.[0] ?? countryConfig.minYear;
   const countryName = getCountryName(countryConfig, tCountries);
 
-  const baseDescription = tPageTitle("party.description", {
-    year: firstYear,
-    party: partyDisplayName,
-    count: formatNumber(locale, count),
-    minimumAmount: formatCompactCountryCurrency(
-      locale,
-      countryConfig.minPublicDonationAmount,
-      countryConfig,
-    ),
-    sum: formattedSum,
-    country: countryName,
-  });
+  const latestYear = partyDonorStats[partyId]?.latestYear;
+  const showLatestYear =
+    latestYear !== undefined && latestYear.year !== String(firstYear);
+
+  let baseDescription: string;
+  let descriptionDonors: { name: string; sum: number }[];
+  let formatTopDonorsSentence: (donors: string) => string;
+
+  if (showLatestYear) {
+    baseDescription = tPageTitle("party.description_latest", {
+      partial: String(isLatestYearInProgress(latestYear)),
+      party: partyDisplayName,
+      country: countryName,
+      year: latestYear.year,
+      yearSum: formatCompactCountryCurrency(
+        locale,
+        latestYear.sum,
+        countryConfig,
+      ),
+      sum: formattedSum,
+      firstYear,
+    });
+    descriptionDonors = latestYear.topDonors;
+    formatTopDonorsSentence = (donors) =>
+      tPageTitle("party.top_donors_year", { year: latestYear.year, donors });
+  } else {
+    baseDescription = tPageTitle("party.description", {
+      year: firstYear,
+      party: partyDisplayName,
+      count: formatNumber(locale, count),
+      minimumAmount: formatCompactCountryCurrency(
+        locale,
+        countryConfig.minPublicDonationAmount,
+        countryConfig,
+      ),
+      sum: formattedSum,
+      country: countryName,
+    });
+    descriptionDonors = partyDonorStats[partyId]?.topDonors ?? [];
+    formatTopDonorsSentence = (donors) =>
+      tPageTitle("party.top_donors", { donors });
+  }
 
   const isIndexed = hasFeature(countryConfig, Features.Donors);
   const formattedTopDonors = isIndexed
-    ? (partyDonorStats[partyId]?.topDonors.slice(0, 3) ?? []).map(
-        (d) =>
-          `${getDonorName(d.name, tCommon)} (${formatCompactCountryCurrency(locale, d.sum, countryConfig)})`,
-      )
+    ? descriptionDonors
+        .slice(0, 3)
+        .map(
+          (d) =>
+            `${getDonorName(d.name, tCommon)} (${formatCompactCountryCurrency(locale, d.sum, countryConfig)})`,
+        )
     : [];
 
   let topDonorsSentence = "";
   for (let i = formattedTopDonors.length; i >= 1; i--) {
-    const candidate = tPageTitle("party.top_donors", {
-      donors: formattedTopDonors.slice(0, i).join(", "),
-    });
+    const candidate = formatTopDonorsSentence(
+      formattedTopDonors.slice(0, i).join(", "),
+    );
     if (`${baseDescription} ${candidate}`.length <= 160 || i === 1) {
       topDonorsSentence = ` ${candidate}`;
       break;
@@ -153,6 +186,7 @@ export default async function DonorPage(
 
   if (!isValidParty(partyId, countryConfig)) return notFound();
   const party = getParty(countryConfig.id, partyId);
+  const ssrStats = partyDonorStats[partyId] ?? null;
   const donorInterests = hasFeature(countryConfig, Features.DonorInterests)
     ? await getCountryDonorInterests(countryConfig.id)
     : undefined;
@@ -170,7 +204,12 @@ export default async function DonorPage(
       <Article>
         <PartyDonorsClientPage
           party={party}
-          ssrStats={partyDonorStats[partyId] ?? null}
+          ssrStats={ssrStats}
+          latestYearInProgress={
+            ssrStats?.latestYear
+              ? isLatestYearInProgress(ssrStats.latestYear)
+              : false
+          }
           donorInterests={donorInterests}
           treemapTitle={t("party.donors.title", {
             party: party[PartyField.Short],

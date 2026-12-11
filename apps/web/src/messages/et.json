@@ -66,7 +66,9 @@
       "timeline": "{party}: Rahastamise ajajoon ja annetuste ajalugu ({country})",
       "origin": "{party} annetuste geograafiline ülevaade ({country})",
       "description": "{party} ({country}): {sum} ({count} annetust üle {minimumAmount} alates {year}).",
+      "description_latest": "{partial, select, true {{party} ({country}): {yearSum} annetustes seni aastal {year}, {sum} alates {firstYear}.} other {{party} ({country}): {yearSum} annetustes aastal {year}, {sum} alates {firstYear}.}}",
       "top_donors": "Suurimad annetajad: {donors}.",
+      "top_donors_year": "Suurimad annetajad aastal {year}: {donors}.",
       "timeline_description": "Jälgige erakonnale {party} deklareeritud poliitilisi annetusi ja rahastamise ajalugu {country}: kumulatiivsed summad, ajaloolised suundumused ja aastased verstapostid.",
       "changes_description": "Viimased poliitilised annetused ja rahastamise uuendused erakonnale {party} {country}: äsja teatatud toetuste, kuupäevade ja summade kronoloogiline ülevaade.",
       "origin_description": "Erakonnale {party} tehtud poliitiliste annetuste geograafiline päritolu {country}: jaotus osariikide, piirkondade ja välismaiste allikate järgi."
@@ -362,7 +364,11 @@
     "donors": {
       "title": "{party} doonorid",
       "subtitle": "Kokku avaldatud individuaalsete annetajate panused erakonnale {party} riigis {country}.",
-      "summary": "See lehekülg esitab kõik ametlikult avalikustatud annetused üle {minSum} parteile {party} alates {minYear}, grupeerituna annetajate kaupa, et näidata kogupanuseid aja jooksul. Kõik arvud põhinevad ametlikel avalikustamistel, mille on avaldanud {source}, näidatud nii puukaardina visuaalseks võrdluseks kui ka laiendatava aluseks olevate tehingute loendina."
+      "summary": "See lehekülg esitab kõik ametlikult avalikustatud annetused üle {minSum} parteile {party} alates {minYear}, grupeerituna annetajate kaupa, et näidata kogupanuseid aja jooksul. Kõik arvud põhinevad ametlikel avalikustamistel, mille on avaldanud {source}, näidatud nii puukaardina visuaalseks võrdluseks kui ka laiendatava aluseks olevate tehingute loendina.",
+      "latest_year": "{partial, select, true {Aastal {year} on {party} seni saanud {sum} {count, plural, other {{formattedCount} avalikustatud annetusest}}.} other {Aastal {year} sai {party} {sum} {count, plural, other {{formattedCount} avalikustatud annetusest}}.}}",
+      "latest_year_total": "{partial, select, true {Aastal {year} on {party} seni saanud {sum} avalikustatud annetustena.} other {Aastal {year} sai {party} {sum} avalikustatud annetustena.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Suurim annetaja aastal {year} on {donors}.} other {Suurimad annetajad aastal {year} on {donors}.}}} other {{count, plural, one {Suurim annetaja aastal {year} oli {donors}.} other {Suurimad annetajad aastal {year} olid {donors}.}}}}",
+      "all_time_total": "Alates aastast {firstYear} on {party} saanud kokku {sum}."
     },
     "donor_list": {
       "title": "Suurimad {party} toetajad koguannetuste järgi",

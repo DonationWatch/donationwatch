@@ -17,26 +17,57 @@ import {
 } from "@donationwatch/core/utils/donor-insights";
 
 const TOP_DONORS_TO_SHOW = 5;
+const TOP_LATEST_YEAR_DONORS_TO_SHOW = 3;
+
+export interface DonorSum {
+  name: string;
+  sum: number;
+}
+
+export interface PartyLatestYearStats {
+  // Most recent calendar year with at least one donation (may still be in progress)
+  year: string;
+  sum: number;
+  count: number;
+  topDonors: DonorSum[];
+}
+
+/**
+ * Whether the latest year is the current calendar year, so its figures are
+ * still incomplete. Read the clock on the server only: party pages are
+ * statically generated and a client-side read would mismatch on hydration.
+ */
+export const isLatestYearInProgress = (
+  latestYear: PartyLatestYearStats,
+  now = new Date(),
+) => latestYear.year >= String(now.getFullYear());
+
+const rankDonorSums = (
+  donorSums: Record<string, number>,
+  limit: number,
+): DonorSum[] =>
+  Object.entries(donorSums)
+    .map(([name, sum]) => ({ name, sum }))
+    .toSorted((a, b) => b.sum - a.sum)
+    .slice(0, limit);
 
 export interface PartyDonorStats {
   sum: number;
   count: number;
   firstDonationDate: string;
-  topDonors: { name: string; sum: number }[];
+  topDonors: DonorSum[];
   biggestSingularDonation?: {
     amount: number;
     donor: string;
     date: string;
   };
-  biggestDonor?: {
-    name: string;
-    sum: number;
-  };
+  biggestDonor?: DonorSum;
   frequentDonor?: {
     name: string;
     count: number;
     sum: number;
   };
+  latestYear?: PartyLatestYearStats;
   donorTypes: Partial<Record<DonorType, { sum: number; count: number }>>;
   donationTypes: Partial<Record<DonationType, { sum: number; count: number }>>;
   concentration?: DonorConcentrationSummary;
@@ -112,15 +143,9 @@ export const computePartyDonorStats = (
     return null;
   }
 
-  const topDonors = Object.entries(donorDonations)
-    .map(([name, donorSum]) => ({
-      name,
-      sum: donorSum,
-    }))
-    .toSorted((a, b) => b.sum - a.sum)
-    .slice(0, TOP_DONORS_TO_SHOW);
+  const topDonors = rankDonorSums(donorDonations, TOP_DONORS_TO_SHOW);
 
-  let biggestDonor: { name: string; sum: number } | undefined;
+  let biggestDonor: DonorSum | undefined;
   for (const [name, donorSum] of Object.entries(donorDonations)) {
     if (!biggestDonor || biggestDonor.sum < donorSum) {
       biggestDonor = { name, sum: donorSum };
@@ -145,6 +170,8 @@ export const computePartyDonorStats = (
   const frequentDonor =
     mostFrequentDonors.length === 1 ? mostFrequentDonors[0] : undefined;
 
+  const latestYear = computeLatestYearStats(partyDonations);
+
   const concentration = summarizeDonorConcentration(
     computeDonorConcentration(partyDonations),
   );
@@ -160,9 +187,42 @@ export const computePartyDonorStats = (
     ...(biggestSingularDonation ? { biggestSingularDonation } : {}),
     ...(biggestDonor ? { biggestDonor } : {}),
     ...(frequentDonor ? { frequentDonor } : {}),
+    ...(latestYear ? { latestYear } : {}),
     donorTypes,
     donationTypes,
     ...(concentration ? { concentration } : {}),
     ...(churn ? { churn } : {}),
+  };
+};
+
+const computeLatestYearStats = (
+  partyDonations: Donation[],
+): PartyLatestYearStats | undefined => {
+  let year: string | undefined;
+  for (const donation of partyDonations) {
+    const donationYear = donation[DonationField.Date].slice(0, 4);
+    if (year === undefined || donationYear > year) {
+      year = donationYear;
+    }
+  }
+  if (year === undefined) return undefined;
+
+  let sum = 0;
+  let count = 0;
+  const donorSums: Record<string, number> = {};
+  for (const donation of partyDonations) {
+    if (!donation[DonationField.Date].startsWith(year)) continue;
+    const amount = donation[DonationField.Amount];
+    const donor = donation[DonationField.DonorName];
+    sum += amount;
+    count += 1;
+    donorSums[donor] = (donorSums[donor] ?? 0) + amount;
+  }
+
+  return {
+    year,
+    sum,
+    count,
+    topDonors: rankDonorSums(donorSums, TOP_LATEST_YEAR_DONORS_TO_SHOW),
   };
 };

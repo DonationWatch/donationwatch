@@ -1,4 +1,4 @@
-import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import {
   AddressField,
@@ -8,7 +8,10 @@ import {
 import { DonorType } from "@donationwatch/core/types/donor";
 import { describe, expect, test } from "vitest";
 
-import { computePartyDonorStats } from "./get-party-donor-stats";
+import {
+  computePartyDonorStats,
+  isLatestYearInProgress,
+} from "./get-party-donor-stats";
 
 describe("computePartyDonorStats", () => {
   test("aggregates party donor statistics accurately", () => {
@@ -79,6 +82,12 @@ describe("computePartyDonorStats", () => {
       count: 2,
       sum: 25000,
     });
+    expect(stats?.latestYear).toEqual({
+      year: "2023",
+      sum: 15000,
+      count: 1,
+      topDonors: [{ name: "Alice", sum: 15000 }],
+    });
     expect(stats?.concentration).toEqual({
       total: 75000,
       namedDonorCount: 2,
@@ -92,5 +101,52 @@ describe("computePartyDonorStats", () => {
       totalNew: 2,
       totalCameBack: 1,
     });
+  });
+
+  test("summarizes the latest year with its top three donors", () => {
+    const cdu = "CDU" as ReceiverId;
+    const donation = (
+      id: string,
+      donor: string,
+      amount: number,
+      date: string,
+    ): Donation => ({
+      [DonationField.Id]: id,
+      [DonationField.DonorName]: donor,
+      [DonationField.Amount]: amount,
+      [DonationField.Date]: date,
+      [DonationField.Receiver]: cdu,
+      [DonationField.Address]: { [AddressField.Country]: "DE" },
+    });
+
+    const stats = computePartyDonorStats(cdu, [
+      donation("1", "Old Donor", 900000, "2024-12-31"),
+      donation("2", "A", 100, "2025-01-05"),
+      donation("3", "B", 400, "2025"),
+      donation("4", "C", 300, "2025-06-01"),
+      donation("5", "A", 250, "2025-07-01"),
+      donation("6", "D", 50, "2025-08-01"),
+    ]);
+
+    expect(stats?.latestYear).toEqual({
+      year: "2025",
+      sum: 1100,
+      count: 5,
+      topDonors: [
+        { name: "B", sum: 400 },
+        { name: "A", sum: 350 },
+        { name: "C", sum: 300 },
+      ],
+    });
+  });
+
+  test("treats the latest year as in progress only in the current year", () => {
+    const latestYear = { year: "2026", sum: 1, count: 1, topDonors: [] };
+    expect(isLatestYearInProgress(latestYear, new Date("2026-12-07"))).toBe(
+      true,
+    );
+    expect(isLatestYearInProgress(latestYear, new Date("2027-01-02"))).toBe(
+      false,
+    );
   });
 });

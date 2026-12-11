@@ -66,7 +66,9 @@
       "timeline": "{party}: Finansējuma laika grafiks un ziedojumu vēsture ({country})",
       "origin": "{party} ziedojumu ģeogrāfiskais pārskats ({country})",
       "description": "{party} ({country}): {sum} no {count} ziedojumiem virs {minimumAmount} kopš {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}): {yearSum} ziedojumos līdz šim {year}. gadā, {sum} kopš {firstYear}.} other {{party} ({country}): {yearSum} ziedojumos {year}. gadā, {sum} kopš {firstYear}.}}",
       "top_donors": "Lielākie ziedotāji: {donors}.",
+      "top_donors_year": "Lielākie ziedotāji {year}. gadā: {donors}.",
       "timeline_description": "Sekojiet deklarētajiem politiskajiem ziedojumiem un {party} finansējuma vēsturei {country}: kopējās summas, vēsturiskās tendences un gada pārskati.",
       "changes_description": "Jaunākie politiskie ziedojumi un finansējuma atjauninājumi {party} {country}: hronoloģisks jaunāko iemaksu, datumu un summu pārskats.",
       "origin_description": "Ģeogrāfiskā izcelsme politiskajiem ziedojumiem {party} {country}: sadalījums pa štatiem, reģioniem un ārvalstu avotiem."
@@ -362,7 +364,11 @@
     "donors": {
       "title": "Ziedotāji {party}",
       "subtitle": "Kopējais publicēto individuālo ziedotāju ieguldījums partijai {party} {country}.",
-      "summary": "Šī lapa prezentē visas oficiāli atklātās ziedojumus virs {minSum} partijai {party} kopš {minYear}, grupētus pēc ziedotājiem, lai parādītu kopējās iemaksas laika gaitā. Visi skaitļi ir balstīti uz oficiālajām atklāsmēm, ko publicējusi {source}, parādīti gan kā treemap vizuālajam salīdzinājumam, gan kā izvēršams pamatā esošo transakciju saraksts."
+      "summary": "Šī lapa prezentē visas oficiāli atklātās ziedojumus virs {minSum} partijai {party} kopš {minYear}, grupētus pēc ziedotājiem, lai parādītu kopējās iemaksas laika gaitā. Visi skaitļi ir balstīti uz oficiālajām atklāsmēm, ko publicējusi {source}, parādīti gan kā treemap vizuālajam salīdzinājumam, gan kā izvēršams pamatā esošo transakciju saraksts.",
+      "latest_year": "{partial, select, true {{year}. gadā līdz šim {party} ir saņēmusi {sum} no {count, plural, one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}}.} other {{year}. gadā {party} saņēma {sum} no {count, plural, one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}}.}}",
+      "latest_year_total": "{partial, select, true {{year}. gadā līdz šim {party} ir saņēmusi {sum} publiskotos ziedojumos.} other {{year}. gadā {party} saņēma {sum} publiskotos ziedojumos.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Lielākais ziedotājs {year}. gadā ir {donors}.} other {Lielākie ziedotāji {year}. gadā ir {donors}.}}} other {{count, plural, one {Lielākais ziedotājs {year}. gadā bija {donors}.} other {Lielākie ziedotāji {year}. gadā bija {donors}.}}}}",
+      "all_time_total": "Kopš {firstYear}. gada {party} kopumā ir saņēmusi {sum}."
     },
     "donor_list": {
       "title": "Lielākie {party} ziedotāji pēc kopējiem ieguldījumiem",

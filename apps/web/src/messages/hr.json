@@ -66,7 +66,9 @@
       "timeline": "{party}: Vremenska crta financiranja i povijest donacija ({country})",
       "origin": "Geografski pregled donacija za {party} ({country})",
       "description": "{party} ({country}): {sum} iz {count} donacija većih od {minimumAmount} od {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}): {yearSum} u donacijama dosad u {year}. godini, {sum} od {firstYear}.} other {{party} ({country}): {yearSum} u donacijama u {year}. godini, {sum} od {firstYear}.}}",
       "top_donors": "Najveći donatori: {donors}.",
+      "top_donors_year": "Najveći donatori u {year}. godini: {donors}.",
       "timeline_description": "Pratite prijavljene političke donacije i povijest financiranja za {party} u {country}: kumulativni iznosi, povijesni trendovi i godišnji pregledi.",
       "changes_description": "Najnovije političke donacije i ažuriranja financiranja za {party} u {country}: kronološki pregled novoobjavljenih donacija, datuma i iznosa.",
       "origin_description": "Geografsko podrijetlo političkih donacija za {party} u {country}: pregled po regijama, državama i stranim izvorima."
@@ -362,7 +364,11 @@
     "donors": {
       "title": "Donatori za {party}",
       "subtitle": "Ukupni objavljeni doprinosi pojedinačnih donatora stranci {party} u {country}.",
-      "summary": "Ova stranica prikazuje sve službeno objavljene donacije iznad {minSum} za {party} od {minYear}, grupirane po donatorima kako bi se prikazali ukupni doprinosi kroz vrijeme. Sve brojke su temeljene na službenim objavama objavljenima od strane {source}, prikazane i kao treemap za vizualnu usporedbu i kao proširivi popis temeljnih transakcija."
+      "summary": "Ova stranica prikazuje sve službeno objavljene donacije iznad {minSum} za {party} od {minYear}, grupirane po donatorima kako bi se prikazali ukupni doprinosi kroz vrijeme. Sve brojke su temeljene na službenim objavama objavljenima od strane {source}, prikazane i kao treemap za vizualnu usporedbu i kao proširivi popis temeljnih transakcija.",
+      "latest_year": "{partial, select, true {U {year}. godini {party} je dosad primila {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}}.} other {U {year}. godini {party} je primila {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}}.}}",
+      "latest_year_total": "{partial, select, true {U {year}. godini {party} je dosad primila {sum} u objavljenim donacijama.} other {U {year}. godini {party} je primila {sum} u objavljenim donacijama.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Najveći donator u {year}. godini je {donors}.} other {Najveći donatori u {year}. godini su {donors}.}}} other {{count, plural, one {Najveći donator u {year}. godini bio je {donors}.} other {Najveći donatori u {year}. godini bili su {donors}.}}}}",
+      "all_time_total": "Od {firstYear}. godine {party} je ukupno primila {sum}."
     },
     "donor_list": {
       "title": "Najveći donatori stranke {party} prema ukupnim doprinosima",

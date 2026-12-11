@@ -36,6 +36,7 @@ import { PartyOriginalReceivers } from "./party-original-receivers";
 interface PartyDonorsClientPageProps {
   party: Party;
   ssrStats?: PartyDonorStats | null;
+  latestYearInProgress: boolean;
   donorInterests?: DonorInterestMap;
   treemapTitle: string;
   treemapSubtitle: string;
@@ -53,6 +54,7 @@ interface PartyDonorsClientPageProps {
 export const PartyDonorsClientPage = ({
   party,
   ssrStats,
+  latestYearInProgress,
   donorInterests,
   treemapTitle,
   treemapSubtitle,
@@ -100,6 +102,7 @@ export const PartyDonorsClientPage = ({
               party={party}
               donations={filteredDonations}
               ssrStats={ssrStats}
+              latestYearInProgress={latestYearInProgress}
               chart={
                 isPendingClientDonations ? (
                   <LoadingChartCard
