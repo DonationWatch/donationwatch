@@ -1,16 +1,12 @@
 "use client";
 
-import type { NonEmptyArray } from "@donationwatch/core/utils/array";
-
 import {
   type Donation,
   DonationField,
 } from "@donationwatch/core/types/donation";
-import { firstItem, lastItem } from "@donationwatch/core/utils/array";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { Button } from "@donationwatch/ui/components/button";
-import { parseAsString, useQueryState } from "nuqs";
 import { useMemo } from "react";
 
 import { EChartsRacingBars } from "@/components/charts/echarts-racing-bars";
@@ -18,83 +14,23 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 import { YearRangeSelector } from "@/components/years/year-range-selector";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-export const RacingBarsContent = ({
-  allDonations,
-}: {
-  allDonations: Donation[];
-}) => {
+import {
+  DURATION_OPTIONS,
+  GROUP_BY_OPTIONS,
+  useRacingBarsParams,
+} from "./racing-bars-params";
+
+/** Year range, grouping and duration selectors for the current RacingBars*ParamsProvider. */
+export const RacingBarsControls = () => {
   const countryConfig = useRequiredCountryConfig();
-  const tCountries = useTranslations("countries");
   const tBarChartRace = useTranslations("bar_chart_race");
-
-  const lastLegislativeYear = lastItem(
-    countryConfig.legislativeYears ?? [
-      [countryConfig.years.at(0)!] as NonEmptyArray<string>,
-    ],
-  );
-  const minYear = countryConfig.years[0];
-  const maxYear = countryConfig.years[countryConfig.years.length - 1];
-
-  const [fromYearParam, setFromYear] = useQueryState(
-    "from",
-    parseAsString.withDefault(firstItem(lastLegislativeYear)),
-  );
-
-  const [toYearParam, setToYear] = useQueryState(
-    "to",
-    parseAsString.withDefault(lastItem(lastLegislativeYear)),
-  );
-
-  const [groupByParam, setGroupBy] = useQueryState(
-    "groupBy",
-    parseAsString.withDefault("donor"),
-  );
-
-  const [durationParam, setDuration] = useQueryState(
-    "duration",
-    parseAsString.withDefault("10000"),
-  );
-
-  const groupByField =
-    groupByParam === "receiver"
-      ? DonationField.Receiver
-      : DonationField.DonorName;
-
-  // Parse duration (in milliseconds)
-  const totalRuntimeMs = parseInt(durationParam, 10) || 5000;
-
-  // Fallback if params initially loaded are invalid or outside range
-  const fromYear = countryConfig.years.includes(fromYearParam)
-    ? fromYearParam
-    : minYear;
-  const toYear = countryConfig.years.includes(toYearParam)
-    ? toYearParam
-    : maxYear;
-
-  const validSelectedYears = useMemo(() => {
-    // Ensure we have a valid range from the available years
-    return countryConfig.years.filter((year) => {
-      // String comparison works for "YYYY" format
-      return year >= fromYear && year <= toYear;
-    });
-  }, [countryConfig.years, fromYear, toYear]);
-
-  const filteredDonations = useMemo(() => {
-    // If all years are selected, return all donations directly (optimization)
-    if (validSelectedYears.length === countryConfig.years.length) {
-      return allDonations;
-    }
-
-    const yearSet = new Set(validSelectedYears);
-    return allDonations.filter((d) => {
-      const date = d[DonationField.Date];
-      const year = date.substring(0, 4);
-      return yearSet.has(year);
-    });
-  }, [allDonations, validSelectedYears, countryConfig.years.length]);
+  const {
+    state: { fromYear, toYear, groupBy, duration },
+    actions: { setFromYear, setToYear, setGroupBy, setDuration },
+  } = useRacingBarsParams();
 
   return (
-    <div className="flex flex-col gap-4">
+    <>
       <YearRangeSelector
         countryConfig={countryConfig}
         fromYear={fromYear}
@@ -112,20 +48,16 @@ export const RacingBarsContent = ({
           role="group"
           aria-label={tBarChartRace("group_by.label")}
         >
-          <Button
-            variant={groupByParam === "donor" ? "default" : "outline"}
-            onClick={() => setGroupBy("donor")}
-            aria-pressed={groupByParam === "donor"}
-          >
-            {tBarChartRace("group_by.donor")}
-          </Button>
-          <Button
-            variant={groupByParam === "receiver" ? "default" : "outline"}
-            onClick={() => setGroupBy("receiver")}
-            aria-pressed={groupByParam === "receiver"}
-          >
-            {tBarChartRace("group_by.receiver")}
-          </Button>
+          {GROUP_BY_OPTIONS.map((value) => (
+            <Button
+              key={value}
+              variant={groupBy === value ? "default" : "outline"}
+              onClick={() => setGroupBy(value)}
+              aria-pressed={groupBy === value}
+            >
+              {tBarChartRace(`group_by.${value}`)}
+            </Button>
+          ))}
         </div>
       </fieldset>
 
@@ -138,56 +70,69 @@ export const RacingBarsContent = ({
           role="group"
           aria-label={tBarChartRace("animation_duration")}
         >
-          {[
-            {
-              label: tBarChartRace("duration_s", {
-                seconds: "10",
-              }),
-              value: "10000",
-            },
-            {
-              label: tBarChartRace("duration_s", {
-                seconds: "30",
-              }),
-              value: "30000",
-            },
-            {
-              label: tBarChartRace("duration_s", {
-                seconds: "60",
-              }),
-              value: "60000",
-            },
-          ].map(({ label, value }) => (
+          {DURATION_OPTIONS.map((value) => (
             <Button
               key={value}
-              variant={durationParam === value ? "default" : "outline"}
+              variant={duration === value ? "default" : "outline"}
               size="sm"
               onClick={() => setDuration(value)}
-              aria-pressed={durationParam === value}
+              aria-pressed={duration === value}
             >
-              {label}
+              {tBarChartRace("duration_s", {
+                seconds: String(Number(value) / 1000),
+              })}
             </Button>
           ))}
         </div>
       </fieldset>
+    </>
+  );
+};
 
-      {filteredDonations.length ? (
-        <EChartsRacingBars
-          key={`${fromYear}-${toYear}-${groupByParam}-${durationParam}`}
-          years={validSelectedYears}
-          donations={filteredDonations}
-          groupByField={groupByField}
-          currency={countryConfig.currency}
-          title={tBarChartRace("chart_title")}
-          subtitle={tBarChartRace("chart_subtitle", {
-            years: formatYearsRange(validSelectedYears),
-            country: getCountryName(countryConfig, tCountries),
-          })}
-          totalRuntimeMs={totalRuntimeMs}
-        />
-      ) : (
-        tBarChartRace("no_data")
-      )}
-    </div>
+/** The racing bar chart of `allDonations` within the selected years. */
+export const RacingBarsChart = ({
+  allDonations,
+}: {
+  allDonations: Donation[];
+}) => {
+  const countryConfig = useRequiredCountryConfig();
+  const tCountries = useTranslations("countries");
+  const tBarChartRace = useTranslations("bar_chart_race");
+  const {
+    state: { fromYear, toYear, selectedYears, groupBy, duration },
+  } = useRacingBarsParams();
+
+  const filteredDonations = useMemo(() => {
+    // If all years are selected, return all donations directly (optimization)
+    if (selectedYears.length === countryConfig.years.length) {
+      return allDonations;
+    }
+
+    const yearSet = new Set(selectedYears);
+    return allDonations.filter((d) =>
+      yearSet.has(d[DonationField.Date].substring(0, 4)),
+    );
+  }, [allDonations, selectedYears, countryConfig.years.length]);
+
+  if (!filteredDonations.length) return tBarChartRace("no_data");
+
+  return (
+    <EChartsRacingBars
+      key={`${fromYear}-${toYear}-${groupBy}-${duration}`}
+      years={selectedYears}
+      donations={filteredDonations}
+      groupByField={
+        groupBy === "receiver"
+          ? DonationField.Receiver
+          : DonationField.DonorName
+      }
+      currency={countryConfig.currency}
+      title={tBarChartRace("chart_title")}
+      subtitle={tBarChartRace("chart_subtitle", {
+        years: formatYearsRange(selectedYears),
+        country: getCountryName(countryConfig, tCountries),
+      })}
+      totalRuntimeMs={Number(duration)}
+    />
   );
 };

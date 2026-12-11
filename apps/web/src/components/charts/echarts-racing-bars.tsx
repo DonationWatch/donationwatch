@@ -16,6 +16,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BareReactEchart } from "@/components/charts/expandable-react-echart";
+import Loading from "@/components/loading/loading";
 import {
   usePartiesMap,
   useRequiredCountryConfig,
@@ -40,6 +41,48 @@ const PROGRESS_HEIGHT = 4;
 const CHART_WIDTH = 1040; // 16:10
 const CHART_HEIGHT = 650;
 const backgroundColor = "#111827";
+
+/** Height-matched shell of `EChartsRacingBars` (16:10 stage and its controls) while donations load. */
+export const EChartsRacingBarsLoading = () => {
+  const t = useTranslations();
+
+  return (
+    <div className="mx-0 my-auto flex w-full max-w-300 flex-col gap-4">
+      <div
+        className="relative flex w-full items-center justify-center overflow-hidden rounded-xl"
+        style={{ aspectRatio: "16 / 10", backgroundColor }}
+      >
+        <Loading />
+      </div>
+      <div className="flex items-center justify-between">
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="icon"
+            disabled
+            title={t("actions.play")}
+            aria-label={t("actions.play")}
+          >
+            <Play className="size-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            disabled
+            title={t("actions.restart")}
+            aria-label={t("actions.restart")}
+          >
+            <RotateCcw className="size-4" />
+          </Button>
+        </div>
+        <Button disabled variant="default">
+          <Download />
+          {t("bar_chart_race.download_video")}
+        </Button>
+      </div>
+    </div>
+  );
+};
 
 export const EChartsRacingBars = ({
   donations,
@@ -742,6 +785,7 @@ export const EChartsRacingBars = ({
             onClick={togglePlay}
             disabled={isRecording}
             title={isPlaying ? t("actions.pause") : t("actions.play")}
+            aria-label={isPlaying ? t("actions.pause") : t("actions.play")}
           >
             {isPlaying ? (
               <Pause className="size-4" />
@@ -755,6 +799,7 @@ export const EChartsRacingBars = ({
             onClick={handleRestart}
             disabled={isRecording}
             title={t("actions.restart")}
+            aria-label={t("actions.restart")}
           >
             <RotateCcw className="size-4" />
           </Button>

@@ -1,5 +1,7 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { NonEmptyArray } from "@donationwatch/core/utils/array";
 
+import { firstItem, lastItem } from "@donationwatch/core/utils/array";
 import { Button } from "@donationwatch/ui/components/button";
 import {
   DropdownMenu,
@@ -11,6 +13,17 @@ import { cn } from "@donationwatch/ui/lib/utils";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 
 import { useClientTranslations } from "@/hooks/use-client-translations";
+
+/** The country's most recent legislative period, or its first year without one: the default range of year range tools. */
+export const defaultYearRange = (countryConfig: CountryConfig) => {
+  const lastLegislativeYear = countryConfig.legislativeYears
+    ? lastItem(countryConfig.legislativeYears)
+    : ([countryConfig.years.at(0)!] as NonEmptyArray<string>);
+  return {
+    from: firstItem(lastLegislativeYear),
+    to: lastItem(lastLegislativeYear),
+  };
+};
 
 export const YearRangeSelector = ({
   countryConfig,

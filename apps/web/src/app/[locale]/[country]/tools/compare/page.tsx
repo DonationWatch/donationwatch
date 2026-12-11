@@ -18,8 +18,10 @@ import {
   ArticleTitle,
   WideArticle,
 } from "@/components/layout/article";
-import Loading from "@/components/loading/loading";
-import { PartyComparison } from "@/components/parties/party-comparison";
+import {
+  PartyComparison,
+  PartyComparisonLoading,
+} from "@/components/parties/party-comparison";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -88,7 +90,7 @@ export default async function Page(
             <p>{tCompareParties("description")}</p>
           </ArticleLead>
         </ArticleHeader>
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<PartyComparisonLoading />}>
           <PartyComparison />
         </Suspense>
       </WideArticle>

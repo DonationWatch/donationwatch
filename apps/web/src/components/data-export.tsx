@@ -25,7 +25,6 @@ import type { PartiesMap } from "@/components/providers/country-provider";
 import type { StrictNamespacedTranslator } from "@/utils/translator";
 
 import { CitationGenerator } from "@/components/citation/citation-generator";
-import Loading from "@/components/loading/loading";
 import {
   usePartiesMap,
   useRequiredCountryConfig,
@@ -188,6 +187,7 @@ export function DataExport({ locale }: DataExportProps) {
   } = useDonationsByYears(country, country.years);
 
   const handleDownload = (format: "csv" | "json") => {
+    if (!donations) return;
     const extension = format === "csv" ? "csv" : "json";
     const fileContent =
       format === "csv"
@@ -201,7 +201,6 @@ export function DataExport({ locale }: DataExportProps) {
     );
   };
 
-  if (isLoading) return <Loading />;
   if (error) return <div>{tData("error")}</div>;
 
   return (
@@ -211,6 +210,7 @@ export function DataExport({ locale }: DataExportProps) {
           variant={"default"}
           type="button"
           onClick={() => handleDownload("csv")}
+          disabled={isLoading}
           className="bg-primary-600 hover:bg-primary-700 disabled:bg-primary-600/50 flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-white disabled:cursor-not-allowed"
         >
           <DownloadIcon className="size-4" />
@@ -223,6 +223,7 @@ export function DataExport({ locale }: DataExportProps) {
           variant={"default"}
           type="button"
           onClick={() => handleDownload("json")}
+          disabled={isLoading}
           className="bg-primary-600 hover:bg-primary-700 disabled:bg-primary-600/50 flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-white disabled:cursor-not-allowed"
         >
           <DownloadIcon className="size-4" />

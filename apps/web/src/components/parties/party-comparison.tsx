@@ -1,13 +1,11 @@
 "use client";
 
 import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
-import type { NonEmptyArray } from "@donationwatch/core/utils/array";
 import type { ReactNode } from "react";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField, type Party } from "@donationwatch/core/types/party";
-import { firstItem, lastItem } from "@donationwatch/core/utils/array";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
@@ -20,13 +18,18 @@ import {
 import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
 import { Trophy } from "lucide-react";
-import { parseAsArrayOf, parseAsString, useQueryState } from "nuqs";
 
 import type { RootTranslator } from "@/utils/translator";
 
 import { DonorLink } from "@/components/donors/donor-link";
 import { ArticleSection } from "@/components/layout/article";
 import Loading from "@/components/loading/loading";
+import {
+  MAX_PARTY_SELECTION,
+  PartyComparisonDefaultParamsProvider,
+  PartyComparisonUrlParamsProvider,
+  usePartyComparisonParams,
+} from "@/components/parties/party-comparison-params";
 import { PartyDot } from "@/components/parties/party-dot";
 import {
   useParties,
@@ -37,7 +40,6 @@ import { useDonationsByParties } from "@/hooks/use-api";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-const MAX_PARTY_SELECTION = 4;
 const OVERLAP_MAX = 25;
 const NO_DATA_TEXT = "-";
 
@@ -280,32 +282,69 @@ interface ComparisonRow {
   winner?: ReceiverId;
 }
 
-export const PartyComparison = () => {
+/** Party and year range selectors for the current PartyComparison*ParamsProvider. */
+const PartyComparisonControls = () => {
+  const {
+    state: { selectedPartyIds, fromYear, toYear },
+    actions: { toggleParty, setFromYear, setToYear },
+  } = usePartyComparisonParams();
+  const countryConfig = useRequiredCountryConfig();
+  const tCompareParties = useTranslations("compare_parties");
+  const parties = useParties();
+
+  return (
+    <>
+      {/* Party Selector */}
+      <fieldset className="m-0 mb-6 border-0 p-0">
+        <legend className="mb-2 text-sm font-medium">
+          {tCompareParties("parties")}
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {parties.map((party) => {
+            const isSelected = selectedPartyIds.has(party[PartyField.Id]);
+            return (
+              <Button
+                variant={isSelected ? "default" : "outline"}
+                key={party[PartyField.Id]}
+                onClick={() => toggleParty(party[PartyField.Id])}
+                disabled={
+                  !isSelected && selectedPartyIds.size >= MAX_PARTY_SELECTION
+                }
+              >
+                <PartyDot party={party[PartyField.Id]} />
+              </Button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      {/* Year Filter */}
+      <div className="mb-8">
+        <YearRangeSelector
+          countryConfig={countryConfig}
+          fromYear={fromYear}
+          toYear={toYear}
+          setFromYear={setFromYear}
+          setToYear={setToYear}
+          showAllYears
+        />
+      </div>
+    </>
+  );
+};
+
+/** The comparison tables for the selected parties and years. */
+const PartyComparisonResults = () => {
   const countryConfig = useRequiredCountryConfig();
   const t = useTranslations();
   const tCompareParties = useTranslations("compare_parties");
   const tData = useTranslations("data");
   const browserBasedLocale = useBrowserBasedLocale();
-  const [partiesParam, setPartiesParam] = useQueryState(
-    "parties",
-    parseAsArrayOf(parseAsString).withDefault([]),
-  );
   const parties = useParties();
+  const {
+    state: { selectedPartyIds, fromYear, toYear },
+  } = usePartyComparisonParams();
 
-  const selectedPartyIds = new Set(partiesParam as ReceiverId[]);
-
-  // Year filter state
-  const lastLegislativeYear = countryConfig.legislativeYears
-    ? lastItem(countryConfig.legislativeYears)
-    : ([countryConfig.years.at(0)!] as NonEmptyArray<string>);
-  const [fromYear, setFromYear] = useQueryState(
-    "from",
-    parseAsString.withDefault(firstItem(lastLegislativeYear)),
-  );
-  const [toYear, setToYear] = useQueryState(
-    "to",
-    parseAsString.withDefault(lastItem(lastLegislativeYear)),
-  );
   const isAllYears =
     fromYear === countryConfig.years[0] &&
     toYear === countryConfig.years[countryConfig.years.length - 1];
@@ -318,19 +357,6 @@ export const PartyComparison = () => {
     countryConfig,
     selectedParties,
   );
-
-  const toggleParty = (partyId: ReceiverId) => {
-    void setPartiesParam((prev) => {
-      const next = new Set(prev);
-      if (next.has(partyId)) {
-        next.delete(partyId);
-      } else {
-        if (next.size >= MAX_PARTY_SELECTION) return Array.from(next);
-        next.add(partyId);
-      }
-      return Array.from(next);
-    });
-  };
 
   // Filter donations by selected year range
   const filterDonationsByYear = (donations: Donation[]) => {
@@ -519,45 +545,9 @@ export const PartyComparison = () => {
 
   return (
     <div>
-      {/* Party Selector */}
-      <fieldset className="m-0 mb-6 border-0 p-0">
-        <legend className="mb-2 text-sm font-medium">
-          {tCompareParties("parties")}
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {parties.map((party) => {
-            const isSelected = selectedPartyIds.has(party[PartyField.Id]);
-            return (
-              <Button
-                variant={isSelected ? "default" : "outline"}
-                key={party[PartyField.Id]}
-                onClick={() => toggleParty(party[PartyField.Id])}
-                disabled={
-                  !isSelected && selectedPartyIds.size >= MAX_PARTY_SELECTION
-                }
-              >
-                <PartyDot party={party[PartyField.Id]} />
-              </Button>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      {/* Year Filter */}
-      <div className="mb-8">
-        <YearRangeSelector
-          countryConfig={countryConfig}
-          fromYear={fromYear}
-          toYear={toYear}
-          setFromYear={setFromYear}
-          setToYear={setToYear}
-          showAllYears
-        />
-      </div>
-
       {!canCompare && <p>{tCompareParties("min_select")}</p>}
 
-      {canCompare && isLoading && <Loading />}
+      {canCompare && isLoading && <Loading heightClass="h-dvh" />}
       {canCompare && error && <p>{tData("error")}</p>}
 
       {canCompare && !isLoading && !error && allStats.length >= 2 && (
@@ -1128,6 +1118,25 @@ export const PartyComparison = () => {
     </div>
   );
 };
+
+/**
+ * The comparison with its default selection, for the server HTML and while
+ * search params are read on the client.
+ */
+export const PartyComparisonLoading = () => (
+  <PartyComparisonDefaultParamsProvider>
+    <PartyComparisonControls />
+    <PartyComparisonResults />
+  </PartyComparisonDefaultParamsProvider>
+);
+
+/** The comparison with its selection kept in the URL. Render it inside `<Suspense>`. */
+export const PartyComparison = () => (
+  <PartyComparisonUrlParamsProvider>
+    <PartyComparisonControls />
+    <PartyComparisonResults />
+  </PartyComparisonUrlParamsProvider>
+);
 
 /** Party column header with colored dot */
 const PartyHeader = ({ party }: { party: Party }) => (

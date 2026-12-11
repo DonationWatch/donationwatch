@@ -8,17 +8,15 @@ import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
-import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
   formatCountryCurrency,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { getOriginDonations } from "@donationwatch/data/queries/get-origin-donations";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
-  Article,
   ArticleSectionColumn,
   ArticleSectionOneColumns,
   ArticleSectionTitle,
@@ -28,7 +26,10 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-import { DonationOriginVisual } from "./donation-origin-visual";
+import {
+  DonationOriginVisual,
+  DonationOriginVisualLoading,
+} from "./donation-origin-visual";
 import { OriginDonationsItem } from "./origin-donations-item";
 
 const CurrentCountryPart = ({
@@ -72,6 +73,9 @@ const CurrentCountryPart = ({
   });
 
   const isEU = country.id === TrackedCountry.europeanunion;
+  const title = t("origin.country.title", {
+    country: getCountryName(country, tCountries),
+  });
 
   return (
     <ArticleSectionWrapper id={"sec-current-country"}>
@@ -80,9 +84,7 @@ const CurrentCountryPart = ({
           <ArticleSectionTitle
             as={"h2"}
             id={"sec-current-country"}
-            title={t("origin.country.title", {
-              country: getCountryName(country, tCountries),
-            })}
+            title={title}
           />
           <p className="mb-6">
             {t("origin.country.summary", {
@@ -113,6 +115,7 @@ const CurrentCountryPart = ({
               donations={donations}
               years={years}
               parties={parties}
+              title={title}
               subtitle={subtitle}
             />
           </div>
@@ -244,152 +247,94 @@ const OtherCountryPart = ({
   );
 };
 
-export const DonationYearOrigin = ({
-  years,
-  parties,
-  donations,
-}: {
+interface DonationOriginProps {
   years: string[];
   parties: Party[];
   donations: Donation[];
-}) => {
-  const country = useRequiredCountryConfig();
-  const t = useTranslations();
-  const tCountries = useTranslations("countries");
+}
 
-  return (
-    <DonationOrigin
-      years={years}
-      parties={parties}
-      donations={donations}
-      subtitle={t("origin.country.subtitle", {
-        country: getCountryName(country, tCountries),
-        years: formatYearsRange(years),
-      })}
-    />
-  );
-};
-
-export const DonationPartyOrigin = ({
-  years,
-  party,
-  donations,
-}: {
-  years: string[];
-  party: Party;
-  donations: Donation[];
-}) => {
-  const country = useRequiredCountryConfig();
-  const t = useTranslations();
-  const tCountries = useTranslations("countries");
-
-  return (
-    <DonationOrigin
-      years={years}
-      parties={[party]}
-      donations={donations}
-      headingAs="h2"
-      subtitle={t("origin.party.subtitle", {
-        party: party[PartyField.Short],
-        country: getCountryName(country, tCountries),
-      })}
-    />
-  );
-};
-
-const DonationOrigin = ({
+const useOriginDonationSums = ({
   years,
   parties,
   donations,
-  subtitle,
-  headingAs = "h1",
-}: {
-  years: string[];
-  parties: Party[];
-  donations: Donation[];
-  subtitle: string;
-  headingAs?: "h1" | "h2";
-}) => {
+}: DonationOriginProps) => {
+  const country = useRequiredCountryConfig();
+
+  return useMemo(() => {
+    const { sum, sums } = getOriginDonations(
+      country,
+      donations,
+      parties,
+      years,
+    );
+    const isEu = country.id === TrackedCountry.europeanunion;
+    const isCountryDonation = (originSum: OriginPartySum) => {
+      const address = originSum[1].donations[0][DonationField.Address];
+      return isEu
+        ? country.states.includes(address[AddressField.State]!)
+        : address[AddressField.Country] === country.code &&
+            Boolean(address[AddressField.State]);
+    };
+
+    const countryDonationSums = sums.filter(isCountryDonation);
+    const otherDonationSums = sums.filter(
+      (originSum) => !isCountryDonation(originSum),
+    );
+
+    return {
+      sum,
+      countryDonationSums,
+      otherDonationSums,
+      sumCountry: countryDonationSums.reduce(
+        (all, [, { sum }]) => all + sum,
+        0,
+      ),
+      sumOthers: otherDonationSums.reduce((all, [, { sum }]) => all + sum, 0),
+    };
+  }, [country, donations, parties, years]);
+};
+
+/** The sentence comparing donation sums from inside and outside the country. */
+export const DonationOriginSumText = (props: DonationOriginProps) => {
+  const { years } = props;
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const browserBasedLocale = useBrowserBasedLocale();
-  const { sum, sums } = getOriginDonations(country, donations, parties, years);
-
-  const isEu = country.id === TrackedCountry.europeanunion;
-
-  const countryDonationSums = sums.filter((sum) =>
-    isEu
-      ? country.states.includes(
-          sum[1].donations[0][DonationField.Address][AddressField.State]!,
-        )
-      : sum[1].donations[0][DonationField.Address][AddressField.Country] ===
-          country.code &&
-        sum[1].donations[0][DonationField.Address][AddressField.State],
-  );
-  const otherDonationSums = sums.filter((sum) =>
-    isEu
-      ? !country.states.includes(
-          sum[1].donations[0][DonationField.Address][AddressField.State]!,
-        )
-      : sum[1].donations[0][DonationField.Address][AddressField.Country] !==
-          country.code ||
-        !sum[1].donations[0][DonationField.Address][AddressField.State],
-  );
-
-  const sumCountry = countryDonationSums.reduce(
-    (all, [, { sum }]) => all + sum,
-    0,
-  );
-  const sumOthers = otherDonationSums.reduce(
-    (all, [, { sum }]) => all + sum,
-    0,
-  );
+  const { sumCountry, sumOthers } = useOriginDonationSums(props);
 
   return (
-    <Article>
-      <ArticleSectionWrapper id={"sec-origin"}>
-        <ArticleSectionOneColumns>
-          <ArticleSectionColumn>
-            <ArticleSectionTitle
-              as={headingAs}
-              id={"sec-origin"}
-              title={t("origin.detail.title")}
-            />
-            <p className="mb-6">
-              {t("origin.detail.summary", {
-                country: getCountryName(country, tCountries),
-              })}
-            </p>
-            {country.id === TrackedCountry.austria ? (
-              <p className="mb-6">
-                {t(`origin.detail.country.${country.id}`, {
-                  country: getCountryName(country, tCountries),
-                })}
-              </p>
-            ) : null}
-            <p>
-              {t("origin.detail.sum", {
-                years:
-                  years.length > 1
-                    ? formatYearsRange(years)
-                    : (years.at(0) as string),
-                country: getCountryName(country, tCountries),
-                sumCountry: formatCountryCurrency(
-                  browserBasedLocale,
-                  sumCountry,
-                  country,
-                ),
-                sumOthers: formatCountryCurrency(
-                  browserBasedLocale,
-                  sumOthers,
-                  country,
-                ),
-              })}
-            </p>
-          </ArticleSectionColumn>
-        </ArticleSectionOneColumns>
-      </ArticleSectionWrapper>
+    <p>
+      {t("origin.detail.sum", {
+        years:
+          years.length > 1 ? formatYearsRange(years) : (years.at(0) as string),
+        country: getCountryName(country, tCountries),
+        sumCountry: formatCountryCurrency(
+          browserBasedLocale,
+          sumCountry,
+          country,
+        ),
+        sumOthers: formatCountryCurrency(
+          browserBasedLocale,
+          sumOthers,
+          country,
+        ),
+      })}
+    </p>
+  );
+};
+
+/** Donations grouped by state within the country (with map) and by country abroad. */
+export const DonationOriginBreakdown = ({
+  subtitle,
+  ...props
+}: DonationOriginProps & { subtitle: string }) => {
+  const { years, parties, donations } = props;
+  const { sum, countryDonationSums, otherDonationSums } =
+    useOriginDonationSums(props);
+
+  return (
+    <>
       <CurrentCountryPart
         donations={donations}
         sums={countryDonationSums}
@@ -399,6 +344,43 @@ const DonationOrigin = ({
         subtitle={subtitle}
       />
       <OtherCountryPart sums={otherDonationSums} years={years} sum={sum} />
-    </Article>
+    </>
+  );
+};
+
+/** Height-matched shell of `DonationOriginBreakdown`'s first section while donations load. */
+export const DonationOriginBreakdownLoading = ({
+  subtitle,
+  years,
+}: {
+  subtitle: string;
+  years?: string[];
+}) => {
+  const country = useRequiredCountryConfig();
+  const t = useTranslations();
+  const tCountries = useTranslations("countries");
+  const title = t("origin.country.title", {
+    country: getCountryName(country, tCountries),
+  });
+
+  return (
+    <ArticleSectionWrapper id={"sec-current-country"}>
+      <ArticleSectionOneColumns>
+        <ArticleSectionColumn>
+          <ArticleSectionTitle
+            as={"h2"}
+            id={"sec-current-country"}
+            title={title}
+          />
+          <div className="mb-6">
+            <DonationOriginVisualLoading
+              title={title}
+              subtitle={subtitle}
+              years={years}
+            />
+          </div>
+        </ArticleSectionColumn>
+      </ArticleSectionOneColumns>
+    </ArticleSectionWrapper>
   );
 };

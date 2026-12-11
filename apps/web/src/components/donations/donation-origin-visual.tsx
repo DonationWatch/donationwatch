@@ -2,76 +2,117 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
-import { getCountryName } from "@donationwatch/core/utils/countries";
 import { Map, Workflow } from "lucide-react";
 import { useState } from "react";
 
-import { DonationStateMap } from "@/components/charts/donation-state-map";
+import {
+  DonationStateMap,
+  DonationStateMapLoading,
+} from "@/components/charts/donation-state-map";
 import { DonationStateSankey } from "@/components/charts/donation-state-sankey";
-import { DynamicGeoJsonLoader } from "@/components/charts/dynamic-geojson-loader";
+import { GeoJsonLoader } from "@/components/charts/geojson-loader";
 import { NavigationTab } from "@/components/layout/navigation-tab";
-import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { TabList } from "@/components/tabs";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 type ChartType = "map" | "sankey";
 const DEFAULT_TYPE: ChartType = "map";
 
+const DonationOriginTabs = ({
+  chartType,
+  onChange,
+}: {
+  chartType: ChartType;
+  onChange?: (chartType: ChartType) => void;
+}) => {
+  const t = useTranslations();
+
+  return (
+    <TabList>
+      <NavigationTab
+        icon={<Map size={16} />}
+        label={t("origin.type.map")}
+        isActive={chartType === "map"}
+        onClick={onChange ? () => onChange("map") : undefined}
+      />
+      <NavigationTab
+        icon={<Workflow size={16} />}
+        label={t("donors.sankey.title")}
+        isActive={chartType === "sankey"}
+        onClick={onChange ? () => onChange("sankey") : undefined}
+      />
+    </TabList>
+  );
+};
+
+interface DonationOriginVisualLoadingProps {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}
+
+/** Height-matched shell of `DonationOriginVisual` (tabs and map card) while donations or the map load. */
+export const DonationOriginVisualLoading = ({
+  title,
+  subtitle,
+  years,
+}: DonationOriginVisualLoadingProps) => (
+  <>
+    <DonationOriginTabs chartType={DEFAULT_TYPE} />
+    <div className="my-4">
+      <DonationStateMapLoading
+        title={title}
+        subtitle={subtitle}
+        years={years}
+      />
+    </div>
+  </>
+);
+
 export const DonationOriginVisual = ({
   donations,
   years,
   parties,
+  title,
   subtitle,
 }: {
   donations: Donation[];
   years: string[];
   parties: Party[];
+  title: string;
   subtitle: string;
 }) => {
-  const country = useRequiredCountryConfig();
-  const t = useTranslations();
-  const tCountries = useTranslations("countries");
-
   const [chartType, setChartType] = useState<ChartType>(DEFAULT_TYPE);
 
   return (
     <>
-      <TabList>
-        <NavigationTab
-          icon={<Map size={16} />}
-          label={t("origin.type.map")}
-          isActive={chartType === "map"}
-          onClick={() => setChartType("map")}
-        />
-        <NavigationTab
-          icon={<Workflow size={16} />}
-          label={t("donors.sankey.title")}
-          isActive={chartType === "sankey"}
-          onClick={() => setChartType("sankey")}
-        />
-      </TabList>
+      <DonationOriginTabs chartType={chartType} onChange={setChartType} />
 
       <div className="my-4">
         {chartType === "map" ? (
-          <DynamicGeoJsonLoader>
+          <GeoJsonLoader
+            fallback={
+              <DonationStateMapLoading
+                title={title}
+                subtitle={subtitle}
+                years={years}
+              />
+            }
+          >
             <DonationStateMap
               donations={donations}
               years={years}
               parties={parties}
-              title={t("origin.country.title", {
-                country: getCountryName(country, tCountries),
-              })}
+              title={title}
               subtitle={subtitle}
             />
-          </DynamicGeoJsonLoader>
+          </GeoJsonLoader>
         ) : (
           <DonationStateSankey
             donations={donations}
             parties={parties}
             years={years}
-            title={t("origin.country.title", {
-              country: getCountryName(country, tCountries),
-            })}
+            title={title}
             subtitle={subtitle}
           />
         )}

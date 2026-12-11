@@ -1,52 +1,44 @@
 "use client";
-import type { GeoJSONSourceInput } from "echarts/types/src/coord/geo/geoTypes.js";
-import type { PropsWithChildren } from "react";
+import type { PropsWithChildren, ReactNode } from "react";
 
-import { TrackedCountry } from "@donationwatch/core/types/country";
-import { MapChart } from "echarts/charts";
-import { VisualMapComponent } from "echarts/components";
-import * as echarts from "echarts/core";
 import { useEffect, useState } from "react";
 
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 
-echarts.use([VisualMapComponent, MapChart]);
-
-const GEOJSON_FILES: Partial<Record<TrackedCountry, string>> = {
-  [TrackedCountry.germany]: "/geojson/germany.json",
-  [TrackedCountry.austria]: "/geojson/austria.json",
-  [TrackedCountry.europeanunion]: "/geojson/europe.json",
-  [TrackedCountry.canada]: "/geojson/canada.json",
-  [TrackedCountry.unitedstates]: "/geojson/unitedstates.json",
-};
-
-export const GeoJsonLoader = ({ children }: PropsWithChildren) => {
+/**
+ * Renders `children` once the country's GeoJSON map is registered with
+ * ECharts, and `fallback` until then. ECharts' map modules load with the
+ * GeoJSON, so the fallback also covers that chunk. Renders nothing if the
+ * map fails to load.
+ */
+export const GeoJsonLoader = ({
+  fallback = null,
+  children,
+}: PropsWithChildren<{ fallback?: ReactNode }>) => {
   const country = useRequiredCountryConfig();
-  const [mapLoaded, setMapLoaded] = useState(false);
+  const [result, setResult] = useState<{
+    countryCode: string;
+    status: "ready" | "error";
+  } | null>(null);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const map = echarts.getMap(country.code);
-        if (!map) {
-          const jsonPath = GEOJSON_FILES[country.id];
-          if (jsonPath) {
-            const res = await fetch(jsonPath);
-            if (!res.ok) {
-              throw new Error(`Failed to load geojson: ${res.statusText}`);
-            }
-            const data = (await res.json()) as GeoJSONSourceInput;
-            echarts.registerMap(country.code, data);
-          }
-        }
-        setMapLoaded(true);
-      } catch (error) {
+    let cancelled = false;
+    void import("./register-geojson")
+      .then((mod) => mod.registerCountryGeoJson(country))
+      .then(() => {
+        if (!cancelled)
+          setResult({ countryCode: country.code, status: "ready" });
+      })
+      .catch((error: unknown) => {
         console.error("Error loading map data:", error);
-      }
+        if (!cancelled)
+          setResult({ countryCode: country.code, status: "error" });
+      });
+    return () => {
+      cancelled = true;
     };
-
-    void fetchData();
   }, [country]);
 
-  return mapLoaded ? children : null;
+  if (result?.countryCode !== country.code) return fallback;
+  return result.status === "ready" ? children : null;
 };

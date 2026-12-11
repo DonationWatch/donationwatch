@@ -22,7 +22,30 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-import { ExpandableReactEchart } from "./expandable-react-echart";
+import {
+  ExpandableReactEchart,
+  LoadingChartCard,
+} from "./expandable-react-echart";
+
+const DONATION_STATE_MAP_HEIGHT = 450;
+
+export const DonationStateMapLoading = ({
+  title,
+  subtitle,
+  years,
+}: {
+  title: string;
+  subtitle: string;
+  years?: string[];
+}) => (
+  <LoadingChartCard
+    height={DONATION_STATE_MAP_HEIGHT}
+    feature="map"
+    title={title}
+    subtitle={subtitle}
+    years={years}
+  />
+);
 
 export const DonationStateMap = ({
   donations,
@@ -201,7 +224,7 @@ export const DonationStateMap = ({
 
   return (
     <ExpandableReactEchart
-      height={450}
+      height={DONATION_STATE_MAP_HEIGHT}
       feature="map"
       option={option}
       title={chartTitle}

@@ -56,7 +56,8 @@ export function MethodologyCollapsibles({
     }));
   };
 
-  if (isLoading) return <Loading />;
+  // Reserves four collapsed rows (62px each, 16px apart), the usual count.
+  if (isLoading) return <Loading heightClass="h-[296px]" />;
   if (error || !data)
     return <p className="text-sm text-red-500">{tData("error")}</p>;
 
