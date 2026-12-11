@@ -200,7 +200,8 @@
     "most_recent": "Jaunākie ziedojumi",
     "hero": {
       "subtitle": "Politisko partiju ziedojumu izsekotājs {country}",
-      "subtitle_no_country": "Politisko partiju ziedojumu izsekošana"
+      "subtitle_no_country": "Politisko partiju ziedojumu izsekošana",
+      "lead": "{country}, kopš {firstYear}. gada: partijas ir saņēmušas {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}."
     },
     "last_period": "Pēdējais gads:",
     "previous_period": "Iepriekšējā gada ziedojumi.",

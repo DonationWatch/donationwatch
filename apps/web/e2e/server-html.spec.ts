@@ -28,7 +28,6 @@ type PageCheck = {
   path: string;
   /** Finds the page URL at run time, for ids the spec cannot compute. */
   resolveUrl?: (page: Page, baseURL: string) => Promise<string>;
-  fixme?: string;
 };
 
 /** A donation page, linked from the country page's latest donations. */
@@ -60,10 +59,7 @@ const PAGES: Record<string, PageCheck> = {
     path: "/donation/[donationId]",
     resolveUrl: linkedDonationUrl,
   },
-  "[locale]/[country]": {
-    path: `/${COUNTRY}`,
-    fixme: "no lead paragraph: the h1 is followed by the most recent year card",
-  },
+  "[locale]/[country]": { path: `/${COUNTRY}` },
   "[locale]/[country]/methodology": { path: `/${COUNTRY}/methodology` },
   "[locale]/[country]/transparency": { path: `/${COUNTRY}/transparency` },
   "[locale]/[country]/tools/bar-chart-race": {
@@ -127,8 +123,6 @@ test.describe("Server HTML (JavaScript disabled)", () => {
 
   for (const [route, check] of Object.entries(PAGES)) {
     test(`${route} has one h1 and a lead`, async ({ page, baseURL }) => {
-      test.fixme(!!check.fixme, check.fixme);
-
       const base = baseURL ?? "";
       const url = check.resolveUrl
         ? await check.resolveUrl(page, base)

@@ -200,7 +200,8 @@
     "most_recent": "Nejnovější dary",
     "hero": {
       "subtitle": "Sledování darů politických stran v {country}",
-      "subtitle_no_country": "Sledování darů politických stran"
+      "subtitle_no_country": "Sledování darů politických stran",
+      "lead": "{country}, od roku {firstYear}: politické strany obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}."
     },
     "last_period": "Nejnovější rok:",
     "previous_period": "Dary z předchozího roku.",

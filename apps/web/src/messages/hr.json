@@ -200,7 +200,8 @@
     "most_recent": "Najnovije donacije",
     "hero": {
       "subtitle": "Praćenje donacija političkim strankama za {country}",
-      "subtitle_no_country": "Praćenje donacija političkim strankama"
+      "subtitle_no_country": "Praćenje donacija političkim strankama",
+      "lead": "{country}, od {firstYear}. godine: političke stranke primile su {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}."
     },
     "last_period": "Najnovija godina:",
     "previous_period": "Donacije iz prethodne godine.",

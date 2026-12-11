@@ -200,7 +200,8 @@
     "most_recent": "Recente giften",
     "hero": {
       "subtitle": "Tracker voor giften van politieke partijen in {country}",
-      "subtitle_no_country": "Tracker voor giften van politieke partijen"
+      "subtitle_no_country": "Tracker voor giften van politieke partijen",
+      "lead": "Sinds {firstYear} hebben politieke partijen in {country} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}."
     },
     "last_period": "Meest recente jaar:",
     "previous_period": "Donaties van vorig jaar.",

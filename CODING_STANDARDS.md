@@ -12,7 +12,7 @@ Judgement-call standards for writing and reviewing UI copy, i18n strings, page l
 
 ## UI & Semantics
 
-- **Heading Hierarchy:** Every route renders one `<h1>` and a lead paragraph in its server HTML; `server-html.spec.ts` checks this for every route except those it marks `fixme`, which still need fixing. Shared section components reused across overview and subpages must parameterize the heading level (e.g., `headingAs?: "h1" | "h2"`).
+- **Heading Hierarchy:** Every route renders one `<h1>` and a lead paragraph in its server HTML; `server-html.spec.ts` checks this for every route. Shared section components reused across overview and subpages must parameterize the heading level (e.g., `headingAs?: "h1" | "h2"`).
 - **Section Anchors & Colors:** Give `ArticleSection` blocks explicit ASCII `id`s so non-Latin locales anchor cleanly. Render non-interactive text and lists in the default foreground color.
 - **Control Placement:** Place static introductory copy above interactive controls and dynamic or filtered content below.
 

@@ -200,7 +200,8 @@
     "most_recent": "Nyeste donasjoner",
     "hero": {
       "subtitle": "Sporing av politiske partidonasjoner for {country}",
-      "subtitle_no_country": "Sporing av politiske partidonasjoner"
+      "subtitle_no_country": "Sporing av politiske partidonasjoner",
+      "lead": "Siden {firstYear} har politiske partier i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}."
     },
     "last_period": "Siste år:",
     "previous_period": "Donasjoner fra forrige år.",

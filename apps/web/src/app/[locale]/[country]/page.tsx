@@ -21,6 +21,7 @@ import { loadCountryData } from "@donationwatch/data/loader/country-data-loaders
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
+import { getCountryDonationTotals } from "@donationwatch/data/queries/get-country-donation-totals";
 import { Card, cardVariants } from "@donationwatch/ui/components/card";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from "next/link";
@@ -50,6 +51,7 @@ import { OldDataWarning } from "@/components/old-data-warning";
 import { PartiesHero } from "@/components/parties/parties-hero";
 import { ExternalTextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
+import { CountryTotalsLead } from "@/components/years/country-totals-lead";
 import { YearsCards } from "@/components/years/years-cards";
 import { UnfilteredYearsHeader } from "@/components/years/years-header";
 import { generateAlternates } from "@/utils/meta";
@@ -117,6 +119,11 @@ export default async function YearsPage(
     .toSorted(([a], [b]) => parseInt(b, 10) - parseInt(a, 10))
     .map(([year]) => year);
 
+  const totals = getCountryDonationTotals(partySums);
+  const referencingCountryName = getReferencingCountryName(
+    countryConfig,
+    tRefCountries,
+  );
   const currentYear = yearsWithDonations[0];
   const previousYear = yearsWithDonations[1];
 
@@ -141,13 +148,14 @@ export default async function YearsPage(
               </div>
               <div className="text-lg sm:text-xl" id="hero-label">
                 {tHome("hero.subtitle", {
-                  country: getReferencingCountryName(
-                    countryConfig,
-                    tRefCountries,
-                  ),
+                  country: referencingCountryName,
                 })}
               </div>
             </h1>
+            <CountryTotalsLead
+              referencingCountryName={referencingCountryName}
+              totals={totals}
+            />
             <div className="space-y-2">
               <div className="lg:inline-block">
                 <OldDataWarning />

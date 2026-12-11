@@ -200,7 +200,8 @@
     "most_recent": "Viimased annetused",
     "hero": {
       "subtitle": "{country} erakondade annetuste jälgimine",
-      "subtitle_no_country": "Poliitiliste parteide annetuste jälgimine"
+      "subtitle_no_country": "Poliitiliste parteide annetuste jälgimine",
+      "lead": "{country}, alates {firstYear}. aastast: erakonnad on saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}."
     },
     "last_period": "Kõige hiljutisem aasta:",
     "previous_period": "Eelmise aasta annetused.",

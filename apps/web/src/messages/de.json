@@ -200,7 +200,8 @@
     "most_recent": "Aktuellste Spenden",
     "hero": {
       "subtitle": "Parteispenden-Tracker für {country}",
-      "subtitle_no_country": "Parteispenden-Tracker"
+      "subtitle_no_country": "Parteispenden-Tracker",
+      "lead": "Seit {firstYear} haben politische Parteien in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten."
     },
     "last_period": "Letztes Jahr:",
     "previous_period": "Spenden aus dem vergangenen Jahr.",

@@ -190,7 +190,8 @@
     "most_recent": "Dons les plus récents",
     "hero": {
       "subtitle": "Traqueur des dons aux partis politiques pour : {country}",
-      "subtitle_no_country": "Traqueur des dons aux partis politiques"
+      "subtitle_no_country": "Traqueur des dons aux partis politiques",
+      "lead": "Pour {country}, depuis {firstYear}, les partis politiques ont reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}."
     },
     "last_period": "Année la plus récente :",
     "previous_period": "Dons de l'année précédente.",

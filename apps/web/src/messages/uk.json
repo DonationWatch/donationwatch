@@ -190,7 +190,8 @@
     "most_recent": "Останні пожертви",
     "hero": {
       "subtitle": "Моніторинг пожертв політичним партіям: {country}",
-      "subtitle_no_country": "Моніторинг пожертв політичним партіям"
+      "subtitle_no_country": "Моніторинг пожертв політичним партіям",
+      "lead": "Політичні партії {country} з {firstYear} року отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}."
     },
     "last_period": "Останній рік:",
     "previous_period": "Пожертви за попередній рік.",

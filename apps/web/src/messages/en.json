@@ -190,7 +190,8 @@
     "most_recent": "Most recent donations",
     "hero": {
       "subtitle": "Political party donations tracker for {country}",
-      "subtitle_no_country": "Political party donations tracker"
+      "subtitle_no_country": "Political party donations tracker",
+      "lead": "Since {firstYear}, political parties in {country} have received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}."
     },
     "last_period": "Most recent year:",
     "previous_period": "Donations from the previous year.",
