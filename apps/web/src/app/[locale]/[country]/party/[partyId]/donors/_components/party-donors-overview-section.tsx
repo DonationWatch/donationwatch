@@ -70,11 +70,12 @@ export const PartyDonorsOverviewSection = () => {
 };
 
 /**
- * The overview when the filters match nothing: keeps the section title and
- * the unfiltered server-rendered intro, with `children` (the empty state) in
- * place of the filtered content.
+ * The overview when there is no filtered content to show (the filters match
+ * nothing, or loading the donations failed): keeps the section title and the
+ * unfiltered server-rendered intro, with `children` (the empty state or the
+ * error) in place of the filtered content.
  */
-export const PartyDonorsOverviewEmptySection = ({
+export const PartyDonorsOverviewFallbackSection = ({
   children,
 }: {
   children: ReactNode;

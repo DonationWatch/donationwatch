@@ -11,6 +11,7 @@ import {
   formatCountryCurrency,
   formatDate,
   formatDonationDate,
+  formatMediumDate,
   formatPercentFormat,
   formatRelativeDate,
   formatTwoDigitDate,
@@ -119,5 +120,20 @@ describe("formatDonationDate", () => {
     expect(formatDonationDate(EN, "2026-01-01", "twoDigit")).toBe("01/01/26");
     expect(formatDonationDate(EN, "2026-01-01", "year")).toBe("2026");
     expect(formatDonationDate(EN, "2026-03", "monthYear")).toBe("March 2026");
+  });
+});
+
+describe("formatMediumDate", () => {
+  // West of UTC, a naive `new Date("2026-10-26")` reads as 25 October local time.
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+  });
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  test("formats ISO dates as the given calendar date", () => {
+    expect(formatMediumDate("en", "2026-10-26")).toBe("Oct 26, 2026");
+    expect(formatMediumDate("de", "2026-01-01")).toBe("01.01.2026");
   });
 });

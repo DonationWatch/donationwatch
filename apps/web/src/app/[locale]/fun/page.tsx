@@ -1,3 +1,4 @@
+import type { IsoDate } from "@donationwatch/core/types/brand";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -60,7 +61,7 @@ const FunFact = ({
   title: Record<ConstLocale, string>;
   text: Record<ConstLocale, string>;
   status?: { owner: string; type: "reported" | "fixed" | "wontfix" };
-  date: string;
+  date: IsoDate;
   children?: ReactNode;
   t: StrictNamespacedTranslator<"fun">;
 }) => {
@@ -68,7 +69,7 @@ const FunFact = ({
     <ArticleSection title={title[locale]}>
       <div className="space-y-4">
         <time dateTime={date} className="block text-sm">
-          {formatMediumDate(locale, new Date(date))}
+          {formatMediumDate(locale, date)}
         </time>
         <p className="whitespace-pre-wrap">{text[locale]}</p>
         {children ? (

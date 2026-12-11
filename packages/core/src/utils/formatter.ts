@@ -1,3 +1,4 @@
+import type { IsoDate } from "../types/brand";
 import type { Currency } from "../types/country";
 import type { CountryConfig } from "../types/country-config";
 import type {
@@ -108,13 +109,16 @@ const mediumDateFormatter = createIntlCache(
   (locale: ConstLocale) =>
     new Intl.DateTimeFormat(locale, {
       dateStyle: "medium",
+      timeZone: "UTC",
     }),
 );
-// dateStyle: "medium" spells out the month, so it's unambiguous across
-// locales (unlike numeric dates) - safe to format with the routing locale
-// directly, no browser-locale correction needed.
-export const formatMediumDate = (locale: ConstLocale, date: Date | number) => {
-  return mediumDateFormatter(locale).format(date);
+/**
+ * Formats an ISO calendar date (`"2026-10-26"`) with `dateStyle: "medium"`.
+ * The string parses as UTC midnight, so it is formatted in UTC: a server or
+ * browser west of UTC can't show the previous day.
+ */
+export const formatMediumDate = (locale: ConstLocale, date: IsoDate) => {
+  return mediumDateFormatter(locale).format(new Date(date));
 };
 
 const yearFormatter = createIntlCache(

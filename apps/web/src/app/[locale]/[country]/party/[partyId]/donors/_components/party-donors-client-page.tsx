@@ -9,6 +9,7 @@ import { useMemo } from "react";
 
 import type { InterestsScope } from "@/components/interests/interests-context";
 
+import { ErrorAlert } from "@/components/alert";
 import { FilterEmptyState } from "@/components/filter/filter-empty-state";
 import { InterestsSection } from "@/components/interests/party-interests-section";
 import Loading from "@/components/loading/loading";
@@ -26,7 +27,7 @@ import { PartyDonorConcentrationSection } from "./party-donor-concentration-sect
 import { PartyDonorListSection } from "./party-donor-list-section";
 import { PartyDonorTypesSection } from "./party-donor-types-section";
 import {
-  PartyDonorsOverviewEmptySection,
+  PartyDonorsOverviewFallbackSection,
   PartyDonorsOverviewSection,
 } from "./party-donors-overview-section";
 import { PartyOriginalReceivers } from "./party-original-receivers";
@@ -72,29 +73,60 @@ const PartyDonorInterestsSection = ({
   );
 };
 
+/** All donor sections of the party, for the loaded (filtered) donations. */
+const PartyDonorsSections = ({
+  donorInterests,
+}: {
+  donorInterests?: DonorInterestMap;
+}) => {
+  const country = useRequiredCountryConfig();
+
+  return (
+    <>
+      <PartyDonorsOverviewSection />
+
+      {hasFeature(country, Features.Donors) ? (
+        <>
+          <PartyDonorConcentrationSection />
+          <PartyDonorChurnSection />
+        </>
+      ) : null}
+
+      {hasFeature(country, Features.DonorType) ? (
+        <PartyDonorTypesSection />
+      ) : null}
+
+      {hasFeature(country, Features.DonationType) ? (
+        <PartyDonationTypesSection />
+      ) : null}
+
+      <PartyOriginalReceivers />
+
+      {hasFeature(country, Features.DonorInterests) && donorInterests ? (
+        <PartyDonorInterestsSection donorInterests={donorInterests} />
+      ) : null}
+
+      <PartyDonorListSection />
+    </>
+  );
+};
+
 export const PartyDonorsClientPage = ({
   party,
   ssrStats,
   latestYearInProgress,
   donorInterests,
 }: PartyDonorsClientPageProps) => {
-  const country = useRequiredCountryConfig();
   const tData = useTranslations("data");
   const {
     donations: filteredDonations,
-    hasData,
     isPending: isPendingClientDonations,
-    error,
-    isEmptyFiltered,
+    pendingStatus,
     resetFilters,
   } = usePartyRouteDonations(party);
 
   if (!ssrStats && isPendingClientDonations) {
     return <Loading heightClass="h-[80vh]" />;
-  }
-
-  if (!isPendingClientDonations && (error || !hasData)) {
-    return <div>{tData("error")}</div>;
   }
 
   return (
@@ -105,38 +137,18 @@ export const PartyDonorsClientPage = ({
       ssrStats={ssrStats ?? null}
       latestYearInProgress={latestYearInProgress}
     >
-      {/* Only the filtered content is replaced; the unfiltered summary stays. */}
-      {!isPendingClientDonations && isEmptyFiltered ? (
-        <PartyDonorsOverviewEmptySection>
+      {/* Only the filtered content is replaced; the section title and the
+          unfiltered summary stay. */}
+      {pendingStatus === "error" ? (
+        <PartyDonorsOverviewFallbackSection>
+          <ErrorAlert>{tData("error")}</ErrorAlert>
+        </PartyDonorsOverviewFallbackSection>
+      ) : pendingStatus === "empty" ? (
+        <PartyDonorsOverviewFallbackSection>
           <FilterEmptyState onReset={resetFilters} />
-        </PartyDonorsOverviewEmptySection>
+        </PartyDonorsOverviewFallbackSection>
       ) : (
-        <>
-          <PartyDonorsOverviewSection />
-
-          {hasFeature(country, Features.Donors) ? (
-            <>
-              <PartyDonorConcentrationSection />
-              <PartyDonorChurnSection />
-            </>
-          ) : null}
-
-          {hasFeature(country, Features.DonorType) ? (
-            <PartyDonorTypesSection />
-          ) : null}
-
-          {hasFeature(country, Features.DonationType) ? (
-            <PartyDonationTypesSection />
-          ) : null}
-
-          <PartyOriginalReceivers />
-
-          {hasFeature(country, Features.DonorInterests) && donorInterests ? (
-            <PartyDonorInterestsSection donorInterests={donorInterests} />
-          ) : null}
-
-          <PartyDonorListSection />
-        </>
+        <PartyDonorsSections donorInterests={donorInterests} />
       )}
     </PartyDonationsProvider>
   );
