@@ -8,6 +8,7 @@ import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
   formatDonationDate,
+  formatNumber,
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
 
@@ -126,6 +127,10 @@ export const YearBarsPageText = ({
                 country,
               ),
               count: monthWithHighestDonationSum.count,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                monthWithHighestDonationSum.count,
+              ),
             }}
           />
         </p>
@@ -149,6 +154,10 @@ export const YearBarsPageText = ({
                 />
               ),
               count: partiesWithMostMonths[0],
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                partiesWithMostMonths[0],
+              ),
             }}
           />
         </p>
@@ -165,6 +174,10 @@ export const YearBarsPageText = ({
                 "monthYear",
               ),
               count: monthWithMostDonations.count,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                monthWithMostDonations.count,
+              ),
             }}
           />
         </p>

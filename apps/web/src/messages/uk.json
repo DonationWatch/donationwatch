@@ -53,13 +53,13 @@
   },
   "page_title": {
     "years": {
-      "description": "{partial, select, true {{country}, {year}: наразі {parties} партій отримали {sum} із {count} пожертв понад {minAmount}.} other {{country}, {year}: {parties} партій отримали загалом {sum} із {count} пожертв понад {minAmount}.}}",
+      "description": "{partial, select, true {У {year} році наразі {parties, plural, one {{formattedParties} партія у {country} отримала} few {{formattedParties} партії у {country} отримали} many {{formattedParties} партій у {country} отримали} other {{formattedParties} партії у {country} отримали}} {sum} із {count, plural, one {{formattedCount} пожертви} few {{formattedCount} пожертв} many {{formattedCount} пожертв} other {{formattedCount} пожертви}} понад {minAmount}.} other {У {year} році {parties, plural, one {отримала {formattedParties} партія} few {отримали {formattedParties} партії} many {отримали {formattedParties} партій} other {отримали {formattedParties} партії}} у {country} загалом {sum} із {count, plural, one {{formattedCount} пожертви} few {{formattedCount} пожертв} many {{formattedCount} пожертв} other {{formattedCount} пожертви}} понад {minAmount}.}}",
       "largest_donation": "Найбільша пожертва: {amount} від {donor} для {party}.",
       "top_parties": "Найбільші отримувачі: {parties}.",
       "overview": "Політичні пожертви в {country} ({year}) – Річний огляд та фінансування",
       "changes": "Останні зміни у пожертвах політичним партіям у {country} за {year} рік",
       "donors": "Список донорів політичних партій та найбільші вкладники у {country} ({year})",
-      "donors_description": "{partial, select, true {{country}, {year}: наразі партії отримали {sum} від {donorCount, plural, one {{donors} донора} other {{donors} донорів}}.} other {{country}, {year}: партії отримали {sum} від {donorCount, plural, one {{donors} донора} other {{donors} донорів}}.}}",
+      "donors_description": "{partial, select, true {{country}, {year}: наразі партії отримали {sum} від {donorCount, plural, one {{formattedDonorCount} донора} few {{formattedDonorCount} донорів} many {{formattedDonorCount} донорів} other {{formattedDonorCount} донорів}}.} other {{country}, {year}: партії отримали {sum} від {donorCount, plural, one {{formattedDonorCount} донора} few {{formattedDonorCount} донорів} many {{formattedDonorCount} донорів} other {{formattedDonorCount} донорів}}.}}",
       "top_donors": "Найбільші донори: {donors}.",
       "timeline": "Хронологія пожертв політичним партіям у {country} за {year} рік",
       "origin": "Географічний огляд пожертв партіям у {country} за {year} рік"
@@ -69,7 +69,7 @@
       "changes": "Останні зміни у пожертвах {party} ({country})",
       "timeline": "{party}: Хронологія фінансування та історія пожертв ({country})",
       "origin": "Географічний огляд пожертв {party} ({country})",
-      "description": "{party} ({country}): {sum} із {count} пожертв понад {minimumAmount} з {year}.",
+      "description": "{party} ({country}): {sum} із {count, plural, one {{formattedCount} пожертви} few {{formattedCount} пожертв} many {{formattedCount} пожертв} other {{formattedCount} пожертви}} понад {minimumAmount} з {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} пожертв наразі у {year} році, {sum} з {firstYear}.} other {{party} ({country}): {yearSum} пожертв у {year} році, {sum} з {firstYear}.}}",
       "top_donors": "Найбільші донори: {donors}.",
       "top_donors_year": "Найбільші донори у {year} році: {donors}.",
@@ -79,7 +79,7 @@
     },
     "donor": {
       "overview": "{donor} – {sum} політичних пожертв ({country})",
-      "description": "Дізнайтеся, куди пішли політичні пожертви {donor}. {sum} пожертвувано в {count} внесках для {parties} партій у {country} з {minYear} року."
+      "description": "Дізнайтеся, куди пішли політичні пожертви {donor}. {sum} пожертвувано в {count, plural, one {{formattedCount} внеску} few {{formattedCount} внесках} many {{formattedCount} внесках} other {{formattedCount} внеску}} для {parties, plural, one {{formattedParties} партії} few {{formattedParties} партій} many {{formattedParties} партій} other {{formattedParties} партії}} у {country} з {minYear} року."
     }
   },
   "chart": {
@@ -89,7 +89,7 @@
     "filtered": "відфільтрований набір даних"
   },
   "over_min_public_amount": "понад {amount}",
-  "over_threshold": "{type, select, count {лише партії з ≥ {count} пожертвами} sum {лише партії з ≥ {sum}} other {лише партії з ≥ {count} пожертвами або ≥ {sum}}}",
+  "over_threshold": "{type, select, count {лише партії з ≥ {count, plural, one {{formattedCount} пожертвою} few {{formattedCount} пожертвами} many {{formattedCount} пожертвами} other {{formattedCount} пожертви}}} sum {лише партії з ≥ {sum}} other {лише партії з ≥ {count, plural, one {{formattedCount} пожертвою} few {{formattedCount} пожертвами} many {{formattedCount} пожертвами} other {{formattedCount} пожертви}} або ≥ {sum}}}",
   "prelim_data": "попередні дані з {year} року",
   "common": {
     "date": "Дата",
@@ -197,7 +197,7 @@
     "what": {
       "title": "Що це таке?",
       "summary": "Пожертви партіям є важливою складовою політики. Вони є вагомим показником політичної підтримки.\n\nМи прагнемо представити ці дані чітко та зрозуміло.",
-      "threshold": "Через велику кількість менших політичних партій ми відстежуємо лише внески для тих партій, які досягають певного порогу. Поточний поріг встановлено на рівні {type, select, count {{count} внесків} sum {загалом {sum}} other {{count} внесків або загалом {sum}}} на користь цієї партії, незалежно від розміру окремих внесків.",
+      "threshold": "Через велику кількість менших політичних партій ми відстежуємо лише внески для тих партій, які досягають певного порогу. Поточний поріг встановлено на рівні {type, select, count {{count, plural, one {{formattedCount} внеску} few {{formattedCount} внесків} many {{formattedCount} внесків} other {{formattedCount} внеску}}} sum {загалом {sum}} other {{count, plural, one {{formattedCount} внеску} few {{formattedCount} внесків} many {{formattedCount} внесків} other {{formattedCount} внеску}} або загалом {sum}}} на користь цієї партії, незалежно від розміру окремих внесків.",
       "no_donors": "Через національні норми {country} не розкриває особи окремих політичних донорів. Тому ми показуємо перевірені загальні суми по партіях замість окремих транзакцій. Такі функції, як «Найбільші донори» або «Пошук донорів», вимкнено для цього регіону.",
       "source": {
         "austria": "Використані тут дані походять від Австрійської Рахункової палати та включають усі задокументовані там пожертви партіям з 2012 року.\n\nБудь ласка, зверніть увагу: до 8 липня 2019 року політичні партії повинні були звітувати ACA про індивідуальні пожертви на суму понад 51 000 євро (до 2018 року — понад 50 000 євро). З липня 2019 року ліміт звітності становить 2 500 євро.\n\nДані партій зазвичай оновлюються щокварталу.",
@@ -255,7 +255,7 @@
     "title": "Пожертви партіям",
     "subtitle": "Сукупна сума опублікованих пожертв кожній партії у {country}, {years}.",
     "goto_year": "Перейти до {year} року",
-    "no_date_omitted": "Виключає {count} пожертвувань ({sum}), для яких джерело вказало лише рік.",
+    "no_date_omitted": "Виключає {count, plural, one {{formattedCount} пожертвування} few {{formattedCount} пожертвування} many {{formattedCount} пожертвувань} other {{formattedCount} пожертвування}} ({sum}), для яких джерело вказало лише рік.",
     "no_data": {
       "title": "Дані відсутні",
       "summary": "На жаль, у нас ще немає даних про пожертви за {year} рік.",
@@ -266,10 +266,10 @@
     "title": "Огляд",
     "detail": {
       "title": "Пожертви політичним партіям – {country}, {years}",
-      "lead": "{partial, select, true {{country}, {years}: наразі {partyCount, plural, one {# партія отримала} few {# партії отримали} other {# партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {# партія отримала} few {# партії отримали} other {# партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
-      "biggest": "{count, plural, one {Найбільшою окремою пожертвою була {donations}.} other {Найбільшими окремими пожертвами були {donations}.}}",
+      "lead": "{partial, select, true {{country}, {years}: наразі {partyCount, plural, one {{formattedPartyCount} партія отримала} few {{formattedPartyCount} партії отримали} many {{formattedPartyCount} партій отримали} other {{formattedPartyCount} партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} партія отримала} few {{formattedPartyCount} партії отримали} many {{formattedPartyCount} партій отримали} other {{formattedPartyCount} партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
+      "biggest": "{count, plural, =1 {Найбільшою окремою пожертвою була {donations}.} one {Найбільшими окремими пожертвами були {donations}.} few {Найбільшими окремими пожертвами були {donations}.} many {Найбільшими окремими пожертвами були {donations}.} other {Найбільшими окремими пожертвами були {donations}.}}",
       "donation_item": "{amount} від {donor} для {party} ({date})",
-      "most_donations": "Партія {party} отримала найбільше пожертв — загалом {count} внесків на суму {sum}.",
+      "most_donations": "Партія {party} отримала найбільше пожертв — загалом {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}} на суму {sum}.",
       "highest_sum": "5 партій з найбільшою загальною сумою пожертв: {parties}.",
       "toc_title": "Найбільші партії"
     },
@@ -299,17 +299,17 @@
     "detail": {
       "title": "Внески донорів політичним партіям",
       "heading": "Донори політичних партій – {country}, {years}",
-      "lead": "{partial, select, true {{country}, {years}: наразі політичні партії отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: політичні партії отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
-      "lead_donors": "{donorCount, plural, one {Кошти надійшли від {formattedDonorCount} донора.} other {Кошти надійшли від {formattedDonorCount} донорів.}}",
-      "lead_top_donors": "{count, plural, one {Найбільший донор: {donors}.} other {Найбільші донори: {donors}.}}",
+      "lead": "{partial, select, true {{country}, {years}: наразі політичні партії отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: політичні партії отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Кошти надійшли від {formattedDonorCount} донора.} few {Кошти надійшли від {formattedDonorCount} донорів.} many {Кошти надійшли від {formattedDonorCount} донорів.} other {Кошти надійшли від {formattedDonorCount} донорів.}}",
+      "lead_top_donors": "{count, plural, =1 {Найбільший донор: {donors}.} one {Найбільші донори: {donors}.} few {Найбільші донори: {donors}.} many {Найбільші донори: {donors}.} other {Найбільші донори: {donors}.}}",
       "subtitle": "Загальна сума опублікованих внесків індивідуальних донорів кожній політичній партії у {country}, {years}.",
       "summary": "Деревовидна карта (Treemap) візуалізує пожертви у структурованому вигляді. Верхній рівень показує окремих донорів, представлених прямокутниками, розмір яких пропорційний сумі їхніх пожертв.",
       "summary2": "Під кожним донором розташовані прямокутники, що представляють партії-одержувачі. Це дозволяє швидко побачити, скільки отримувачів підтримав кожен донор.",
-      "unique_donors": "Кількість різних донорів у {years} роках становить {count}.",
+      "unique_donors": "Кількість різних донорів у {years} роках становить {count, plural, one {{formattedCount} донор} few {{formattedCount} донори} many {{formattedCount} донорів} other {{formattedCount} донора}}.",
       "biggest_donor": "Найвищу загальну суму пожертв у розмірі {amount} надав {donor}.",
-      "most_donations": "З {count} пожертвами (загальна сума: {sum}) {donor} очолює список найчастіших донорів.",
-      "most_unique_parties": "{donor} зробив пожертви загалом {count} різним партіям (сума: {sum}), демонструючи найбільшу різноманітність серед одержувачів.",
-      "top_3": "У {years} роках топ-{amount} донорами є {donors}.",
+      "most_donations": "З {count, plural, one {{formattedCount} пожертвою} few {{formattedCount} пожертвами} many {{formattedCount} пожертвами} other {{formattedCount} пожертви}} (загальна сума: {sum}) {donor} очолює список найчастіших донорів.",
+      "most_unique_parties": "{donor} зробив пожертви загалом {count, plural, one {{formattedCount} партії} few {{formattedCount} різним партіям} many {{formattedCount} різним партіям} other {{formattedCount} різним партіям}} (сума: {sum}), демонструючи найбільшу різноманітність серед одержувачів.",
+      "top_3": "У {years} роках {count, plural, one {найбільшим донором є {donors}} few {топ-{formattedCount} донорами є {donors}} many {топ-{formattedCount} донорами є {donors}} other {топ-{formattedCount} донорами є {donors}}}.",
       "toc_title": "Огляд донорів"
     },
     "list": {
@@ -324,10 +324,10 @@
       "title": "Розподіл донорів за кількістю отримувачів",
       "subtitle": "Кількість унікальних політичних партій, які отримали внески від окремих донорів у {country}, {years}.",
       "p0": "Цей графік показує, як донори розподіляють свої внески: чи фокусуються вони на одній партії, чи підтримують декілька.",
-      "p1": "У {years} роках максимальна кількість партій, підтриманих одним донором, склала {max}. Лише {donors} донор підтримав {max} партій. У середньому кожен донор підтримував {mean} партій (медіана: {median}).",
-      "p2": "{percentage} донорів ({singlePartyDonors} з {totalDonors}) зробили внесок лише одній партії.",
-      "tooltip": "{donors} донорів • {parties} унікальних партій",
-      "item": "{donors} донорів пожертвували {parties} партіям",
+      "p1": "У {years} роках максимальна кількість партій, підтриманих одним донором, склала {formattedMax}. {donors, plural, one {Лише {formattedDonors} донор підтримав} few {Лише {formattedDonors} донори підтримали} many {Лише {formattedDonors} донорів підтримали} other {Лише {formattedDonors} донора підтримали}} {max, plural, one {{formattedMax} партію} few {{formattedMax} партії} many {{formattedMax} партій} other {{formattedMax} партії}}. У середньому кожен донор підтримував {mean, plural, one {{formattedMean} партію} few {{formattedMean} партії} many {{formattedMean} партій} other {{formattedMean} партії}} (медіана: {median}).",
+      "p2": "{percentage} донорів ({formattedSinglePartyDonors} з {totalDonors, plural, one {{formattedTotalDonors} донора} few {{formattedTotalDonors} донорів} many {{formattedTotalDonors} донорів} other {{formattedTotalDonors} донора}}) зробили внесок лише одній партії.",
+      "tooltip": "{donors, plural, one {{formattedDonors} донор} few {{formattedDonors} донори} many {{formattedDonors} донорів} other {{formattedDonors} донора}} • {parties, plural, one {{formattedParties} унікальна партія} few {{formattedParties} унікальні партії} many {{formattedParties} унікальних партій} other {{formattedParties} унікальної партії}}",
+      "item": "{donors, plural, one {{formattedDonors} донор пожертвував} few {{formattedDonors} донори пожертвували} many {{formattedDonors} донорів пожертвували} other {{formattedDonors} донора пожертвували}} {parties, plural, one {{formattedParties} партії} few {{formattedParties} партіям} many {{formattedParties} партіям} other {{formattedParties} партіям}}",
       "toc_title": "Отримувачі на донора"
     }
   },
@@ -340,7 +340,7 @@
       "summary": "Використовуйте інтерактивний лінійний графік, щоб відстежити історію пожертв кожній партії. Вісь X — дати, вісь Y — сума.",
       "toc_title": "Хронологія"
     },
-    "days": "У {country} протягом {years} років пожертви фіксувалися у {n} унікальних днях."
+    "days": "У {country} протягом {years} років пожертви фіксувалися у {count, plural, one {{formattedCount} унікальний день} few {{formattedCount} унікальні дні} many {{formattedCount} унікальних днів} other {{formattedCount} унікального дня}}."
   },
   "per_year_party": {
     "title": "Пожертви для {party} за роками",
@@ -350,9 +350,9 @@
     "title": "Пожертви за місяцями",
     "subtitle": "Місячна сума опублікованих пожертв кожній партії у {country}, {years}.",
     "description": "Ця стовпчикова діаграма ілюструє місячні дані для кількох партій. Вісь X — місяці, вісь Y — суми. Кожен стовпчик сегментований за кольорами партій.",
-    "highest_sum": "У {month} була зафіксована найбільша сума пожертв — загалом {count} внесків на {sum}.",
-    "most_months": "{party} отримувала пожертви протягом {count} місяців — це найбільший показник серед усіх партій.",
-    "month_most_donations": "Місяцем з найбільшою кількістю пожертв став {month} ({count} індивідуальних внесків)."
+    "highest_sum": "У {month} була зафіксована найбільша сума пожертв — загалом {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}} на {sum}.",
+    "most_months": "{party} отримувала пожертви протягом {count, plural, one {{formattedCount} місяця} few {{formattedCount} місяців} many {{formattedCount} місяців} other {{formattedCount} місяця}} — це найбільший показник серед усіх партій.",
+    "month_most_donations": "Місяцем з найбільшою кількістю пожертв став {month} ({count, plural, one {{formattedCount} індивідуальний внесок} few {{formattedCount} індивідуальні внески} many {{formattedCount} індивідуальних внесків} other {{formattedCount} індивідуального внеску}})."
   },
   "per_year": {
     "title": "Пожертви за рік",
@@ -364,9 +364,9 @@
       "title": "Донори для {party}",
       "subtitle": "Загальна сума внесків індивідуальних донорів для {party} у {country}.",
       "summary": "На цій сторінці представлені всі офіційно розкриті пожертви понад {minSum} для {party} з {minYear} року, згруповані за донорами, щоб показати загальні внески з часом. Усі цифри базуються на офіційних розкриттях, опублікованих {source}, і представлені як у вигляді деревовидної карти для візуального порівняння, так і як розкривний список відповідних транзакцій.",
-      "latest_year": "{partial, select, true {У {year} році партія {party} наразі отримала {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}}.} other {У {year} році партія {party} отримала {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}}.}}",
+      "latest_year": "{partial, select, true {У {year} році партія {party} наразі отримала {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}}.} other {У {year} році партія {party} отримала {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}}.}}",
       "latest_year_total": "{partial, select, true {У {year} році партія {party} наразі отримала {sum} у вигляді оприлюднених пожертв.} other {У {year} році партія {party} отримала {sum} у вигляді оприлюднених пожертв.}}",
-      "latest_year_donors": "{partial, select, true {{count, plural, one {Найбільшим донором у {year} році є {donors}.} other {Найбільшими донорами у {year} році є {donors}.}}} other {{count, plural, one {Найбільшим донором у {year} році був {donors}.} other {Найбільшими донорами у {year} році були {donors}.}}}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, =1 {Найбільшим донором у {year} році є {donors}.} one {Найбільшими донорами у {year} році є {donors}.} few {Найбільшими донорами у {year} році є {donors}.} many {Найбільшими донорами у {year} році є {donors}.} other {Найбільшими донорами у {year} році є {donors}.}}} other {{count, plural, =1 {Найбільшим донором у {year} році був {donors}.} one {Найбільшими донорами у {year} році були {donors}.} few {Найбільшими донорами у {year} році були {donors}.} many {Найбільшими донорами у {year} році були {donors}.} other {Найбільшими донорами у {year} році були {donors}.}}}}",
       "all_time_total": "З {firstYear} року партія {party} загалом отримала {sum}."
     },
     "donor_list": {
@@ -381,7 +381,7 @@
         "description": "Загальна сума внесків для {party} у {country} за типом донора."
       },
       "p0": "Ці графіки групують задекларовані політичні пожертви за типом донора (наприклад, фізичні особи, компанії та державні фонди). Подання за роками показує, скільки кожен тип донора дав у кожному році. Деревоподібна карта визначає розмір кожного блоку за загальною сумою у вибраному періоді та називає найбільших донорів кожного типу.",
-      "p1": "Пожертви для {party} у цьому поданні надходять від {count} різних типів донорів.",
+      "p1": "Пожертви для {party} у цьому поданні надходять від {count, plural, one {{formattedCount} типу донорів} few {{formattedCount} різних типів донорів} many {{formattedCount} різних типів донорів} other {{formattedCount} типу донорів}}.",
       "p2": "Під графіками типи донорів упорядковано за загальною сумою внесків, від найбільшої до найменшої:",
       "answer": {
         "type": "{type, select, 1 {фізичні особи} 2 {компанії} 3 {профспілки} 4 {державні фонди} 5 {незареєстровані об'єднання} 6 {зареєстровані політичні партії} 7 {трасти} 8 {товариства взаємодопомоги} 9 {партнерства з обмеженою відповідальністю} 10 {будівельні товариства} 11 {неприбуткові юридичні особи} 12 {анонімні донори} other {інші донори}}",
@@ -407,7 +407,7 @@
         "description": "Загальна сума внесків для {party} у {country} за типом пожертви."
       },
       "p0": "Політичні внески для {party} класифікуються за типом пожертви для забезпечення прозорості фінансування партії.",
-      "all_single": "Усі зареєстровані внески для {party} були отримані як {type}, загальною сумою {amount} ({percentage}) у {count} записах.",
+      "all_single": "Усі зареєстровані внески для {party} були отримані як {type}, загальною сумою {amount} ({percentage}) у {count, plural, one {{formattedCount} записі} few {{formattedCount} записах} many {{formattedCount} записах} other {{formattedCount} запису}}.",
       "largest_share": "Найбільшу частку фінансування було отримано як {type}, що становить {amount} ({percentage} від усіх внесків).",
       "remaining_share": "Решта внесків були отримані як {types}.",
       "summary_item": "{amount} ({percentage}) як {type}",
@@ -416,7 +416,7 @@
     "qa": {
       "sum": {
         "q": "Скільки пожертв отримала {party}?",
-        "a": "Партія {party} отримала загалом {sum} із {count} задокументованих пожертв."
+        "a": "Партія {party} отримала загалом {sum} із {count, plural, one {{formattedCount} задокументованої пожертви} few {{formattedCount} задокументованих пожертв} many {{formattedCount} задокументованих пожертв} other {{formattedCount} задокументованої пожертви}}."
       },
       "top_donors": {
         "q": "Хто фінансує {party} і хто є її найбільшими донорами?",
@@ -432,7 +432,7 @@
       },
       "frequent_donor": {
         "q": "Хто зробив найбільше пожертв для {party}?",
-        "a": "{donor} зробив найбільше пожертв для {party} — {count} окремих внесків на загальну суму {sum}."
+        "a": "{donor} зробив найбільше пожертв для {party} — {count, plural, one {{formattedCount} внесок} few {{formattedCount} окремі внески} many {{formattedCount} окремих внесків} other {{formattedCount} окремого внеску}} на загальну суму {sum}."
       }
     },
     "overview": {
@@ -460,7 +460,7 @@
         "title": "Комітети, що фінансують {party}",
         "subtitle": "Розподіл внесків за комітетами-одержувачами"
       },
-      "p0": "Кошти для {party} розподілені між {count, plural, one {# зареєстрованим комітетом} few {# зареєстрованими комітетами} other {# зареєстрованими комітетами}}, включно з партійними комітетами, спільними фондами кампаній та незалежними Super PAC. Загалом через ці комітети було отримано {amount}.",
+      "p0": "Кошти для {party} розподілені між {count, plural, one {{formattedCount} зареєстрованим комітетом} few {{formattedCount} зареєстрованими комітетами} many {{formattedCount} зареєстрованими комітетами} other {{formattedCount} зареєстрованими комітетами}}, включно з партійними комітетами, спільними фондами кампаній та незалежними Super PAC. Загалом через ці комітети було отримано {amount}.",
       "top_intro": "Нижче наведено комітети з найбільшими сумами внесків:"
     },
     "interests": {
@@ -491,7 +491,7 @@
         "top_core_many": "Серед лише прямих компаній найбільшими галузями є {items}."
       },
       "show_top": "Показати топ 10 секторів",
-      "show_all": "Показати всі {count} активних секторів",
+      "show_all": "{count, plural, one {Показати {formattedCount} активний сектор} few {Показати всі {formattedCount} активні сектори} many {Показати всі {formattedCount} активних секторів} other {Показати всі {formattedCount} активного сектора}}",
       "note": {
         "prefix": "Примітка: Галузеві теги є додатковим шаром поверх офіційних звітів.",
         "exposure": "Багатогалузеві донори відображаються в кожному секторі, який вони представляють, тому суми за секторами перетинаються і не повинні підсумовуватися; підсумки за сферами враховують кожного донора один раз.",
@@ -533,24 +533,24 @@
     },
     "donor_concentration": {
       "title": "Наскільки {party} залежить від кількох великих донорів?",
-      "chart_title": "Топ-{count} донорів {party}",
+      "chart_title": "Топ-{count, plural, one {{formattedCount} донор} few {{formattedCount} донори} many {{formattedCount} донорів} other {{formattedCount} донора}} {party}",
       "chart_subtitle": "Іменні донори за загальною сумою та їхня накопичена частка в усіх оприлюднених пожертвах.",
-      "intro": "Партія, яка отримує більшість коштів від кількох великих донорів, може сильніше від них залежати. Графік ранжує {count} найбільших іменних донорів {party} та показує їхню накопичену частку в усіх оприлюднених пожертвах.",
+      "intro": "Партія, яка отримує більшість коштів від кількох великих донорів, може сильніше від них залежати. Графік ранжує {count, plural, one {{formattedCount} найбільшого іменного донора} few {{formattedCount} найбільших іменних донорів} many {{formattedCount} найбільших іменних донорів} other {{formattedCount} найбільшого іменного донора}} {party} та показує їхню накопичену частку в усіх оприлюднених пожертвах.",
       "top_donor": "Найбільший іменний донор {party}, {donor}, пожертвував {amount} ({share} усіх оприлюднених пожертв).",
       "top_groups_5_and_10": "На 5 найбільших донорів припадало {top5Share}, а на 10 найбільших — {top10Share}.",
       "top_groups_5": "На 5 найбільших донорів припадало {top5Share}.",
-      "half_reached": "{half, plural, one {{formattedHalf} із {formattedTotal} іменних донорів забезпечив половину всіх оприлюднених пожертв.} other {{formattedHalf} із {formattedTotal} іменних донорів разом забезпечили половину всіх оприлюднених пожертв.}}",
+      "half_reached": "{half, plural, one {{formattedHalf} із {total, plural, one {{formattedTotal} іменного донора} few {{formattedTotal} іменних донорів} many {{formattedTotal} іменних донорів} other {{formattedTotal} іменного донора}} забезпечив половину всіх оприлюднених пожертв.} few {{formattedHalf} із {total, plural, one {{formattedTotal} іменного донора} few {{formattedTotal} іменних донорів} many {{formattedTotal} іменних донорів} other {{formattedTotal} іменного донора}} разом забезпечили половину всіх оприлюднених пожертв.} many {{formattedHalf} із {total, plural, one {{formattedTotal} іменного донора} few {{formattedTotal} іменних донорів} many {{formattedTotal} іменних донорів} other {{formattedTotal} іменного донора}} разом забезпечили половину всіх оприлюднених пожертв.} other {{formattedHalf} із {total, plural, one {{formattedTotal} іменного донора} few {{formattedTotal} іменних донорів} many {{formattedTotal} іменних донорів} other {{formattedTotal} іменного донора}} разом забезпечили половину всіх оприлюднених пожертв.}}",
       "half_not_reached": "Жодна група іменних донорів разом не забезпечила половини всіх оприлюднених пожертв.",
       "chart": {
         "amount": "Сума на донора",
         "share": "Накопичена частка оприлюднених пожертв",
         "donor_rank": "Ранг донора",
-        "other_donors": "{count, plural, one {{formattedCount} інший іменний донор} other {{formattedCount} інших іменних донорів}}",
+        "other_donors": "{count, plural, one {{formattedCount} інший іменний донор} few {{formattedCount} інші іменні донори} many {{formattedCount} інших іменних донорів} other {{formattedCount} інших іменних донорів}}",
         "unnamed": "Анонімні та об'єднані дрібні пожертви",
         "share_up_to_here": "Накопичена частка разом із більшими донорами: {share}"
       },
       "chart_subtitle_without_public_funds": "Іменні донори за загальною сумою та їхня накопичена частка в усіх оприлюднених пожертвах (без державного фінансування).",
-      "intro_without_public_funds": "Партія, яка отримує більшість коштів від кількох великих донорів, може сильніше від них залежати. Графік ранжує {count} найбільших іменних донорів {party} та показує їхню накопичену частку в усіх оприлюднених пожертвах (без державного фінансування).",
+      "intro_without_public_funds": "Партія, яка отримує більшість коштів від кількох великих донорів, може сильніше від них залежати. Графік ранжує {count, plural, one {{formattedCount} найбільшого іменного донора} few {{formattedCount} найбільших іменних донорів} many {{formattedCount} найбільших іменних донорів} other {{formattedCount} найбільшого іменного донора}} {party} та показує їхню накопичену частку в усіх оприлюднених пожертвах (без державного фінансування).",
       "toc_title": "Концентрація донорів"
     },
     "donor_churn": {
@@ -559,17 +559,17 @@
       "chart_subtitle": "Іменні донори за рік без анонімних пожертв і об'єднаних дрібних пожертв. Заштрихований стовпець позначає незавершений рік.",
       "intro": "Чи залучає {party} нових донорів щороку, чи покладається на тих самих прихильників? Графік показує іменних донорів за роками. Над лінією знизу вгору: донори, які також жертвували попереднього року, донори, які повернулися після перерви, та нові донори. Під лінією: донори попереднього року, які не пожертвували знову.",
       "needs_two_years": "Для порівняння нових і повторних донорів потрібні оприлюднені пожертви для {party} щонайменше за два роки.",
-      "since_first_year": "{count, plural, one {З {year} року {formattedCount} іменний донор вперше зробив оприлюднену пожертву для {party}.} other {З {year} року {formattedCount} іменних донорів вперше зробили оприлюднену пожертву для {party}.}}",
+      "since_first_year": "{count, plural, one {З {year} року {formattedCount} іменний донор вперше зробив оприлюднену пожертву для {party}.} few {З {year} року {formattedCount} іменні донори вперше зробили оприлюднену пожертву для {party}.} many {З {year} року {formattedCount} іменних донорів вперше зробили оприлюднену пожертву для {party}.} other {З {year} року {formattedCount} іменних донорів вперше зробили оприлюднену пожертву для {party}.}}",
       "avg_retention": "У середньому {share} донорів одного року жертвували знову й наступного року.",
-      "came_back_total": "{count, plural, one {Одного разу донор повернувся після перерви в один рік або більше.} other {{formattedCount} разів донор повертався після перерви в один рік або більше.}}",
-      "last_year_new": "{count, plural, one {У {year} році {formattedCount} донор уперше пожертвував {party} на суму {amount} ({share} фінансування від іменних донорів того року).} other {У {year} році {formattedCount} донорів уперше пожертвували {party} на суму {amount} ({share} фінансування від іменних донорів того року).}}",
-      "last_year_stayed": "{count, plural, one {{formattedCount} донор також жертвував у {prevYear} році на суму {amount}.} other {{formattedCount} донорів також жертвували у {prevYear} році на суму {amount}.}}",
-      "last_year_came_back": "{count, plural, one {{formattedCount} донор повернувся після перерви з сумою {amount}.} other {{formattedCount} донорів повернулися після перерви з сумою {amount}.}}",
-      "last_year_lost": "{count, plural, one {{formattedCount} донор із {prevYear} року не пожертвував знову.} other {{formattedCount} донорів із {prevYear} року не пожертвували знову.}}",
+      "came_back_total": "{count, plural, =1 {Одного разу донор повернувся після перерви в один рік або більше.} one {{formattedCount} раз донор повертався після перерви в один рік або більше.} few {{formattedCount} рази донор повертався після перерви в один рік або більше.} many {{formattedCount} разів донор повертався після перерви в один рік або більше.} other {{formattedCount} разів донор повертався після перерви в один рік або більше.}}",
+      "last_year_new": "{count, plural, one {У {year} році {formattedCount} донор уперше пожертвував {party} на суму {amount} ({share} фінансування від іменних донорів того року).} few {У {year} році {formattedCount} донори уперше пожертвували {party} на суму {amount} ({share} фінансування від іменних донорів того року).} many {У {year} році {formattedCount} донорів уперше пожертвували {party} на суму {amount} ({share} фінансування від іменних донорів того року).} other {У {year} році {formattedCount} донорів уперше пожертвували {party} на суму {amount} ({share} фінансування від іменних донорів того року).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} донор також жертвував у {prevYear} році на суму {amount}.} few {{formattedCount} донори також жертвували у {prevYear} році на суму {amount}.} many {{formattedCount} донорів також жертвували у {prevYear} році на суму {amount}.} other {{formattedCount} донорів також жертвували у {prevYear} році на суму {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} донор повернувся після перерви з сумою {amount}.} few {{formattedCount} донори повернулися після перерви з сумою {amount}.} many {{formattedCount} донорів повернулися після перерви з сумою {amount}.} other {{formattedCount} донорів повернулися після перерви з сумою {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} донор із {prevYear} року не пожертвував знову.} few {{formattedCount} донори із {prevYear} року не пожертвували знову.} many {{formattedCount} донорів із {prevYear} року не пожертвували знову.} other {{formattedCount} донорів із {prevYear} року не пожертвували знову.}}",
       "last_year_biggest_new": "Найбільшим новим донором був {donor} із сумою {amount}.",
-      "most_new": "{count, plural, one {Найбільше нових донорів було у {year} році ({formattedCount} донор).} other {Найбільше нових донорів було у {year} році ({formattedCount} донорів).}}",
-      "most_lost": "{count, plural, one {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донор із {prevYear} року не пожертвував знову.} other {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донорів із {prevYear} року не пожертвували знову.}}",
-      "most_lost_with_biggest": "{count, plural, one {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донор із {prevYear} року не пожертвував знову, зокрема {donor}.} other {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донорів із {prevYear} року не пожертвували знову, зокрема {donor}.}}",
+      "most_new": "{count, plural, one {Найбільше нових донорів було у {year} році ({formattedCount} донор).} few {Найбільше нових донорів було у {year} році ({formattedCount} донори).} many {Найбільше нових донорів було у {year} році ({formattedCount} донорів).} other {Найбільше нових донорів було у {year} році ({formattedCount} донорів).}}",
+      "most_lost": "{count, plural, one {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донор із {prevYear} року не пожертвував знову.} few {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донори із {prevYear} року не пожертвували знову.} many {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донорів із {prevYear} року не пожертвували знову.} other {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донорів із {prevYear} року не пожертвували знову.}}",
+      "most_lost_with_biggest": "{count, plural, one {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донор із {prevYear} року не пожертвував знову, зокрема {donor}.} few {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донори із {prevYear} року не пожертвували знову, зокрема {donor}.} many {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донорів із {prevYear} року не пожертвували знову, зокрема {donor}.} other {Найбільше донорів припинили жертвувати у {year} році, коли {formattedCount} донорів із {prevYear} року не пожертвували знову, зокрема {donor}.}}",
       "partial_year": "{year} рік ще не завершено. Заштрихований стовпець показує донорів із {prevYear} року, які ще не жертвували у {year} році; частина з них ще може зробити пожертву пізніше протягом року.",
       "chart": {
         "new": "Нові",
@@ -577,7 +577,7 @@
         "came_back": "Повернулись",
         "lost": "Втрачені",
         "incomplete_year": "неповний рік",
-        "net_change": "Чиста зміна: {net} донорів",
+        "net_change": "Чиста зміна: {net, plural, one {{formattedNet} донор} few {{formattedNet} донори} many {{formattedNet} донорів} other {{formattedNet} донора}}",
         "lost_sum": "{sum} попереднього року"
       },
       "chart_subtitle_without_public_funds": "Іменні донори за рік без анонімних пожертв, об'єднаних дрібних пожертв і державного фінансування. Заштрихований стовпець позначає незавершений рік.",
@@ -605,11 +605,11 @@
     "country": {
       "title": "Пожертви з {country}",
       "subtitle": "Загальна сума пожертв за регіонами у {country}, {years}.",
-      "summary": "Між {from} та {until} роками були зафіксовані пожертви з {stateCount} різних регіонів. Регіон з найбільшою сумою — {highestState} ({highestSum}). Найбільша кількість пожертв ({largesDonationCountNum}) надійшла з {largesDonationCountState}."
+      "summary": "Між {from} та {until} роками були зафіксовані пожертви з {stateCount, plural, one {{formattedStateCount} регіону} few {{formattedStateCount} різних регіонів} many {{formattedStateCount} різних регіонів} other {{formattedStateCount} регіону}}. Регіон з найбільшою сумою — {highestState} ({highestSum}). Найбільша кількість пожертв ({largesDonationCountNum}) надійшла з {largesDonationCountState}."
     },
     "elsewhere": {
       "title": "Пожертви з-за меж {country}",
-      "summary": "Між {from} та {until} роками були зафіксовані пожертви з {countryCount} різних країн. Країна з найбільшою сумою — {highestCountry} ({highestSum}). Найбільша кількість пожертв ({largesDonationCountNum}) надійшла з {largesDonationCountState}.",
+      "summary": "Між {from} та {until} роками були зафіксовані пожертви з {countryCount, plural, one {{formattedCountryCount} країни} few {{formattedCountryCount} різних країн} many {{formattedCountryCount} різних країн} other {{formattedCountryCount} країни}}. Країна з найбільшою сумою — {highestCountry} ({highestSum}). Найбільша кількість пожертв ({largesDonationCountNum}) надійшла з {largesDonationCountState}.",
       "toc_title": "Поза межами {country}"
     }
   },
@@ -619,7 +619,7 @@
     "active_period": "Період активності",
     "type": "Тип донора",
     "registration_number": "Реєстраційний номер",
-    "summary": "{donor} зробив загалом {count} пожертв на суму {sum}. Середній розмір пожертви — {avg}. Пожертви були розподілені між {parties} різними партіями.",
+    "summary": "{donor} зробив загалом {count, plural, one {{formattedCount} пожертву} few {{formattedCount} пожертви} many {{formattedCount} пожертв} other {{formattedCount} пожертви}} на суму {sum}. Середній розмір пожертви — {avg}. Пожертви були розподілені між {parties, plural, one {{formattedParties} партією} few {{formattedParties} різними партіями} many {{formattedParties} різними партіями} other {{formattedParties} різними партіями}}.",
     "oldest": "Перша пожертва після {minYear} року була зроблена {date} на суму {amount} для {party}.",
     "newest": "Остання пожертва була зроблена {date} на суму {amount} для {party}.",
     "most_donations": "Найчастіше пожертви отримували: {list}.",
@@ -662,7 +662,7 @@
       "overview": "Офіційні звіти про фінансування кампаній свідчать, що {viaSum} із загальних політичних внесків донора {donor} ({pct} від усіх врахованих {donorSum}) було перенаправлено через проміжні комітети.",
       "direct_donations": "Прямі пожертви становили {amount}.",
       "downstream_title": "Політична спрямованість кінцевих одержувачів",
-      "downstream_overview": "Аналіз кінцевих бенефіціарів перенаправлених внесків показує, що всі кошти було розподілено між {count, plural, one {# політичним рухом} few {# політичними рухами} other {# політичними рухами}}.",
+      "downstream_overview": "Аналіз кінцевих бенефіціарів перенаправлених внесків показує, що всі кошти було розподілено між {count, plural, one {{formattedCount} політичним рухом} few {{formattedCount} політичними рухами} many {{formattedCount} політичними рухами} other {{formattedCount} політичними рухами}}.",
       "downstream_primary": "Основним одержувачем була партія {party}, на яку припало {amount} ({pct}) усіх перенаправлених коштів.",
       "downstream_followed_by": "Далі йдуть {list}.",
       "downstream_item": "{party} з {amount} ({pct})",
@@ -670,7 +670,7 @@
       "table_intro_years": " між {earliestYear} та {latestYear} роками",
       "intermediate_entity": "Організація-посередник",
       "transactions": "Транзакції",
-      "checks": "{count, plural, one {# платіж} few {# платежі} other {# платежів}}",
+      "checks": "{count, plural, one {{formattedCount} платіж} few {{formattedCount} платежі} many {{formattedCount} платежів} other {{formattedCount} платежів}}",
       "toc_title": "Посередники"
     },
     "toc_title": "Огляд"
@@ -1061,7 +1061,7 @@
     "comparing": "Порівняння",
     "years": "Роки",
     "top_3_donors": "Топ-3 донори",
-    "n_donations": "{count} пожертв",
+    "n_donations": "{count, plural, one {{formattedCount} пожертва} few {{formattedCount} пожертви} many {{formattedCount} пожертв} other {{formattedCount} пожертви}}",
     "donor_type": "Тип донора",
     "donor": "Донор",
     "overview": {
@@ -1209,11 +1209,11 @@
       "cadence": "Періодичність оновлення",
       "cadence_value": "{cadence, select, annual {Щорічно} quarterly {Щоквартально} other {Періодично}}",
       "volume": "Обсяг скомпільованого набору даних",
-      "volume_value": "{count} записів ({sum}) для {parties} партій",
+      "volume_value": "{count, plural, one {{formattedCount} запис} few {{formattedCount} записи} many {{formattedCount} записів} other {{formattedCount} запису}} ({sum}) для {parties, plural, one {{formattedParties} партії} few {{formattedParties} партій} many {{formattedParties} партій} other {{formattedParties} партії}}",
       "donation_threshold": "Поріг на один внесок",
       "donation_threshold_all": "Усі опубліковані внески (без мінімального фільтра)",
       "party_threshold": "Поріг включення партії",
-      "party_threshold_value": "{type, select, count {≥ {count} внесків} sum {≥ {sum} сукупно} other {≥ {count} внесків або ≥ {sum} сукупно}}",
+      "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}}} sum {≥ {sum} сукупно} other {≥ {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}} або ≥ {sum} сукупно}}",
       "party_threshold_all": "Включено всі задекларовані партії",
       "granularity": "Деталізація даних",
       "granularity_individual": "Індивідуальні транзакції та записи донорів",
@@ -1247,7 +1247,7 @@
       "default": "DonationWatch застосовує мінімальний поріг включення {amount} на одну транзакцію для цього набору даних.",
       "note": "Цей поріг налаштовано нами, щоб уникнути надмірної кількості дрібних внесків, і він може бути вищим за мінімальну суму, яку оприлюднює первинний реєстр. Внески, абсолютне значення яких менше за цю суму, відфільтровуються.",
       "all": "Цей набір даних містить усі оприлюднені внески без фільтра мінімальної суми.",
-      "party": "Поріг включення на рівні партії: Щоб зосередитися на активних політичних суб'єктах, до скомпільованого набору даних включаються лише партії, які мають {type, select, count {щонайменше {count} задокументованих внесків} sum {щонайменше {sum} сукупних внесків} other {щонайменше {count} задокументованих внесків або {sum} сукупних внесків}}.",
+      "party": "Поріг включення на рівні партії: Щоб зосередитися на активних політичних суб'єктах, до скомпільованого набору даних включаються лише партії, які мають {type, select, count {щонайменше {count, plural, one {{formattedCount} задокументований внесок} few {{formattedCount} задокументовані внески} many {{formattedCount} задокументованих внесків} other {{formattedCount} задокументованого внеску}}} sum {щонайменше {sum} сукупних внесків} other {щонайменше {count, plural, one {{formattedCount} задокументований внесок} few {{formattedCount} задокументовані внески} many {{formattedCount} задокументованих внесків} other {{formattedCount} задокументованого внеску}} або {sum} сукупних внесків}}.",
       "party_all": "Включення на рівні партій: Включено всі політичні партії з дійсними задекларованими внесками, що перевищують поріг транзакції.",
       "net_positive": "Повернення коштів та фільтрація нульового балансу: Деякі реєстри фіксують повернені або відшкодовані внески як від'ємні записи. Донори або партії-отримувачі, чия сукупна чиста сума внесків у наборі даних дорівнює нулю або є від'ємною, виключаються."
     },
@@ -1265,8 +1265,8 @@
     },
     "anonymisation": {
       "summary": "Ми розрізняємо приховування даних офіційним органом та дискреційну анонімізацію на запит користувача.",
-      "upstream": "Приховано офіційним органом: {count} записів донорів було приховано органом влади до моменту публікації.",
-      "by_request": "Анонімізовано за запитом: {count} імен донорів було вилучено за запитом зі збереженням сум транзакцій та загальних сум партій."
+      "upstream": "Приховано офіційним органом: {count, plural, one {{formattedCount} запис донора був прихований} few {{formattedCount} записи донорів були приховані} many {{formattedCount} записів донорів було приховано} other {{formattedCount} запису донора було приховано}} органом влади до моменту публікації.",
+      "by_request": "Анонімізовано за запитом: {count, plural, one {{formattedCount} ім'я донора було вилучено} few {{formattedCount} імена донорів були вилучені} many {{formattedCount} імен донорів було вилучено} other {{formattedCount} імені донора було вилучено}} за запитом зі збереженням сум транзакцій та загальних сум партій."
     },
     "licence": {
       "output": "Наш скомпільований, нормалізований набір даних та візуалізації поширюються за ліцензією {licence}.",

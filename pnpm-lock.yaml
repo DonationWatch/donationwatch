@@ -186,6 +186,9 @@ importers:
       '@cloudflare/workers-types':
         specifier: 'catalog:'
         version: 5.20261123.1
+      '@formatjs/icu-messageformat-parser':
+        specifier: ^3.5.20
+        version: 3.5.20
       '@lingual/i18n-check':
         specifier: ^0.9.5
         version: 0.9.5

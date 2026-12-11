@@ -9,6 +9,7 @@ import {
   POLICY_INTEREST_TAG_METADATA,
 } from "@donationwatch/core/types/interests";
 import { GITHUB_URL } from "@donationwatch/core/utils/config";
+import { formatNumber } from "@donationwatch/core/utils/formatter";
 import { Button } from "@donationwatch/ui/components/button";
 import {
   Collapsible,
@@ -26,6 +27,7 @@ import Loading from "@/components/loading/loading";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { ExternalTextLink } from "@/components/text-link";
 import { useNormalized } from "@/hooks/use-api";
+import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 export interface MethodologyCollapsiblesTexts {
@@ -288,6 +290,7 @@ export function MethodologyCollapsibles({
 export function MethodologyAnonymisationSection() {
   const countryConfig = useRequiredCountryConfig();
   const tMethodology = useTranslations("methodology");
+  const browserBasedLocale = useBrowserBasedLocale();
   const { data } = useNormalized(countryConfig);
 
   const anonymisation = data?.anonymisation;
@@ -309,6 +312,10 @@ export function MethodologyAnonymisationSection() {
           <p>
             {tMethodology("anonymisation.upstream", {
               count: anonymisation.redactedUpstreamCount,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                anonymisation.redactedUpstreamCount,
+              ),
             })}
           </p>
         )}
@@ -316,6 +323,10 @@ export function MethodologyAnonymisationSection() {
           <p>
             {tMethodology("anonymisation.by_request", {
               count: anonymisation.anonymisedByRequestCount,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                anonymisation.anonymisedByRequestCount,
+              ),
             })}
           </p>
         )}

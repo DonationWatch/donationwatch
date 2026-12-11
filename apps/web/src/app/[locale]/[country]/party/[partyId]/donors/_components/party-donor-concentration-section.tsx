@@ -3,6 +3,7 @@
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import { formatNumber } from "@donationwatch/core/utils/formatter";
 
 import {
   DonorParetoChart,
@@ -20,6 +21,7 @@ import {
   PartyDonorConcentrationText,
 } from "@/components/parties/party-donor-concentration-text";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 const SECTION_ID = "sec-party-donor-concentration";
@@ -32,6 +34,7 @@ export const PartyDonorConcentrationSection = () => {
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_concentration");
+  const browserBasedLocale = useBrowserBasedLocale();
   const name = party[PartyField.Short];
 
   const activeDonations = isPending ? undefined : donations;
@@ -49,6 +52,7 @@ export const PartyDonorConcentrationSection = () => {
     : [];
   const chartTitle = t("chart_title", {
     count: PARETO_TOP_DONORS,
+    formattedCount: formatNumber(browserBasedLocale, PARETO_TOP_DONORS),
     party: name,
   });
   const chartSubtitle = hasFeature(country, Features.DonationType)

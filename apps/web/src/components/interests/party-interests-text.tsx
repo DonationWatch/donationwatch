@@ -11,6 +11,7 @@ import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
+  formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import {
@@ -470,7 +471,10 @@ export const PartyInterestsFindings = () => {
               >
                 {showAllFlat
                   ? t("show_top")
-                  : t("show_all", { count: activeTags.length })}
+                  : t("show_all", {
+                      count: activeTags.length,
+                      formattedCount: formatNumber(locale, activeTags.length),
+                    })}
               </button>
             </div>
           )}

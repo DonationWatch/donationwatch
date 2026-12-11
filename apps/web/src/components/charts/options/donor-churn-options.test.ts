@@ -27,7 +27,8 @@ const LABELS = {
   cameBack: "Came back",
   lost: "Lost",
   incompleteYear: "year not complete",
-  netChange: (net: string) => `Net change: ${net}`,
+  netChange: (_net: number, formattedNet: string) =>
+    `Net change: ${formattedNet}`,
   lostSum: (sum: string) => `${sum} the year before`,
 };
 const COLORS = {

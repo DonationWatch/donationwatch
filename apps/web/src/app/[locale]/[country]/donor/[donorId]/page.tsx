@@ -8,7 +8,10 @@ import { BASE_URL, THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonationDonorName } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
-import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
+import {
+  formatCompactCountryCurrency,
+  formatNumber,
+} from "@donationwatch/core/utils/formatter";
 import {
   isValidCountry,
   isValidLocale,
@@ -108,9 +111,11 @@ export async function generateMetadata(
     country: countryName,
     donor: donorName,
     count,
+    formattedCount: formatNumber(locale, count),
     sum: formattedSum,
     minYear: countryConfig.minYear,
     parties: sortedPartyEntries.length,
+    formattedParties: formatNumber(locale, sortedPartyEntries.length),
   });
 
   const description = topRecipientsText

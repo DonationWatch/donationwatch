@@ -7,6 +7,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
   formatCountryCurrency,
+  formatNumber,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
@@ -102,6 +103,10 @@ export const DonorOriginalReceivers = ({
           <p className="mb-4 leading-relaxed">
             {tDonor("via.downstream_overview", {
               count: partyDistribution.length,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                partyDistribution.length,
+              ),
             })}{" "}
             {partyDistribution[0] ? (
               <Translation

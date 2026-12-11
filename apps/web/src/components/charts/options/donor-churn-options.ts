@@ -31,7 +31,7 @@ export interface DonorChurnLabels {
   cameBack: string;
   lost: string;
   incompleteYear: string;
-  netChange: (formattedNet: string) => string;
+  netChange: (net: number, formattedNet: string) => string;
   lostSum: (formattedSum: string) => string;
 }
 
@@ -116,7 +116,10 @@ export function buildDonorChurnOption({
               ],
             },
           ],
-          labels.netChange(`${net > 0 ? "+" : ""}${formatNumber(locale, net)}`),
+          labels.netChange(
+            net,
+            `${net > 0 ? "+" : ""}${formatNumber(locale, net)}`,
+          ),
         );
       },
     },

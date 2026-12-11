@@ -11,6 +11,7 @@ import {
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
   formatCountryCurrency,
+  formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { getOriginDonations } from "@donationwatch/data/queries/get-origin-donations";
@@ -91,6 +92,10 @@ const CurrentCountryPart = ({
               from: years.at(0)!,
               until: years.at(-1)!,
               stateCount: sums.length,
+              formattedStateCount: formatNumber(
+                browserBasedLocale,
+                sums.length,
+              ),
               highestState: isEU
                 ? // @ts-expect-error - we know that state is defined because it is used in the bucket
                   t(`countries.${largestDonationSum[1].state!}`)
@@ -194,6 +199,10 @@ const OtherCountryPart = ({
               from: years.at(0)!,
               until: years.at(-1)!,
               countryCount: sums.length,
+              formattedCountryCount: formatNumber(
+                browserBasedLocale,
+                sums.length,
+              ),
               highestCountry: t(
                 `countries.${
                   largesOtherDonationSum[1].donations[0][DonationField.Address][

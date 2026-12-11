@@ -53,13 +53,13 @@
   },
   "page_title": {
     "years": {
-      "description": "{partial, select, true {{country}, {year}: zatím obdrželo {parties} stran {sum} z {count} darů nad {minAmount}.} other {{country}, {year}: {parties} stran obdrželo celkem {sum} z {count} darů nad {minAmount}.}}",
+      "description": "{partial, select, true {V roce {year} zatím {parties, plural, one {obdržela {formattedParties} strana v zemi {country}} few {obdržely {formattedParties} strany v zemi {country}} other {obdrželo {formattedParties} stran v zemi {country}}} {sum} z {count, plural, one {{formattedCount} daru} few {{formattedCount} darů} other {{formattedCount} darů}} nad {minAmount}.} other {V roce {year} {parties, plural, one {obdržela {formattedParties} strana} few {obdržely {formattedParties} strany} other {obdrželo {formattedParties} stran}} v zemi {country} celkem {sum} z {count, plural, one {{formattedCount} daru} few {{formattedCount} darů} other {{formattedCount} darů}} nad {minAmount}.}}",
       "largest_donation": "Největší dar: {amount} od {donor} pro {party}.",
       "top_parties": "Největší příjemci: {parties}.",
       "overview": "Politické dary v {country} ({year}) – Roční přehled a financování",
       "changes": "Nedávné změny v politických stranových darech v {country} pro rok {year}",
       "donors": "Seznam dárců politických stran a největší dárci v {country} ({year})",
-      "donors_description": "{partial, select, true {{country}, {year}: strany zatím obdržely {sum} od {donorCount, plural, one {{donors} dárce} other {{donors} dárců}}.} other {{country}, {year}: strany obdržely {sum} od {donorCount, plural, one {{donors} dárce} other {{donors} dárců}}.}}",
+      "donors_description": "{partial, select, true {{country}, {year}: strany zatím obdržely {sum} od {donorCount, plural, one {{formattedDonorCount} dárce} few {{formattedDonorCount} dárců} other {{formattedDonorCount} dárců}}.} other {{country}, {year}: strany obdržely {sum} od {donorCount, plural, one {{formattedDonorCount} dárce} few {{formattedDonorCount} dárců} other {{formattedDonorCount} dárců}}.}}",
       "top_donors": "Největší dárci: {donors}.",
       "timeline": "Časová osa politických stranových darů v {country} pro rok {year}",
       "origin": "Geografický přehled darů stran v {country} pro rok {year}"
@@ -69,7 +69,7 @@
       "changes": "Nedávné změny v darech pro {party} ({country})",
       "timeline": "{party}: Časová osa financování a historie darů ({country})",
       "origin": "Geografický přehled darů pro {party} ({country})",
-      "description": "{party} ({country}): {sum} z {count} darů nad {minimumAmount} od roku {year}.",
+      "description": "{party} ({country}): {sum} z {count, plural, one {{formattedCount} daru} few {{formattedCount} darů} other {{formattedCount} darů}} nad {minimumAmount} od roku {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} na darech zatím v roce {year}, {sum} od roku {firstYear}.} other {{party} ({country}): {yearSum} na darech v roce {year}, {sum} od roku {firstYear}.}}",
       "top_donors": "Největší dárci: {donors}.",
       "top_donors_year": "Největší dárci v roce {year}: {donors}.",
@@ -79,7 +79,7 @@
     },
     "donor": {
       "overview": "{donor} – {sum} v politických darech ({country})",
-      "description": "Zjistěte, kam směřovaly politické dary {donor}. {sum} darováno v {count} příspěvcích pro {parties} strany v {country} od roku {minYear}."
+      "description": "Zjistěte, kam směřovaly politické dary {donor}. {sum} darováno v {count, plural, one {{formattedCount} příspěvku} few {{formattedCount} příspěvcích} other {{formattedCount} příspěvcích}} pro {parties, plural, one {{formattedParties} stranu} few {{formattedParties} strany} other {{formattedParties} stran}} v {country} od roku {minYear}."
     }
   },
   "chart": {
@@ -89,7 +89,7 @@
     "filtered": "filtrovaná datová sada"
   },
   "over_min_public_amount": "více než {amount}",
-  "over_threshold": "{type, select, count {pouze strany s ≥ {count} dary} sum {pouze strany s ≥ {sum}} other {pouze strany s ≥ {count} dary nebo ≥ {sum}}}",
+  "over_threshold": "{type, select, count {pouze strany s ≥ {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}}} sum {pouze strany s ≥ {sum}} other {pouze strany s ≥ {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}} nebo ≥ {sum}}}",
   "prelim_data": "předběžná data od roku {year}",
   "common": {
     "date": "Datum",
@@ -207,7 +207,7 @@
     "what": {
       "title": "Co je to?",
       "summary": "Dary stranám jsou důležitou součástí politiky. Jsou významným indikátorem politické podpory.\n\nSnažíme se tato data zobrazit přehledně a srozumitelně.",
-      "threshold": "Vzhledem k velkému počtu menších politických stran sledujeme pouze dary pro strany, které splní určitý práh. Současný práh je stanoven na {type, select, count {{count} darů} sum {celkem {sum}} other {{count} darů nebo celkem {sum}}} příspěvků této straně, bez ohledu na výši jednotlivých darů.",
+      "threshold": "Vzhledem k velkému počtu menších politických stran sledujeme pouze dary pro strany, které splní určitý práh. Současný práh je stanoven na {type, select, count {{count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}}} sum {celkem {sum}} other {{count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}} nebo celkem {sum}}} příspěvků této straně, bez ohledu na výši jednotlivých darů.",
       "no_donors": "V důsledku národních předpisů {country} nezveřejňuje identity jednotlivých politických dárců. Z tohoto důvodu zobrazujeme auditované souhrnné částky za každou stranu místo jednotlivých transakcí. Funkce jako „Největší dárci“ nebo „Vyhledávání dárců“ jsou v tomto regionu deaktivovány.",
       "source": {
         "austria": "Zde použité údaje pocházejí z rakouského Účetního dvora a zahrnují všechny stranické dary zdokumentované od roku 2012.\n\nUpozornění: Před 8. červencem 2019 musely politické strany hlásit rakouskému účetnímu dvoru individuální dary nad 51 000 eur (do roku 2018 nad 50 000 eur). Od července 2019 je limit pro vykazování 2 500 eur.\n\nÚdaje stran se obvykle aktualizují čtvrtletně.",
@@ -265,7 +265,7 @@
     "title": "Dary stranám",
     "subtitle": "Kumulativní součet zveřejněných darů každé straně v {country}, {years}.",
     "goto_year": "Přejít na {year}",
-    "no_date_omitted": "Nezahrnuje {count} darů ({sum}), u kterých zdroj uvedl pouze rok.",
+    "no_date_omitted": "Nezahrnuje {count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}} ({sum}), u kterých zdroj uvedl pouze rok.",
     "no_data": {
       "title": "Žádná data k dispozici",
       "summary": "Je nám líto, ale zatím nemáme žádné údaje o darech pro rok {year}.",
@@ -276,10 +276,10 @@
     "title": "Přehled",
     "detail": {
       "title": "Dary politickým stranám – {country}, {years}",
-      "lead": "{partial, select, true {{country}, {years}: zatím {partyCount, plural, one {obdržela # strana} few {obdržely # strany} other {obdrželo # stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {obdržela # strana} few {obdržely # strany} other {obdrželo # stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
-      "biggest": "{count, plural, one {Největším jednotlivým darem byl {donations}.} other {Největšími jednotlivými dary byly {donations}.}}",
+      "lead": "{partial, select, true {{country}, {years}: zatím {partyCount, plural, one {obdržela {formattedPartyCount} strana} few {obdržely {formattedPartyCount} strany} other {obdrželo {formattedPartyCount} stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {obdržela {formattedPartyCount} strana} few {obdržely {formattedPartyCount} strany} other {obdrželo {formattedPartyCount} stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Největším jednotlivým darem byl {donations}.} few {Největšími jednotlivými dary byly {donations}.} other {Největšími jednotlivými dary byly {donations}.}}",
       "donation_item": "{amount} od {donor} pro {party} ({date})",
-      "most_donations": "{party} obdržela nejvíce darů s celkovým počtem {count} příspěvků a celkovou částkou {sum}.",
+      "most_donations": "{party} obdržela nejvíce darů s celkovým počtem {count, plural, one {{formattedCount} příspěvku} few {{formattedCount} příspěvků} other {{formattedCount} příspěvků}} a celkovou částkou {sum}.",
       "highest_sum": "5 stran s nejvyšším celkovým objemem darů jsou {parties}.",
       "toc_title": "Největší strany"
     },
@@ -309,17 +309,17 @@
     "detail": {
       "title": "Dary od dárců politickým stranám",
       "heading": "Dárci politických stran – {country}, {years}",
-      "lead": "{partial, select, true {{country}, {years}: politické strany zatím obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: politické strany obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
-      "lead_donors": "{donorCount, plural, one {Peníze pocházejí od {formattedDonorCount} dárce.} other {Peníze pocházejí od {formattedDonorCount} dárců.}}",
-      "lead_top_donors": "{count, plural, one {Nejvíce daroval: {donors}.} other {Nejvíce darovali: {donors}.}}",
+      "lead": "{partial, select, true {{country}, {years}: politické strany zatím obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: politické strany obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Peníze pocházejí od {formattedDonorCount} dárce.} few {Peníze pocházejí od {formattedDonorCount} dárců.} other {Peníze pocházejí od {formattedDonorCount} dárců.}}",
+      "lead_top_donors": "{count, plural, one {Nejvíce daroval: {donors}.} few {Nejvíce darovali: {donors}.} other {Nejvíce darovali: {donors}.}}",
       "subtitle": "Celkové zveřejněné příspěvky jednotlivých dárců každé politické straně v {country}, {years}.",
       "summary": "Mapa stromů vizualizuje dary stran v přehledném zobrazení. Na nejvyšší úrovni jsou zobrazeni jednotliví dárci, kteří jsou znázorněni obdélníky, jejichž velikost je úměrná výši jejich darů.",
       "summary2": "Pod každým dárcem jsou další obdélníky představující příslušné strany, které jsou příjemci daru. Toto hierarchické uspořádání poskytuje rychlý přehled o rozložení darů a na první pohled ukazuje, kolik příjemců jednotliví dárci podpořili.",
-      "unique_donors": "Počet různých dárců v roce {years} činí {count} dárců.",
+      "unique_donors": "Počet různých dárců v roce {years} činí {count, plural, one {{formattedCount} dárce} few {{formattedCount} dárce} other {{formattedCount} dárců}}.",
       "biggest_donor": "Nejvyšší celkový dar ve výši {amount} poskytl {donor}.",
-      "most_donations": "{donor} je s {count} dary (celková částka: {sum}) na prvním místě v žebříčku nejčastějších individuálních dárců.",
-      "most_unique_parties": "{donor} poskytla dary celkem {count} různým stranám (celková částka: {sum}), což ukazuje největší rozmanitost mezi příjemci darů.",
-      "top_3": "V letech {years} jsou největšími {amount} dárci: {donors}.",
+      "most_donations": "{donor} je s {count, plural, one {{formattedCount} darem} few {{formattedCount} dary} other {{formattedCount} dary}} (celková částka: {sum}) na prvním místě v žebříčku nejčastějších individuálních dárců.",
+      "most_unique_parties": "{donor} poskytla dary celkem {count, plural, one {{formattedCount} straně} few {{formattedCount} různým stranám} other {{formattedCount} různým stranám}} (celková částka: {sum}), což ukazuje největší rozmanitost mezi příjemci darů.",
+      "top_3": "V letech {years} {count, plural, one {je největším dárcem: {donors}} few {jsou největšími {formattedCount} dárci: {donors}} other {jsou největšími {formattedCount} dárci: {donors}}}.",
       "toc_title": "Přehled dárců"
     },
     "list": {
@@ -334,10 +334,10 @@
       "title": "Rozdělení dárců podle počtu jedinečných příjemců",
       "subtitle": "Počet jedinečných politických stran, které obdržely zveřejněné příspěvky od jednotlivých dárců v {country}, {years}.",
       "p0": "Tento graf poskytuje přehled o tom, jak jednotliví dárci rozdělují své příspěvky mezi politické strany, a ukazuje, zda mají tendenci soustředit svou podporu na jednu stranu nebo ji v průběhu času rozdělovat mezi více stran.",
-      "p1": "V roce {years} byl nejvyšší počet různých stran, které podpořil jeden dárce, {max}. Pouze {donors} dárce přispěl na {max} stran. V průměru každý dárce podpořil {mean} stran (medián: {median}).",
-      "p2": "Z {totalDonors} dárců přispělo {singlePartyDonors} pouze jedné straně, což představuje {percentage} dárců.",
-      "tooltip": "{donors} dárců • {parties} jedinečných stran",
-      "item": "{donors} dárců přispělo na {parties} stran",
+      "p1": "V roce {years} byl nejvyšší počet různých stran, které podpořil jeden dárce, {formattedMax}. {donors, plural, one {Pouze {formattedDonors} dárce přispěl} few {Pouze {formattedDonors} dárci přispěli} other {Pouze {formattedDonors} dárců přispělo}} na {max, plural, one {{formattedMax} stranu} few {{formattedMax} strany} other {{formattedMax} stran}}. V průměru každý dárce podpořil {mean, plural, one {{formattedMean} stranu} few {{formattedMean} strany} many {{formattedMean} strany} other {{formattedMean} stran}} (medián: {median}).",
+      "p2": "Z {totalDonors, plural, one {{formattedTotalDonors} dárce} few {{formattedTotalDonors} dárců} other {{formattedTotalDonors} dárců}} přispělo {formattedSinglePartyDonors} pouze jedné straně, což představuje {percentage} dárců.",
+      "tooltip": "{donors, plural, one {{formattedDonors} dárce} few {{formattedDonors} dárci} other {{formattedDonors} dárců}} • {parties, plural, one {{formattedParties} jedinečná strana} few {{formattedParties} jedinečné strany} other {{formattedParties} jedinečných stran}}",
+      "item": "{donors, plural, one {{formattedDonors} dárce přispěl} few {{formattedDonors} dárci přispěli} other {{formattedDonors} dárců přispělo}} na {parties, plural, one {{formattedParties} stranu} few {{formattedParties} strany} other {{formattedParties} stran}}",
       "toc_title": "Příjemci na dárce"
     }
   },
@@ -350,7 +350,7 @@
       "summary": "Prohlédněte si interaktivní čárový graf níže, abyste sledovali historii darů každé politické strany v průběhu času. Osa x představuje data, zatímco osa y zobrazuje částky darů. Každá politická strana je zobrazena samostatnou čarou, která se zvyšuje s každým darem.",
       "toc_title": "Časová osa"
     },
-    "days": "V zemi {country} byly během {years} zaznamenány dary ve {n} různých dnech."
+    "days": "V zemi {country} byly během {years} zaznamenány dary {count, plural, one {v {formattedCount} dni} few {ve {formattedCount} různých dnech} other {v {formattedCount} různých dnech}}."
   },
   "per_year_party": {
     "title": "Dary pro {party} za rok",
@@ -360,9 +360,9 @@
     "title": "Dary za měsíc",
     "subtitle": "Měsíční součet zveřejněných darů každé straně v {country}, {years}.",
     "description": "Tento sloupcový graf znázorňuje údaje o měsíčních darech pro více politických stran. Osa x znázorňuje měsíce, osa y představuje částky darů a každý sloupec je barevně rozdělen, aby zobrazoval příspěvky jednotlivých stran, což umožňuje snadné porovnání darů stran v rámci jednotlivých měsíců i mezi nimi.",
-    "highest_sum": "{month} měl nejvyšší celkový počet darů, a to {count} dary v celkové výši {sum}.",
-    "most_months": "{party} obdržela dary v {count} měsících, což je nejvíce měsíců s příspěvky zevšech stran.",
-    "month_most_donations": "Měsíc s nejvyšším počtem darů byl {month}, kdy bylo získáno celkem {count} individuálních darů."
+    "highest_sum": "{month} měl nejvyšší celkový počet darů, a to {count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}} v celkové výši {sum}.",
+    "most_months": "{party} obdržela dary v {count, plural, one {{formattedCount} měsíci} few {{formattedCount} měsících} other {{formattedCount} měsících}}, což je nejvíce měsíců s příspěvky ze všech stran.",
+    "month_most_donations": "Měsíc s nejvyšším počtem darů byl {month}, kdy {count, plural, one {byl získán celkem {formattedCount} individuální dar} few {byly získány celkem {formattedCount} individuální dary} other {bylo získáno celkem {formattedCount} individuálních darů}}."
   },
   "per_year": {
     "title": "Dary za rok",
@@ -374,9 +374,9 @@
       "title": "Dárci pro {party}",
       "subtitle": "Celkové zveřejněné příspěvky jednotlivých dárců straně {party} v {country}.",
       "summary": "Tato stránka prezentuje všechny oficiálně zveřejněné dary nad {minSum} pro {party} od roku {minYear}, seskupené podle dárců pro zobrazení celkových příspěvků v čase. Všechny údaje jsou založeny na oficiálních zveřejněních publikovaných {source}, zobrazené jak jako treemap pro vizuální srovnání, tak jako rozbalitelný seznam podkladových transakcí.",
-      "latest_year": "{partial, select, true {V roce {year} zatím strana {party} obdržela {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}}.} other {V roce {year} obdržela strana {party} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}}.}}",
+      "latest_year": "{partial, select, true {V roce {year} zatím strana {party} obdržela {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}}.} other {V roce {year} obdržela strana {party} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}}.}}",
       "latest_year_total": "{partial, select, true {V roce {year} zatím strana {party} obdržela {sum} ve zveřejněných darech.} other {V roce {year} obdržela strana {party} {sum} ve zveřejněných darech.}}",
-      "latest_year_donors": "{partial, select, true {{count, plural, one {Největším dárcem v roce {year} je {donors}.} other {Největšími dárci v roce {year} jsou {donors}.}}} other {{count, plural, one {Největším dárcem v roce {year} byl {donors}.} other {Největšími dárci v roce {year} byli {donors}.}}}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Největším dárcem v roce {year} je {donors}.} few {Největšími dárci v roce {year} jsou {donors}.} other {Největšími dárci v roce {year} jsou {donors}.}}} other {{count, plural, one {Největším dárcem v roce {year} byl {donors}.} few {Největšími dárci v roce {year} byli {donors}.} other {Největšími dárci v roce {year} byli {donors}.}}}}",
       "all_time_total": "Od roku {firstYear} obdržela strana {party} celkem {sum}."
     },
     "donor_list": {
@@ -391,7 +391,7 @@
         "description": "Celkové zveřejněné příspěvky {party} v {country} podle typu dárce."
       },
       "p0": "Tyto grafy seskupují nahlášené politické dary podle typu dárce (například jednotlivci, společnosti a veřejné fondy). Pohled po letech ukazuje, kolik každý typ dárce daroval v jednotlivých letech. Stromový diagram určuje velikost každého obdélníku podle celkové částky ve zvoleném období a uvádí největší dárce v každém typu.",
-      "p1": "Dary straně {party} v tomto pohledu pocházejí od {count} různých typů dárců.",
+      "p1": "Dary straně {party} v tomto pohledu pocházejí od {count, plural, one {{formattedCount} typu dárců} few {{formattedCount} různých typů dárců} other {{formattedCount} různých typů dárců}}.",
       "p2": "Pod grafy jsou typy dárců seřazeny podle celkových příspěvků od nejvyšších po nejnižší:",
       "answer": {
         "type": "{type, select, 1 {jednotlivci} 2 {společnosti} 3 {odbory} 4 {veřejné fondy} 5 {neregistrovaná sdružení} 6 {registrované politické strany} 7 {svěřenské fondy} 8 {spolky vzájemné pomoci} 9 {partnerství s ručením omezeným} 10 {stavební spořitelny} 11 {neziskové právnické osoby} 12 {anonymizovaní dárci} other {ostatní dárci}}",
@@ -417,7 +417,7 @@
         "description": "Celkové zveřejněné příspěvky {party} v {country} podle typu daru."
       },
       "p0": "Politické příspěvky straně {party} jsou rozděleny podle typu daru, aby poskytly transparentnost ohledně financování strany.",
-      "all_single": "Všechny evidované příspěvky straně {party} byly přijaty jako {type}, v celkové výši {amount} ({percentage}) v rámci {count} záznamů.",
+      "all_single": "Všechny evidované příspěvky straně {party} byly přijaty jako {type}, v celkové výši {amount} ({percentage}) v rámci {count, plural, one {{formattedCount} záznamu} few {{formattedCount} záznamů} other {{formattedCount} záznamů}}.",
       "largest_share": "Největší podíl na financování byl přijat jako {type}, což představuje {amount} ({percentage} všech příspěvků).",
       "remaining_share": "Zbývající příspěvky byly přijaty jako {types}.",
       "summary_item": "{amount} ({percentage}) jako {type}",
@@ -426,7 +426,7 @@
     "qa": {
       "sum": {
         "q": "Kolik obdržela {party} na darech?",
-        "a": "{party} obdržela celkem {sum} na darech z {count} zdokumentovaných darů."
+        "a": "{party} obdržela celkem {sum} na darech z {count, plural, one {{formattedCount} zdokumentovaného daru} few {{formattedCount} zdokumentovaných darů} other {{formattedCount} zdokumentovaných darů}}."
       },
       "top_donors": {
         "q": "Kdo financuje stranu {party} a kdo jsou její největší dárci?",
@@ -442,7 +442,7 @@
       },
       "frequent_donor": {
         "q": "Kdo poskytl nejvíce darů {party}?",
-        "a": "{donor} poskytl nejvíce darů {party} s {count} samostatnými dary v celkové výši {sum}."
+        "a": "{donor} poskytl nejvíce darů {party} s {count, plural, one {{formattedCount} darem} few {{formattedCount} samostatnými dary} other {{formattedCount} samostatnými dary}} v celkové výši {sum}."
       }
     },
     "overview": {
@@ -470,7 +470,7 @@
         "title": "Výbory financující {party}",
         "subtitle": "Rozdělení darů podle přijímajícího výboru"
       },
-      "p0": "Kapitál pro {party} je rozdělen mezi {count, plural, one {# registrovaný výbor} few {# registrované výbory} other {# registrovaných výborů}}, včetně stranických výborů, společných volebních fondů a nezávislých Super PAC. Celkem bylo přes tyto výbory přijato {amount}.",
+      "p0": "Kapitál pro {party} je rozdělen mezi {count, plural, one {{formattedCount} registrovaný výbor} few {{formattedCount} registrované výbory} other {{formattedCount} registrovaných výborů}}, včetně stranických výborů, společných volebních fondů a nezávislých Super PAC. Celkem bylo přes tyto výbory přijato {amount}.",
       "top_intro": "Níže jsou uvedeny výbory s nejvyššími příspěvky:"
     },
     "interests": {
@@ -501,7 +501,7 @@
         "top_core_many": "Mezi samotnými přímými společnostmi jsou největšími odvětvími {items}."
       },
       "show_top": "Zobrazit top 10 odvětví",
-      "show_all": "Zobrazit všech {count} aktivních odvětví",
+      "show_all": "{count, plural, one {Zobrazit {formattedCount} aktivní odvětví} few {Zobrazit všechna {formattedCount} aktivní odvětví} other {Zobrazit všech {formattedCount} aktivních odvětví}}",
       "note": {
         "prefix": "Poznámka: Odvětvové štítky jsou doplňkovou vrstvou nad oficiálními výkazy.",
         "exposure": "Víceodvětvoví dárci se zobrazují v každém odvětví, které zastupují, takže se částky odvětví překrývají a neměly by se sčítat; součty oblastí započítávají každého dárce pouze jednou.",
@@ -543,24 +543,24 @@
     },
     "donor_concentration": {
       "title": "Jak moc je {party} závislá na několika velkých dárcích?",
-      "chart_title": "Top {count} dárců pro {party}",
+      "chart_title": "Top {count, plural, one {{formattedCount} dárce} few {{formattedCount} dárci} other {{formattedCount} dárců}} pro {party}",
       "chart_subtitle": "Jmenovaní dárci seřazení podle celkové částky s jejich kumulativním podílem na všech zveřejněných darech.",
-      "intro": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count} největších jmenovaných dárců {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech.",
+      "intro": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count, plural, one {{formattedCount} největšího jmenovaného dárce} few {{formattedCount} největší jmenované dárce} other {{formattedCount} největších jmenovaných dárců}} {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech.",
       "top_donor": "Největší jmenovaný dárce {party}, {donor}, daroval {amount} ({share} všech zveřejněných darů).",
       "top_groups_5_and_10": "5 největších dárců představovalo {top5Share} a 10 největších {top10Share}.",
       "top_groups_5": "5 největších dárců představovalo {top5Share}.",
-      "half_reached": "{half, plural, one {{formattedHalf} z {formattedTotal} jmenovaných dárců tvořil polovinu všech zveřejněných darů.} other {{formattedHalf} z {formattedTotal} jmenovaných dárců dohromady tvořilo polovinu všech zveřejněných darů.}}",
+      "half_reached": "{half, plural, one {{formattedHalf} {total, plural, one {z {formattedTotal} jmenovaného dárce} few {ze {formattedTotal} jmenovaných dárců} other {z {formattedTotal} jmenovaných dárců}} tvořil polovinu všech zveřejněných darů.} few {{formattedHalf} {total, plural, one {z {formattedTotal} jmenovaného dárce} few {ze {formattedTotal} jmenovaných dárců} other {z {formattedTotal} jmenovaných dárců}} dohromady tvořili polovinu všech zveřejněných darů.} other {{formattedHalf} {total, plural, one {z {formattedTotal} jmenovaného dárce} few {ze {formattedTotal} jmenovaných dárců} other {z {formattedTotal} jmenovaných dárců}} dohromady tvořilo polovinu všech zveřejněných darů.}}",
       "half_not_reached": "Žádná skupina jmenovaných dárců dohromady netvořila polovinu všech zveřejněných darů.",
       "chart": {
         "amount": "Částka na dárce",
         "share": "Kumulativní podíl zveřejněných darů",
         "donor_rank": "Pořadí dárce",
-        "other_donors": "{count, plural, one {{formattedCount} další jmenovaný dárce} other {{formattedCount} dalších jmenovaných dárců}}",
+        "other_donors": "{count, plural, one {{formattedCount} další jmenovaný dárce} few {{formattedCount} další jmenovaní dárci} other {{formattedCount} dalších jmenovaných dárců}}",
         "unnamed": "Anonymní a sdružené malé dary",
         "share_up_to_here": "Kumulativní podíl včetně větších dárců: {share}"
       },
       "chart_subtitle_without_public_funds": "Jmenovaní dárci seřazení podle celkové částky s jejich kumulativním podílem na všech zveřejněných darech (bez státního financování).",
-      "intro_without_public_funds": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count} největších jmenovaných dárců {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech (bez státního financování).",
+      "intro_without_public_funds": "Strana, která získává většinu peněz od několika velkých dárců, na nich může být více závislá. Graf řadí {count, plural, one {{formattedCount} největšího jmenovaného dárce} few {{formattedCount} největší jmenované dárce} other {{formattedCount} největších jmenovaných dárců}} {party} a ukazuje jejich kumulativní podíl na všech zveřejněných darech (bez státního financování).",
       "toc_title": "Koncentrace dárců"
     },
     "donor_churn": {
@@ -569,17 +569,17 @@
       "chart_subtitle": "Jmenovaní dárci za rok, bez anonymních darů a sdružených malých darů. Šrafovaný sloupec označuje neúplný rok.",
       "intro": "Získává {party} každý rok nové dárce, nebo spoléhá na tytéž podporovatele? Graf rozděluje jmenované dárce podle let. Nad čarou odspodu: dárci, kteří darovali i předchozí rok, dárci vracející se po pauze a noví dárci. Pod čarou: dárci z předchozího roku, kteří už nedarovali.",
       "needs_two_years": "Pro srovnání nových a vracejících se dárců potřebuje {party} zveřejněné dary alespoň ve dvou letech.",
-      "since_first_year": "{count, plural, one {Od roku {year} poskytl {formattedCount} jmenovaný dárce svůj první zveřejněný dar straně {party}.} other {Od roku {year} poskytlo {formattedCount} jmenovaných dárců svůj první zveřejněný dar straně {party}.}}",
+      "since_first_year": "{count, plural, one {Od roku {year} poskytl {formattedCount} jmenovaný dárce svůj první zveřejněný dar straně {party}.} few {Od roku {year} poskytli {formattedCount} jmenovaní dárci svůj první zveřejněný dar straně {party}.} other {Od roku {year} poskytlo {formattedCount} jmenovaných dárců svůj první zveřejněný dar straně {party}.}}",
       "avg_retention": "V průměru {share} dárců daného roku darovalo znovu i následující rok.",
-      "came_back_total": "{count, plural, one {Jednou se dárce vrátil po pauze jednoho roku nebo delší.} other {{formattedCount}krát se dárce vrátil po pauze jednoho roku nebo delší.}}",
-      "last_year_new": "{count, plural, one {V roce {year} daroval {formattedCount} dárce straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).} other {V roce {year} darovalo {formattedCount} dárců straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).}}",
-      "last_year_stayed": "{count, plural, one {{formattedCount} dárce daroval i v roce {prevYear}, celkem {amount}.} other {{formattedCount} dárců darovalo i v roce {prevYear}, celkem {amount}.}}",
-      "last_year_came_back": "{count, plural, one {{formattedCount} dárce se vrátil po pauze s částkou {amount}.} other {{formattedCount} dárců se vrátilo po pauze s částkou {amount}.}}",
-      "last_year_lost": "{count, plural, one {{formattedCount} dárce z roku {prevYear} už nedaroval.} other {{formattedCount} dárců z roku {prevYear} už nedarovalo.}}",
+      "came_back_total": "{count, plural, =1 {Jednou se dárce vrátil po pauze jednoho roku nebo delší.} one {{formattedCount}krát se dárce vrátil po pauze jednoho roku nebo delší.} few {{formattedCount}krát se dárce vrátil po pauze jednoho roku nebo delší.} other {{formattedCount}krát se dárce vrátil po pauze jednoho roku nebo delší.}}",
+      "last_year_new": "{count, plural, one {V roce {year} daroval {formattedCount} dárce straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).} few {V roce {year} darovali {formattedCount} dárci straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).} other {V roce {year} darovalo {formattedCount} dárců straně {party} poprvé, celkem {amount} ({share} financování od jmenovaných dárců v daném roce).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} dárce daroval i v roce {prevYear}, celkem {amount}.} few {{formattedCount} dárci darovali i v roce {prevYear}, celkem {amount}.} other {{formattedCount} dárců darovalo i v roce {prevYear}, celkem {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} dárce se vrátil po pauze s částkou {amount}.} few {{formattedCount} dárci se vrátili po pauze s částkou {amount}.} other {{formattedCount} dárců se vrátilo po pauze s částkou {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} dárce z roku {prevYear} už nedaroval.} few {{formattedCount} dárci z roku {prevYear} už nedarovali.} other {{formattedCount} dárců z roku {prevYear} už nedarovalo.}}",
       "last_year_biggest_new": "Největším novým dárcem byl {donor} s částkou {amount}.",
-      "most_new": "{count, plural, one {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárce).} other {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárců).}}",
-      "most_lost": "{count, plural, one {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárce z roku {prevYear} už nedaroval.} other {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárců z roku {prevYear} už nedarovalo.}}",
-      "most_lost_with_biggest": "{count, plural, one {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárce z roku {prevYear} už nedaroval, včetně {donor}.} other {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárců z roku {prevYear} už nedarovalo, včetně {donor}.}}",
+      "most_new": "{count, plural, one {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárce).} few {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárci).} other {Nejvíce nových dárců přišlo v roce {year} ({formattedCount} dárců).}}",
+      "most_lost": "{count, plural, one {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárce z roku {prevYear} už nedaroval.} few {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárci z roku {prevYear} už nedarovali.} other {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárců z roku {prevYear} už nedarovalo.}}",
+      "most_lost_with_biggest": "{count, plural, one {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárce z roku {prevYear} už nedaroval, včetně {donor}.} few {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárci z roku {prevYear} už nedarovali, včetně {donor}.} other {Nejvíce dárců přestalo darovat v roce {year}, kdy {formattedCount} dárců z roku {prevYear} už nedarovalo, včetně {donor}.}}",
       "partial_year": "Rok {year} ještě není uzavřen. Šrafovaný sloupec ukazuje dárce z roku {prevYear}, kteří v roce {year} zatím nedarovali; někteří mohou ještě darovat později v průběhu roku.",
       "chart": {
         "new": "Noví",
@@ -587,7 +587,7 @@
         "came_back": "Vrátili se",
         "lost": "Ztracení",
         "incomplete_year": "neúplný rok",
-        "net_change": "Čistá změna: {net} dárců",
+        "net_change": "Čistá změna: {net, plural, one {{formattedNet} dárce} few {{formattedNet} dárci} other {{formattedNet} dárců}}",
         "lost_sum": "{sum} předchozí rok"
       },
       "chart_subtitle_without_public_funds": "Jmenovaní dárci za rok, bez anonymních darů, sdružených malých darů a státního financování. Šrafovaný sloupec označuje neúplný rok.",
@@ -615,11 +615,11 @@
     "country": {
       "title": "Dary z {country}",
       "subtitle": "Celkové zveřejněné dary podle státu původu v {country}, {years}.",
-      "summary": "V letech {from} až {until} byly zaznamenány dary z {stateCount} různých spolkových zemí. Spolková země s nejvyšší částkou darů je {highestState} s {highestSum}. Nejvíce darů, konkrétně {largesDonationCountNum}, pocházelo z {largesDonationCountState}."
+      "summary": "V letech {from} až {until} byly zaznamenány dary z {stateCount, plural, one {{formattedStateCount} spolkové země} few {{formattedStateCount} různých spolkových zemí} other {{formattedStateCount} různých spolkových zemí}}. Spolková země s nejvyšší částkou darů je {highestState} s {highestSum}. Nejvíce darů, konkrétně {largesDonationCountNum}, pocházelo z {largesDonationCountState}."
     },
     "elsewhere": {
       "title": "Dary ze zahraničí ({country})",
-      "summary": "V letech {from} až {until} byly zaznamenány dary z {countryCount} různých jiných zemí. Země s nejvyšší částkou darů je {highestCountry} s {highestSum}. Nejvíce darů, konkrétně {largesDonationCountNum}, pocházelo z {largesDonationCountState}.",
+      "summary": "V letech {from} až {until} byly zaznamenány dary z {countryCount, plural, one {{formattedCountryCount} jiné země} few {{formattedCountryCount} různých jiných zemí} other {{formattedCountryCount} různých jiných zemí}}. Země s nejvyšší částkou darů je {highestCountry} s {highestSum}. Nejvíce darů, konkrétně {largesDonationCountNum}, pocházelo z {largesDonationCountState}.",
       "toc_title": "Mimo {country}"
     }
   },
@@ -734,7 +734,7 @@
     "active_period": "Aktivní období",
     "type": "Typ dárce",
     "registration_number": "IČO",
-    "summary": "{donor} daroval celkem {sum} v {count} jednotlivých darech. Průměrná velikost daru je {avg}. Dary byly rozděleny mezi {parties} různých stran.",
+    "summary": "{donor} daroval celkem {sum} v {count, plural, one {{formattedCount} jednotlivém daru} few {{formattedCount} jednotlivých darech} other {{formattedCount} jednotlivých darech}}. Průměrná velikost daru je {avg}. Dary byly rozděleny mezi {parties, plural, one {{formattedParties} stranu} few {{formattedParties} různé strany} other {{formattedParties} různých stran}}.",
     "oldest": "První dar po roce {minYear} byl učiněn dne {date} v částce {amount} straně {party}.",
     "newest": "Nejnovější dar byl učiněn dne {date}, kdy {amount} bylo darováno straně {party}.",
     "most_donations": "Nejčastěji byly dary posílány stranám {list}.",
@@ -777,7 +777,7 @@
       "overview": "Veřejné zprávy o financování kampaní ukazují, že {viaSum} z celkových politických darů dárce {donor} ({pct} ze všech sledovaných {donorSum}) bylo směrováno přes zprostředkující výbory.",
       "direct_donations": "Přímé dary činily {amount}.",
       "downstream_title": "Politická orientace příjemců",
-      "downstream_overview": "Při zkoumání konečných příjemců směrovaných darů byly veškeré prostředky rozděleny mezi {count, plural, one {# politické hnutí} few {# politická hnutí} other {# politických hnutí}}.",
+      "downstream_overview": "Při zkoumání konečných příjemců směrovaných darů byly veškeré prostředky rozděleny mezi {count, plural, one {{formattedCount} politické hnutí} few {{formattedCount} politická hnutí} other {{formattedCount} politických hnutí}}.",
       "downstream_primary": "Hlavním příjemcem byla strana {party}, která získala {amount} ({pct}) všech směrovaných prostředků.",
       "downstream_followed_by": "Následují {list}.",
       "downstream_item": "{party} s {amount} ({pct})",
@@ -785,7 +785,7 @@
       "table_intro_years": " mezi lety {earliestYear} a {latestYear}",
       "intermediate_entity": "Zprostředkovatel",
       "transactions": "Transakce",
-      "checks": "{count, plural, one {# platba} few {# platby} other {# plateb}}",
+      "checks": "{count, plural, one {{formattedCount} platba} few {{formattedCount} platby} other {{formattedCount} plateb}}",
       "toc_title": "Zprostředkovatelé"
     },
     "toc_title": "Přehled"
@@ -1077,7 +1077,7 @@
     "comparing": "Porovnávání",
     "years": "Roky",
     "top_3_donors": "Top 3 dárci",
-    "n_donations": "{count} darů",
+    "n_donations": "{count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}}",
     "donor_type": "Typ dárce",
     "donor": "Dárce",
     "overview": {
@@ -1225,11 +1225,11 @@
       "cadence": "Frekvence aktualizací",
       "cadence_value": "{cadence, select, annual {Roční} quarterly {Čtvrtletní} other {Pravidelná}}",
       "volume": "Objem kompilované datové sady",
-      "volume_value": "{count} záznamů ({sum}) napříč {parties} stranami",
+      "volume_value": "{count, plural, one {{formattedCount} záznam} few {{formattedCount} záznamy} other {{formattedCount} záznamů}} ({sum}) napříč {parties, plural, one {{formattedParties} stranou} few {{formattedParties} stranami} other {{formattedParties} stranami}}",
       "donation_threshold": "Prahová hodnota na dar",
       "donation_threshold_all": "Všechny zveřejněné příspěvky (bez minimálního filtru)",
       "party_threshold": "Prahová hodnota pro zahrnutí strany",
-      "party_threshold_value": "{type, select, count {≥ {count} darů} sum {≥ {sum} kumulativně} other {≥ {count} darů nebo ≥ {sum} kumulativně}}",
+      "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}}} sum {≥ {sum} kumulativně} other {≥ {count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}} nebo ≥ {sum} kumulativně}}",
       "party_threshold_all": "Zahrnuty všechny vykazované strany",
       "granularity": "Granularita dat",
       "granularity_individual": "Jednotlivé transakce a záznamy o dárcích",
@@ -1263,7 +1263,7 @@
       "default": "DonationWatch uplatňuje pro tuto datovou sadu minimální prahovou hodnotu {amount} na transakci.",
       "note": "Tento limit jsme nastavili, abychom se vyhnuli nadměrnému množství drobných darů, a může být vyšší než minimální částka exportovaná zdrojovým registrem. Příspěvky s absolutní hodnotou pod touto částkou jsou odfiltrovány.",
       "all": "Tento datový soubor obsahuje všechny zveřejněné dary bez filtru minimální částky.",
-      "party": "Prahová hodnota pro zahrnutí strany: Abychom se zaměřili na aktivní politické subjekty, jsou do kompilované datové sady zahrnuty pouze strany s {type, select, count {alespoň {count} zdokumentovanými dary} sum {alespoň {sum} v kumulativních darech} other {alespoň {count} zdokumentovanými dary nebo {sum} v kumulativních darech}}.",
+      "party": "Prahová hodnota pro zahrnutí strany: Abychom se zaměřili na aktivní politické subjekty, jsou do kompilované datové sady zahrnuty pouze strany s {type, select, count {alespoň {count, plural, one {{formattedCount} zdokumentovaným darem} few {{formattedCount} zdokumentovanými dary} other {{formattedCount} zdokumentovanými dary}}} sum {alespoň {sum} v kumulativních darech} other {alespoň {count, plural, one {{formattedCount} zdokumentovaným darem} few {{formattedCount} zdokumentovanými dary} other {{formattedCount} zdokumentovanými dary}} nebo {sum} v kumulativních darech}}.",
       "party_all": "Zahrnutí stran: Zahrnuty jsou všechny politické strany s platnými vykázanými příspěvky nad prahem transakce.",
       "net_positive": "Vrácené dary a filtrování nulového součtu: Některé registry evidují vrácené či refundované příspěvky jako záporné položky. Dárci nebo přijímající strany, jejichž kumulativní čistý součet příspěvků v celé datové sadě je nulový nebo záporný, jsou vyloučeni."
     },
@@ -1281,8 +1281,8 @@
     },
     "anonymisation": {
       "summary": "Rozlišujeme mezi redakcemi provedenými přímo zveřejňujícím orgánem a diskreční anonymizací na základě žádosti.",
-      "upstream": "Redigováno úřadem: {count} dárcovských záznamů bylo úřadem před zveřejněním skryto.",
-      "by_request": "Anonymizováno na žádost: {count} jmen dárců bylo odstraněno na žádost, přičemž částky transakcí a stranické součty zůstaly zachovány."
+      "upstream": "Redigováno úřadem: {count, plural, one {{formattedCount} dárcovský záznam byl úřadem před zveřejněním skryt} few {{formattedCount} dárcovské záznamy byly úřadem před zveřejněním skryty} other {{formattedCount} dárcovských záznamů bylo úřadem před zveřejněním skryto}}.",
+      "by_request": "Anonymizováno na žádost: {count, plural, one {{formattedCount} jméno dárce bylo odstraněno} few {{formattedCount} jména dárců byla odstraněna} other {{formattedCount} jmen dárců bylo odstraněno}} na žádost, přičemž částky transakcí a stranické součty zůstaly zachovány."
     },
     "licence": {
       "output": "Naše kompilovaná, normalizovaná datová sada a vizualizace jsou publikovány pod licencí {licence}.",

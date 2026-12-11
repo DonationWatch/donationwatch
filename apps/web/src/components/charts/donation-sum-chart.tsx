@@ -2,7 +2,10 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
-import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
+import {
+  formatCompactCountryCurrency,
+  formatNumber,
+} from "@donationwatch/core/utils/formatter";
 import { useState } from "react";
 
 import {
@@ -90,6 +93,10 @@ export const DonationSumChart = ({
             country,
           ),
           count: filteredYearDonationCount,
+          formattedCount: formatNumber(
+            browserBasedLocale,
+            filteredYearDonationCount,
+          ),
         })
       : undefined;
 

@@ -259,9 +259,15 @@ export default async function Page(
                   t={tMethodology}
                   translationId="profile.volume_value"
                   variables={{
-                    count: <FormattedNumber value={totalDonationCount} />,
+                    count: totalDonationCount,
+                    formattedCount: (
+                      <FormattedNumber value={totalDonationCount} />
+                    ),
                     sum: <FormattedCountryCurrency value={totalDonationSum} />,
-                    parties: <FormattedNumber value={parties.length} />,
+                    parties: parties.length,
+                    formattedParties: (
+                      <FormattedNumber value={parties.length} />
+                    ),
                   }}
                 />
               </KeyValueRow>
@@ -303,7 +309,8 @@ export default async function Page(
                   translationId="profile.party_threshold_value"
                   variables={{
                     type: partyThresholdType,
-                    count: (
+                    count: knownPartyRequirements.count,
+                    formattedCount: (
                       <FormattedNumber value={knownPartyRequirements.count} />
                     ),
                     sum: (
@@ -437,7 +444,8 @@ export default async function Page(
                   translationId="threshold.party"
                   variables={{
                     type: partyThresholdType,
-                    count: (
+                    count: knownPartyRequirements.count,
+                    formattedCount: (
                       <FormattedNumber value={knownPartyRequirements.count} />
                     ),
                     sum: (

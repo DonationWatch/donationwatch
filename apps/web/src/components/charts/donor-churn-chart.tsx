@@ -87,7 +87,8 @@ export const DonorChurnChart = ({
           cameBack: t("came_back"),
           lost: t("lost"),
           incompleteYear: t("incomplete_year"),
-          netChange: (net) => t("net_change", { net }),
+          netChange: (net, formattedNet) =>
+            t("net_change", { net, formattedNet }),
           lostSum: (sum) => t("lost_sum", { sum }),
         },
         backgroundColor,

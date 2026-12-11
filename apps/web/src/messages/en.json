@@ -53,13 +53,13 @@
   },
   "page_title": {
     "years": {
-      "description": "{partial, select, true {So far in {year}, {parties} parties in {country} have received {sum} from {count} donations over {minAmount}.} other {In {year}, {parties} parties in {country} received a total of {sum} from {count} donations over {minAmount}.}}",
+      "description": "{partial, select, true {So far in {year}, {parties, plural, one {{formattedParties} party in {country} has received} other {{formattedParties} parties in {country} have received}} {sum} from {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} over {minAmount}.} other {In {year}, {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}} in {country} received a total of {sum} from {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} over {minAmount}.}}",
       "largest_donation": "Largest donation: {amount} from {donor} to {party}.",
       "top_parties": "Top recipients: {parties}.",
       "overview": "Political Party Donations in {country} ({year}) – Annual Overview & Funding Breakdown",
       "changes": "Recent changes in political party donations in {country} for {year}",
       "donors": "Political Party Donors List & Top Contributors in {country} ({year})",
-      "donors_description": "{partial, select, true {So far in {year}, political parties in {country} have received {sum} from {donorCount, plural, one {{donors} donor} other {{donors} donors}}.} other {In {year}, political parties in {country} received {sum} from {donorCount, plural, one {{donors} donor} other {{donors} donors}}.}}",
+      "donors_description": "{partial, select, true {So far in {year}, political parties in {country} have received {sum} from {donorCount, plural, one {{formattedDonorCount} donor} other {{formattedDonorCount} donors}}.} other {In {year}, political parties in {country} received {sum} from {donorCount, plural, one {{formattedDonorCount} donor} other {{formattedDonorCount} donors}}.}}",
       "top_donors": "Top donors: {donors}.",
       "timeline": "Timeline of political party donations in {country} for {year}",
       "origin": "Geographical overview of party donations in {country} for {year}"
@@ -69,7 +69,7 @@
       "changes": "Recent changes in {party} donations ({country})",
       "timeline": "{party} Funding Timeline & Donation History ({country})",
       "origin": "Geographical overview of {party} donations ({country})",
-      "description": "{party} ({country}): {sum} from {count} donations over {minimumAmount} since {year}.",
+      "description": "{party} ({country}): {sum} from {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} over {minimumAmount} since {year}.",
       "description_latest": "{partial, select, true {{party} ({country}) has received {yearSum} in donations so far in {year} and {sum} since {firstYear}.} other {{party} ({country}) received {yearSum} in donations in {year} and {sum} since {firstYear}.}}",
       "top_donors": "Top donors: {donors}.",
       "top_donors_year": "Top donors in {year}: {donors}.",
@@ -79,7 +79,7 @@
     },
     "donor": {
       "overview": "{donor} – {sum} in Political Donations ({country})",
-      "description": "See where {donor}’s political donations went. {sum} donated across {count} contributions to {parties} parties in {country} since {minYear}."
+      "description": "See where {donor}’s political donations went. {sum} donated across {count, plural, one {{formattedCount} contribution} other {{formattedCount} contributions}} to {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}} in {country} since {minYear}."
     }
   },
   "chart": {
@@ -89,7 +89,7 @@
     "filtered": "filtered dataset"
   },
   "over_min_public_amount": "over {amount}",
-  "over_threshold": "{type, select, count {only parties ≥ {count} donations} sum {only parties ≥ {sum}} other {only parties ≥ {count} donations or ≥ {sum}}}",
+  "over_threshold": "{type, select, count {only parties ≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {only parties ≥ {sum}} other {only parties ≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or ≥ {sum}}}",
   "prelim_data": "preliminary data since {year}",
   "common": {
     "date": "Date",
@@ -197,7 +197,7 @@
     "what": {
       "title": "What is this?",
       "summary": "Party donations are an important part of politics. They are an important indicator of political support.\n\nWe try to present this data clearly and comprehensibly.",
-      "threshold": "Due to the high number of minor political parties, we only track donations for parties that meet a specific threshold. The current threshold is set at {type, select, count {{count} donations} sum {a total of {sum}} other {{count} donations or a total of {sum}}} in contributions to that party, regardless of the size of individual donations.",
+      "threshold": "Due to the high number of minor political parties, we only track donations for parties that meet a specific threshold. The current threshold is set at {type, select, count {{count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {a total of {sum}} other {{count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or a total of {sum}}} in contributions to that party, regardless of the size of individual donations.",
       "no_donors": "Due to national regulations, {country} does not publish the identities of individual political donors. Consequently, we do not displays audited total aggregate amounts per party rather than individual transaction records. Features like \"Top Donors\" or \"Donor Search\" are disabled for this region.",
       "source": {
         "austria": "The data used here comes from the Austrian Court of Audit and includes all party donations documented there since 2012.\n\nPlease note: Before July 8, 2019, political parties had to report individual donations of over 51,000 euros (until 2018 over 50,000 euros) to the ACA. Since July 2019, the reporting limit has been 2,500 euros.\n\nThe parties' data is normally updated on a quarterly basis.",
@@ -255,7 +255,7 @@
     "title": "Party donations",
     "subtitle": "Cumulative sum of published donations to each party in {country}, {years}.",
     "goto_year": "Go to year {year}",
-    "no_date_omitted": "Excludes {count} donations ({sum}) where the source provided only a year.",
+    "no_date_omitted": "Excludes {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} ({sum}) where the source provided only a year.",
     "no_data": {
       "title": "No data available",
       "summary": "We're sorry, but we don't have any donation data for {year} yet.",
@@ -266,10 +266,10 @@
     "title": "Overview",
     "detail": {
       "title": "Political party donations in {country}, {years}",
-      "lead": "{partial, select, true {So far in {years}, {partyCount, plural, one {# party} other {# parties}} in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.} other {In {years}, {partyCount, plural, one {# party} other {# parties}} in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.}}",
+      "lead": "{partial, select, true {So far in {years}, {partyCount, plural, one {{formattedPartyCount} party} other {{formattedPartyCount} parties}} in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.} other {In {years}, {partyCount, plural, one {{formattedPartyCount} party} other {{formattedPartyCount} parties}} in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.}}",
       "biggest": "{count, plural, one {The largest single donation was {donations}.} other {The largest single donations were {donations}.}}",
       "donation_item": "{amount} from {donor} to {party} ({date})",
-      "most_donations": "The {party} received the most donations with a total of {count} contributions, amounting to {sum}.",
+      "most_donations": "The {party} received the most donations with a total of {count, plural, one {{formattedCount} contribution} other {{formattedCount} contributions}}, amounting to {sum}.",
       "highest_sum": "The 5 parties with the highest total donations are {parties}.",
       "toc_title": "Top parties"
     },
@@ -305,11 +305,11 @@
       "subtitle": "Total published contributions by individual donors to each political party in {country}, {years}.",
       "summary": "The Treemap visualizes the party donations in a clearly structured display. The top level shows the individual donors, who are represented by rectangles whose size is proportional to the amount of their donations.",
       "summary2": "Below each donor are further rectangles representing the respective recipient parties. This hierarchical arrangement provides a quick overview of the distribution of donations and shows at a glance how many recipients each donor has supported.",
-      "unique_donors": "The number of different donors in {years} amounts to {count} donors.",
+      "unique_donors": "The number of different donors in {years} amounts to {count, plural, one {{formattedCount} donor} other {{formattedCount} donors}}.",
       "biggest_donor": "The highest total donation of {amount} came from {donor}.",
-      "most_donations": "With {count} donations (total amount: {sum}), {donor} tops the list of the most frequent individual donors.",
-      "most_unique_parties": "{donor} made donations to a total of {count} different parties (total amount: {sum}), showing the greatest diversity among the donation recipients.",
-      "top_3": "In {years}, the top {amount} donors are {donors}.",
+      "most_donations": "With {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} (total amount: {sum}), {donor} tops the list of the most frequent individual donors.",
+      "most_unique_parties": "{donor} made donations to a total of {count, plural, one {{formattedCount} party} other {{formattedCount} different parties}} (total amount: {sum}), showing the greatest diversity among the donation recipients.",
+      "top_3": "In {years}, {count, plural, one {the top donor is {donors}} other {the top {formattedCount} donors are {donors}}}.",
       "toc_title": "Donor overview"
     },
     "list": {
@@ -324,10 +324,10 @@
       "title": "Distribution of donors by number of unique recipients",
       "subtitle": "Number of unique political parties that received published contributions from individual donors in {country}, {years}.",
       "p0": "This chart provides an overview of how individual donors distribute their contributions among political parties, highlighting whether donors tend to focus their support on a single party or spread it across several parties over time.",
-      "p1": "In {years}, the highest number of different parties supported by a single donor was {max}. Only {donors} donor contributed to {max} parties. On average, each donor supported {mean} parties (median: {median}).",
-      "p2": "With {singlePartyDonors} out of {totalDonors} donors, {percentage} of donors contributed to just one party.",
-      "tooltip": "{donors} donors • {parties} unique parties",
-      "item": "{donors} donors donated to {parties} parties",
+      "p1": "In {years}, the highest number of different parties supported by a single donor was {formattedMax}. {donors, plural, one {Only {formattedDonors} donor} other {Only {formattedDonors} donors}} contributed to {max, plural, one {{formattedMax} party} other {{formattedMax} parties}}. On average, each donor supported {mean, plural, one {{formattedMean} party} other {{formattedMean} parties}} (median: {median}).",
+      "p2": "With {formattedSinglePartyDonors} out of {totalDonors, plural, one {{formattedTotalDonors} donor} other {{formattedTotalDonors} donors}}, {percentage} of donors contributed to just one party.",
+      "tooltip": "{donors, plural, one {{formattedDonors} donor} other {{formattedDonors} donors}} • {parties, plural, one {{formattedParties} unique party} other {{formattedParties} unique parties}}",
+      "item": "{donors, plural, one {{formattedDonors} donor donated} other {{formattedDonors} donors donated}} to {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}}",
       "toc_title": "Recipients per donor"
     }
   },
@@ -340,7 +340,7 @@
       "summary": "View the interactive line chart below to track the donation history of each political party over time. The x-axis represents the dates, while the y-axis shows the amount of money donated. Each political party is represented by a distinct line that grows with each donation.",
       "toc_title": "Timeline"
     },
-    "days": "In {country}, throughout {years}, donations were tracked on {n} unique days."
+    "days": "In {country}, throughout {years}, donations were tracked on {count, plural, one {{formattedCount} unique day} other {{formattedCount} unique days}}."
   },
   "per_year_party": {
     "title": "Donations to {party} per year",
@@ -350,9 +350,9 @@
     "title": "Donations per month",
     "subtitle": "Monthly sum of published donations to each party in {country}, {years}.",
     "description": "This stacked bar chart illustrates monthly donation data for multiple political parties. The x-axis shows months, the y-axis represents donation sums, and each bar is segmented by color to display individual party contributions, allowing for easy comparison of party donations within and across months.",
-    "highest_sum": "{month} had the highest total donations, with a combined count of {count} donations amounting to {sum}.",
-    "most_months": "{party} received donations in {count} months, the most months with contributions among all parties.",
-    "month_most_donations": "The month with the highest donation count was {month}, which received a total of {count} individual donations."
+    "highest_sum": "{month} had the highest total donations, with a combined count of {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} amounting to {sum}.",
+    "most_months": "{party} received donations in {count, plural, one {{formattedCount} month} other {{formattedCount} months}}, the most months with contributions among all parties.",
+    "month_most_donations": "The month with the highest donation count was {month}, which received a total of {count, plural, one {{formattedCount} individual donation} other {{formattedCount} individual donations}}."
   },
   "per_year": {
     "title": "Donations per year",
@@ -381,7 +381,7 @@
         "description": "Total published contributions to {party} in {country} by donor type."
       },
       "p0": "These charts group reported political donations by donor type (for example, individuals, companies, and public funds). The per-year view shows how much each donor type gave in each year. The treemap sizes each box by the total in the selected period and names the largest contributors inside each donor type.",
-      "p1": "The donations to {party} in this view come from {count} distinct donor types.",
+      "p1": "The donations to {party} in this view come from {count, plural, one {{formattedCount} donor type} other {{formattedCount} distinct donor types}}.",
       "p2": "Below the charts, donor types are ranked by their total contributions, from highest to lowest:",
       "answer": {
         "type": "{type, select, 1 {individuals} 2 {companies} 3 {trade unions} 4 {public funds} 5 {unincorporated associations} 6 {registered political parties} 7 {trusts} 8 {friendly societies} 9 {limited liability partnerships} 10 {building societies} 11 {non-profit legal entities} 12 {anonymized donors} other {other donors}}",
@@ -407,7 +407,7 @@
         "description": "Total published contributions to {party} in {country} by donation type."
       },
       "p0": "Political contributions to {party} are categorized by donation type to provide transparency into how the party is funded.",
-      "all_single": "All recorded contributions to {party} were received as {type}, totaling {amount} ({percentage}) across {count} documented records.",
+      "all_single": "All recorded contributions to {party} were received as {type}, totaling {amount} ({percentage}) across {count, plural, one {{formattedCount} documented record} other {{formattedCount} documented records}}.",
       "largest_share": "The largest share of funding was received as {type}, accounting for {amount} ({percentage} of all contributions).",
       "remaining_share": "The remaining contributions were received as {types}.",
       "summary_item": "{amount} ({percentage}) as {type}",
@@ -416,7 +416,7 @@
     "qa": {
       "sum": {
         "q": "How much has {party} received in donations?",
-        "a": "{party} has received {sum} in total donations from {count} documented donations."
+        "a": "{party} has received {sum} in total donations from {count, plural, one {{formattedCount} documented donation} other {{formattedCount} documented donations}}."
       },
       "top_donors": {
         "q": "Who funds {party} and who are its top donors?",
@@ -432,7 +432,7 @@
       },
       "frequent_donor": {
         "q": "Who has made the most donations to {party}?",
-        "a": "{donor} has made the most donations to {party} with {count} separate donations totaling {sum}."
+        "a": "{donor} has made the most donations to {party} with {count, plural, one {{formattedCount} donation} other {{formattedCount} separate donations}} totaling {sum}."
       }
     },
     "overview": {
@@ -460,7 +460,7 @@
         "title": "Committees Powering {party}",
         "subtitle": "Breakdown of contributions by recipient committee"
       },
-      "p0": "Capital for {party} is dispersed across {count, plural, one {# registered committee} other {# registered committees}}, including party committees, joint victory funds, and independent Super PACs. In total, {amount} was received through these committees.",
+      "p0": "Capital for {party} is dispersed across {count, plural, one {{formattedCount} registered committee} other {{formattedCount} registered committees}}, including party committees, joint victory funds, and independent Super PACs. In total, {amount} was received through these committees.",
       "top_intro": "Below are the largest contributing committees:"
     },
     "interests": {
@@ -490,7 +490,7 @@
         "core_years": "Out of {total} in donations in {years}, {tracked} ({percent}) comes from direct businesses whose primary activity is in a tracked industry."
       },
       "show_top": "Show top 10 sectors",
-      "show_all": "Show all {count} active sectors",
+      "show_all": "Show all {count, plural, one {{formattedCount} active sector} other {{formattedCount} active sectors}}",
       "note": {
         "prefix": "Note: Industry tags are an enriched overlay on official disclosures.",
         "exposure": "Multi-sector donors appear under each sector they represent, so sector amounts overlap and should not be summed; domain totals count each donor once.",
@@ -533,13 +533,13 @@
     },
     "donor_concentration": {
       "title": "How dependent is {party} on a few major donors?",
-      "chart_title": "Top {count} donors to {party}",
+      "chart_title": "Top {count, plural, one {{formattedCount} donor} other {{formattedCount} donors}} to {party}",
       "chart_subtitle": "Named donors ranked by total amount, with their cumulative share of all disclosed donations.",
-      "intro": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count} largest named donors to {party} and plots their cumulative share of all disclosed donations.",
+      "intro": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count, plural, one {{formattedCount} largest named donor} other {{formattedCount} largest named donors}} to {party} and plots their cumulative share of all disclosed donations.",
       "top_donor": "The largest named donor to {party}, {donor}, contributed {amount} ({share} of all disclosed donations).",
       "top_groups_5_and_10": "The 5 largest donors accounted for {top5Share}, and the 10 largest accounted for {top10Share}.",
       "top_groups_5": "The 5 largest donors accounted for {top5Share}.",
-      "half_reached": "{half, plural, one {{formattedHalf} of {formattedTotal} named donors accounted for half of all disclosed donations.} other {{formattedHalf} of {formattedTotal} named donors together accounted for half of all disclosed donations.}}",
+      "half_reached": "{half, plural, one {{formattedHalf} of {total, plural, one {{formattedTotal} named donor} other {{formattedTotal} named donors}} accounted for half of all disclosed donations.} other {{formattedHalf} of {total, plural, one {{formattedTotal} named donor} other {{formattedTotal} named donors}} together accounted for half of all disclosed donations.}}",
       "half_not_reached": "No group of named donors together accounted for half of all disclosed donations.",
       "chart": {
         "amount": "Amount per donor",
@@ -550,7 +550,7 @@
         "share_up_to_here": "Cumulative share including larger donors: {share}"
       },
       "chart_subtitle_without_public_funds": "Named donors ranked by total amount, with their cumulative share of all disclosed donations (excluding state funding).",
-      "intro_without_public_funds": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count} largest named donors to {party} and plots their cumulative share of all disclosed donations (excluding state funding).",
+      "intro_without_public_funds": "A party that relies on a handful of major donors may be more dependent on them. This chart ranks the {count, plural, one {{formattedCount} largest named donor} other {{formattedCount} largest named donors}} to {party} and plots their cumulative share of all disclosed donations (excluding state funding).",
       "toc_title": "Donor concentration"
     },
     "donor_churn": {
@@ -561,7 +561,7 @@
       "needs_two_years": "Comparing new and returning donors requires disclosed donations to {party} across at least two years.",
       "since_first_year": "{count, plural, one {Since {year}, {formattedCount} named donor has made a disclosed donation to {party} for the first time.} other {Since {year}, {formattedCount} named donors have made a disclosed donation to {party} for the first time.}}",
       "avg_retention": "On average, {share} of a year's donors donated again the following year.",
-      "came_back_total": "{count, plural, one {Once, a donor returned after a break of one year or more.} other {{formattedCount} times, a donor returned after a break of one year or more.}}",
+      "came_back_total": "{count, plural, =1 {Once, a donor returned after a break of one year or more.} one {{formattedCount} time, a donor returned after a break of one year or more.} other {{formattedCount} times, a donor returned after a break of one year or more.}}",
       "last_year_new": "{count, plural, one {In {year}, {formattedCount} donor gave to {party} for the first time, contributing {amount} ({share} of named-donor funding that year).} other {In {year}, {formattedCount} donors gave to {party} for the first time, contributing {amount} ({share} of named-donor funding that year).}}",
       "last_year_stayed": "{count, plural, one {{formattedCount} donor also gave in {prevYear}, contributing {amount}.} other {{formattedCount} donors also gave in {prevYear}, contributing {amount}.}}",
       "last_year_came_back": "{count, plural, one {{formattedCount} donor returned after a break, contributing {amount}.} other {{formattedCount} donors returned after a break, contributing {amount}.}}",
@@ -577,7 +577,7 @@
         "came_back": "Returned",
         "lost": "Lost",
         "incomplete_year": "incomplete year",
-        "net_change": "Net change: {net} donors",
+        "net_change": "Net change: {net, plural, one {{formattedNet} donor} other {{formattedNet} donors}}",
         "lost_sum": "{sum} the year before"
       },
       "chart_subtitle_without_public_funds": "Named donors per year, excluding anonymous donations, pooled small donations, and state funding. A hatched bar marks an incomplete year.",
@@ -605,11 +605,11 @@
     "country": {
       "title": "Donations from {country}",
       "subtitle": "Total published donations by state of origin in {country}, {years}.",
-      "summary": "Between the years {from} and {until}, donations were recorded from {stateCount} different federal states. The state with the highest donation amount is {highestState} with {highestSum}. The majority of donations, specifically {largesDonationCountNum}, came from {largesDonationCountState}."
+      "summary": "Between the years {from} and {until}, donations were recorded from {stateCount, plural, one {{formattedStateCount} federal state} other {{formattedStateCount} different federal states}}. The state with the highest donation amount is {highestState} with {highestSum}. The majority of donations, specifically {largesDonationCountNum}, came from {largesDonationCountState}."
     },
     "elsewhere": {
       "title": "Donations from outside {country}",
-      "summary": "Between the years {from} and {until}, donations were recorded from {countryCount} different countries. The country with the highest donation amount is {highestCountry} with {highestSum}. The majority of donations, specifically {largesDonationCountNum}, came from {largesDonationCountState}.",
+      "summary": "Between the years {from} and {until}, donations were recorded from {countryCount, plural, one {{formattedCountryCount} country} other {{formattedCountryCount} different countries}}. The country with the highest donation amount is {highestCountry} with {highestSum}. The majority of donations, specifically {largesDonationCountNum}, came from {largesDonationCountState}.",
       "toc_title": "Outside {country}"
     }
   },
@@ -619,7 +619,7 @@
     "active_period": "Active period",
     "type": "Donor type",
     "registration_number": "Company number",
-    "summary": "{donor} has made a total of {sum} in the form of {count} individual donations. The average donation size is {avg}. The donations were distributed to {parties} different parties.",
+    "summary": "{donor} has made a total of {sum} in the form of {count, plural, one {{formattedCount} individual donation} other {{formattedCount} individual donations}}. The average donation size is {avg}. The donations were distributed to {parties, plural, one {{formattedParties} party} other {{formattedParties} different parties}}.",
     "oldest": "The first donation after {minYear} was made on {date} with an amount of {amount} to the {party}.",
     "newest": "The most recent donation was made on {date}, with {amount} going to the {party}.",
     "most_donations": "The most frequent donations were made to the {list}.",
@@ -662,7 +662,7 @@
       "overview": "Public campaign transparency filings disclose that {viaSum} of {donor}'s total political contributions ({pct} of all {donorSum} tracked) was routed through intermediary committees.",
       "direct_donations": "Direct donations accounted for {amount}.",
       "downstream_title": "Downstream Political Alignment",
-      "downstream_overview": "Examining the ultimate beneficiaries of channeled contributions, the entirety of routed funds was distributed across {count, plural, one {# political movement} other {# political movements}}.",
+      "downstream_overview": "Examining the ultimate beneficiaries of channeled contributions, the entirety of routed funds was distributed across {count, plural, one {{formattedCount} political movement} other {{formattedCount} political movements}}.",
       "downstream_primary": "The primary recipient was {party}, accounting for {amount} ({pct}) of all routed funds.",
       "downstream_followed_by": "Followed by {list}.",
       "downstream_item": "{party} at {amount} ({pct})",
@@ -670,7 +670,7 @@
       "table_intro_years": " between {earliestYear} and {latestYear}",
       "intermediate_entity": "Intermediate Entity",
       "transactions": "Transactions",
-      "checks": "{count, plural, one {# check} other {# checks}}",
+      "checks": "{count, plural, one {{formattedCount} check} other {{formattedCount} checks}}",
       "toc_title": "Conduits & routed giving"
     },
     "toc_title": "Overview"
@@ -1061,7 +1061,7 @@
     "comparing": "Comparing",
     "years": "Years",
     "top_3_donors": "Top 3 donors",
-    "n_donations": "{count} donations",
+    "n_donations": "{count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}",
     "donor_type": "Donor type",
     "donor": "Donor",
     "overview": {
@@ -1209,11 +1209,11 @@
       "cadence": "Update cadence",
       "cadence_value": "{cadence, select, annual {Annual} quarterly {Quarterly} other {Periodic}}",
       "volume": "Compiled dataset volume",
-      "volume_value": "{count} records ({sum}) across {parties} parties",
+      "volume_value": "{count, plural, one {{formattedCount} record} other {{formattedCount} records}} ({sum}) across {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}}",
       "donation_threshold": "Per-donation threshold",
       "donation_threshold_all": "All published contributions (no minimum filter)",
       "party_threshold": "Party inclusion threshold",
-      "party_threshold_value": "{type, select, count {≥ {count} donations} sum {≥ {sum} cumulative} other {≥ {count} donations or ≥ {sum} cumulative}}",
+      "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {≥ {sum} cumulative} other {≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or ≥ {sum} cumulative}}",
       "party_threshold_all": "All reported parties included",
       "granularity": "Data granularity",
       "granularity_individual": "Individual transaction & donor records",
@@ -1247,7 +1247,7 @@
       "default": "DonationWatch applies a minimum inclusion threshold of {amount} per transaction for this dataset.",
       "note": "This threshold is configured by us to avoid an excessive volume of small donations, and may be higher than the minimum amount exported by the upstream registry. Contributions with an absolute value below this amount are filtered out.",
       "all": "This dataset includes all published contributions without a minimum amount filter.",
-      "party": "Party-level inclusion threshold: To focus on active political entities, only parties with {type, select, count {at least {count} documented donations} sum {at least {sum} in cumulative donations} other {at least {count} documented donations or {sum} in cumulative donations}} are included in the compiled dataset.",
+      "party": "Party-level inclusion threshold: To focus on active political entities, only parties with {type, select, count {at least {count, plural, one {{formattedCount} documented donation} other {{formattedCount} documented donations}}} sum {at least {sum} in cumulative donations} other {at least {count, plural, one {{formattedCount} documented donation} other {{formattedCount} documented donations}} or {sum} in cumulative donations}} are included in the compiled dataset.",
       "party_all": "Party-level inclusion: All political parties with valid reported contributions above the transaction threshold are included.",
       "net_positive": "Refunds and net-zero filtering: Some registers record returned or refunded contributions as negative entries. Donors or recipient parties whose cumulative net contribution sum across the dataset is zero or negative are excluded."
     },
@@ -1265,8 +1265,8 @@
     },
     "anonymisation": {
       "summary": "We distinguish between redactions made upstream by the publishing authority and discretionary anonymisations actioned upon request.",
-      "upstream": "Redacted upstream: {count} donor records were withheld by the authority prior to publication.",
-      "by_request": "Anonymised by request: {count} donor names have been removed upon request, while preserving transaction sums and party totals."
+      "upstream": "Redacted upstream: {count, plural, one {{formattedCount} donor record was withheld} other {{formattedCount} donor records were withheld}} by the authority prior to publication.",
+      "by_request": "Anonymised by request: {count, plural, one {{formattedCount} donor name has been removed} other {{formattedCount} donor names have been removed}} upon request, while preserving transaction sums and party totals."
     },
     "licence": {
       "output": "Our compiled, normalized dataset and visualizations are released under the {licence} licence.",

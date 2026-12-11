@@ -212,6 +212,10 @@ export const buildLocalizedCountryFooter = (
               ? "count"
               : "both",
         count: country.knownPartyRequirements.count,
+        formattedCount: formatNumber(
+          locale,
+          country.knownPartyRequirements.count,
+        ),
         sum: formatCompactCountryCurrency(
           locale,
           country.knownPartyRequirements.sum,

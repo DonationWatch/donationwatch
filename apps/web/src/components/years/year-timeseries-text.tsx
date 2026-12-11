@@ -7,9 +7,13 @@ import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { donationYear } from "@donationwatch/core/utils/date";
-import { formatYearsRange } from "@donationwatch/core/utils/formatter";
+import {
+  formatNumber,
+  formatYearsRange,
+} from "@donationwatch/core/utils/formatter";
 
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 export const YearTimeseriesText = ({
@@ -24,6 +28,7 @@ export const YearTimeseriesText = ({
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tCountries = useTranslations("countries");
+  const browserBasedLocale = useBrowserBasedLocale();
 
   const yearsSet = new Set<string>(years);
   const partiesSet = new Set<string>(parties.map((p) => p[PartyField.Id]));
@@ -43,7 +48,11 @@ export const YearTimeseriesText = ({
       {t("timeline.days", {
         years: formatYearsRange(years),
         country: getCountryName(country, tCountries),
-        n: uniqueDonationDates.size,
+        count: uniqueDonationDates.size,
+        formattedCount: formatNumber(
+          browserBasedLocale,
+          uniqueDonationDates.size,
+        ),
       })}
     </p>
   );

@@ -56,6 +56,7 @@ export const YearsOverviewSummary = ({
         years: formatYearsRange(years),
         country: countryName,
         partyCount,
+        formattedPartyCount: formatNumber(browserBasedLocale, partyCount),
         sum: formatCountryCurrency(browserBasedLocale, sum, country),
         count,
         formattedCount: formatNumber(browserBasedLocale, count),

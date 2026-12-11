@@ -3,6 +3,7 @@
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import {
   formatCompactCountryCurrency,
+  formatNumber,
   formatTwoDigitDate,
 } from "@donationwatch/core/utils/formatter";
 import { getBuild } from "@donationwatch/data/loader/build";
@@ -336,6 +337,10 @@ const ExpandableCardFooter = ({
                       ? "count"
                       : "both",
                 count: country.knownPartyRequirements.count,
+                formattedCount: formatNumber(
+                  browserBasedLocale,
+                  country.knownPartyRequirements.count,
+                ),
                 sum: formatCompactCountryCurrency(
                   browserBasedLocale,
                   Math.max(0, country.knownPartyRequirements.sum),

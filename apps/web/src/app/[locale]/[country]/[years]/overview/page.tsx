@@ -142,8 +142,10 @@ export async function generateMetadata(
     year: yearRange,
     country: countryName,
     parties: fundedParties.length,
+    formattedParties: formatNumber(locale, fundedParties.length),
     sum: formatAmount(sum),
-    count: formatNumber(locale, count),
+    count,
+    formattedCount: formatNumber(locale, count),
     minAmount: formatAmount(countryConfig.minPublicDonationAmount),
   });
 

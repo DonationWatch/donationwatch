@@ -1,7 +1,10 @@
 "use client";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
+import {
+  formatCountryCurrency,
+  formatNumber,
+} from "@donationwatch/core/utils/formatter";
 
 import { RankBadge } from "@/components/donations/ranking-item";
 import { ArticleSection } from "@/components/layout/article";
@@ -47,6 +50,7 @@ export const PartyOriginalReceivers = () => {
             {tCommittees("p0", {
               party: partyName,
               count: committeeCount,
+              formattedCount: formatNumber(browserBasedLocale, committeeCount),
               amount: formattedAmount,
             })}
           </p>

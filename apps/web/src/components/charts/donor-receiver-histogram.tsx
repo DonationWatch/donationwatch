@@ -3,6 +3,8 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
+import { formatNumber } from "@donationwatch/core/utils/formatter";
+
 import { usePartiesMap } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useChart } from "@/hooks/use-chart";
@@ -61,8 +63,13 @@ export const DonorReceiverHistogram = ({
     backgroundColor,
     isDark,
     seriesName: t("years.title"),
-    formatTooltip: (donors, partyCount) =>
-      t("donors.histogram.tooltip", { donors, parties: partyCount }),
+    formatTooltip: (donorCount, partyCount) =>
+      t("donors.histogram.tooltip", {
+        donors: donorCount,
+        formattedDonors: formatNumber(browserBasedLocale, donorCount),
+        parties: partyCount,
+        formattedParties: formatNumber(browserBasedLocale, partyCount),
+      }),
     parties,
     years,
   });

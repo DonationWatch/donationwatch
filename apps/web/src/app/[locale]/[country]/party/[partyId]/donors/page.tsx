@@ -111,7 +111,8 @@ export async function generateMetadata(
     baseDescription = tPageTitle("party.description", {
       year: firstYear,
       party: partyDisplayName,
-      count: formatNumber(locale, count),
+      count,
+      formattedCount: formatNumber(locale, count),
       minimumAmount: formatCompactCountryCurrency(
         locale,
         countryConfig.minPublicDonationAmount,

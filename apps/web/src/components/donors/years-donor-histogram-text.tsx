@@ -7,6 +7,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
+  formatNumber,
   formatOneFractionNumber,
   formatPercentFormat,
   formatYearsRange,
@@ -124,6 +125,8 @@ const DonorHistogramTextText = ({
 
   const donorsCount = Object.keys(donorReceivers).length;
   const maxBucket = sortedBuckets.at(-1);
+  const maxParties = maxBucket?.receiversCount ?? 0;
+  const maxPartiesDonors = maxBucket?.donorCount ?? 0;
   const justOne = sortedBuckets.find((b) => b.receiversCount === 1);
 
   // compute per-donor counts array, mean and median
@@ -151,10 +154,14 @@ const DonorHistogramTextText = ({
       <p className="mb-6">
         {t("donors.histogram.p1", {
           years: formatYearsRange(years),
-          max: maxBucket?.receiversCount ?? 0,
-          donors: maxBucket?.donorCount ?? 0,
+          max: maxParties,
+          formattedMax: formatNumber(browserBasedLocale, maxParties),
+          donors: maxPartiesDonors,
+          formattedDonors: formatNumber(browserBasedLocale, maxPartiesDonors),
           median: formatOneFractionNumber(browserBasedLocale, median),
-          mean: formatOneFractionNumber(browserBasedLocale, mean),
+          // Rounded like `formattedMean`, so `plural` picks the form of the shown number.
+          mean: Math.round(mean * 10) / 10,
+          formattedMean: formatOneFractionNumber(browserBasedLocale, mean),
         })}
       </p>
       <p className="mb-6"></p>
@@ -165,8 +172,12 @@ const DonorHistogramTextText = ({
               browserBasedLocale,
               justOne.donorCount / donorsCount,
             ),
-            singlePartyDonors: justOne.donorCount,
+            formattedSinglePartyDonors: formatNumber(
+              browserBasedLocale,
+              justOne.donorCount,
+            ),
             totalDonors: donorsCount,
+            formattedTotalDonors: formatNumber(browserBasedLocale, donorsCount),
           })}
         </p>
       ) : null}
@@ -186,6 +197,7 @@ const DonorHistogramTextList = ({
   }[];
 }) => {
   const t = useTranslations();
+  const browserBasedLocale = useBrowserBasedLocale();
   const [expandedBuckets, setExpandedBuckets] = useState<string[]>([]);
   const onToggleExpanded = (state: string) => {
     setExpandedBuckets((prev) =>
@@ -198,6 +210,7 @@ const DonorHistogramTextList = ({
   return (
     <ul className="mb-6 space-y-1">
       {countDonorSums.map(({ receiversCount, donorSums }, idx) => {
+        const partyCount = Number(receiversCount);
         return (
           <li key={receiversCount}>
             <UnrankedRankingItem
@@ -208,7 +221,12 @@ const DonorHistogramTextList = ({
             >
               {t("donors.histogram.item", {
                 donors: donorSums.length,
-                parties: receiversCount,
+                formattedDonors: formatNumber(
+                  browserBasedLocale,
+                  donorSums.length,
+                ),
+                parties: partyCount,
+                formattedParties: formatNumber(browserBasedLocale, partyCount),
               })}
             </UnrankedRankingItem>
           </li>

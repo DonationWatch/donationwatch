@@ -53,13 +53,13 @@
   },
   "page_title": {
     "years": {
-      "description": "{partial, select, true {{year}: Bisher haben {parties} Parteien in {country} {sum} aus {count} Spenden über {minAmount} erhalten.} other {{year}: {parties} Parteien in {country} erhielten insgesamt {sum} aus {count} Spenden über {minAmount}.}}",
+      "description": "{partial, select, true {{year}: Bisher {parties, plural, one {hat {formattedParties} Partei in {country}} other {haben {formattedParties} Parteien in {country}}} {sum} aus {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} über {minAmount} erhalten.} other {{year}: Bei {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}} in {country} gingen insgesamt {sum} aus {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} über {minAmount} ein.}}",
       "largest_donation": "Größte Spende: {amount} von {donor} an {party}.",
       "top_parties": "Top-Empfänger: {parties}.",
       "overview": "Parteispenden {year} ({country}) – Übersicht & Parteienfinanzierung",
       "changes": "Aktuelle Änderungen bei politischen Parteispenden in {country} für {year}",
       "donors": "Parteispenden-Liste & Top-Spender in {country} ({year})",
-      "donors_description": "{partial, select, true {{year}: Bisher haben Parteien in {country} {sum} von {donorCount, plural, one {{donors} Spender} other {{donors} Spendern}} erhalten.} other {{year}: Parteien in {country} erhielten {sum} von {donorCount, plural, one {{donors} Spender} other {{donors} Spendern}}.}}",
+      "donors_description": "{partial, select, true {{year}: Bisher haben Parteien in {country} {sum} von {donorCount, plural, one {{formattedDonorCount} Spender} other {{formattedDonorCount} Spendern}} erhalten.} other {{year}: Parteien in {country} erhielten {sum} von {donorCount, plural, one {{formattedDonorCount} Spender} other {{formattedDonorCount} Spendern}}.}}",
       "top_donors": "Top-Spender: {donors}.",
       "timeline": "Zeitstrahl der politischen Parteispenden in {country} für {year}",
       "origin": "Geografische Übersicht der Parteispenden in {country} für {year}"
@@ -69,7 +69,7 @@
       "changes": "Aktuelle Änderungen der {party}-Spenden ({country})",
       "timeline": "{party}: Spendenentwicklung & Finanzierungshistorie ({country})",
       "origin": "Geografische Übersicht der {party}-Spenden ({country})",
-      "description": "{party} ({country}): {sum} aus {count} Spenden über {minimumAmount} seit {year}.",
+      "description": "{party} ({country}): {sum} aus {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} über {minimumAmount} seit {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} an Spenden bisher im Jahr {year}, {sum} seit {firstYear}.} other {{party} ({country}): {yearSum} an Spenden im Jahr {year}, {sum} seit {firstYear}.}}",
       "top_donors": "Top-Spender: {donors}.",
       "top_donors_year": "Top-Spender {year}: {donors}.",
@@ -79,7 +79,7 @@
     },
     "donor": {
       "overview": "{donor} – {sum} an Parteispenden ({country})",
-      "description": "Erfahren Sie, wohin die politischen Spenden von {donor} geflossen sind. {sum} gespendet in {count} Beiträgen an {parties} Parteien in {country} seit {minYear}."
+      "description": "Erfahren Sie, wohin die politischen Spenden von {donor} geflossen sind. {sum} gespendet in {count, plural, one {{formattedCount} Beitrag} other {{formattedCount} Beiträgen}} an {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}} in {country} seit {minYear}."
     }
   },
   "chart": {
@@ -89,7 +89,7 @@
     "filtered": "gefilterter Datensatz"
   },
   "over_min_public_amount": "über {amount}",
-  "over_threshold": "{type, select, count {nur Parteien mit ≥ {count} Spenden} sum {nur Parteien mit ≥ {sum}} other {nur Parteien mit ≥ {count} Spenden oder ≥ {sum}}}",
+  "over_threshold": "{type, select, count {nur Parteien mit ≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}} sum {nur Parteien mit ≥ {sum}} other {nur Parteien mit ≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} oder ≥ {sum}}}",
   "prelim_data": "vorläufige Daten seit {year}",
   "common": {
     "date": "Datum",
@@ -207,7 +207,7 @@
     "what": {
       "title": "Was ist das?",
       "summary": "Parteispenden sind ein wichtiger Bestandteil der Politik. Sie sind ein wichtiger Indikator für die politische Unterstützung.\n\nWir versuchen diese Daten übersichtlich und verständlich darzustellen.",
-      "threshold": "Aufgrund der hohen Anzahl kleinerer politischer Parteien erfassen wir nur Spenden für Parteien, die eine bestimmte Schwelle erreichen. Die aktuelle Schwelle liegt bei {type, select, count {{count} Spenden} sum {einem Gesamtbetrag von {sum}} other {{count} Spenden oder einem Gesamtbetrag von {sum}}} an Beiträgen für diese Partei, unabhängig von der Höhe einzelner Spenden.",
+      "threshold": "Aufgrund der hohen Anzahl kleinerer politischer Parteien erfassen wir nur Spenden für Parteien, die eine bestimmte Schwelle erreichen. Die aktuelle Schwelle liegt bei {type, select, count {{count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}} sum {einem Gesamtbetrag von {sum}} other {{count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} oder einem Gesamtbetrag von {sum}}} an Beiträgen für diese Partei, unabhängig von der Höhe einzelner Spenden.",
       "no_donors": "Aufgrund nationaler Vorschriften veröffentlicht {country} keine Identitäten einzelner politischer Spender. Daher zeigen wir geprüfte Gesamtbeträge pro Partei anstatt einzelner Transaktionsdaten an. Funktionen wie \"Top-Spender\" oder \"Spendersuche\" sind für diese Region deaktiviert.",
       "source": {
         "austria": "Die hier verwendeten Daten stammen vom Rechnungshof Österreich und umfassen sämtliche dort seit 2012 dokumentierten Parteispenden.\n\nBitte beachten Sie: Vor dem 8. Juli 2019 mussten politische Parteien Einzelspenden über 51.000 Euro (bis 2018 über 50.000 Euro) dem Rechnungshof melden. Seit Juli 2019 liegt die Meldegrenze bei 2.500 Euro.\n\nDie Daten der Parteien werden normalerweise quartalsweise aktualisiert.",
@@ -265,7 +265,7 @@
     "title": "Parteispenden",
     "subtitle": "Kumulierte Summe der veröffentlichten Spenden an jede Partei in {country}, {years}.",
     "goto_year": "Zu {year} springen",
-    "no_date_omitted": "Schließt {count} Spenden ({sum}) aus, bei denen die Quelle nur ein Jahr angegeben hat.",
+    "no_date_omitted": "Schließt {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} ({sum}) aus, für die die Quelle nur ein Jahr angegeben hat.",
     "no_data": {
       "title": "Keine Daten verfügbar",
       "summary": "Es tut uns leid, aber wir haben noch keine Spendendaten für {year}.",
@@ -276,10 +276,10 @@
     "title": "Übersicht",
     "detail": {
       "title": "Parteispenden in {country} {years}",
-      "lead": "{partial, select, true {{years}: Bisher {partyCount, plural, one {hat # Partei} other {haben # Parteien}} in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten.} other {{years}: {partyCount, plural, one {# Partei erhielt} other {# Parteien erhielten}} in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount}.}}",
+      "lead": "{partial, select, true {{years}: Bisher {partyCount, plural, one {hat {formattedPartyCount} Partei} other {haben {formattedPartyCount} Parteien}} in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten.} other {{years}: {partyCount, plural, one {{formattedPartyCount} Partei erhielt} other {{formattedPartyCount} Parteien erhielten}} in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount}.}}",
       "biggest": "{count, plural, one {Die größte Einzelspende war {donations}.} other {Die größten Einzelspenden waren {donations}.}}",
       "donation_item": "{amount} von {donor} an {party} ({date})",
-      "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count} Zuwendungen und einer Gesamtsumme von {sum}.",
+      "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count, plural, one {{formattedCount} Zuwendung} other {{formattedCount} Zuwendungen}} und einer Gesamtsumme von {sum}.",
       "highest_sum": "Die 5 Parteien mit den höchsten Gesamtsummen an Spenden sind {parties}.",
       "toc_title": "Top-Parteien"
     },
@@ -315,11 +315,11 @@
       "subtitle": "Gesamtsumme der veröffentlichten Beiträge von Einzelspendern an jede Partei in {country}, {years}.",
       "summary": "Die Treemap visualisiert die Parteispenden in einer klar strukturierten Darstellung. Auf der obersten Ebene sind die einzelnen Spender abgebildet, die durch Rechtecke repräsentiert werden, deren Größe proportional zur Höhe ihrer Spenden ist.",
       "summary2": "Unterhalb jedes Spenders befinden sich weitere Rechtecke, die die jeweiligen Empfängerparteien darstellen. Diese hierarchische Anordnung ermöglicht einen schnellen Überblick über die Verteilung der Spenden und zeigt auf einen Blick, wie viele Empfänger jeder Spender unterstützt hat.",
-      "unique_donors": "Die Anzahl der unterschiedlichen Geldgeber in {years} beläuft sich auf {count} Spender.",
+      "unique_donors": "Die Anzahl der unterschiedlichen Geldgeber in {years} beläuft sich auf {count, plural, one {{formattedCount} Spender} other {{formattedCount} Spender}}.",
       "biggest_donor": "Die höchste Gesamtspendensumme von {amount} stammt von {donor}.",
-      "most_donations": "Mit {count} Zuwendungen (Gesamtsumme: {sum}) führt der {donor} die Liste der häufigsten Einzelspender an.",
-      "most_unique_parties": "An insgesamt {count} verschiedene Parteien richtete {donor} seine Spenden (Gesamtsumme: {sum}) und zeigt damit die größte Vielfalt bei den Spendenempfängern.",
-      "top_3": "In {years} sind die größten {amount} Spender: {donors}.",
+      "most_donations": "Mit {count, plural, one {{formattedCount} Zuwendung} other {{formattedCount} Zuwendungen}} (Gesamtsumme: {sum}) führt der {donor} die Liste der häufigsten Einzelspender an.",
+      "most_unique_parties": "An insgesamt {count, plural, one {{formattedCount} Partei} other {{formattedCount} verschiedene Parteien}} richtete {donor} seine Spenden (Gesamtsumme: {sum}) und zeigt damit die größte Vielfalt bei den Spendenempfängern.",
+      "top_3": "In {years} {count, plural, one {ist der größte Spender: {donors}} other {sind die größten {formattedCount} Spender: {donors}}}.",
       "toc_title": "Spenderübersicht"
     },
     "list": {
@@ -334,10 +334,10 @@
       "title": "Verteilung der Spender nach Anzahl der einzigartigen Empfänger",
       "subtitle": "Anzahl der einzigartigen politischen Parteien, die veröffentlichte Spenden von einzelnen Spendern in {country}, {years} erhalten haben.",
       "p0": "Dieses Diagramm gibt einen Überblick darüber, wie einzelne Spender ihre Beiträge unter politischen Parteien aufteilen und zeigt, ob Spender dazu neigen, ihre Unterstützung auf eine einzige Partei zu konzentrieren oder sie im Laufe der Zeit auf mehrere Parteien zu verteilen.",
-      "p1": "Im Jahr {years} lag die höchste Anzahl unterschiedlicher Parteien, die von einem einzelnen Spender unterstützt wurden, bei {max}. Nur {donors} Spender unterstützte {max} Parteien. Im Durchschnitt unterstützte jeder Spender {mean} Parteien (Median: {median}).",
-      "p2": "Von {totalDonors} Spendern haben {singlePartyDonors} nur an eine Partei gespendet, das entspricht {percentage} der Spender.",
-      "tooltip": "{donors} Spender • {parties} eindeutige Parteien",
-      "item": "{donors} Spender haben an {parties} Parteien gespendet",
+      "p1": "Im Jahr {years} lag die höchste Anzahl unterschiedlicher Parteien, die von einem einzelnen Spender unterstützt wurden, bei {formattedMax}. {donors, plural, one {Nur {formattedDonors} Spender unterstützte} other {Nur {formattedDonors} Spender unterstützten}} {max, plural, one {{formattedMax} Partei} other {{formattedMax} Parteien}}. Im Durchschnitt unterstützte jeder Spender {mean, plural, one {{formattedMean} Partei} other {{formattedMean} Parteien}} (Median: {median}).",
+      "p2": "Mit {formattedSinglePartyDonors} von {totalDonors, plural, one {{formattedTotalDonors} Spender} other {{formattedTotalDonors} Spendern}} haben {percentage} der Spender nur an eine Partei gespendet.",
+      "tooltip": "{donors, plural, one {{formattedDonors} Spender} other {{formattedDonors} Spender}} • {parties, plural, one {{formattedParties} eindeutige Partei} other {{formattedParties} eindeutige Parteien}}",
+      "item": "{donors, plural, one {{formattedDonors} Spender hat} other {{formattedDonors} Spender haben}} an {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}} gespendet",
       "toc_title": "Empfänger pro Spender"
     }
   },
@@ -350,7 +350,7 @@
       "summary": "Betrachten Sie das interaktive Liniendiagramm unten, um die Spendengeschichte jeder politischen Partei im Laufe der Zeit nachzuverfolgen. Die x-Achse repräsentiert die Datumsangaben, während die y-Achse den Betrag der Spenden anzeigt. Jede politische Partei wird durch eine separate Linie dargestellt, die mit jeder Spende wächst.",
       "toc_title": "Zeitverlauf"
     },
-    "days": "In {country} wurden in {years} an {n} verschiedenen Tagen Spenden erfasst."
+    "days": "In {country} wurden in {years} an {count, plural, one {{formattedCount} Tag} other {{formattedCount} verschiedenen Tagen}} Spenden erfasst."
   },
   "per_year_party": {
     "title": "Spenden an {party} pro Jahr",
@@ -360,9 +360,9 @@
     "title": "Spenden pro Monat",
     "subtitle": "Monatliche Summe der veröffentlichten Spenden an jede Partei in {country}, {years}.",
     "description": "Dieses gestapelte Balkendiagramm veranschaulicht die monatlichen Spendendaten für mehrere politische Parteien. Die x-Achse zeigt die Monate, die y-Achse stellt die Spendensummen dar, und jeder Balken ist farblich unterteilt, um die einzelnen Parteispenden anzuzeigen, was einen einfachen Vergleich der Parteispenden innerhalb und zwischen den Monaten ermöglicht.",
-    "highest_sum": "Die höchste Spendensumme wurde im {month} mit insgesamt {count} Spenden in Höhe von {sum} erreicht.",
-    "most_months": "{party} hat in {count} Monaten Spenden erhalten – das sind die meisten Monate mit Beiträgen unter allen Parteien",
-    "month_most_donations": "Der Monat mit der höchsten Spendenzahl war der {month}, in dem insgesamt {count} Einzelspenden eingingen."
+    "highest_sum": "Die höchste Spendensumme wurde im {month} mit insgesamt {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} in Höhe von {sum} erreicht.",
+    "most_months": "{party} hat in {count, plural, one {{formattedCount} Monat} other {{formattedCount} Monaten}} Spenden erhalten – das sind die meisten Monate mit Beiträgen unter allen Parteien",
+    "month_most_donations": "Der Monat mit der höchsten Spendenzahl war der {month}, in dem insgesamt {count, plural, one {{formattedCount} Einzelspende einging} other {{formattedCount} Einzelspenden eingingen}}."
   },
   "per_year": {
     "title": "Spenden pro Jahr",
@@ -391,7 +391,7 @@
         "description": "Gesamt veröffentlichte Beiträge an {party} in {country} nach Spendentyp."
       },
       "p0": "Diese Diagramme gruppieren gemeldete politische Spenden nach Spendentyp (zum Beispiel Einzelpersonen, Unternehmen und öffentliche Mittel). Die Jahresansicht zeigt, wie viel jeder Spendentyp pro Jahr gegeben hat. Die Baumkarte skaliert jedes Kästchen nach der Gesamtsumme im ausgewählten Zeitraum und nennt die größten Beitragszahler innerhalb jedes Spendentyps.",
-      "p1": "Die Spenden an {party} in dieser Ansicht stammen von {count} verschiedenen Spendentypen.",
+      "p1": "Die Spenden an {party} in dieser Ansicht stammen von {count, plural, one {{formattedCount} Spendentyp} other {{formattedCount} verschiedenen Spendentypen}}.",
       "p2": "Unter den Diagrammen sind die Spendentypen nach ihren Gesamtbeiträgen geordnet, von hoch nach niedrig:",
       "answer": {
         "type": "{type, select, 1 {Einzelpersonen} 2 {Unternehmen} 3 {Gewerkschaften} 4 {öffentliche Fonds} 5 {nicht eingetragene Vereine} 6 {registrierte politische Parteien} 7 {Stiftungen} 8 {Hilfsgesellschaften} 9 {Partnerschaften mit beschränkter Haftung} 10 {Bausparkassen} 11 {gemeinnützige juristische Personen} 12 {anonymisierte Spender} other {sonstige Spender}}",
@@ -417,7 +417,7 @@
         "description": "Gesamte veröffentlichte Beiträge an {party} in {country} nach Spendenart."
       },
       "p0": "Politische Spenden an {party} werden nach Spendenart kategorisiert, um Transparenz darüber zu schaffen, wie die Partei finanziert wird.",
-      "all_single": "Alle erfassten Spenden an {party} wurden als {type} verbucht, mit insgesamt {amount} ({percentage}) über {count} dokumentierte Spenden hinweg.",
+      "all_single": "Alle erfassten Spenden an {party} wurden als {type} verbucht, mit insgesamt {amount} ({percentage}) über {count, plural, one {{formattedCount} dokumentierte Spende} other {{formattedCount} dokumentierte Spenden}} hinweg.",
       "largest_share": "Der größte Teil der Finanzierung entfiel auf {type}, was {amount} ({percentage} aller Spenden) ausmacht.",
       "remaining_share": "Die restlichen Zuwendungen wurden verbucht als {types}.",
       "summary_item": "{amount} ({percentage}) als {type}",
@@ -426,7 +426,7 @@
     "qa": {
       "sum": {
         "q": "Wie viel hat {party} an Spenden erhalten?",
-        "a": "{party} hat insgesamt {sum} an Spenden aus {count} dokumentierten Spenden erhalten."
+        "a": "{party} hat insgesamt {sum} an Spenden aus {count, plural, one {{formattedCount} dokumentierten Spende} other {{formattedCount} dokumentierten Spenden}} erhalten."
       },
       "top_donors": {
         "q": "Wer finanziert die {party} und wer sind die Top-Spender?",
@@ -442,7 +442,7 @@
       },
       "frequent_donor": {
         "q": "Wer hat die meisten Spenden an {party} gemacht?",
-        "a": "{donor} hat die meisten Spenden an {party} gemacht mit {count} separaten Spenden in Höhe von insgesamt {sum}."
+        "a": "{donor} hat die meisten Spenden an {party} gemacht mit {count, plural, one {{formattedCount} Spende} other {{formattedCount} separaten Spenden}} in Höhe von insgesamt {sum}."
       }
     },
     "overview": {
@@ -470,7 +470,7 @@
         "title": "Finanzierende Komitees für {party}",
         "subtitle": "Aufschlüsselung der Spenden nach Empfängerkomitee"
       },
-      "p0": "Das Spendenkapital für {party} verteilt sich auf {count, plural, one {# registriertes Komitee} other {# registrierte Komitees}}, darunter Parteiorganisationen, gemeinsame Wahlkampffonds und unabhängige Super-PACs. Insgesamt gingen {amount} über diese Komitees ein.",
+      "p0": "Das Spendenkapital für {party} verteilt sich auf {count, plural, one {{formattedCount} registriertes Komitee} other {{formattedCount} registrierte Komitees}}, darunter Parteiorganisationen, gemeinsame Wahlkampffonds und unabhängige Super-PACs. Insgesamt gingen {amount} über diese Komitees ein.",
       "top_intro": "Nachfolgend sind die Komitees mit dem größten Spendenaufkommen aufgeführt:"
     },
     "interests": {
@@ -500,7 +500,7 @@
         "core_years": "Von {total} an Spenden in {years} stammen {tracked} ({percent}) von direkten Unternehmen mit Hauptgeschäft in einer erfassten Branche."
       },
       "show_top": "Top 10 Branchen anzeigen",
-      "show_all": "Alle {count} aktiven Branchen anzeigen",
+      "show_all": "{count, plural, one {Die {formattedCount} aktive Branche anzeigen} other {Alle {formattedCount} aktiven Branchen anzeigen}}",
       "note": {
         "prefix": "Hinweis: Branchen-Tags sind eine angereicherte Zusatzebene auf Basis offizieller Offenlegungen.",
         "exposure": "Branchenübergreifende Spender erscheinen in jedem von ihnen vertretenen Sektor; daher überschneiden sich Sektorbeträge und sollten nicht addiert werden. Bereichssummen zählen jeden Spender einmal.",
@@ -543,13 +543,13 @@
     },
     "donor_concentration": {
       "title": "Wie abhängig ist {party} von wenigen Großspendern?",
-      "chart_title": "Die {count} größten Spender von {party}",
+      "chart_title": "{count, plural, one {Der {formattedCount} größte Spender} other {Die {formattedCount} größten Spender}} von {party}",
       "chart_subtitle": "Namentlich genannte Spender nach Spendensumme mit ihrem kumulierten Anteil an allen offengelegten Spenden.",
-      "intro": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt die {count} größten namentlich genannten Spender von {party} und ihren kumulierten Anteil an allen offengelegten Spenden.",
+      "intro": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt {count, plural, one {den {formattedCount} größten namentlich genannten Spender} other {die {formattedCount} größten namentlich genannten Spender}} von {party} und den kumulierten Anteil an allen offengelegten Spenden.",
       "top_donor": "Der größte namentlich genannte Spender von {party}, {donor}, spendete {amount} ({share} aller offengelegten Spenden).",
       "top_groups_5_and_10": "Die 5 größten Spender machten {top5Share} aus, die 10 größten {top10Share}.",
       "top_groups_5": "Die 5 größten Spender machten {top5Share} aus.",
-      "half_reached": "{half, plural, one {{formattedHalf} von {formattedTotal} namentlich genannten Spendern machte die Hälfte aller offengelegten Spenden aus.} other {{formattedHalf} von {formattedTotal} namentlich genannten Spendern machten zusammen die Hälfte aller offengelegten Spenden aus.}}",
+      "half_reached": "{half, plural, one {{formattedHalf} von {total, plural, one {{formattedTotal} namentlich genannten Spender} other {{formattedTotal} namentlich genannten Spendern}} machte die Hälfte aller offengelegten Spenden aus.} other {{formattedHalf} von {total, plural, one {{formattedTotal} namentlich genannten Spender} other {{formattedTotal} namentlich genannten Spendern}} machten zusammen die Hälfte aller offengelegten Spenden aus.}}",
       "half_not_reached": "Keine Gruppe namentlich genannter Spender machte zusammen die Hälfte aller offengelegten Spenden aus.",
       "chart": {
         "amount": "Betrag pro Spender",
@@ -560,7 +560,7 @@
         "share_up_to_here": "Kumulierter Anteil inkl. größerer Spender: {share}"
       },
       "chart_subtitle_without_public_funds": "Namentlich genannte Spender nach Spendensumme mit ihrem kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung).",
-      "intro_without_public_funds": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt die {count} größten namentlich genannten Spender von {party} und ihren kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung).",
+      "intro_without_public_funds": "Eine Partei, die den Großteil ihrer Mittel von wenigen Großspendern erhält, kann stärker von ihnen abhängig sein. Das Diagramm zeigt {count, plural, one {den {formattedCount} größten namentlich genannten Spender} other {die {formattedCount} größten namentlich genannten Spender}} von {party} und den kumulierten Anteil an allen offengelegten Spenden (ohne staatliche Parteienfinanzierung).",
       "toc_title": "Spenderkonzentration"
     },
     "donor_churn": {
@@ -571,7 +571,7 @@
       "needs_two_years": "Für den Vergleich neuer und wiederkehrender Spender benötigt {party} offengelegte Spenden in mindestens zwei Jahren.",
       "since_first_year": "{count, plural, one {Seit {year} hat {formattedCount} namentlich genannter Spender erstmals eine offengelegte Spende an {party} geleistet.} other {Seit {year} haben {formattedCount} namentlich genannte Spender erstmals eine offengelegte Spende an {party} geleistet.}}",
       "avg_retention": "Im Durchschnitt spendeten {share} der Spender eines Jahres auch im Folgejahr erneut.",
-      "came_back_total": "{count, plural, one {Einmal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.} other {{formattedCount}-mal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.}}",
+      "came_back_total": "{count, plural, =1 {Einmal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.} one {{formattedCount}-mal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.} other {{formattedCount}-mal kehrte ein Spender nach einer Pause von einem Jahr oder mehr zurück.}}",
       "last_year_new": "{count, plural, one {Im Jahr {year} spendete {formattedCount} Spender erstmals an {party} mit insgesamt {amount} ({share} der Mittel namentlicher Spender in diesem Jahr).} other {Im Jahr {year} spendeten {formattedCount} Spender erstmals an {party} mit insgesamt {amount} ({share} der Mittel namentlicher Spender in diesem Jahr).}}",
       "last_year_stayed": "{count, plural, one {{formattedCount} Spender spendete bereits {prevYear} mit insgesamt {amount}.} other {{formattedCount} Spender spendeten bereits {prevYear} mit insgesamt {amount}.}}",
       "last_year_came_back": "{count, plural, one {{formattedCount} Spender kehrte nach einer Pause zurück und spendete {amount}.} other {{formattedCount} Spender kehrten nach einer Pause zurück und spendeten {amount}.}}",
@@ -587,7 +587,7 @@
         "came_back": "Zurückgekehrt",
         "lost": "Verloren",
         "incomplete_year": "Jahr nicht vollständig",
-        "net_change": "Nettoveränderung: {net} Spender",
+        "net_change": "Nettoveränderung: {net, plural, one {{formattedNet} Spender} other {{formattedNet} Spender}}",
         "lost_sum": "{sum} im Vorjahr"
       },
       "chart_subtitle_without_public_funds": "Namentlich genannte Spender pro Jahr, ohne anonyme Spenden, gebündelte Kleinspenden und staatliche Finanzierung. Ein schraffierter Balken markiert ein unvollständiges Jahr.",
@@ -615,11 +615,11 @@
     "country": {
       "title": "Spenden aus {country}",
       "subtitle": "Gesamtsumme der veröffentlichten Spenden nach Herkunftsland in {country}, {years}.",
-      "summary": "In den Jahren {from} bis {until} wurden Spenden aus {stateCount} verschiedenen Bundesländern erfasst. Das Bundesland mit der höchsten Spendensumme ist {highestState} mit {highestSum}. Die meisten Spenden, nämlich {largesDonationCountNum}, kamen aus {largesDonationCountState}."
+      "summary": "In den Jahren {from} bis {until} wurden Spenden aus {stateCount, plural, one {{formattedStateCount} Bundesland} other {{formattedStateCount} verschiedenen Bundesländern}} erfasst. Das Bundesland mit der höchsten Spendensumme ist {highestState} mit {highestSum}. Die meisten Spenden, nämlich {largesDonationCountNum}, kamen aus {largesDonationCountState}."
     },
     "elsewhere": {
       "title": "Spenden aus dem Ausland ({country})",
-      "summary": "In den Jahren {from} bis {until} wurden Spenden aus {countryCount} verschiedenen anderen Ländern erfasst. Das Land mit der höchsten Spendensumme ist {highestCountry} mit {highestSum}. Die meisten Spenden, nämlich {largesDonationCountNum}, kamen aus {largesDonationCountState}.",
+      "summary": "In den Jahren {from} bis {until} wurden Spenden aus {countryCount, plural, one {{formattedCountryCount} anderen Land} other {{formattedCountryCount} verschiedenen anderen Ländern}} erfasst. Das Land mit der höchsten Spendensumme ist {highestCountry} mit {highestSum}. Die meisten Spenden, nämlich {largesDonationCountNum}, kamen aus {largesDonationCountState}.",
       "toc_title": "Außerhalb von {country}"
     }
   },
@@ -734,7 +734,7 @@
     "active_period": "Aktiver Zeitraum",
     "type": "Spendertyp",
     "registration_number": "Registernummer",
-    "summary": "{donor} hat insgesamt {sum} in Form von {count} Einzelspenden geleistet. Die durchschnittliche Spendengröße beträgt {avg}. Die Spenden wurden an {parties} verschiedene Parteien verteilt.",
+    "summary": "{donor} hat insgesamt {sum} in Form von {count, plural, one {{formattedCount} Einzelspende} other {{formattedCount} Einzelspenden}} geleistet. Die durchschnittliche Spendengröße beträgt {avg}. Die Spenden wurden an {parties, plural, one {{formattedParties} Partei} other {{formattedParties} verschiedene Parteien}} verteilt.",
     "oldest": "Die erste Spende nach {minYear} erfolgte am {date} mit einem Betrag von {amount} an die {party}.",
     "newest": "Die jüngste Spende wurde am {date} getätigt, wobei {amount} an die {party} gingen.",
     "most_donations": "Am häufigsten wurden Spenden an {list} überwiesen.",
@@ -777,7 +777,7 @@
       "overview": "Öffentliche Transparenzberichte zeigen, dass {viaSum} der gesamten politischen Spenden von {donor} ({pct} aller erfassten {donorSum}) über Zwischenempfänger weitergeleitet wurden.",
       "direct_donations": "Direktspenden beliefen sich auf {amount}.",
       "downstream_title": "Politische Ausrichtung der Empfänger",
-      "downstream_overview": "Betrachtet man die Endbegünstigten der weitergeleiteten Spenden, so verteilten sich die Mittel auf {count, plural, one {# politische Bewegung} other {# politische Bewegungen}}.",
+      "downstream_overview": "Betrachtet man die Endbegünstigten der weitergeleiteten Spenden, so verteilten sich die Mittel auf {count, plural, one {{formattedCount} politische Bewegung} other {{formattedCount} politische Bewegungen}}.",
       "downstream_primary": "Hauptempfänger war {party} mit {amount} ({pct}) aller weitergeleiteten Mittel.",
       "downstream_followed_by": "Gefolgt von {list}.",
       "downstream_item": "{party} mit {amount} ({pct})",
@@ -785,7 +785,7 @@
       "table_intro_years": " zwischen {earliestYear} und {latestYear}",
       "intermediate_entity": "Zwischenempfänger",
       "transactions": "Transaktionen",
-      "checks": "{count, plural, one {# Spende} other {# Spenden}}",
+      "checks": "{count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}",
       "toc_title": "Vermittler & Weiterleitungen"
     },
     "toc_title": "Übersicht"
@@ -1077,7 +1077,7 @@
     "comparing": "Vergleiche",
     "years": "Jahre",
     "top_3_donors": "Top 3 Spender",
-    "n_donations": "{count} Spenden",
+    "n_donations": "{count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}",
     "donor_type": "Spenderart",
     "donor": "Spender",
     "overview": {
@@ -1225,11 +1225,11 @@
       "cadence": "Aktualisierungsintervall",
       "cadence_value": "{cadence, select, annual {Jährlich} quarterly {Vierteljährlich} other {Regelmäßig}}",
       "volume": "Umfang des aufbereiteten Datensatzes",
-      "volume_value": "{count} Einträge ({sum}) über {parties} Parteien",
+      "volume_value": "{count, plural, one {{formattedCount} Eintrag} other {{formattedCount} Einträge}} ({sum}) über {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}}",
       "donation_threshold": "Schwellenwert pro Spende",
       "donation_threshold_all": "Alle veröffentlichten Zuwendungen (kein Mindestfilter)",
       "party_threshold": "Schwellenwert für Parteienaufnahme",
-      "party_threshold_value": "{type, select, count {≥ {count} Spenden} sum {≥ {sum} kumulativ} other {≥ {count} Spenden oder ≥ {sum} kumulativ}}",
+      "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}} sum {≥ {sum} kumulativ} other {≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} oder ≥ {sum} kumulativ}}",
       "party_threshold_all": "Alle gemeldeten Parteien enthalten",
       "granularity": "Datengranularität",
       "granularity_individual": "Einzeltransaktionen & Spenderdatensätze",
@@ -1263,7 +1263,7 @@
       "default": "DonationWatch wendet für diesen Datensatz einen Mindestbetrag von {amount} pro Transaktion an.",
       "note": "Dieser Schwellenwert wird von uns festgelegt, um eine übermäßige Menge an Kleinstspenden zu vermeiden, und kann höher sein als der von der zuständigen Stelle exportierte Mindestbetrag. Spenden mit einem Absolutwert unter diesem Betrag werden herausgefiltert.",
       "all": "Dieser Datensatz enthält alle veröffentlichten Spenden ohne Mindestbetragsfilter.",
-      "party": "Aufnahmeschwelle für Parteien: Um den Fokus auf aktive politische Einheiten zu richten, werden nur Parteien mit {type, select, count {mindestens {count} dokumentierten Spenden} sum {mindestens {sum} an kumulierten Spenden} other {mindestens {count} dokumentierten Spenden oder {sum} an kumulierten Spenden}} in den aufbereiteten Datensatz aufgenommen.",
+      "party": "Aufnahmeschwelle für Parteien: Um den Fokus auf aktive politische Einheiten zu richten, werden nur Parteien mit {type, select, count {mindestens {count, plural, one {{formattedCount} dokumentierten Spende} other {{formattedCount} dokumentierten Spenden}}} sum {mindestens {sum} an kumulierten Spenden} other {mindestens {count, plural, one {{formattedCount} dokumentierten Spende} other {{formattedCount} dokumentierten Spenden}} oder {sum} an kumulierten Spenden}} in den aufbereiteten Datensatz aufgenommen.",
       "party_all": "Parteienaufnahme: Alle politischen Parteien mit gültigen gemeldeten Zuwendungen oberhalb des Transaktionsschwellenwerts sind enthalten.",
       "net_positive": "Rückerstattungen und Netto-Null-Filterung: Einige Register erfassen zurückgegebene oder erstattete Zuwendungen als negative Buchungen. Spender oder Empfängerparteien, deren kumulierte Nettospendensumme über den gesamten Datensatz null oder negativ ist, werden ausgeschlossen."
     },
@@ -1281,8 +1281,8 @@
     },
     "anonymisation": {
       "summary": "Wir unterscheiden zwischen Schwärzungen durch die herausgebende Behörde und diskretionären Anonymisierungen auf Anfrage.",
-      "upstream": "Behördlich geschwärzt: {count} Spendeneinträge wurden von der Aufsichtsbehörde vor der Veröffentlichung unkenntlich gemacht.",
-      "by_request": "Auf Anfrage anonymisiert: {count} Spendernamen wurden auf Antrag entfernt, wobei Transaktionssummen und Parteigesamtwerte vollständig erhalten bleiben."
+      "upstream": "Behördlich geschwärzt: {count, plural, one {{formattedCount} Spendeneintrag wurde} other {{formattedCount} Spendeneinträge wurden}} von der Aufsichtsbehörde vor der Veröffentlichung unkenntlich gemacht.",
+      "by_request": "Auf Anfrage anonymisiert: {count, plural, one {{formattedCount} Spendername wurde} other {{formattedCount} Spendernamen wurden}} auf Antrag entfernt, wobei Transaktionssummen und Parteigesamtwerte vollständig erhalten bleiben."
     },
     "licence": {
       "output": "Unser aufbereiteter, normalisierter Datensatz und die Visualisierungen stehen unter der {licence}-Lizenz.",

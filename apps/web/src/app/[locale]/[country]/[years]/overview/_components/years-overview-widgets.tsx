@@ -10,6 +10,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
   formatCountryCurrency,
+  formatNumber,
 } from "@donationwatch/core/utils/formatter";
 import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
 import { useLocale } from "next-intl";
@@ -152,6 +153,10 @@ export const YearsOverviewStats = ({
             variables={{
               party: <TextPartyLink party={mostDonations[0]} locale={locale} />,
               count: mostDonations[1].count,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                mostDonations[1].count,
+              ),
               sum: formatCountryCurrency(
                 browserBasedLocale,
                 mostDonations[1].sum,

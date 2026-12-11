@@ -30,6 +30,7 @@ import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-c
 import {
   FormattedCompactCountryCurrency,
   FormattedCountryCurrency,
+  FormattedNumber,
 } from "@/components/browser-based-formatter";
 import { DonationStackedYears } from "@/components/charts/donation-stacked-years";
 import { DynamicStackedPartyDonations } from "@/components/charts/dynamic-stacked-party-line";
@@ -229,6 +230,11 @@ export default async function YearsPage(
                               ? "count"
                               : "both",
                         count: countryConfig.knownPartyRequirements.count,
+                        formattedCount: (
+                          <FormattedNumber
+                            value={countryConfig.knownPartyRequirements.count}
+                          />
+                        ),
                         sum: (
                           <FormattedCompactCountryCurrency
                             value={Math.max(

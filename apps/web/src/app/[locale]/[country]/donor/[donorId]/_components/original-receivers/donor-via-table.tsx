@@ -115,7 +115,15 @@ export const DonorViaTable = ({
                     <span>—</span>
                   )}
                   <span>&bull;</span>
-                  <span>{tDonor("via.checks", { count: item.count })}</span>
+                  <span>
+                    {tDonor("via.checks", {
+                      count: item.count,
+                      formattedCount: formatNumber(
+                        browserBasedLocale,
+                        item.count,
+                      ),
+                    })}
+                  </span>
                   {yearsLabel !== "—" ? (
                     <>
                       <span>&bull;</span>

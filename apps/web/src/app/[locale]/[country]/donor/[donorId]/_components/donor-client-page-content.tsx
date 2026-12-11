@@ -153,13 +153,18 @@ export const DonorClientPageContent = ({
                 sum,
                 countryConfig,
               ),
-              count: formatNumber(browserBasedLocale, donations.length),
+              count: donations.length,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                donations.length,
+              ),
               avg: formatCountryCurrency(
                 browserBasedLocale,
                 avg,
                 countryConfig,
               ),
-              parties: formatNumber(
+              parties: Object.keys(donationParties).length,
+              formattedParties: formatNumber(
                 browserBasedLocale,
                 Object.keys(donationParties).length,
               ),

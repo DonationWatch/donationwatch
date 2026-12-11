@@ -53,13 +53,13 @@
   },
   "page_title": {
     "years": {
-      "description": "{partial, select, true {{year}: så langt har {parties} partier i {country} mottatt {sum} fra {count} donasjoner over {minAmount}.} other {{year}: {parties} partier i {country} mottok totalt {sum} fra {count} donasjoner over {minAmount}.}}",
+      "description": "{partial, select, true {{year}: så langt har {parties, plural, one {{formattedParties} parti i {country}} other {{formattedParties} partier i {country}}} mottatt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.} other {{year}: {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} i {country} mottok totalt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.}}",
       "largest_donation": "Største donasjon: {amount} fra {donor} til {party}.",
       "top_parties": "Største mottakere: {parties}.",
       "overview": "Politiske donasjoner i {country} ({year}) – Årsoversikt og finansiering",
       "changes": "Siste endringer i politiske partidonasjoner i {country} for {year}",
       "donors": "Partidonorliste og største bidragsytere i {country} ({year})",
-      "donors_description": "{partial, select, true {{year}: så langt har partier i {country} mottatt {sum} fra {donorCount, plural, one {{donors} giver} other {{donors} givere}}.} other {{year}: partier i {country} mottok {sum} fra {donorCount, plural, one {{donors} giver} other {{donors} givere}}.}}",
+      "donors_description": "{partial, select, true {{year}: så langt har partier i {country} mottatt {sum} fra {donorCount, plural, one {{formattedDonorCount} giver} other {{formattedDonorCount} givere}}.} other {{year}: partier i {country} mottok {sum} fra {donorCount, plural, one {{formattedDonorCount} giver} other {{formattedDonorCount} givere}}.}}",
       "top_donors": "Største givere: {donors}.",
       "timeline": "Tidslinje for politiske partidonasjoner i {country} for {year}",
       "origin": "Geografisk oversikt over partidonasjoner i {country} for {year}"
@@ -69,7 +69,7 @@
       "changes": "Siste endringer i donasjoner til {party} ({country})",
       "timeline": "{party}: Tidslinje for finansiering og donasjonshistorikk ({country})",
       "origin": "Geografisk oversikt over donasjoner til {party} ({country})",
-      "description": "{party} ({country}): {sum} fra {count} donasjoner over {minimumAmount} siden {year}.",
+      "description": "{party} ({country}): {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minimumAmount} siden {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} i donasjoner så langt i {year}, {sum} siden {firstYear}.} other {{party} ({country}): {yearSum} i donasjoner i {year}, {sum} siden {firstYear}.}}",
       "top_donors": "Største givere: {donors}.",
       "top_donors_year": "Største givere i {year}: {donors}.",
@@ -79,7 +79,7 @@
     },
     "donor": {
       "overview": "{donor} – {sum} i politiske donasjoner ({country})",
-      "description": "Se hvor {donor}s politiske donasjoner gikk. {sum} donert i {count} bidrag til {parties} partier i {country} siden {minYear}."
+      "description": "Se hvor {donor}s politiske donasjoner gikk. {sum} donert i {count, plural, one {{formattedCount} bidrag} other {{formattedCount} bidrag}} til {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} i {country} siden {minYear}."
     }
   },
   "chart": {
@@ -89,7 +89,7 @@
     "filtered": "filtrert datasett"
   },
   "over_min_public_amount": "over {amount}",
-  "over_threshold": "{type, select, count {bare partier med ≥ {count} donasjoner} sum {bare partier med ≥ {sum}} other {bare partier med ≥ {count} donasjoner eller ≥ {sum}}}",
+  "over_threshold": "{type, select, count {bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {bare partier med ≥ {sum}} other {bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller ≥ {sum}}}",
   "prelim_data": "foreløpige data siden {year}",
   "common": {
     "date": "Dato",
@@ -207,7 +207,7 @@
     "what": {
       "title": "Hva er dette?",
       "summary": "Partidonasjoner er en viktig del av politikken. De er en viktig indikator på politisk støtte.\n\nVi prøver å presentere disse dataene tydelig og forståelig.",
-      "threshold": "På grunn av det høye antallet mindre politiske partier sporer vi bare donasjoner til partier som oppfyller en viss terskel. Den nåværende terskelen er satt til {type, select, count {{count} donasjoner} sum {totalt {sum}} other {{count} donasjoner eller totalt {sum}}} i bidrag til partiet, uavhengig av størrelsen på enkeltbidrag.",
+      "threshold": "På grunn av det høye antallet mindre politiske partier sporer vi bare donasjoner til partier som oppfyller en viss terskel. Den nåværende terskelen er satt til {type, select, count {{count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {totalt {sum}} other {{count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller totalt {sum}}} i bidrag til partiet, uavhengig av størrelsen på enkeltbidrag.",
       "no_donors": "På grunn av nasjonale forskrifter offentliggjør ikke {country} identiteten til individuelle politiske givere. Derfor viser vi reviderte samlede beløp per parti i stedet for individuelle transaksjoner. Funksjoner som \"Toppgivere\" eller \"Giversøk\" er deaktivert for denne regionen.",
       "source": {
         "austria": "Dataene som brukes her kommer fra den østerrikske Riksrevisjonen (Austrian Court of Audit) og inkluderer alle partidonasjoner som er dokumentert der siden 2012.\n\nMerk: Før 8. juli 2019 måtte politiske partier rapportere enkeltbidrag over 51 000 euro (fram til 2018 over 50 000 euro) til ACA. Siden juli 2019 har rapporteringsgrensen vært 2 500 euro.\n\nPartienes data oppdateres normalt kvartalsvis.",
@@ -265,7 +265,7 @@
     "title": "Partidonasjoner",
     "subtitle": "Akkumulert sum av publiserte donasjoner til hvert parti i {country}, {years}.",
     "goto_year": "Gå til år {year}",
-    "no_date_omitted": "Utelater {count} donasjoner ({sum}) der kilden kun oppga et år.",
+    "no_date_omitted": "Utelater {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} ({sum}) der kilden kun oppga et år.",
     "no_data": {
       "title": "Ingen data tilgjengelig",
       "summary": "Beklager, men det finnes ennå ingen donasjonsdata for {year}.",
@@ -276,10 +276,10 @@
     "title": "Oversikt",
     "detail": {
       "title": "Partidonasjoner i {country}, {years}",
-      "lead": "{partial, select, true {{years}: så langt har {partyCount, plural, one {# parti} other {# partier}} i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.} other {{years}: {partyCount, plural, one {# parti} other {# partier}} i {country} mottok {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.}}",
+      "lead": "{partial, select, true {{years}: så langt har {partyCount, plural, one {{formattedPartyCount} parti} other {{formattedPartyCount} partier}} i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.} other {{years}: {partyCount, plural, one {{formattedPartyCount} parti} other {{formattedPartyCount} partier}} i {country} mottok {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.}}",
       "biggest": "{count, plural, one {Den største enkeltdonasjonen var {donations}.} other {De største enkeltdonasjonene var {donations}.}}",
       "donation_item": "{amount} fra {donor} til {party} ({date})",
-      "most_donations": "{party} mottok flest donasjoner med totalt {count} bidrag, som utgjør {sum}.",
+      "most_donations": "{party} mottok flest donasjoner med totalt {count, plural, one {{formattedCount} bidrag} other {{formattedCount} bidrag}}, som utgjør {sum}.",
       "highest_sum": "De 5 partiene med høyest totalsum i donasjoner er {parties}.",
       "toc_title": "Største partier"
     },
@@ -315,11 +315,11 @@
       "subtitle": "Totale publiserte bidrag per giver til hvert politisk parti i {country}, {years}.",
       "summary": "Treemapet visualiserer partidonasjonene på en tydelig strukturert måte. Øverste nivå viser giverne, representert ved rektangler der størrelsen er proporsjonal med donasjonsbeløpet.",
       "summary2": "Under hver giver vises videre rektangler som representerer de respektive mottakerpartiene. Denne hierarkiske visningen gir en rask oversikt over donasjonsfordelingen og viser med et blikk hvor mange mottakere hver giver har støttet.",
-      "unique_donors": "Antall ulike givere i {years} utgjør {count} givere.",
+      "unique_donors": "Antall ulike givere i {years} utgjør {count, plural, one {{formattedCount} giver} other {{formattedCount} givere}}.",
       "biggest_donor": "Den høyeste totalsummen på {amount} kom fra {donor}.",
-      "most_donations": "Med {count} donasjoner (totalbeløp: {sum}) topper {donor} listen over de mest hyppige giverne.",
-      "most_unique_parties": "{donor} donerte til totalt {count} ulike partier (totalbeløp: {sum}), og viser dermed størst mangfold blant mottakerpartiene.",
-      "top_3": "I {years} er de {amount} største giverne {donors}.",
+      "most_donations": "Med {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} (totalbeløp: {sum}) topper {donor} listen over de mest hyppige giverne.",
+      "most_unique_parties": "{donor} donerte til totalt {count, plural, one {{formattedCount} parti} other {{formattedCount} ulike partier}} (totalbeløp: {sum}), og viser dermed størst mangfold blant mottakerpartiene.",
+      "top_3": "I {years} {count, plural, one {er den største giveren {donors}} other {er de {formattedCount} største giverne {donors}}}.",
       "toc_title": "Giveroversikt"
     },
     "list": {
@@ -334,10 +334,10 @@
       "title": "Fordeling av givere etter antall unike mottakere",
       "subtitle": "Antall unike politiske partier som mottok publiserte bidrag fra givere i {country}, {years}.",
       "p0": "Dette diagrammet gir en oversikt over hvordan givere fordeler bidragene sine mellom politiske partier, og viser om givere typisk konsentrerer støtten om ett parti eller sprer den på flere over tid.",
-      "p1": "I {years} var det høyeste antallet ulike partier støttet av én giver {max}. Bare {donors} giver bidro til {max} partier. I snitt støttet hver giver {mean} partier (median: {median}).",
-      "p2": "Med {singlePartyDonors} av {totalDonors} givere bidro {percentage} av giverne til bare ett parti.",
-      "tooltip": "{donors} givere • {parties} unike partier",
-      "item": "{donors} givere donerte til {parties} partier",
+      "p1": "I {years} var det høyeste antallet ulike partier støttet av én giver {formattedMax}. Bare {donors, plural, one {{formattedDonors} giver} other {{formattedDonors} givere}} bidro til {max, plural, one {{formattedMax} parti} other {{formattedMax} partier}}. I snitt støttet hver giver {mean, plural, one {{formattedMean} parti} other {{formattedMean} partier}} (median: {median}).",
+      "p2": "Med {formattedSinglePartyDonors} av {totalDonors, plural, one {{formattedTotalDonors} giver} other {{formattedTotalDonors} givere}} bidro {percentage} av giverne til bare ett parti.",
+      "tooltip": "{donors, plural, one {{formattedDonors} giver} other {{formattedDonors} givere}} • {parties, plural, one {{formattedParties} unikt parti} other {{formattedParties} unike partier}}",
+      "item": "{donors, plural, one {{formattedDonors} giver} other {{formattedDonors} givere}} donerte til {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}}",
       "toc_title": "Mottakere per giver"
     }
   },
@@ -350,7 +350,7 @@
       "summary": "Se det interaktive linjediagrammet nedenfor for å følge donasjonshistorikken for hvert politisk parti over tid. X-aksen viser datoer, mens y-aksen viser donert beløp. Hvert parti er representert med en egen linje som vokser for hver donasjon.",
       "toc_title": "Tidslinje"
     },
-    "days": "I {country} gjennom {years} ble donasjoner registrert på {n} unike dager."
+    "days": "I {country} gjennom {years} ble donasjoner registrert på {count, plural, one {{formattedCount} unik dag} other {{formattedCount} unike dager}}."
   },
   "per_year_party": {
     "title": "Donasjoner til {party} per år",
@@ -360,9 +360,9 @@
     "title": "Donasjoner per måned",
     "subtitle": "Månedlig sum av publiserte donasjoner til hvert parti i {country}, {years}.",
     "description": "Dette stablede stolpediagrammet viser månedlige donasjonsdata for flere politiske partier. X-aksen viser måneder, y-aksen viser donasjonssummer, og hver stolpe er delt opp etter farge for å vise bidrag per parti, slik at det blir enkelt å sammenligne partidonasjoner innen og mellom måneder.",
-    "highest_sum": "{month} hadde høyest total donasjonssum, med totalt {count} donasjoner som utgjorde {sum}.",
-    "most_months": "{party} mottok donasjoner i {count} måneder, flest måneder med bidrag blant alle partier.",
-    "month_most_donations": "Måneden med høyest antall donasjoner var {month}, som mottok totalt {count} enkeltbidrag."
+    "highest_sum": "{month} hadde høyest total donasjonssum, med totalt {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} som utgjorde {sum}.",
+    "most_months": "{party} mottok donasjoner i {count, plural, one {{formattedCount} måned} other {{formattedCount} måneder}}, flest måneder med bidrag blant alle partier.",
+    "month_most_donations": "Måneden med høyest antall donasjoner var {month}, som mottok totalt {count, plural, one {{formattedCount} enkeltbidrag} other {{formattedCount} enkeltbidrag}}."
   },
   "per_year": {
     "title": "Donasjoner per år",
@@ -391,7 +391,7 @@
         "description": "Totale publiserte bidrag til {party} i {country} etter givertype."
       },
       "p0": "Disse diagrammene grupperer rapporterte politiske bidrag etter givertype (for eksempel privatpersoner, selskaper og offentlige midler). Årsvisningen viser hvor mye hver givertype ga hvert år. Trekartet skalerer hver boks etter totalen i valgt periode og viser de største bidragsyterne innenfor hver givertype.",
-      "p1": "Bidragene til {party} i denne visningen kommer fra {count} ulike givertyper.",
+      "p1": "Bidragene til {party} i denne visningen kommer fra {count, plural, one {{formattedCount} givertype} other {{formattedCount} ulike givertyper}}.",
       "p2": "Under diagrammene er givertypene rangert etter totale bidrag, fra høyest til lavest:",
       "answer": {
         "type": "{type, select, 1 {privatpersoner} 2 {selskaper} 3 {fagforeninger} 4 {offentlige midler} 5 {uregistrerte foreninger} 6 {registrerte politiske partier} 7 {truster} 8 {gjensidige hjelpeforeninger} 9 {partnerskap med begrenset ansvar} 10 {boligbyggelag} 11 {ideelle juridiske enheter} 12 {anonymiserte givere} other {andre givere}}",
@@ -417,7 +417,7 @@
         "description": "Totale publiserte bidrag til {party} i {country} etter donasjonstype."
       },
       "p0": "Politiske bidrag til {party} er kategorisert etter donasjonstype for å gi åpenhet om hvordan partiet er finansiert.",
-      "all_single": "Alle registrerte bidrag til {party} ble mottatt som {type}, på til sammen {amount} ({percentage}) fordelt på {count} registreringer.",
+      "all_single": "Alle registrerte bidrag til {party} ble mottatt som {type}, på til sammen {amount} ({percentage}) fordelt på {count, plural, one {{formattedCount} registrering} other {{formattedCount} registreringer}}.",
       "largest_share": "Den største andelen av finansieringen ble mottatt som {type}, og utgjorde {amount} ({percentage} av alle bidrag).",
       "remaining_share": "De resterende bidragene ble mottatt som {types}.",
       "summary_item": "{amount} ({percentage}) som {type}",
@@ -426,7 +426,7 @@
     "qa": {
       "sum": {
         "q": "Hvor mye har {party} mottatt i donasjoner?",
-        "a": "{party} har mottatt totalt {sum} fra {count} dokumenterte donasjoner."
+        "a": "{party} har mottatt totalt {sum} fra {count, plural, one {{formattedCount} dokumentert donasjon} other {{formattedCount} dokumenterte donasjoner}}."
       },
       "top_donors": {
         "q": "Hvem finansierer {party} og hvem er de største giverne?",
@@ -442,7 +442,7 @@
       },
       "frequent_donor": {
         "q": "Hvem har gitt flest donasjoner til {party}?",
-        "a": "{donor} har gitt flest donasjoner til {party} med {count} separate donasjoner som til sammen utgjør {sum}."
+        "a": "{donor} har gitt flest donasjoner til {party} med {count, plural, one {{formattedCount} donasjon} other {{formattedCount} separate donasjoner}} som til sammen utgjør {sum}."
       }
     },
     "overview": {
@@ -470,7 +470,7 @@
         "title": "Komiteer som støtter {party}",
         "subtitle": "Fordeling av bidrag etter mottakerkomité"
       },
-      "p0": "Kapitalen til {party} er fordelt over {count, plural, one {# registrert komité} other {# registrerte komiteer}}, inkludert partikomiteer, felles valgkampfond og uavhengige Super PAC-er. Totalt ble {amount} mottatt via disse komiteene.",
+      "p0": "Kapitalen til {party} er fordelt over {count, plural, one {{formattedCount} registrert komité} other {{formattedCount} registrerte komiteer}}, inkludert partikomiteer, felles valgkampfond og uavhengige Super PAC-er. Totalt ble {amount} mottatt via disse komiteene.",
       "top_intro": "Nedenfor er de største bidragsytende komiteene:"
     },
     "interests": {
@@ -501,7 +501,7 @@
         "top_core_many": "Blant direkte selskaper alene er de største bransjene {items}."
       },
       "show_top": "Vis topp 10 sektorer",
-      "show_all": "Vis alle {count} aktive sektorer",
+      "show_all": "{count, plural, one {Vis {formattedCount} aktiv sektor} other {Vis alle {formattedCount} aktive sektorer}}",
       "note": {
         "prefix": "Merk: Bransjetagger er et beriket lag oppå offisielle innrapporteringer.",
         "exposure": "Flersektorgivere vises under hver sektor de representerer, så sektorbeløpene overlapper og bør ikke summeres; områdesummer teller hver giver én gang.",
@@ -543,13 +543,13 @@
     },
     "donor_concentration": {
       "title": "Hvor avhengig er {party} av noen få store givere?",
-      "chart_title": "De {count} største giverne til {party}",
+      "chart_title": "{count, plural, one {Den {formattedCount} største giveren} other {De {formattedCount} største giverne}} til {party}",
       "chart_subtitle": "Navngitte givere rangert etter totalbeløp, med deres samlede andel av alle offentliggjorte bidrag.",
-      "intro": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer de {count} største navngitte giverne til {party} og viser deres samlede andel av alle offentliggjorte bidrag.",
+      "intro": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer {count, plural, one {den {formattedCount} største navngitte giveren} other {de {formattedCount} største navngitte giverne}} til {party} og viser den samlede andelen av alle offentliggjorte bidrag.",
       "top_donor": "Den største navngitte giveren til {party}, {donor}, ga {amount} ({share} av alle offentliggjorte bidrag).",
       "top_groups_5_and_10": "De 5 største giverne sto for {top5Share}, og de 10 største sto for {top10Share}.",
       "top_groups_5": "De 5 største giverne sto for {top5Share}.",
-      "half_reached": "{half, plural, one {{formattedHalf} av {formattedTotal} navngitte givere sto for halvparten av alle offentliggjorte bidrag.} other {{formattedHalf} av {formattedTotal} navngitte givere sto sammen for halvparten av alle offentliggjorte bidrag.}}",
+      "half_reached": "{half, plural, one {{formattedHalf} av {total, plural, one {{formattedTotal} navngitt giver} other {{formattedTotal} navngitte givere}} sto for halvparten av alle offentliggjorte bidrag.} other {{formattedHalf} av {total, plural, one {{formattedTotal} navngitt giver} other {{formattedTotal} navngitte givere}} sto sammen for halvparten av alle offentliggjorte bidrag.}}",
       "half_not_reached": "Ingen gruppe navngitte givere sto sammen for halvparten av alle offentliggjorte bidrag.",
       "chart": {
         "amount": "Beløp per giver",
@@ -560,7 +560,7 @@
         "share_up_to_here": "Samlet andel inkl. større givere: {share}"
       },
       "chart_subtitle_without_public_funds": "Navngitte givere rangert etter totalbeløp, med deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte).",
-      "intro_without_public_funds": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer de {count} største navngitte giverne til {party} og viser deres samlede andel av alle offentliggjorte bidrag (uten offentlig partistøtte).",
+      "intro_without_public_funds": "Et parti som får mesteparten av midlene fra noen få store givere kan være mer avhengig av dem. Diagrammet rangerer {count, plural, one {den {formattedCount} største navngitte giveren} other {de {formattedCount} største navngitte giverne}} til {party} og viser den samlede andelen av alle offentliggjorte bidrag (uten offentlig partistøtte).",
       "toc_title": "Giverkonsentrasjon"
     },
     "donor_churn": {
@@ -571,7 +571,7 @@
       "needs_two_years": "For å sammenligne nye og tilbakevendende givere trengs offentliggjorte bidrag til {party} i minst to år.",
       "since_first_year": "{count, plural, one {Siden {year} har {formattedCount} navngitt giver gitt et offentliggjort bidrag til {party} for første gang.} other {Siden {year} har {formattedCount} navngitte givere gitt et offentliggjort bidrag til {party} for første gang.}}",
       "avg_retention": "I gjennomsnitt ga {share} av et års givere igjen året etter.",
-      "came_back_total": "{count, plural, one {Én gang kom en giver tilbake etter en pause på ett år eller mer.} other {{formattedCount} ganger kom en giver tilbake etter en pause på ett år eller mer.}}",
+      "came_back_total": "{count, plural, =1 {Én gang kom en giver tilbake etter en pause på ett år eller mer.} one {{formattedCount} gang kom en giver tilbake etter en pause på ett år eller mer.} other {{formattedCount} ganger kom en giver tilbake etter en pause på ett år eller mer.}}",
       "last_year_new": "{count, plural, one {I {year} ga {formattedCount} giver til {party} for første gang, med {amount} ({share} av midlene fra navngitte givere det året).} other {I {year} ga {formattedCount} givere til {party} for første gang, med {amount} ({share} av midlene fra navngitte givere det året).}}",
       "last_year_stayed": "{count, plural, one {{formattedCount} giver ga også i {prevYear}, med {amount}.} other {{formattedCount} givere ga også i {prevYear}, med {amount}.}}",
       "last_year_came_back": "{count, plural, one {{formattedCount} giver kom tilbake etter en pause, med {amount}.} other {{formattedCount} givere kom tilbake etter en pause, med {amount}.}}",
@@ -587,7 +587,7 @@
         "came_back": "Tilbake",
         "lost": "Tapt",
         "incomplete_year": "ufullstendig år",
-        "net_change": "Nettoendring: {net} givere",
+        "net_change": "Nettoendring: {net, plural, one {{formattedNet} giver} other {{formattedNet} givere}}",
         "lost_sum": "{sum} året før"
       },
       "chart_subtitle_without_public_funds": "Navngitte givere per år, uten anonyme bidrag, samlede småbidrag og offentlig støtte. En skravert søyle markerer et ufullstendig år.",
@@ -615,11 +615,11 @@
     "country": {
       "title": "Donasjoner fra {country}",
       "subtitle": "Totale publiserte donasjoner etter opprinnelsesdelstat/region i {country}, {years}.",
-      "summary": "Mellom årene {from} og {until} ble donasjoner registrert fra {stateCount} ulike delstater/regioner. Delstaten/regionen med høyest donasjonsbeløp er {highestState} med {highestSum}. Flest donasjoner, nærmere bestemt {largesDonationCountNum}, kom fra {largesDonationCountState}."
+      "summary": "Mellom årene {from} og {until} ble donasjoner registrert fra {stateCount, plural, one {{formattedStateCount} delstat/region} other {{formattedStateCount} ulike delstater/regioner}}. Delstaten/regionen med høyest donasjonsbeløp er {highestState} med {highestSum}. Flest donasjoner, nærmere bestemt {largesDonationCountNum}, kom fra {largesDonationCountState}."
     },
     "elsewhere": {
       "title": "Donasjoner utenfor {country}",
-      "summary": "Mellom årene {from} og {until} ble donasjoner registrert fra {countryCount} ulike land. Landet med høyest donasjonsbeløp er {highestCountry} med {highestSum}. Flest donasjoner, nærmere bestemt {largesDonationCountNum}, kom fra {largesDonationCountState}.",
+      "summary": "Mellom årene {from} og {until} ble donasjoner registrert fra {countryCount, plural, one {{formattedCountryCount} land} other {{formattedCountryCount} ulike land}}. Landet med høyest donasjonsbeløp er {highestCountry} med {highestSum}. Flest donasjoner, nærmere bestemt {largesDonationCountNum}, kom fra {largesDonationCountState}.",
       "toc_title": "Utenfor {country}"
     }
   },
@@ -629,7 +629,7 @@
     "active_period": "Aktiv periode",
     "type": "Givertype",
     "registration_number": "Organisasjonsnummer",
-    "summary": "{donor} har gitt totalt {sum} fordelt på {count} enkeltbidrag. Gjennomsnittlig donasjon er {avg}. Donasjonene ble fordelt på {parties} ulike partier.",
+    "summary": "{donor} har gitt totalt {sum} fordelt på {count, plural, one {{formattedCount} enkeltbidrag} other {{formattedCount} enkeltbidrag}}. Gjennomsnittlig donasjon er {avg}. Donasjonene ble fordelt på {parties, plural, one {{formattedParties} parti} other {{formattedParties} ulike partier}}.",
     "oldest": "Den første donasjonen etter {minYear} ble gjort den {date} med beløpet {amount} til {party}.",
     "newest": "Den nyeste donasjonen ble gjort den {date}, med {amount} til {party}.",
     "most_donations": "De mest hyppige donasjonene gikk til {list}.",
@@ -672,7 +672,7 @@
       "overview": "Offentlige innsynsrapporter viser at {viaSum} av de totale politiske bidragene fra {donor} ({pct} av alle {donorSum} som spores) ble videreformidlet via mellomledd.",
       "direct_donations": "Direkte donasjoner utgjorde {amount}.",
       "downstream_title": "Mottakernes politiske tilhørighet",
-      "downstream_overview": "Når man ser på de endelige mottakerne av de videreformidlede bidragene, ble samtlige midler fordelt på {count, plural, one {# politisk bevegelse} other {# politiske bevegelser}}.",
+      "downstream_overview": "Når man ser på de endelige mottakerne av de videreformidlede bidragene, ble samtlige midler fordelt på {count, plural, one {{formattedCount} politisk bevegelse} other {{formattedCount} politiske bevegelser}}.",
       "downstream_primary": "Hovedmottakeren var {party}, som mottok {amount} ({pct}) av alle videreformidlede midler.",
       "downstream_followed_by": "Etterfulgt av {list}.",
       "downstream_item": "{party} med {amount} ({pct})",
@@ -680,7 +680,7 @@
       "table_intro_years": " mellom {earliestYear} og {latestYear}",
       "intermediate_entity": "Mellomenhet",
       "transactions": "Transaksjoner",
-      "checks": "{count, plural, one {# innbetaling} other {# innbetalinger}}",
+      "checks": "{count, plural, one {{formattedCount} innbetaling} other {{formattedCount} innbetalinger}}",
       "toc_title": "Mellomledd"
     },
     "toc_title": "Oversikt"
@@ -1077,7 +1077,7 @@
     "comparing": "Sammenligner",
     "years": "År",
     "top_3_donors": "Topp 3 givere",
-    "n_donations": "{count} donasjoner",
+    "n_donations": "{count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}",
     "donor_type": "Givertype",
     "donor": "Giver",
     "overview": {
@@ -1225,11 +1225,11 @@
       "cadence": "Oppdateringsfrekvens",
       "cadence_value": "{cadence, select, annual {Årlig} quarterly {Kvartalsvis} other {Periodisk}}",
       "volume": "Sammenstilt datasettvolum",
-      "volume_value": "{count} oppføringer ({sum}) på tvers av {parties} partier",
+      "volume_value": "{count, plural, one {{formattedCount} oppføring} other {{formattedCount} oppføringer}} ({sum}) på tvers av {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}}",
       "donation_threshold": "Terskel per donasjon",
       "donation_threshold_all": "Alle publiserte bidrag (ingen minimumsfilter)",
       "party_threshold": "Terskel for partiinkludering",
-      "party_threshold_value": "{type, select, count {≥ {count} donasjoner} sum {≥ {sum} kumulativt} other {≥ {count} donasjoner eller ≥ {sum} kumulativt}}",
+      "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {≥ {sum} kumulativt} other {≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller ≥ {sum} kumulativt}}",
       "party_threshold_all": "Alle rapporterte partier inkludert",
       "granularity": "Datagranularitet",
       "granularity_individual": "Enkelttransaksjoner og giveroppføringer",
@@ -1263,7 +1263,7 @@
       "default": "DonationWatch bruker en minimumsgrense på {amount} per transaksjon for dette datasettet.",
       "note": "Denne terskelen er konfigurert av oss for å unngå en overveldende mengde smådonasjoner, og kan være høyere enn minstebeløpet som eksporteres av kilderegisteret. Bidrag med en absoluttverdi under dette beløpet filtreres bort.",
       "all": "Dette datasettet inkluderer alle publiserte bidrag uten et minimumsbeløpsfilter.",
-      "party": "Inkluderingsterskel på partinivå: For å fokusere på aktive politiske enheter inkluderes kun partier med {type, select, count {minst {count} dokumenterte donasjoner} sum {minst {sum} i kumulative donasjoner} other {minst {count} dokumenterte donasjoner eller {sum} i kumulative donasjoner}} i det sammenstilte datasettet.",
+      "party": "Inkluderingsterskel på partinivå: For å fokusere på aktive politiske enheter inkluderes kun partier med {type, select, count {minst {count, plural, one {{formattedCount} dokumentert donasjon} other {{formattedCount} dokumenterte donasjoner}}} sum {minst {sum} i kumulative donasjoner} other {minst {count, plural, one {{formattedCount} dokumentert donasjon} other {{formattedCount} dokumenterte donasjoner}} eller {sum} i kumulative donasjoner}} i det sammenstilte datasettet.",
       "party_all": "Partiinkludering: Alle politiske partier med gyldige rapporterte bidrag over transaksjonsterskelen er inkludert.",
       "net_positive": "Tilbakebetalinger og netto-null-filtrering: Enkelte registre fører returnerte eller refunderte bidrag som negative oppføringer. Givere eller mottakerpartier med en kumulativ netto bidragssum på null eller mindre i datasettet ekskluderes."
     },
@@ -1281,8 +1281,8 @@
     },
     "anonymisation": {
       "summary": "Vi skiller mellom sladding utført av publiserende myndighet og skjønnsmessig anonymisering utført etter forespørsel.",
-      "upstream": "Sladdet av kilde: {count} oppføringer ble sladdet av myndighetene før publisering.",
-      "by_request": "Anonymisert etter forespørsel: {count} navn har blitt fjernet etter forespørsel, mens beløp og partitotaler opprettholdes."
+      "upstream": "Sladdet av kilde: {count, plural, one {{formattedCount} oppføring} other {{formattedCount} oppføringer}} ble sladdet av myndighetene før publisering.",
+      "by_request": "Anonymisert etter forespørsel: {count, plural, one {{formattedCount} navn} other {{formattedCount} navn}} har blitt fjernet etter forespørsel, mens beløp og partitotaler opprettholdes."
     },
     "licence": {
       "output": "Vårt sammenstilte, normaliserte datasett og visualiseringer er utgitt under {licence}-lisensen.",

@@ -21,6 +21,7 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 /** The intro above the chart: the question and how to read the chart. */
 export const PartyDonorConcentrationIntro = ({ party }: { party: Party }) => {
   const country = useRequiredCountryConfig();
+  const browserBasedLocale = useBrowserBasedLocale();
   const t = useTranslations("party.donor_concentration");
   const key = hasFeature(country, Features.DonationType)
     ? "intro_without_public_funds"
@@ -30,6 +31,7 @@ export const PartyDonorConcentrationIntro = ({ party }: { party: Party }) => {
       {t(key, {
         party: party[PartyField.Short],
         count: PARETO_TOP_DONORS,
+        formattedCount: formatNumber(browserBasedLocale, PARETO_TOP_DONORS),
       })}
     </p>
   );

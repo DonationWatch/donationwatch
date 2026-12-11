@@ -94,6 +94,7 @@ export const PartyDonorPageFindings = ({
         party: party[PartyField.Short],
         sum: formatCountryCurrency(browserBasedLocale, sum, country),
         count,
+        formattedCount: formatNumber(browserBasedLocale, count),
         minYear: formatDonationDate(
           browserBasedLocale,
           firstDonationDate,
@@ -179,6 +180,10 @@ export const PartyDonorPageFindings = ({
                 party: party[PartyField.Short],
                 donor: <DonorLink donor={frequentDonor.name} />,
                 count: frequentDonor.count,
+                formattedCount: formatNumber(
+                  browserBasedLocale,
+                  frequentDonor.count,
+                ),
                 sum: formatCountryCurrency(
                   browserBasedLocale,
                   frequentDonor.sum,

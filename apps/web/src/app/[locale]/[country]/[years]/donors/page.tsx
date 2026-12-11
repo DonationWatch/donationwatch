@@ -143,7 +143,7 @@ export async function generateMetadata(
           country: countryName,
           sum: formatAmount(sum),
           donorCount: donorStats.donorCount,
-          donors: formatNumber(locale, donorStats.donorCount),
+          formattedDonorCount: formatNumber(locale, donorStats.donorCount),
         }),
         [topDonorsSentences],
       )

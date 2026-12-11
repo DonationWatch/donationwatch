@@ -73,6 +73,8 @@ const HYDRATION_ERROR =
  */
 const failureReason = (text: string, level: "error" | "other") => {
   if (text.includes("MISSING_MESSAGE")) return "missing translation";
+  // E.g. a formatted string passed where a `plural` needs a number.
+  if (text.includes("FORMATTING_ERROR")) return "message formatting error";
   if (level === "error" && HYDRATION_ERROR.test(text)) return "hydration error";
   return null;
 };

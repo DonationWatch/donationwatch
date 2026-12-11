@@ -9,6 +9,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCountryCurrency,
+  formatNumber,
   formatPercentFormat,
   formatWholeCountryCurrency,
 } from "@donationwatch/core/utils/formatter";
@@ -132,6 +133,7 @@ export const PartyDonorTypeIntro = ({
   typeCount: number;
 }) => {
   const t = useTranslations();
+  const browserBasedLocale = useBrowserBasedLocale();
 
   return (
     <div className="space-y-2">
@@ -140,6 +142,7 @@ export const PartyDonorTypeIntro = ({
         <br />
         {t("party.donor_types.p1", {
           count: typeCount,
+          formattedCount: formatNumber(browserBasedLocale, typeCount),
           party: party[PartyField.Short],
         })}
       </p>

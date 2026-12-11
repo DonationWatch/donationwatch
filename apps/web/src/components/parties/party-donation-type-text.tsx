@@ -11,6 +11,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
   formatCountryCurrency,
+  formatNumber,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
 import { capitalize } from "@donationwatch/core/utils/string";
@@ -132,6 +133,7 @@ export const PartyDonationTypeIntro = ({
               amount: topAmount,
               percentage: topPercent,
               count: topCount,
+              formattedCount: formatNumber(browserBasedLocale, topCount),
             })}
           </>
         ) : entries.length > 1 ? (

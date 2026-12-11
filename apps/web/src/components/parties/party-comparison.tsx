@@ -340,6 +340,11 @@ const PartyComparisonResults = () => {
   const tCompareParties = useTranslations("compare_parties");
   const tData = useTranslations("data");
   const browserBasedLocale = useBrowserBasedLocale();
+  const nDonations = (count: number) =>
+    tCompareParties("n_donations", {
+      count,
+      formattedCount: formatNumber(browserBasedLocale, count),
+    });
   const parties = useParties();
   const {
     state: { selectedPartyIds, fromYear, toYear },
@@ -464,12 +469,7 @@ const PartyComparisonResults = () => {
         s.yearWithMostDonations ? (
           <TwoLineCell
             primary={s.yearWithMostDonations.year}
-            secondary={tCompareParties("n_donations", {
-              count: formatNumber(
-                browserBasedLocale,
-                s.yearWithMostDonations.count,
-              ),
-            })}
+            secondary={nDonations(s.yearWithMostDonations.count)}
           />
         ) : (
           NO_DATA_TEXT
@@ -507,12 +507,7 @@ const PartyComparisonResults = () => {
         s.mostFrequentDonor ? (
           <TwoLineCell
             primary={<DonorLink donor={s.mostFrequentDonor.name} />}
-            secondary={tCompareParties("n_donations", {
-              count: formatNumber(
-                browserBasedLocale,
-                s.mostFrequentDonor.count,
-              ),
-            })}
+            secondary={nDonations(s.mostFrequentDonor.count)}
           />
         ) : (
           NO_DATA_TEXT
@@ -968,17 +963,14 @@ const PartyComparisonResults = () => {
                                     countryConfig,
                                   )}
                                   {" · "}
-                                  {tCompareParties("n_donations", {
-                                    count: formatNumber(
-                                      browserBasedLocale,
-                                      donor.totalSum > 0
-                                        ? Object.values(donor.perParty).reduce(
-                                            (acc, d) => acc + d.count,
-                                            0,
-                                          )
-                                        : 0,
-                                    ),
-                                  })}
+                                  {nDonations(
+                                    donor.totalSum > 0
+                                      ? Object.values(donor.perParty).reduce(
+                                          (acc, d) => acc + d.count,
+                                          0,
+                                        )
+                                      : 0,
+                                  )}
                                 </div>
                               </td>
                               {allStats.map((s) => {
@@ -996,15 +988,7 @@ const PartyComparisonResults = () => {
                                           data.sum,
                                           countryConfig,
                                         )}
-                                        secondary={tCompareParties(
-                                          "n_donations",
-                                          {
-                                            count: formatNumber(
-                                              browserBasedLocale,
-                                              data.count,
-                                            ),
-                                          },
-                                        )}
+                                        secondary={nDonations(data.count)}
                                       />
                                     ) : (
                                       <span className="text-muted-foreground">
@@ -1035,17 +1019,14 @@ const PartyComparisonResults = () => {
                               countryConfig,
                             )}
                             {" · "}
-                            {tCompareParties("n_donations", {
-                              count: formatNumber(
-                                browserBasedLocale,
-                                donor.totalSum > 0
-                                  ? Object.values(donor.perParty).reduce(
-                                      (acc, d) => acc + d.count,
-                                      0,
-                                    )
-                                  : 0,
-                              ),
-                            })}
+                            {nDonations(
+                              donor.totalSum > 0
+                                ? Object.values(donor.perParty).reduce(
+                                    (acc, d) => acc + d.count,
+                                    0,
+                                  )
+                                : 0,
+                            )}
                           </div>
                         </div>
 
@@ -1075,15 +1056,7 @@ const PartyComparisonResults = () => {
                                           data.sum,
                                           countryConfig,
                                         )}
-                                        secondary={tCompareParties(
-                                          "n_donations",
-                                          {
-                                            count: formatNumber(
-                                              browserBasedLocale,
-                                              data.count,
-                                            ),
-                                          },
-                                        )}
+                                        secondary={nDonations(data.count)}
                                       />
                                     ) : (
                                       <span className="text-muted-foreground">

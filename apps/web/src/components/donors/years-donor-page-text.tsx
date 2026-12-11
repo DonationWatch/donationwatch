@@ -8,6 +8,7 @@ import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatAnd,
   formatCountryCurrency,
+  formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
@@ -129,6 +130,10 @@ export const YearsDonorPageText = ({
         {t("donors.detail.unique_donors", {
           years: formatAnd(browserBasedLocale, years),
           count: Object.keys(donorDonations).length,
+          formattedCount: formatNumber(
+            browserBasedLocale,
+            Object.keys(donorDonations).length,
+          ),
         })}
       </p>
 
@@ -138,7 +143,11 @@ export const YearsDonorPageText = ({
             t={t}
             translationId={"donors.detail.top_3"}
             variables={{
-              amount: topDonors.length,
+              count: topDonors.length,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                topDonors.length,
+              ),
               years: formatYearsRange(years),
               donors: (
                 <FormatAnd
@@ -184,6 +193,10 @@ export const YearsDonorPageText = ({
             translationId={"donors.detail.most_donations"}
             variables={{
               count: mostDonationsDonor.count,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                mostDonationsDonor.count,
+              ),
               sum: formatCountryCurrency(
                 browserBasedLocale,
                 mostDonationsDonor.sum,
@@ -202,6 +215,10 @@ export const YearsDonorPageText = ({
             translationId={"donors.detail.most_unique_parties"}
             variables={{
               count: mostUniquePartiesDonor.count,
+              formattedCount: formatNumber(
+                browserBasedLocale,
+                mostUniquePartiesDonor.count,
+              ),
               sum: formatCountryCurrency(
                 browserBasedLocale,
                 mostUniquePartiesDonor.sum,

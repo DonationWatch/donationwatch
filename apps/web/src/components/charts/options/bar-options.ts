@@ -232,7 +232,7 @@ export interface DonorReceiverHistogramInput {
   backgroundColor: string;
   isDark: boolean;
   seriesName: string;
-  formatTooltip: (donors: string, parties: string) => string;
+  formatTooltip: (donorCount: number, partyCount: number) => string;
   parties?: Party[];
   years?: string[];
 }
@@ -310,10 +310,7 @@ export function buildDonorReceiverHistogramOption({
         const receiversCount = data[0] || 0;
         const donorCount = data[1] || 0;
 
-        return formatTooltip(
-          formatNumber(locale, donorCount),
-          formatNumber(locale, receiversCount),
-        );
+        return formatTooltip(donorCount, receiversCount);
       },
     },
     xAxis: {
