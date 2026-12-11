@@ -384,9 +384,25 @@
         "title": "Spendentypen für {party}",
         "description": "Gesamt veröffentlichte Beiträge an {party} in {country} nach Spendentyp."
       },
-      "p0": "Diese Baumkarte gruppiert gemeldete politische Spenden nach Spendentyp (zum Beispiel Einzelpersonen, Unternehmen und öffentliche Mittel) und skaliert jedes Rechteck entsprechend der Gesamtsumme im ausgewählten Zeitraum und Umfang.",
-      "p1": "Größere Kästchen zeigen höhere Summen an, und die in jedem Kästchen angezeigten Namen sind die größten Beitragszahler innerhalb ihres Spendentypus. Diese Ansicht umfasst {count} verschiedene Spendentypen für {party}.",
-      "p2": "Unten steht eine Liste, in der die Sektoren nach ihren Gesamtspenden von hoch nach niedrig sortiert sind:"
+      "p0": "Diese Diagramme gruppieren gemeldete politische Spenden nach Spendentyp (zum Beispiel Einzelpersonen, Unternehmen und öffentliche Mittel). Die Jahresansicht zeigt, wie viel jeder Spendentyp pro Jahr gegeben hat. Die Baumkarte skaliert jedes Kästchen nach der Gesamtsumme im ausgewählten Zeitraum und nennt die größten Beitragszahler innerhalb jedes Spendentyps.",
+      "p1": "Die Spenden an {party} in dieser Ansicht stammen von {count} verschiedenen Spendentypen.",
+      "p2": "Unter den Diagrammen sind die Spendentypen nach ihren Gesamtbeiträgen geordnet, von hoch nach niedrig:",
+      "answer": {
+        "type": "{type, select, 1 {Einzelpersonen} 2 {Unternehmen} 3 {Gewerkschaften} 4 {öffentliche Fonds} 5 {nicht eingetragene Vereine} 6 {registrierte politische Parteien} 7 {Stiftungen} 8 {Hilfsgesellschaften} 9 {Partnerschaften mit beschränkter Haftung} 10 {Bausparkassen} 11 {gemeinnützige juristische Personen} 12 {anonymisierte Spender} other {sonstige Spender}}",
+        "all_time": "Seit {firstYear} haben {type} {party} {sum} gespendet ({share} der gemeldeten Spenden).",
+        "with_year": "Seit {firstYear} haben {type} {party} {sum} gespendet ({share} der gemeldeten Spenden), davon {yearSum} ({yearShare}) im Jahr {year}.",
+        "top_donor": "Größter dieser Spender im Jahr {year} war {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Spenden an {party} nach Spendentyp pro Jahr",
+        "description": "Veröffentlichte Beiträge an {party} in {country} pro Jahr, aufgeteilt nach Spendentyp.",
+        "incomplete_year": "Jahr nicht vollständig",
+        "total": "Gesamt: {sum}"
+      },
+      "tabs": {
+        "per_year": "Pro Jahr",
+        "treemap": "Baumkarte"
+      }
     },
     "donation_types": {
       "title": "Spendenarten",

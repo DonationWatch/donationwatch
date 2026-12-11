@@ -26,12 +26,14 @@ export const DonorTypesTreemap = ({
   donations,
   parties = [],
   years = [],
+  height,
 }: {
   title: string;
   subtitle: string;
   donations: Donation[];
   parties?: Party[];
   years?: string[];
+  height: number;
 }) => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
@@ -59,7 +61,7 @@ export const DonorTypesTreemap = ({
 
   return (
     <ExpandableReactEchart
-      height={600}
+      height={height}
       title={title}
       subtitle={subtitle}
       years={resolvedYears}

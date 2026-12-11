@@ -2,12 +2,13 @@
 
 import type { DonorInterestMap } from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
-import type { PartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
+import type { ClientPartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { useMemo } from "react";
 
 import type { InterestsScope } from "@/components/interests/interests-context";
+import type { PartyDonorTypeAnswer } from "@/components/parties/party-donor-type-answer";
 
 import { ErrorAlert } from "@/components/alert";
 import { FilterEmptyState } from "@/components/filter/filter-empty-state";
@@ -34,8 +35,9 @@ import { PartyOriginalReceivers } from "./party-original-receivers";
 
 interface PartyDonorsClientPageProps {
   party: Party;
-  ssrStats?: PartyDonorStats | null;
+  ssrStats?: ClientPartyDonorStats | null;
   latestYearInProgress: boolean;
+  donorTypeAnswer: PartyDonorTypeAnswer | null;
   donorInterests?: DonorInterestMap;
 }
 
@@ -115,6 +117,7 @@ export const PartyDonorsClientPage = ({
   party,
   ssrStats,
   latestYearInProgress,
+  donorTypeAnswer,
   donorInterests,
 }: PartyDonorsClientPageProps) => {
   const tData = useTranslations("data");
@@ -136,6 +139,7 @@ export const PartyDonorsClientPage = ({
       isPending={isPendingClientDonations}
       ssrStats={ssrStats ?? null}
       latestYearInProgress={latestYearInProgress}
+      donorTypeAnswer={donorTypeAnswer}
     >
       {/* Only the filtered content is replaced; the section title and the
           unfiltered summary stay. */}

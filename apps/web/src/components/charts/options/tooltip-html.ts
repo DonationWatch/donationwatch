@@ -87,10 +87,11 @@ export const renderSeriesTableTooltip = (
       const cells = row.cells
         .map(
           (cell) =>
-            `<td class="pl-2.5 text-right tabular-nums">${escapeHtml(cell)}</td>`,
+            `<td class="pl-2.5 text-right whitespace-nowrap tabular-nums">${escapeHtml(cell)}</td>`,
         )
         .join("");
-      return `<tr><td class="whitespace-nowrap">${dot}${escapeHtml(row.label)}</td>${cells}</tr>`;
+      // Long labels wrap so the value cells always fit the card width
+      return `<tr><td class="align-top">${dot}${escapeHtml(row.label)}</td>${cells}</tr>`;
     })
     .join("");
   const footerHtml = footer

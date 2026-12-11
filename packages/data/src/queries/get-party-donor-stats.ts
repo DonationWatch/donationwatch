@@ -9,6 +9,7 @@ import {
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
+import { donationYear } from "@donationwatch/core/utils/date";
 import {
   computeDonorChurn,
   computeDonorConcentration,
@@ -41,6 +42,19 @@ const rankDonorSums = (
     .toSorted((a, b) => b.sum - a.sum)
     .slice(0, limit);
 
+export interface DonorTypeYearStats {
+  sum: number;
+  count: number;
+  // Largest donor of this type in this year
+  topDonor: DonorSum;
+}
+
+// Donor type totals by calendar year ("2025" → type → totals)
+export type DonorTypesByYear = Record<
+  string,
+  Partial<Record<DonorType, DonorTypeYearStats>>
+>;
+
 export interface PartyDonorStats {
   sum: number;
   count: number;
@@ -59,10 +73,20 @@ export interface PartyDonorStats {
   };
   latestYear?: PartyLatestYearStats;
   donorTypes: Partial<Record<DonorType, { sum: number; count: number }>>;
+  donorTypesByYear: DonorTypesByYear;
   donationTypes: Partial<Record<DonationType, { sum: number; count: number }>>;
   concentration?: DonorConcentrationSummary;
   churn?: DonorChurnSummary;
 }
+
+// The stats the party donors page sends to the client. The per-year donor
+// types stay on the server; the page derives its answer sentence from them.
+export type ClientPartyDonorStats = Omit<PartyDonorStats, "donorTypesByYear">;
+
+export const toClientPartyDonorStats = ({
+  donorTypesByYear: _,
+  ...stats
+}: PartyDonorStats): ClientPartyDonorStats => stats;
 
 export type CountryPartyDonorStats = Record<string, PartyDonorStats>;
 
@@ -161,6 +185,7 @@ export const computePartyDonorStats = (
     mostFrequentDonors.length === 1 ? mostFrequentDonors[0] : undefined;
 
   const latestYear = computeLatestYearStats(partyDonations);
+  const donorTypesByYear = computeDonorTypesByYear(partyDonations);
 
   const concentration = summarizeDonorConcentration(
     computeDonorConcentration(partyDonations),
@@ -179,6 +204,7 @@ export const computePartyDonorStats = (
     ...(frequentDonor ? { frequentDonor } : {}),
     ...(latestYear ? { latestYear } : {}),
     donorTypes,
+    donorTypesByYear,
     donationTypes,
     ...(concentration ? { concentration } : {}),
     ...(churn ? { churn } : {}),
@@ -215,4 +241,39 @@ const computeLatestYearStats = (
     count,
     topDonors: rankDonorSums(donorSums, TOP_LATEST_YEAR_DONORS_TO_SHOW),
   };
+};
+
+const computeDonorTypesByYear = (
+  partyDonations: Donation[],
+): DonorTypesByYear => {
+  const donorSums: Record<
+    string,
+    Partial<Record<DonorType, Record<string, number>>>
+  > = {};
+  const result: DonorTypesByYear = {};
+
+  for (const donation of partyDonations) {
+    const year = donationYear(donation);
+    const donorType = donation[DonationField.DonorType] ?? DonorType.Other;
+    const amount = donation[DonationField.Amount];
+    const donor = donation[DonationField.DonorName];
+
+    result[year] ??= {};
+    const typeStats = (result[year][donorType] ??= {
+      sum: 0,
+      count: 0,
+      topDonor: { name: donor, sum: 0 },
+    });
+    typeStats.sum += amount;
+    typeStats.count += 1;
+
+    donorSums[year] ??= {};
+    const sums = (donorSums[year][donorType] ??= {});
+    sums[donor] = (sums[donor] ?? 0) + amount;
+    if (sums[donor] > typeStats.topDonor.sum) {
+      typeStats.topDonor = { name: donor, sum: sums[donor] };
+    }
+  }
+
+  return result;
 };

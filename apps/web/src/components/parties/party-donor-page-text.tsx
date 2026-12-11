@@ -1,8 +1,8 @@
 "use client";
 
 import type {
+  ClientPartyDonorStats,
   DonorSum,
-  PartyDonorStats,
 } from "@donationwatch/data/queries/get-party-donor-stats";
 import type { ReactNode } from "react";
 
@@ -26,7 +26,11 @@ import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 /** The intro above the donors treemap: latest-year headline and source scope summary. */
-export const PartyDonorPageIntro = ({ stats }: { stats: PartyDonorStats }) => {
+export const PartyDonorPageIntro = ({
+  stats,
+}: {
+  stats: ClientPartyDonorStats;
+}) => {
   const {
     meta: { party },
   } = usePartyDonations();
@@ -61,7 +65,7 @@ export const PartyDonorPageIntro = ({ stats }: { stats: PartyDonorStats }) => {
 export const PartyDonorPageFindings = ({
   stats,
 }: {
-  stats: PartyDonorStats;
+  stats: ClientPartyDonorStats;
 }) => {
   const {
     meta: { party },

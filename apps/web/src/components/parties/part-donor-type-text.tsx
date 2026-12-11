@@ -6,11 +6,19 @@ import type { Party } from "@donationwatch/core/types/party";
 import { DonationField } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
-import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import {
+  formatCountryCurrency,
+  formatPercentFormat,
+  formatWholeCountryCurrency,
+} from "@donationwatch/core/utils/formatter";
 
 import { RankBadge } from "@/components/donations/ranking-item";
+import { DonorLink } from "@/components/donors/donor-link";
+import { usePartyDonations } from "@/components/parties/party-donations-context";
 import { PercentageHint } from "@/components/percentage-hint";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { Translation } from "@/components/translation";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
@@ -52,7 +60,70 @@ export function summarizePartyDonorTypes(
   return { entries, totalSum };
 }
 
-/** The intro above the donor types treemap. */
+/**
+ * Answers "how much does {donor type} give {party}" for the party's largest
+ * donor type, all-time and in the latest full year. Uses the server-computed
+ * answer so the sentence does not change with the filters.
+ */
+export const PartyDonorTypeAnswerText = () => {
+  const {
+    meta: { party, donorTypeAnswer: answer },
+  } = usePartyDonations();
+  const country = useRequiredCountryConfig();
+  const t = useTranslations();
+  const browserBasedLocale = useBrowserBasedLocale();
+
+  if (!answer) return null;
+
+  // Whole amounts ("£4,947,943"): precise enough to quote, without cents
+  const money = (sum: number) =>
+    formatWholeCountryCurrency(browserBasedLocale, sum, country);
+  const percent = (share: number) =>
+    formatPercentFormat(browserBasedLocale, share);
+  const { latestFullYear } = answer;
+  const variables = {
+    party: party[PartyField.Short],
+    type: t("party.donor_types.answer.type", {
+      type: String(answer.donorType),
+    }),
+    firstYear: answer.firstYear,
+    sum: money(answer.sum),
+    share: percent(answer.share),
+  };
+  // Rows in countries without Features.Donors are aggregates, not named donors
+  const topDonor = hasFeature(country, Features.Donors)
+    ? latestFullYear?.topDonor
+    : undefined;
+
+  return (
+    <p>
+      {latestFullYear
+        ? t("party.donor_types.answer.with_year", {
+            ...variables,
+            year: latestFullYear.year,
+            yearSum: money(latestFullYear.sum),
+            yearShare: percent(latestFullYear.share),
+          })
+        : t("party.donor_types.answer.all_time", variables)}
+      {latestFullYear && topDonor ? (
+        <>
+          {" "}
+          <Translation
+            t={t}
+            translationId={"party.donor_types.answer.top_donor"}
+            variables={{
+              year: latestFullYear.year,
+              donor: <DonorLink donor={topDonor.name} />,
+              sum: money(topDonor.sum),
+            }}
+          />
+        </>
+      ) : null}
+    </p>
+  );
+};
+
+/** The intro above the donor types charts (per year and treemap). */
 export const PartyDonorTypeIntro = ({
   party,
   typeCount,
@@ -77,7 +148,7 @@ export const PartyDonorTypeIntro = ({
   );
 };
 
-/** The ranked donor-type findings below the treemap. */
+/** The ranked donor-type findings below the charts. */
 export const PartyDonorTypeFindings = ({
   entries,
   totalSum,

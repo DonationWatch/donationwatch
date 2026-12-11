@@ -109,6 +109,8 @@ test.describe("Party page", () => {
 
   test("donor type section", async ({ page, baseURL, partyPage }) => {
     await page.goto(`${baseURL}/unitedkingdom/party/REFORM/donors`);
+    await partyPage.donorTypeSection.perYearBar.expectHasFeature();
+    await partyPage.donorTypeSection.treemapTab.click();
     await partyPage.donorTypeSection.treemap.expectHasFeature();
     await expect(partyPage.donorTypeSection.typeList).toBeVisible();
   });

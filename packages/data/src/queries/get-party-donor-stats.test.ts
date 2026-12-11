@@ -136,4 +136,61 @@ describe("computePartyDonorStats", () => {
       ],
     });
   });
+
+  test("totals donor types per year with each type's top donor", () => {
+    const labour = "LABOUR" as ReceiverId;
+    const donation = (
+      id: string,
+      donor: string,
+      donorType: DonorType | undefined,
+      amount: number,
+      date: string,
+    ): Donation => ({
+      [DonationField.Id]: id,
+      [DonationField.DonorName]: donor,
+      ...(donorType === undefined
+        ? {}
+        : { [DonationField.DonorType]: donorType }),
+      [DonationField.Amount]: amount,
+      [DonationField.Date]: date,
+      [DonationField.Receiver]: labour,
+      [DonationField.Address]: { [AddressField.Country]: "GB" },
+    });
+
+    const stats = computePartyDonorStats(labour, [
+      donation("1", "Unite", DonorType.TradeUnion, 500, "2024-02-01"),
+      donation("2", "GMB", DonorType.TradeUnion, 300, "2024-03-01"),
+      donation("3", "Unite", DonorType.TradeUnion, 100, "2024-09-01"),
+      donation("4", "Jane", DonorType.Individual, 200, "2024-04-01"),
+      donation("5", "GMB", DonorType.TradeUnion, 50, "2025"),
+      donation("6", "Unknown", undefined, 10, "2025-01-01"),
+    ]);
+
+    expect(stats?.donorTypesByYear).toEqual({
+      "2024": {
+        [DonorType.TradeUnion]: {
+          sum: 900,
+          count: 3,
+          topDonor: { name: "Unite", sum: 600 },
+        },
+        [DonorType.Individual]: {
+          sum: 200,
+          count: 1,
+          topDonor: { name: "Jane", sum: 200 },
+        },
+      },
+      "2025": {
+        [DonorType.TradeUnion]: {
+          sum: 50,
+          count: 1,
+          topDonor: { name: "GMB", sum: 50 },
+        },
+        [DonorType.Other]: {
+          sum: 10,
+          count: 1,
+          topDonor: { name: "Unknown", sum: 10 },
+        },
+      },
+    });
+  });
 });

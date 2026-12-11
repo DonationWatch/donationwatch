@@ -384,9 +384,25 @@
         "title": "Vrste donatora za {party}",
         "description": "Ukupno objavljene donacije {party} u {country} po vrsti donatora."
       },
-      "p0": "Ova karta stabla grupira prijavljene političke donacije po vrsti donatora (na primjer, pojedinci, tvrtke i javni fondovi) i veličinu svakog pravokutnika određuje prema ukupnom iznosu u odabranom razdoblju i opsegu.",
-      "p1": "Veći okviri označavaju veće iznose, a imena prikazana unutar svakog okvira predstavljaju najveće donatore unutar njihove kategorije. Ovaj prikaz uključuje {count} različitih vrsta donatora za {party}.",
-      "p2": "U nastavku je popis sektora rangiranih prema ukupnim donacijama, od najvećih prema najmanjima:"
+      "p0": "Ovi grafikoni grupiraju prijavljene političke donacije po vrsti donatora (na primjer pojedinci, tvrtke i javni fondovi). Prikaz po godinama pokazuje koliko je svaka vrsta donatora dala u pojedinoj godini. Dijagram stabla određuje veličinu svakog polja prema ukupnom iznosu u odabranom razdoblju i navodi najveće donatore unutar svake vrste.",
+      "p1": "Donacije stranci {party} u ovom prikazu dolaze od {count} različitih vrsta donatora.",
+      "p2": "Ispod grafikona vrste donatora poredane su prema ukupnim doprinosima, od najvećeg prema najmanjem:",
+      "answer": {
+        "type": "{type, select, 1 {pojedinci} 2 {tvrtke} 3 {sindikati} 4 {javni fondovi} 5 {neinkorporirane udruge} 6 {registrirane političke stranke} 7 {trustovi} 8 {dobrotvorna društva} 9 {partnerska društva s ograničenom odgovornošću} 10 {stambene štedionice} 11 {neprofitne pravne osobe} 12 {anonimizirani donatori} other {ostali donatori}}",
+        "all_time": "Najveća skupina donatora stranke {party}: {type}. Od {firstYear}. od njih je primljeno {sum} ({share} prijavljenih donacija).",
+        "with_year": "Najveća skupina donatora stranke {party}: {type}. Od {firstYear}. od njih je primljeno {sum} ({share} prijavljenih donacija), od toga {yearSum} ({yearShare}) u {year}.",
+        "top_donor": "Najveći od tih donatora u {year}.: {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Donacije stranci {party} po vrsti donatora i godini",
+        "description": "Objavljene donacije stranci {party} u {country} po godinama, podijeljene po vrsti donatora.",
+        "incomplete_year": "nepotpuna godina",
+        "total": "Ukupno: {sum}"
+      },
+      "tabs": {
+        "per_year": "Po godinama",
+        "treemap": "Dijagram stabla"
+      }
     },
     "donation_types": {
       "title": "Vrste donacija",

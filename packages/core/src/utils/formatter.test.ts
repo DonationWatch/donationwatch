@@ -15,6 +15,7 @@ import {
   formatPercentFormat,
   formatRelativeDate,
   formatTwoDigitDate,
+  formatWholeCountryCurrency,
   formatYearsRange,
 } from "./formatter";
 
@@ -30,6 +31,19 @@ test("format EUR", () => {
 
   expect(formatCountryCurrency(DE, 1, countryConfig)).toBe("1,00 €");
   expect(formatCountryCurrency(DE, 200, countryConfig)).toBe("200,00 €");
+});
+
+test("format whole currency amounts for prose", () => {
+  const countryConfig = COUNTRY_CONFIG[
+    TrackedCountry.unitedkingdom
+  ] as CountryConfig;
+
+  expect(formatWholeCountryCurrency(EN, 151545093.49, countryConfig)).toBe(
+    "£151,545,093",
+  );
+  expect(formatWholeCountryCurrency(DE, 4947942.63, countryConfig)).toBe(
+    "4.947.943\u00a0£",
+  );
 });
 
 test("format CHF", () => {

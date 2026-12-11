@@ -384,9 +384,25 @@
         "title": "{party}: givertyper",
         "description": "Totale publiserte bidrag til {party} i {country} etter givertype."
       },
-      "p0": "Dette treemapet grupperer rapporterte politiske donasjoner etter givertype (for eksempel privatpersoner, selskaper og offentlige midler) og skalerer hvert rektangel etter totalt beløp bidratt i valgt periode og omfang.",
-      "p1": "Større bokser indikerer høyere summer, og navnene som vises i hver boks er de største bidragsyterne innen givertypen. Denne visningen inkluderer {count} ulike givertyper for {party}.",
-      "p2": "Nedenfor er en liste som rangerer givertyper etter totalbidrag, sortert fra høyest til lavest:"
+      "p0": "Disse diagrammene grupperer rapporterte politiske bidrag etter givertype (for eksempel privatpersoner, selskaper og offentlige midler). Årsvisningen viser hvor mye hver givertype ga hvert år. Trekartet skalerer hver boks etter totalen i valgt periode og viser de største bidragsyterne innenfor hver givertype.",
+      "p1": "Bidragene til {party} i denne visningen kommer fra {count} ulike givertyper.",
+      "p2": "Under diagrammene er givertypene rangert etter totale bidrag, fra høyest til lavest:",
+      "answer": {
+        "type": "{type, select, 1 {privatpersoner} 2 {selskaper} 3 {fagforeninger} 4 {offentlige midler} 5 {uregistrerte foreninger} 6 {registrerte politiske partier} 7 {truster} 8 {gjensidige hjelpeforeninger} 9 {partnerskap med begrenset ansvar} 10 {boligbyggelag} 11 {ideelle juridiske enheter} 12 {anonymiserte givere} other {andre givere}}",
+        "all_time": "Siden {firstYear} har {type} gitt {party} {sum} ({share} av rapporterte bidrag).",
+        "with_year": "Siden {firstYear} har {type} gitt {party} {sum} ({share} av rapporterte bidrag), hvorav {yearSum} ({yearShare}) i {year}.",
+        "top_donor": "Den største av disse giverne i {year} var {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Bidrag til {party} etter givertype per år",
+        "description": "Publiserte bidrag til {party} i {country} per år, fordelt etter givertype.",
+        "incomplete_year": "ufullstendig år",
+        "total": "Totalt: {sum}"
+      },
+      "tabs": {
+        "per_year": "Per år",
+        "treemap": "Trekart"
+      }
     },
     "donation_types": {
       "title": "Donasjonstyper",

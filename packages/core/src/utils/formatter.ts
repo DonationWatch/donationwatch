@@ -18,6 +18,14 @@ const currencyFormatter = createIntlCache(
       currency,
     }),
 );
+const currencyWholeFormatter = createIntlCache(
+  (locale: BrowserBasedLocale, currency: Currency) =>
+    new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }),
+);
 const currencyCompactFormatter = createIntlCache(
   (locale: BrowserBasedLocale | ImageLocale, currency: Currency) =>
     new Intl.NumberFormat(locale, {
@@ -41,6 +49,15 @@ export const formatCurrency = (
   currency: Currency,
 ) => {
   return currencyFormatter(locale, currency).format(amount);
+};
+
+/** Full amount without cents, for sums in prose ("£151,545,093"). */
+export const formatWholeCountryCurrency = (
+  locale: BrowserBasedLocale,
+  amount: number,
+  country: CountryConfig,
+) => {
+  return currencyWholeFormatter(locale, country.currency).format(amount);
 };
 
 export const formatCompactCountryCurrency = (

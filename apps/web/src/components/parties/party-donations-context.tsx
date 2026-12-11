@@ -2,10 +2,12 @@
 
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
-import type { PartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
+import type { ClientPartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 import type { ReactNode } from "react";
 
 import { createContext, use, useMemo } from "react";
+
+import type { PartyDonorTypeAnswer } from "./party-donor-type-answer";
 
 export interface PartyDonationsContextValue {
   state: {
@@ -14,8 +16,9 @@ export interface PartyDonationsContextValue {
   };
   meta: {
     party: Party;
-    ssrStats: PartyDonorStats | null;
+    ssrStats: ClientPartyDonorStats | null;
     latestYearInProgress: boolean;
+    donorTypeAnswer: PartyDonorTypeAnswer | null;
   };
 }
 
@@ -37,8 +40,9 @@ interface PartyDonationsProviderProps {
   party: Party;
   donations: Donation[];
   isPending: boolean;
-  ssrStats: PartyDonorStats | null;
+  ssrStats: ClientPartyDonorStats | null;
   latestYearInProgress: boolean;
+  donorTypeAnswer: PartyDonorTypeAnswer | null;
   children: ReactNode;
 }
 
@@ -49,14 +53,22 @@ export const PartyDonationsProvider = ({
   isPending,
   ssrStats,
   latestYearInProgress,
+  donorTypeAnswer,
   children,
 }: PartyDonationsProviderProps) => {
   const value = useMemo<PartyDonationsContextValue>(
     () => ({
       state: { donations, isPending },
-      meta: { party, ssrStats, latestYearInProgress },
+      meta: { party, ssrStats, latestYearInProgress, donorTypeAnswer },
     }),
-    [donations, isPending, party, ssrStats, latestYearInProgress],
+    [
+      donations,
+      isPending,
+      party,
+      ssrStats,
+      latestYearInProgress,
+      donorTypeAnswer,
+    ],
   );
 
   return (

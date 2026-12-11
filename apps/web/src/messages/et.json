@@ -384,9 +384,25 @@
         "title": "Annetajate tüübid erakonna {party} jaoks",
         "description": "Kokku avaldatud annetused erakonnale {party} riigis {country} annetajatüübi järgi."
       },
-      "p0": "See puukaart rühmitab teatatud poliitilised annetused annetajatüüpide järgi (näiteks eraisikud, ettevõtted ja avalikud fondid) ning määrab iga ruudu suuruse vastavalt antud perioodi ja ulatuse kogusummale.",
-      "p1": "Suuremad ruudud näitavad suuremaid summasid ja igas ruudus olevad nimed tähistavad suurimaid annetajaid vastavas kategoorias. See vaade sisaldab {count} erinevat annetajatüüpi erakonna {party} jaoks.",
-      "p2": "Allpool on loetelu sektoritest, mis on järjestatud kogupanuste järgi, kõrgeimast madalaimani:"
+      "p0": "Need graafikud rühmitavad deklareeritud poliitilised annetused annetajatüübi järgi (näiteks eraisikud, ettevõtted ja avalikud fondid). Aastavaade näitab, kui palju iga annetajatüüp igal aastal andis. Puukaart määrab iga kasti suuruse valitud perioodi kogusumma järgi ja nimetab iga tüübi suurimad annetajad.",
+      "p1": "Annetused erakonnale {party} pärinevad selles vaates {count} erinevalt annetajatüübilt.",
+      "p2": "Graafikute all on annetajatüübid järjestatud kogusumma järgi suurimast väikseimani:",
+      "answer": {
+        "type": "{type, select, 1 {eraisikud} 2 {ettevõtted} 3 {ametiühingud} 4 {avalikud fondid} 5 {mittetulundusühingud} 6 {registreeritud erakonnad} 7 {usaldusfondid} 8 {abiseltsid} 9 {piiratud vastutusega ühingud} 10 {hoonetusseltsid} 11 {mittetulunduslikud juriidilised isikud} 12 {anonümiseeritud annetajad} other {muud annetajad}}",
+        "all_time": "Erakonna {party} suurim annetajate rühm: {type}. Alates aastast {firstYear} on neilt saadud {sum} ({share} deklareeritud annetustest).",
+        "with_year": "Erakonna {party} suurim annetajate rühm: {type}. Alates aastast {firstYear} on neilt saadud {sum} ({share} deklareeritud annetustest), sh {yearSum} ({yearShare}) aastal {year}.",
+        "top_donor": "Suurim neist annetajatest aastal {year}: {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Annetused erakonnale {party} annetajatüübi ja aasta järgi",
+        "description": "Avaldatud annetused erakonnale {party} riigis {country} aastate kaupa, jagatuna annetajatüübi järgi.",
+        "incomplete_year": "pooleliolev aasta",
+        "total": "Kokku: {sum}"
+      },
+      "tabs": {
+        "per_year": "Aastate kaupa",
+        "treemap": "Puukaart"
+      }
     },
     "donation_types": {
       "title": "Annetuste tüübid",

@@ -16,6 +16,7 @@ import { getPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
+import { toClientPartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 import {
   isValidCountry,
   isValidLocale,
@@ -26,6 +27,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Article } from "@/components/layout/article";
+import { selectPartyDonorTypeAnswer } from "@/components/parties/party-donor-type-answer";
 import { PartyStructuredData } from "@/components/schema";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
@@ -185,7 +187,14 @@ export default async function DonorPage(
 
   if (!isValidParty(partyId, countryConfig)) return notFound();
   const party = getParty(countryConfig.id, partyId);
-  const ssrStats = partyDonorStats[partyId] ?? null;
+  const stats = partyDonorStats[partyId] ?? null;
+  // The answer sentence is fixed at render time; the per-year totals it is
+  // derived from don't go to the client.
+  const donorTypeAnswer =
+    stats && hasFeature(countryConfig, Features.DonorType)
+      ? selectPartyDonorTypeAnswer(stats, String(new Date().getFullYear()))
+      : null;
+  const ssrStats = stats ? toClientPartyDonorStats(stats) : null;
   const donorInterests = hasFeature(countryConfig, Features.DonorInterests)
     ? await getCountryDonorInterests(countryConfig.id)
     : undefined;
@@ -209,6 +218,7 @@ export default async function DonorPage(
               ? isYearInProgress(ssrStats.latestYear.year)
               : false
           }
+          donorTypeAnswer={donorTypeAnswer}
           donorInterests={donorInterests}
         />
       </Article>

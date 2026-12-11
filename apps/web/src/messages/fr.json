@@ -374,9 +374,25 @@
         "title": "Types de donateurs pour {party}",
         "description": "Contributions totales publiées pour {party} en {country} par type de donateur."
       },
-      "p0": "Cette carte groupe les dons par catégorie (ex: individus, entreprises, fonds publics). La taille des rectangles correspond au montant total.",
-      "p1": "Les plus grands blocs indiquent les sommes les plus élevées. Cette vue inclut {count} types de donateurs distincts pour {party}.",
-      "p2": "Ci-dessous, le classement des secteurs par contribution totale :"
+      "p0": "Ces graphiques regroupent les dons politiques déclarés par type de donateur (ex : particuliers, entreprises, fonds publics). La vue par année montre combien chaque type de donateur a donné chaque année. La carte proportionnelle dimensionne chaque bloc selon le total de la période choisie et nomme les plus grands contributeurs de chaque type.",
+      "p1": "Dans cette vue, les dons à {party} proviennent de {count} types de donateurs distincts.",
+      "p2": "Sous les graphiques, les types de donateurs sont classés par contribution totale, du plus élevé au plus faible :",
+      "answer": {
+        "type": "{type, select, 1 {particuliers} 2 {entreprises} 3 {syndicats} 4 {fonds publics} 5 {associations non constituées} 6 {partis politiques enregistrés} 7 {trusts} 8 {sociétés de secours mutuel} 9 {sociétés à responsabilité limitée} 10 {sociétés de crédit immobilier} 11 {personnes morales à but non lucratif} 12 {donateurs anonymisés} other {autres donateurs}}",
+        "all_time": "Depuis {firstYear}, les {type} ont donné {sum} à {party} ({share} des dons déclarés).",
+        "with_year": "Depuis {firstYear}, les {type} ont donné {sum} à {party} ({share} des dons déclarés), dont {yearSum} ({yearShare}) en {year}.",
+        "top_donor": "Le plus grand de ces donateurs en {year} était {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Dons à {party} par type de donateur et par année",
+        "description": "Contributions publiées pour {party} en {country} par année, réparties par type de donateur.",
+        "incomplete_year": "année incomplète",
+        "total": "Total : {sum}"
+      },
+      "tabs": {
+        "per_year": "Par année",
+        "treemap": "Carte proportionnelle"
+      }
     },
     "donation_types": {
       "title": "Types de dons",

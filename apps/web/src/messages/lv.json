@@ -384,9 +384,25 @@
         "title": "Ziedotāju veidi partijai {party}",
         "description": "Kopējie publicētie ziedojumi {party} valstī {country} pēc ziedotāju veida."
       },
-      "p0": "Šī koka karte grupē ziņotos politiskos ziedojumus pēc ziedotāju veida (piemēram, fiziskas personas, uzņēmumi un valsts fondi) un nosaka katra taisnstūra izmēru pēc kopējās summas izvēlētajā periodā un apjomā.",
-      "p1": "Lielāki kvadrāti norāda uz lielākām summām, un katrā kvadrātā redzamie vārdi ir lielākie ziedotāji savā kategorijā. Šajā skatā iekļauti {count} dažādi ziedotāju veidi partijai {party}.",
-      "p2": "Zemāk ir saraksts ar nozarēm, kas sarindotas pēc kopējā ziedojumu apjoma, no lielākā līdz mazākajam:"
+      "p0": "Šie grafiki grupē deklarētos politiskos ziedojumus pēc ziedotāju veida (piemēram, fiziskas personas, uzņēmumi un publiskie fondi). Skats pa gadiem rāda, cik katrs ziedotāju veids ziedoja katrā gadā. Koka karte nosaka katra lauka lielumu pēc kopsummas izvēlētajā periodā un nosauc lielākos ziedotājus katrā veidā.",
+      "p1": "Ziedojumi partijai {party} šajā skatā nāk no {count} dažādiem ziedotāju veidiem.",
+      "p2": "Zem grafikiem ziedotāju veidi sakārtoti pēc kopējiem ziedojumiem no lielākā līdz mazākajam:",
+      "answer": {
+        "type": "{type, select, 1 {fiziskas personas} 2 {uzņēmumi} 3 {arodbiedrības} 4 {publiskie fondi} 5 {neinkorporētas apvienības} 6 {reģistrētas politiskās partijas} 7 {trasti} 8 {savstarpējās palīdzības biedrības} 9 {sabiedrības ar ierobežotu atbildību} 10 {celtniecības biedrības} 11 {nepeļņas juridiskas personas} 12 {anonimizēti ziedotāji} other {citi ziedotāji}}",
+        "all_time": "Lielākā partijas {party} ziedotāju grupa: {type}. Kopš {firstYear}. gada no tiem saņemti {sum} ({share} no deklarētajiem ziedojumiem).",
+        "with_year": "Lielākā partijas {party} ziedotāju grupa: {type}. Kopš {firstYear}. gada no tiem saņemti {sum} ({share} no deklarētajiem ziedojumiem), tostarp {yearSum} ({yearShare}) {year}. gadā.",
+        "top_donor": "Lielākais no šiem ziedotājiem {year}. gadā: {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Ziedojumi partijai {party} pēc ziedotāju veida un gada",
+        "description": "Publicētie ziedojumi partijai {party} valstī {country} pa gadiem, sadalīti pēc ziedotāju veida.",
+        "incomplete_year": "nepabeigts gads",
+        "total": "Kopā: {sum}"
+      },
+      "tabs": {
+        "per_year": "Pa gadiem",
+        "treemap": "Koka karte"
+      }
     },
     "donation_types": {
       "title": "Ziedojumu veidi",

@@ -374,9 +374,25 @@
         "title": "{party} donor types",
         "description": "Total published contributions to {party} in {country} by donor type."
       },
-      "p0": "This treemap groups reported political donations by donor type (for example, individuals, companies, and public funds) and sizes each rectangle by the total amount contributed in the selected period and scope.",
-      "p1": "Larger boxes indicate higher sums, and the names shown within each box are the largest contributors inside their donor type. This view includes {count} distinct donor types for {party}.",
-      "p2": "Below is a list ranking sectors by their total contributions, sorted from highest to lowest:"
+      "p0": "These charts group reported political donations by donor type (for example, individuals, companies, and public funds). The per-year view shows how much each donor type gave in each year. The treemap sizes each box by the total in the selected period and names the largest contributors inside each donor type.",
+      "p1": "The donations to {party} in this view come from {count} distinct donor types.",
+      "p2": "Below the charts, donor types are ranked by their total contributions, from highest to lowest:",
+      "answer": {
+        "type": "{type, select, 1 {individuals} 2 {companies} 3 {trade unions} 4 {public funds} 5 {unincorporated associations} 6 {registered political parties} 7 {trusts} 8 {friendly societies} 9 {limited liability partnerships} 10 {building societies} 11 {non-profit legal entities} 12 {anonymized donors} other {other donors}}",
+        "all_time": "Since {firstYear}, {party} has received {sum} from {type} ({share} of reported donations).",
+        "with_year": "Since {firstYear}, {party} has received {sum} from {type} ({share} of reported donations), including {yearSum} ({yearShare}) in {year}.",
+        "top_donor": "The largest of these donors in {year} was {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "{party} donations by donor type per year",
+        "description": "Published contributions to {party} in {country} per year, split by donor type.",
+        "incomplete_year": "incomplete year",
+        "total": "Total: {sum}"
+      },
+      "tabs": {
+        "per_year": "Per year",
+        "treemap": "Treemap"
+      }
     },
     "donation_types": {
       "title": "Donation types",

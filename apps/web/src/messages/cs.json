@@ -384,9 +384,25 @@
         "title": "Typy dárců pro {party}",
         "description": "Celkové zveřejněné příspěvky {party} v {country} podle typu dárce."
       },
-      "p0": "Tento stromový diagram seskupuje nahlášené politické dary podle typu dárce (například jednotlivci, společnosti a veřejné fondy) a velikost každého obdélníku odpovídá celkové částce v daném období a rozsahu.",
-      "p1": "Větší boxy označují vyšší částky a jména zobrazená uvnitř představují největší dárce v daném typu. Tento pohled zahrnuje {count} různých typů dárců pro {party}.",
-      "p2": "Níže je seznam sektorů seřazených podle celkových příspěvků od nejvyšších po nejnižší:"
+      "p0": "Tyto grafy seskupují nahlášené politické dary podle typu dárce (například jednotlivci, společnosti a veřejné fondy). Pohled po letech ukazuje, kolik každý typ dárce daroval v jednotlivých letech. Stromový diagram určuje velikost každého obdélníku podle celkové částky ve zvoleném období a uvádí největší dárce v každém typu.",
+      "p1": "Dary straně {party} v tomto pohledu pocházejí od {count} různých typů dárců.",
+      "p2": "Pod grafy jsou typy dárců seřazeny podle celkových příspěvků od nejvyšších po nejnižší:",
+      "answer": {
+        "type": "{type, select, 1 {jednotlivci} 2 {společnosti} 3 {odbory} 4 {veřejné fondy} 5 {neregistrovaná sdružení} 6 {registrované politické strany} 7 {svěřenské fondy} 8 {spolky vzájemné pomoci} 9 {partnerství s ručením omezeným} 10 {stavební spořitelny} 11 {neziskové právnické osoby} 12 {anonymizovaní dárci} other {ostatní dárci}}",
+        "all_time": "Největší skupina dárců strany {party}: {type}. Od roku {firstYear} od nich strana obdržela {sum} ({share} nahlášených darů).",
+        "with_year": "Největší skupina dárců strany {party}: {type}. Od roku {firstYear} od nich strana obdržela {sum} ({share} nahlášených darů), z toho {yearSum} ({yearShare}) v roce {year}.",
+        "top_donor": "Největší z těchto dárců v roce {year}: {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Dary straně {party} podle typu dárce a roku",
+        "description": "Zveřejněné příspěvky straně {party} v {country} po letech, rozdělené podle typu dárce.",
+        "incomplete_year": "neúplný rok",
+        "total": "Celkem: {sum}"
+      },
+      "tabs": {
+        "per_year": "Po letech",
+        "treemap": "Stromový diagram"
+      }
     },
     "donation_types": {
       "title": "Typy darů",

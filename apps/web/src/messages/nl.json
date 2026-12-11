@@ -384,9 +384,25 @@
         "title": "Donortypes voor {party}",
         "description": "Totaal gepubliceerde bijdragen aan {party} in {country} per donortype."
       },
-      "p0": "Deze boomkaart groepeert gerapporteerde politieke donaties per donortype (bijvoorbeeld individuen, bedrijven en publieke fondsen) en schaalt elk vak naar het totale bedrag binnen de geselecteerde periode en scope.",
-      "p1": "Grotere vakken duiden op hogere bedragen, en de namen in elk vak tonen de grootste bijdragers binnen hun donortype. Deze weergave bevat {count} verschillende donortypes voor {party}.",
-      "p2": "Hieronder staat een lijst met sectoren gerangschikt naar hun totale bijdragen, van hoog naar laag:"
+      "p0": "Deze grafieken groeperen gemelde politieke donaties per donortype (bijvoorbeeld particulieren, bedrijven en openbare fondsen). De jaarweergave toont hoeveel elk donortype per jaar gaf. De treemap schaalt elk vak naar het totaal in de gekozen periode en noemt de grootste bijdragers binnen elk donortype.",
+      "p1": "De donaties aan {party} in deze weergave komen van {count} verschillende donortypes.",
+      "p2": "Onder de grafieken staan de donortypes gerangschikt op hun totale bijdragen, van hoog naar laag:",
+      "answer": {
+        "type": "{type, select, 1 {particulieren} 2 {bedrijven} 3 {vakbonden} 4 {openbare fondsen} 5 {niet-geregistreerde verenigingen} 6 {geregistreerde politieke partijen} 7 {trusts} 8 {onderlinge verenigingen} 9 {vennootschappen met beperkte aansprakelijkheid} 10 {bouwverenigingen} 11 {niet-winstgevende rechtspersonen} 12 {geanonimiseerde donoren} other {overige donoren}}",
+        "all_time": "Sinds {firstYear} hebben {type} {party} {sum} gegeven ({share} van de gemelde donaties).",
+        "with_year": "Sinds {firstYear} hebben {type} {party} {sum} gegeven ({share} van de gemelde donaties), waarvan {yearSum} ({yearShare}) in {year}.",
+        "top_donor": "De grootste van deze donoren in {year} was {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Donaties aan {party} per donortype per jaar",
+        "description": "Gepubliceerde bijdragen aan {party} in {country} per jaar, verdeeld naar donortype.",
+        "incomplete_year": "onvolledig jaar",
+        "total": "Totaal: {sum}"
+      },
+      "tabs": {
+        "per_year": "Per jaar",
+        "treemap": "Treemap"
+      }
     },
     "donation_types": {
       "title": "Donatietypen",
