@@ -1,9 +1,5 @@
 "use client";
 
-import type { Donation } from "@donationwatch/core/types/donation";
-import type { Party } from "@donationwatch/core/types/party";
-import type { DonorConcentrationSummary } from "@donationwatch/core/utils/donor-insights";
-
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
@@ -16,6 +12,7 @@ import {
   summarizeDonorConcentration,
 } from "@/components/charts/options/donor-concentration-options";
 import { ArticleSection } from "@/components/layout/article";
+import { usePartyDonations } from "@/components/parties/party-donations-context";
 import {
   PartyDonorConcentrationIntro,
   PartyDonorConcentrationText,
@@ -26,28 +23,27 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 const SECTION_ID = "sec-party-donor-concentration";
 
 /** How much of a party's disclosed donations comes from its biggest donors. */
-export const PartyDonorConcentrationSection = ({
-  party,
-  donations,
-  ssrSummary,
-}: {
-  party: Party;
-  donations?: Donation[];
-  ssrSummary?: DonorConcentrationSummary;
-}) => {
+export const PartyDonorConcentrationSection = () => {
+  const {
+    state: { donations, isPending },
+    meta: { party, ssrStats },
+  } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_concentration");
   const name = party[PartyField.Short];
 
-  const concentration = donations ? computeDonorConcentration(donations) : null;
+  const activeDonations = isPending ? undefined : donations;
+  const concentration = activeDonations
+    ? computeDonorConcentration(activeDonations)
+    : null;
   const summary = concentration
     ? summarizeDonorConcentration(concentration)
-    : ssrSummary;
+    : ssrStats?.concentration;
 
   if (!summary) return null;
 
-  const years = donations
-    ? [...new Set(donations.map(donationYear))].toSorted()
+  const years = activeDonations
+    ? [...new Set(activeDonations.map(donationYear))].toSorted()
     : [];
   const chartTitle = t("chart_title", {
     count: PARETO_TOP_DONORS,

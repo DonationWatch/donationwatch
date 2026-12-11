@@ -4,7 +4,6 @@ import type {
   PolicyMacroDomain,
   TagExposureStats,
 } from "@donationwatch/core/types/interests";
-import type { ReactNode } from "react";
 
 import { POLICY_MACRO_DOMAIN_SLUGS } from "@donationwatch/core/types/interests";
 import { PartyField } from "@donationwatch/core/types/party";
@@ -34,25 +33,38 @@ import { useRequiredCountryConfig } from "@/components/providers/country-provide
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
+import type { ViewMode } from "./interests-context";
+
 import { useInterestsContext } from "./interests-context";
 
-export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
+const formatPercent = (ratio: number) => {
+  return `${(ratio * 100).toFixed(ratio < 0.01 && ratio > 0 ? 2 : 1)}%`;
+};
+
+const filterActiveTags = (sortedTags: TagExposureStats[], viewMode: ViewMode) =>
+  sortedTags.filter((tag) => {
+    const amount =
+      viewMode === "exposure" ? tag.totalExposureAmount : tag.coreAmount;
+    const share =
+      viewMode === "exposure"
+        ? tag.shareOfTotalPartyDonations
+        : tag.coreShareOfTotalPartyDonations;
+    return amount > 0 && Math.round(share * 100) > 0;
+  });
+
+/** The intro, explainer, display switches, and summary paragraph above the interests chart. */
+export const PartyInterestsIntro = () => {
   const {
     state: {
       totalPartyDonations,
       totalTrackedExposure,
       sortedTags,
-      sortedMacroDomains,
       viewMode,
       isGrouped,
     },
     actions: { setViewMode: onViewModeChange, setIsGrouped: onGroupedChange },
     meta: { scope },
   } = useInterestsContext();
-  const [expandedDomains, setExpandedDomains] = useState<PolicyMacroDomain[]>(
-    [],
-  );
-  const [showAllFlat, setShowAllFlat] = useState(false);
   const country = useRequiredCountryConfig();
   const locale = useBrowserBasedLocale();
   const routeLocale = useLocale();
@@ -70,45 +82,7 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
   const exposureRatio =
     totalPartyDonations > 0 ? totalTrackedExposure / totalPartyDonations : 0;
 
-  const formatPercent = (ratio: number) => {
-    return `${(ratio * 100).toFixed(ratio < 0.01 && ratio > 0 ? 2 : 1)}%`;
-  };
-
-  const activeMacroDomains = sortedMacroDomains.filter((d) => {
-    const amount =
-      viewMode === "exposure" ? d.totalExposureAmount : d.coreAmount;
-    const share =
-      viewMode === "exposure"
-        ? d.shareOfTotalPartyDonations
-        : d.coreShareOfTotalPartyDonations;
-    return amount > 0 && Math.round(share * 100) > 0;
-  });
-
-  const tagsByDomain = new Map<PolicyMacroDomain, TagExposureStats[]>();
-  for (const tag of sortedTags) {
-    const amount =
-      viewMode === "exposure" ? tag.totalExposureAmount : tag.coreAmount;
-    if (amount <= 0) continue;
-    const list = tagsByDomain.get(tag.macroDomain) ?? [];
-    list.push(tag);
-    tagsByDomain.set(tag.macroDomain, list);
-  }
-
-  // Flat list of non-zero active sectors with >= 1% displayable share
-  const activeTags = sortedTags.filter((t) => {
-    const amount =
-      viewMode === "exposure" ? t.totalExposureAmount : t.coreAmount;
-    const share =
-      viewMode === "exposure"
-        ? t.shareOfTotalPartyDonations
-        : t.coreShareOfTotalPartyDonations;
-    return amount > 0 && Math.round(share * 100) > 0;
-  });
-
-  const displayedFlatTags =
-    showAllFlat || activeTags.length <= 10
-      ? activeTags
-      : activeTags.slice(0, 10);
+  const activeTags = filterActiveTags(sortedTags, viewMode);
 
   const topFiveFormatted = activeTags.slice(0, 5).map((stat) => {
     const amount =
@@ -135,12 +109,6 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
             }).format(topFiveFormatted),
           })
         : null;
-
-  const toggleDomain = (domain: PolicyMacroDomain, expanded: boolean) => {
-    setExpandedDomains((prev) =>
-      expanded ? [...prev, domain] : prev.filter((d) => d !== domain),
-    );
-  };
 
   return (
     <div className="min-w-0 space-y-4">
@@ -187,7 +155,6 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
             aria-labelledby="direct-businesses-only-label"
             checked={viewMode === "core"}
             onCheckedChange={(checked) => {
-              setShowAllFlat(false);
               onViewModeChange(checked ? "core" : "exposure");
             }}
             className="cursor-pointer"
@@ -256,9 +223,77 @@ export const PartyInterestsText = ({ chart }: { chart?: ReactNode }) => {
             )}
         {topIndustriesSentence ? ` ${topIndustriesSentence}` : ""}
       </p>
+    </div>
+  );
+};
 
-      {chart ? <div>{chart}</div> : null}
+/** The grouped/flat sector breakdown list and methodological note below the interests chart. */
+export const PartyInterestsFindings = () => {
+  const {
+    state: {
+      totalPartyDonations,
+      sortedTags,
+      sortedMacroDomains,
+      viewMode,
+      isGrouped,
+    },
+    meta: { scope },
+  } = useInterestsContext();
+  const [expandedDomains, setExpandedDomains] = useState<PolicyMacroDomain[]>(
+    [],
+  );
+  const [showAllFlat, setShowAllFlat] = useState(false);
+  const [prevViewMode, setPrevViewMode] = useState(viewMode);
+  if (prevViewMode !== viewMode) {
+    setPrevViewMode(viewMode);
+    setShowAllFlat(false);
+  }
+  const country = useRequiredCountryConfig();
+  const locale = useBrowserBasedLocale();
+  const routeLocale = useLocale();
+  const t = useTranslations("party.interests");
+  const tInterests = useTranslations("interests");
 
+  const party = scope.kind === "party" ? scope.party : undefined;
+  const yearsLabel =
+    scope.kind === "years"
+      ? formatYearsRange(scope.years)
+      : formatYearsRange(country.years);
+
+  const activeMacroDomains = sortedMacroDomains.filter((d) => {
+    const amount =
+      viewMode === "exposure" ? d.totalExposureAmount : d.coreAmount;
+    const share =
+      viewMode === "exposure"
+        ? d.shareOfTotalPartyDonations
+        : d.coreShareOfTotalPartyDonations;
+    return amount > 0 && Math.round(share * 100) > 0;
+  });
+
+  const tagsByDomain = new Map<PolicyMacroDomain, TagExposureStats[]>();
+  for (const tag of sortedTags) {
+    const amount =
+      viewMode === "exposure" ? tag.totalExposureAmount : tag.coreAmount;
+    if (amount <= 0) continue;
+    const list = tagsByDomain.get(tag.macroDomain) ?? [];
+    list.push(tag);
+    tagsByDomain.set(tag.macroDomain, list);
+  }
+
+  const activeTags = filterActiveTags(sortedTags, viewMode);
+  const displayedFlatTags =
+    showAllFlat || activeTags.length <= 10
+      ? activeTags
+      : activeTags.slice(0, 10);
+
+  const toggleDomain = (domain: PolicyMacroDomain, expanded: boolean) => {
+    setExpandedDomains((prev) =>
+      expanded ? [...prev, domain] : prev.filter((d) => d !== domain),
+    );
+  };
+
+  return (
+    <div className="min-w-0 space-y-4">
       {isGrouped ? (
         /* Expandable 2-level list using CurrencyRankingItem */
         <ul className="space-y-1 py-1">

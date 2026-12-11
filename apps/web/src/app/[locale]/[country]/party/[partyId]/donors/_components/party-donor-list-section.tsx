@@ -1,0 +1,52 @@
+"use client";
+
+import { PartyField } from "@donationwatch/core/types/party";
+import { getCountryName } from "@donationwatch/core/utils/countries";
+
+import { DonorOverviewList } from "@/components/donors/donor-overview-list";
+import { ArticleSection } from "@/components/layout/article";
+import Loading from "@/components/loading/loading";
+import { usePartyDonations } from "@/components/parties/party-donations-context";
+import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+
+const SECTION_ID = "sec-donor-list";
+
+/** Searchable list of all donors to a party. */
+export const PartyDonorListSection = () => {
+  const {
+    state: { donations, isPending },
+    meta: { party },
+  } = usePartyDonations();
+  const country = useRequiredCountryConfig();
+  const t = useTranslations("party.donor_list");
+  const tCountries = useTranslations("countries");
+
+  const partyName = party[PartyField.Short];
+
+  return (
+    <ArticleSection
+      id={SECTION_ID}
+      title={t("title", { party: partyName })}
+      tocTitle={t("toc_title")}
+    >
+      <div className="mb-8 flex min-w-0 flex-col gap-6">
+        <p>
+          {t("p0", {
+            party: partyName,
+            country: getCountryName(country, tCountries),
+          })}
+        </p>
+        {isPending ? (
+          <Loading />
+        ) : (
+          <DonorOverviewList
+            countryConfig={country}
+            party={party}
+            donations={donations}
+          />
+        )}
+      </div>
+    </ArticleSection>
+  );
+};

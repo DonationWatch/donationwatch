@@ -1,6 +1,5 @@
 "use client";
-import type { Donation } from "@donationwatch/core/types/donation";
-import type { Party } from "@donationwatch/core/types/party";
+
 import type {
   DonorSum,
   PartyDonorStats,
@@ -17,40 +16,59 @@ import {
   formatNumber,
   formatYear,
 } from "@donationwatch/core/utils/formatter";
-import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 import { useLocale } from "next-intl";
 
 import { DonorLink } from "@/components/donors/donor-link";
 import { FormatAnd } from "@/components/formatter";
-import { ArticleSectionTitle } from "@/components/layout/article";
+import { usePartyDonations } from "@/components/parties/party-donations-context";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { Translation } from "@/components/translation";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-export const PartyDonorPageText = ({
-  party,
-  donations: data,
-  ssrStats,
-  latestYearInProgress,
-  chart,
-}: {
-  party: Party;
-  donations: Donation[];
-  ssrStats?: PartyDonorStats | null;
-  latestYearInProgress: boolean;
-  chart?: ReactNode;
-}) => {
+/** The intro above the donors treemap: latest-year headline and source scope summary. */
+export const PartyDonorPageIntro = ({ stats }: { stats: PartyDonorStats }) => {
+  const {
+    meta: { party },
+  } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
 
-  const stats =
-    data.length > 0
-      ? computePartyDonorStats(party[PartyField.Id], data)
-      : (ssrStats ?? null);
+  return (
+    <div className="space-y-4">
+      <PartyLatestYearSummary />
+      <p>
+        {t("party.donors.summary", {
+          party: party[PartyField.Short],
+          minYear: formatYear(
+            browserBasedLocale,
+            new Date(stats.firstDonationDate),
+          ),
+          minSum: formatCompactCountryCurrency(
+            browserBasedLocale,
+            country.minPublicDonationAmount,
+            country,
+          ),
+          source: country.source.name,
+        })}
+      </p>
+    </div>
+  );
+};
 
-  if (!stats) return null;
+/** The Q&A findings below the donors treemap. */
+export const PartyDonorPageFindings = ({
+  stats,
+}: {
+  stats: PartyDonorStats;
+}) => {
+  const {
+    meta: { party },
+  } = usePartyDonations();
+  const country = useRequiredCountryConfig();
+  const t = useTranslations();
+  const browserBasedLocale = useBrowserBasedLocale();
 
   const {
     sum,
@@ -166,42 +184,16 @@ export const PartyDonorPageText = ({
   ].filter(isNotNullandNotUndefined);
 
   return (
-    <>
-      <ArticleSectionTitle
-        id={"sec-party-donors"}
-        title={t("party.donors.title", { party: party[PartyField.Short] })}
-      />
-      {ssrStats ? (
-        <PartyLatestYearSummary
-          party={party}
-          stats={ssrStats}
-          inProgress={latestYearInProgress}
-        />
-      ) : null}
-      <p className="mb-6">
-        {t("party.donors.summary", {
-          party: party[PartyField.Short],
-          minYear: formatYear(browserBasedLocale, new Date(firstDonationDate)),
-          minSum: formatCompactCountryCurrency(
-            browserBasedLocale,
-            country.minPublicDonationAmount,
-            country,
-          ),
-          source: country.source.name,
-        })}
-      </p>
-      {chart ? <div className="mb-6">{chart}</div> : null}
-      <section aria-label={t("faq")}>
-        <dl className="space-y-2">
-          {faqData.map((item, index) => (
-            <div key={index} className="pb-3">
-              <dt className="mb-2 font-medium">{item.question}</dt>
-              <dd>{item.answer}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    </>
+    <section aria-label={t("faq")}>
+      <dl className="space-y-2">
+        {faqData.map((item, index) => (
+          <div key={index} className="pb-3">
+            <dt className="mb-2 font-medium">{item.question}</dt>
+            <dd>{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 };
 
@@ -227,22 +219,17 @@ const DonorSumList = ({ donors }: { donors: DonorSum[] }) => {
  * Answers "who funds {party}" for the latest year with donations. Uses the
  * unfiltered server stats so the headline does not change with the filters.
  */
-const PartyLatestYearSummary = ({
-  party,
-  stats,
-  inProgress,
-}: {
-  party: Party;
-  stats: PartyDonorStats;
-  inProgress: boolean;
-}) => {
+const PartyLatestYearSummary = () => {
+  const {
+    meta: { party, ssrStats: stats, latestYearInProgress: inProgress },
+  } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
+
+  if (!stats?.latestYear) return null;
+
   const { latestYear } = stats;
-
-  if (!latestYear) return null;
-
   const partyName = party[PartyField.Short];
   const firstYear = stats.firstDonationDate.slice(0, 4);
   const formattedYearSum = formatCountryCurrency(
@@ -255,7 +242,7 @@ const PartyLatestYearSummary = ({
   const showDonors = hasNamedDonors && latestYear.topDonors.length > 0;
 
   return (
-    <p className="mb-4">
+    <p>
       {hasNamedDonors
         ? t("party.donors.latest_year", {
             partial: String(inProgress),

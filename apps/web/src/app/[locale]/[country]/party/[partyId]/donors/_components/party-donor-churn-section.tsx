@@ -1,9 +1,5 @@
 "use client";
 
-import type { Donation } from "@donationwatch/core/types/donation";
-import type { Party } from "@donationwatch/core/types/party";
-import type { DonorChurnSummary } from "@donationwatch/core/utils/donor-insights";
-
 import { PartyField } from "@donationwatch/core/types/party";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { useState } from "react";
@@ -15,6 +11,7 @@ import {
   summarizeDonorChurn,
 } from "@/components/charts/options/donor-churn-options";
 import { ArticleSection } from "@/components/layout/article";
+import { usePartyDonations } from "@/components/parties/party-donations-context";
 import {
   PartyDonorChurnIntro,
   PartyDonorChurnText,
@@ -25,23 +22,20 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 const SECTION_ID = "sec-party-donor-churn";
 
 /** New, returning and lost donors of a party per year. */
-export const PartyDonorChurnSection = ({
-  party,
-  donations,
-  ssrSummary,
-}: {
-  party: Party;
-  donations?: Donation[];
-  ssrSummary?: DonorChurnSummary;
-}) => {
+export const PartyDonorChurnSection = () => {
+  const {
+    state: { donations, isPending },
+    meta: { party, ssrStats },
+  } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const t = useTranslations("party.donor_churn");
   // Read the clock once, not on every render
   const [now] = useState(() => Date.now());
-  const rows = donations
-    ? computeDonorChurn(donations, String(new Date(now).getFullYear()))
+  const activeDonations = isPending ? undefined : donations;
+  const rows = activeDonations
+    ? computeDonorChurn(activeDonations, String(new Date(now).getFullYear()))
     : null;
-  const summary = rows ? summarizeDonorChurn(rows) : ssrSummary;
+  const summary = rows ? summarizeDonorChurn(rows) : ssrStats?.churn;
 
   if (!summary) return null;
 

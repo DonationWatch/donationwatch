@@ -177,8 +177,7 @@ export default async function DonorPage(
 
   const { country, partyId } = params;
 
-  const [t, tCountries, countryConfig, partyDonorStats] = await Promise.all([
-    getTranslations({ locale: params.locale }),
+  const [tCountries, countryConfig, partyDonorStats] = await Promise.all([
     getTranslations({ locale: params.locale, namespace: "countries" }),
     getCountryConfig(country),
     getPartyDonorStats(country),
@@ -211,43 +210,6 @@ export default async function DonorPage(
               : false
           }
           donorInterests={donorInterests}
-          treemapTitle={t("party.donors.title", {
-            party: party[PartyField.Short],
-          })}
-          treemapSubtitle={t("party.donors.subtitle", {
-            party: party[PartyField.Short],
-            country: getCountryName(countryConfig, tCountries),
-          })}
-          donorTypesTitle={t("party.donor_types.title")}
-          donorTypesTreemapTitle={t("party.donor_types.treemap.title", {
-            party: party[PartyField.Short],
-          })}
-          donorTypesTreemapSubtitle={t(
-            "party.donor_types.treemap.description",
-            {
-              party: party[PartyField.Short],
-              country: getCountryName(countryConfig, tCountries),
-            },
-          )}
-          donationTypesTitle={t("party.donation_types.title")}
-          donationTypesTreemapTitle={t("party.donation_types.treemap.title", {
-            party: party[PartyField.Short],
-          })}
-          donationTypesTreemapSubtitle={t(
-            "party.donation_types.treemap.description",
-            {
-              party: party[PartyField.Short],
-              country: getCountryName(countryConfig, tCountries),
-            },
-          )}
-          listTitle={t("party.donor_list.title", {
-            party: party[PartyField.Short],
-          })}
-          listTocTitle={t("party.donor_list.toc_title")}
-          listP0={t("party.donor_list.p0", {
-            party: party[PartyField.Short],
-            country: getCountryName(countryConfig, tCountries),
-          })}
         />
       </Article>
     </>

@@ -131,13 +131,11 @@ export const YearsDonorsClientPage = ({
           </ArticleSectionOneColumns>
         </ArticleSectionWrapper>
         {hasFeature(country, Features.DonorInterests) && donorInterests && (
-          <ArticleSectionWrapper id={"sec-party-interests"}>
-            <YearsInterestsSection
-              years={activeYears}
-              donations={filteredDonations}
-              donorInterests={donorInterests}
-            />
-          </ArticleSectionWrapper>
+          <YearsInterestsSection
+            years={activeYears}
+            donations={filteredDonations}
+            donorInterests={donorInterests}
+          />
         )}
         <ArticleSectionWrapper id={"sec-donor-list"}>
           <ArticleSectionOneColumns>
