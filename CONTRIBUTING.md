@@ -76,6 +76,21 @@ To test data loader changes, you need to run the ingestion pipeline:
     ```
 3.  **Verify**: Start the app (`pnpm dev:turbo`) and check if the data looks correct.
 
+## Adding a Server-Loaded Dataset
+
+Server Components can only read data that is bundled as a module. Year pages are statically generated, and the per-year donation files in `apps/web/public/data/<country>/donations/by-year/` are static assets that the client fetches. The server cannot read them when it renders a page. Anything a page needs in its server HTML (an `h1` figure, a lead sentence, a meta description) has to be precomputed in `postprocess` into a module under `packages/data/src/countries/<country>/`.
+
+Precompute only what cannot be derived from existing per-year values. Sums and counts add up across years, so the server can compute them for any year range. Rankings and distinct counts (top donors, number of donors) do not, so a range needs its own entry. `period-donor-stats` therefore covers only single years and legislative periods, the ranges `generateStaticParams` and `isCanonicalYearRange` index, and pages leave those figures out for other ranges.
+
+A new dataset touches four places (see `period-donor-stats` as an example):
+
+1.  **Query:** `packages/data/src/queries/get-<name>.ts` with the type, the pure `compute…` function used by postprocess, and a unit test.
+2.  **Loader:** `packages/data/src/loader/<name>.ts`, a `server-only` getter around `loadCountryData(country, "<key>")`.
+3.  **Registry:** `packages/data/src/loader/country-data-loaders.ts`, the `CountryLoaders` entry and its dynamic `import()`.
+4.  **Postprocess:** `packages/data-pipeline/src/load-data/postprocess.ts` writes `<name>.ts` with `jsonAsTsModuleWithType`.
+
+Then run `pnpm data:postprocess` (and `pnpm data:fake --force` for the e2e dataset): the web app cannot import the module until it has been generated. Generated modules under `packages/data/src/countries/` are gitignored, except for a few tracked ones (`git ls-files packages/data/src/countries/germany` lists them), so a new dataset is not committed.
+
 ## Updating Donor Metadata
 
 We maintain a metadata file for each country to link donors to Wikipedia and define relationships between donors (e.g., family members, subsidiaries).

@@ -16,6 +16,7 @@
     "cloudflare-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
+    "scripts/**/*.ts",
     "e2e/**/*.ts",
     "playwright.config.ts",
     "vitest.config.ts",

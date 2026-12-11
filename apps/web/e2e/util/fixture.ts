@@ -59,21 +59,44 @@ type SharedFixtures = {
   filterSheet: FilterSheet;
 };
 
+/**
+ * React's hydration errors, e.g. "Hydration failed because the server rendered
+ * text didn't match the client". Development builds name them; production
+ * builds log a minified error code instead (418, 419, 421, 422, 423, 425).
+ */
+const HYDRATION_ERROR =
+  /hydrat(ion|ed|ing)|Minified React error #(418|419|421|422|423|425)\b/i;
+
+/**
+ * Why browser output fails the test, or null. Hydration counts only as an
+ * error: React mentions hydration in harmless messages at other levels.
+ */
+const failureReason = (text: string, level: "error" | "other") => {
+  if (text.includes("MISSING_MESSAGE")) return "missing translation";
+  if (level === "error" && HYDRATION_ERROR.test(text)) return "hydration error";
+  return null;
+};
+
 export const test = base.extend<SharedFixtures>({
   page: async ({ page }, use) => {
     const consoleErrors: string[] = [];
 
-    const handleConsole = (msg: { text: () => string }) => {
+    const handleConsole = (msg: { type: () => string; text: () => string }) => {
       const text = msg.text();
-      if (text.includes("MISSING_MESSAGE")) {
-        consoleErrors.push(`Console error: ${text}`);
+      const reason = failureReason(
+        text,
+        msg.type() === "error" ? "error" : "other",
+      );
+      if (reason) {
+        consoleErrors.push(`Console error (${reason}): ${text}`);
       }
     };
 
     const handlePageError = (exception: Error) => {
       const text = exception.message;
-      if (text.includes("MISSING_MESSAGE")) {
-        consoleErrors.push(`Page exception: ${text}`);
+      const reason = failureReason(text, "error");
+      if (reason) {
+        consoleErrors.push(`Page exception (${reason}): ${text}`);
       }
     };
 
@@ -87,7 +110,7 @@ export const test = base.extend<SharedFixtures>({
 
     if (consoleErrors.length > 0) {
       throw new Error(
-        `Test failed due to missing translation(s) in console:\n${consoleErrors.join("\n")}`,
+        `Test failed due to missing translations or hydration errors in the browser:\n${consoleErrors.join("\n")}`,
       );
     }
   },

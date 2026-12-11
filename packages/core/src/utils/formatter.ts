@@ -11,11 +11,35 @@ import type {
 import { isYearOnlyDate } from "./date";
 import { createIntlCache } from "./intl-cache";
 
+/**
+ * Fraction digits per currency (ISO 4217 minor unit). Set explicitly because
+ * the default comes from the engine's CLDR data, which differs between Node
+ * and browsers (RSD: 2 in Node, 0 in Chrome) and would make server-rendered
+ * amounts fail hydration.
+ */
+const CURRENCY_FRACTION_DIGITS: Record<Currency, number> = {
+  AUD: 2,
+  CAD: 2,
+  CHF: 2,
+  CZK: 2,
+  EUR: 2,
+  GBP: 2,
+  GEL: 2,
+  NOK: 2,
+  RSD: 2,
+  SEK: 2,
+  UAH: 2,
+  USD: 2,
+  ZAR: 2,
+};
+
 const currencyFormatter = createIntlCache(
   (locale: BrowserBasedLocale, currency: Currency) =>
     new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
+      minimumFractionDigits: CURRENCY_FRACTION_DIGITS[currency],
+      maximumFractionDigits: CURRENCY_FRACTION_DIGITS[currency],
     }),
 );
 const currencyWholeFormatter = createIntlCache(

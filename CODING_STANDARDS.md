@@ -1,16 +1,18 @@
 # CODING_STANDARDS.md
 
-Judgement-call standards for writing and reviewing UI copy, i18n strings, page layouts, and shared components. Mechanical checks (`oxfmt`, `oxlint`, `tsc`, `test:i18n`) already enforce formatting, imports, package boundaries, types, and translation key parity.
+Judgement-call standards for writing and reviewing UI copy, i18n strings, page layouts, and shared components. Mechanical checks (`oxfmt`, `oxlint`, `tsc`, `test:i18n`) already enforce formatting, imports, package boundaries, types, and translation key parity. To read a page's server HTML as a crawler without JavaScript does, run `pnpm ssr:check <path-or-url>`.
 
 ## Editorial & Copy
 
 - **US English:** Use US spelling (`normalized`, `visualization`, `organization`, `color`) consistently across `apps/web/src/messages/en.json` and English docs.
 - **Neutral & Verifiable:** Serve students, journalists, watchdogs, data scientists, and voters with plain, factual copy free of partisan framing or speculation about donor intent. Cite official government sources, state inclusion/exclusion rules, and distinguish raw records from enriched fields (Wikipedia links, donor relations).
+- **Disclosure Threshold:** A sentence that states a donation total or count names the country's disclosure threshold, `minPublicDonationAmount` ("… from 1,904 disclosed donations over €35K"). A total without it reads as all money received.
+- **Plurals:** A number next to a noun goes through an ICU `plural` in every locale (`{count, plural, one {# donor} other {# donors}}`).
 - **Scannable Prose:** Write short sentences with concrete examples, tables, and clear headings. Use commas, colons, or parentheses for clause breaks, and render currency sums in regular font weight inside prose paragraphs.
 
 ## UI & Semantics
 
-- **Heading Hierarchy:** Ensure every route renders a single semantic `<h1>`. Shared section components reused across overview and subpages must parameterize the heading level (e.g., `headingAs?: "h1" | "h2"`).
+- **Heading Hierarchy:** Every route renders one `<h1>` and a lead paragraph in its server HTML; `server-html.spec.ts` checks this for every route except those it marks `fixme`, which still need fixing. Shared section components reused across overview and subpages must parameterize the heading level (e.g., `headingAs?: "h1" | "h2"`).
 - **Section Anchors & Colors:** Give `ArticleSection` blocks explicit ASCII `id`s so non-Latin locales anchor cleanly. Render non-interactive text and lists in the default foreground color.
 - **Control Placement:** Place static introductory copy above interactive controls and dynamic or filtered content below.
 
