@@ -258,11 +258,12 @@ Charts are Apache ECharts on canvas, loaded lazily per chart type.
 
 - **Option builders are pure functions** in `apps/web/src/components/charts/options/` with unit tests beside them; the React component gathers inputs (`useChart()`, `useBrowserBasedLocale()`, `usePartiesMap()`, `useRequiredCountryConfig()`) and passes the option to `ExpandableReactEchart` with its `feature` (`line`, `bar`, `pie`, `treemap`, `sankey`, `scatter`, `map`).
 - **Title and subtitle go in the card header** as translated props; the ECharts canvas holds only the plot. To list a chart in the page TOC, compose `ChartCard.*` and pass `titleId` to `ChartCard.Header`.
+- **Header strip:** `ChartCard.Header` (shared with `ExpandableCard.Header`) renders a fixed-height strip above the title block, holding the donation.watch mark (keeps screenshots attributable) and the tools passed as its children. Tools are icon buttons in that slot; the title block keeps the full card width, so tools that mount late or appear on zoom cause no layout shift.
 - **Colors:** series for a party use that party's color; inflow/outflow cohort charts (e.g. new/returned vs. lost donors) may use emerald/teal for inflow, zinc for baseline, and rose for outflow; everything else uses the brand ramp or zinc. Take `backgroundColor`, border colors, and `isDark` from `useChart()` so the canvas matches the card in both schemes. ECharts cannot parse `oklch()` or `var(--…)`: pass hex or `rgb()` strings, and resolve theme variables with `resolveCssVarColor` from `apps/web/src/hooks/use-chart.ts`.
 - **Axes and tooltips** format through the shared builders in `options/shared.ts` and `options/tooltip-html.ts`: compact country currency on value axes, locale dates on time axes.
 - **Height:** pass a pixel `height`; the default `heightMode="screen"` keeps the whole card within the viewport.
 - **Empty data:** return `null` so the section collapses.
-- **Footer:** `ChartCard.Footer` prints build date, disclosure threshold, preliminary-data and filtered notes, and the donation.watch mark, so screenshots stay attributable. Pass `years`; a chart-specific caveat goes in `extraNote` on `ChartCard.Footer` or `LoadingChartCard` (`ExpandableReactEchart` has no such prop).
+- **Footer:** `ChartCard.Footer` prints build date, disclosure threshold, preliminary-data and filtered notes. Pass `years`; a chart-specific caveat goes in `extraNote` on `ChartCard.Footer` or `LoadingChartCard` (`ExpandableReactEchart` has no such prop).
 
 ## Do's and Don'ts
 

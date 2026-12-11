@@ -198,10 +198,23 @@ const ExpandableCardHeader = ({
 
   if (!title && !subtitle && !description && !children) return null;
 
+  // The brand and the tools share a fixed-height strip above the text. The
+  // text keeps the full card width, so tools that mount late (expand) or
+  // appear on demand (reset zoom) never change how it wraps.
   return (
-    <header className="flex w-full shrink-0 p-4 pt-4 pb-2">
+    <header className="w-full shrink-0">
+      <div className="flex h-9 w-full items-center justify-between pr-2 pl-4 text-xs">
+        <div
+          aria-hidden="true"
+          className="text-primary-700 dark:text-primary-400 flex items-center"
+        >
+          <PageLogo size={18} className="mr-0.5" />
+          donation.watch
+        </div>
+        <div className="flex items-center">{children}</div>
+      </div>
       {title || subtitle || description ? (
-        <div className="grow space-y-2">
+        <div className="space-y-2 px-4 pt-3 pb-2">
           {title ? (
             !inDialog && titleId ? (
               <HeadingTag
@@ -221,7 +234,6 @@ const ExpandableCardHeader = ({
           {description ? <p className="text-sm">{description}</p> : null}
         </div>
       ) : null}
-      <div className="flex shrink-0 items-start">{children}</div>
     </header>
   );
 };
@@ -341,13 +353,6 @@ const ExpandableCardFooter = ({
         ]
           .filter(isNotNullandNotUndefined)
           .join(", ")}
-      </div>
-      <div
-        aria-hidden="true"
-        className="text-primary-700 dark:text-primary-400 flex items-center"
-      >
-        <PageLogo size={18} className="mr-0.5" />
-        donation.watch
       </div>
     </footer>
   );
