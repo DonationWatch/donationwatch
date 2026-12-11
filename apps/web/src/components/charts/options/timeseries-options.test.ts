@@ -1,7 +1,7 @@
 import type { LineSeriesOption } from "echarts";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   PARTIES_MAP,
@@ -123,5 +123,73 @@ describe("timeseries option builders", () => {
 
     expect(symbolSizeB([febTs, 0, "2024-02-01"])).toBe(0);
     expect(symbolSizeB([marTs, 20000, "2024-03-01"])).toBe(10);
+  });
+});
+
+describe("timeseries date labels west of UTC", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("formats tooltip, axis pointer, and dataZoom labels by UTC calendar day", () => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+    const fixedNow = new Date("2025-06-01T00:00:00Z").getTime();
+    const { option } = buildDonationSumTimeseriesOption({
+      donations: [
+        makeTestDonation({
+          id: "1",
+          receiver: PARTY_A[PartyField.Id],
+          amount: 10000,
+          date: "2024-03-01",
+        }),
+      ],
+      years: ["2024"],
+      parties: [PARTY_A],
+      partiesMap: PARTIES_MAP,
+      country: TEST_COUNTRY,
+      locale: TEST_LOCALE,
+      backgroundColor: "#ffffff",
+      isMobile: false,
+      isDark: false,
+      now: fixedNow,
+    });
+
+    const marchTs = new Date("2024-03-01").getTime();
+
+    const tooltip = option.tooltip as {
+      formatter: (params: unknown[]) => string;
+      axisPointer: {
+        label: {
+          formatter: (params: {
+            axisDimension: string;
+            value: number;
+          }) => string;
+        };
+      };
+    };
+    const html = tooltip.formatter([
+      {
+        value: [marchTs, 10000, "2024-03-01"],
+        data: [marchTs, 10000, "2024-03-01"],
+        seriesIndex: 0,
+        dataIndex: 1,
+        seriesName: PARTY_A[PartyField.Id],
+        marker: "",
+      },
+    ]);
+    expect(html).toContain("March 1, 2024");
+    expect(
+      tooltip.axisPointer.label.formatter({
+        axisDimension: "x",
+        value: marchTs,
+      }),
+    ).toBe("March 2024");
+
+    const dataZoom = option.dataZoom as Array<{
+      id?: string;
+      labelFormatter?: (value: number) => string;
+    }>;
+    const slider = dataZoom.find((z) => z.id === "dataZoomX")!;
+    expect(slider.labelFormatter!(marchTs)).toBe("03/01/24");
   });
 });

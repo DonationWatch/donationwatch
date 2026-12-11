@@ -2,7 +2,7 @@
 
 import { OLD_DATA_MONTHS_THRESHOLD } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
-import { formatDate } from "@donationwatch/core/utils/formatter";
+import { formatDonationDate } from "@donationwatch/core/utils/formatter";
 import { Snail } from "lucide-react";
 
 import { WarnAlert } from "@/components/alert";
@@ -45,11 +45,7 @@ export const OldDataWarning = () => {
 
   if (!isOld || !lastDate || !lastDonationDate) return null;
 
-  // Format date nicely
-  const formattedDate =
-    lastDonationDate.length === 4
-      ? lastDonationDate
-      : formatDate(locale, lastDate);
+  const formattedDate = formatDonationDate(locale, lastDonationDate);
 
   return (
     <WarnAlert role="alert" icon={Snail} className="inline-flex">

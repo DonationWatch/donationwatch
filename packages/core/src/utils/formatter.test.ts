@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 
 import type { CountryConfig } from "../types/country-config";
 import type { BrowserBasedLocale } from "./locales";
@@ -10,6 +10,7 @@ import { dateDiffInDays } from "./date";
 import {
   formatCountryCurrency,
   formatDate,
+  formatDonationDate,
   formatPercentFormat,
   formatRelativeDate,
   formatTwoDigitDate,
@@ -96,4 +97,27 @@ test("formatYearsRange", () => {
   expect(formatYearsRange(["2010"])).toBe("2010");
   expect(formatYearsRange(["2010", "2011"])).toBe("2010 - 2011");
   expect(formatYearsRange(["2010", "2011", "2012"])).toBe("2010 - 2012");
+});
+
+describe("formatDonationDate", () => {
+  // West of UTC, a naive `new Date("2026-05-09")` reads as 8 May local time.
+  beforeAll(() => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+  });
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  test("returns year-only dates as the year", () => {
+    expect(formatDonationDate(EN, "2025")).toBe("2025");
+    expect(formatDonationDate(DE, "2025", "twoDigit")).toBe("2025");
+  });
+
+  test("formats ISO dates as the published calendar date", () => {
+    expect(formatDonationDate(EN, "2026-05-09")).toBe("May 9, 2026");
+    expect(formatDonationDate(DE, "2026-05-09")).toBe("9. Mai 2026");
+    expect(formatDonationDate(EN, "2026-01-01", "twoDigit")).toBe("01/01/26");
+    expect(formatDonationDate(EN, "2026-01-01", "year")).toBe("2026");
+    expect(formatDonationDate(EN, "2026-03", "monthYear")).toBe("March 2026");
+  });
 });

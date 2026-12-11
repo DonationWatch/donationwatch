@@ -25,7 +25,10 @@ import { PartyDonorChurnSection } from "./party-donor-churn-section";
 import { PartyDonorConcentrationSection } from "./party-donor-concentration-section";
 import { PartyDonorListSection } from "./party-donor-list-section";
 import { PartyDonorTypesSection } from "./party-donor-types-section";
-import { PartyDonorsOverviewSection } from "./party-donors-overview-section";
+import {
+  PartyDonorsOverviewEmptySection,
+  PartyDonorsOverviewSection,
+} from "./party-donors-overview-section";
 import { PartyOriginalReceivers } from "./party-original-receivers";
 
 interface PartyDonorsClientPageProps {
@@ -94,10 +97,6 @@ export const PartyDonorsClientPage = ({
     return <div>{tData("error")}</div>;
   }
 
-  if (!isPendingClientDonations && isEmptyFiltered) {
-    return <FilterEmptyState onReset={resetFilters} />;
-  }
-
   return (
     <PartyDonationsProvider
       party={party}
@@ -106,30 +105,39 @@ export const PartyDonorsClientPage = ({
       ssrStats={ssrStats ?? null}
       latestYearInProgress={latestYearInProgress}
     >
-      <PartyDonorsOverviewSection />
-
-      {hasFeature(country, Features.Donors) ? (
+      {/* Only the filtered content is replaced; the unfiltered summary stays. */}
+      {!isPendingClientDonations && isEmptyFiltered ? (
+        <PartyDonorsOverviewEmptySection>
+          <FilterEmptyState onReset={resetFilters} />
+        </PartyDonorsOverviewEmptySection>
+      ) : (
         <>
-          <PartyDonorConcentrationSection />
-          <PartyDonorChurnSection />
+          <PartyDonorsOverviewSection />
+
+          {hasFeature(country, Features.Donors) ? (
+            <>
+              <PartyDonorConcentrationSection />
+              <PartyDonorChurnSection />
+            </>
+          ) : null}
+
+          {hasFeature(country, Features.DonorType) ? (
+            <PartyDonorTypesSection />
+          ) : null}
+
+          {hasFeature(country, Features.DonationType) ? (
+            <PartyDonationTypesSection />
+          ) : null}
+
+          <PartyOriginalReceivers />
+
+          {hasFeature(country, Features.DonorInterests) && donorInterests ? (
+            <PartyDonorInterestsSection donorInterests={donorInterests} />
+          ) : null}
+
+          <PartyDonorListSection />
         </>
-      ) : null}
-
-      {hasFeature(country, Features.DonorType) ? (
-        <PartyDonorTypesSection />
-      ) : null}
-
-      {hasFeature(country, Features.DonationType) ? (
-        <PartyDonationTypesSection />
-      ) : null}
-
-      <PartyOriginalReceivers />
-
-      {hasFeature(country, Features.DonorInterests) && donorInterests ? (
-        <PartyDonorInterestsSection donorInterests={donorInterests} />
-      ) : null}
-
-      <PartyDonorListSection />
+      )}
     </PartyDonationsProvider>
   );
 };

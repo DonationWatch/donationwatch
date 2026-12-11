@@ -1,7 +1,7 @@
 import type { BarSeriesOption } from "echarts";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   buildDonationPerMonthBarOption,
@@ -130,5 +130,53 @@ describe("bar option builders", () => {
       { receiversCount: 2, donorCount: 0 },
       { receiversCount: 3, donorCount: 1 },
     ]);
+  });
+});
+
+describe("bar tooltip dates", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("labels each bar with its own month west of UTC", () => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+    const option = buildDonationPerMonthBarOption({
+      donations: [
+        makeTestDonation({
+          id: "1",
+          donor: "D1",
+          receiver: PARTY_A[PartyField.Id],
+          amount: 10000,
+          date: "2024-02-10",
+        }),
+      ],
+      years: ["2024"],
+      parties: [PARTY_A],
+      partiesMap: PARTIES_MAP,
+      country: TEST_COUNTRY,
+      locale: TEST_LOCALE,
+      backgroundColor: "#ffffff",
+      isMobile: false,
+      isDark: false,
+      resolution: "month",
+    });
+
+    const [series] = option.series as BarSeriesOption[];
+    const february = (series.data as [Date, number][]).find(
+      ([, sum]) => sum > 0,
+    )!;
+    const tooltip = option.tooltip as {
+      formatter: (params: unknown[]) => string;
+    };
+    const html = tooltip.formatter([
+      {
+        value: february,
+        data: february,
+        seriesName: PARTY_A[PartyField.Id],
+        marker: "",
+      },
+    ]);
+
+    expect(html).toContain("February 2024");
   });
 });

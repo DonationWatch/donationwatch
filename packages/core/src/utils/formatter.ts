@@ -7,6 +7,7 @@ import type {
   MetadataLocale,
 } from "./locales";
 
+import { isYearOnlyDate } from "./date";
 import { createIntlCache } from "./intl-cache";
 
 const currencyFormatter = createIntlCache(
@@ -68,6 +69,39 @@ export const formatDate = (
   date: Date | number,
 ) => {
   return dateFormatter(locale).format(date);
+};
+
+const DONATION_DATE_STYLES = {
+  long: { dateStyle: "long" },
+  twoDigit: { year: "2-digit", month: "2-digit", day: "2-digit" },
+  monthYear: { month: "long", year: "numeric" },
+  year: { year: "numeric" },
+} satisfies Record<string, Intl.DateTimeFormatOptions>;
+
+export type DonationDateStyle = keyof typeof DONATION_DATE_STYLES;
+
+const donationDateFormatter = createIntlCache(
+  (locale: ConstLocale, style: DonationDateStyle) =>
+    new Intl.DateTimeFormat(locale, {
+      ...DONATION_DATE_STYLES[style],
+      timeZone: "UTC",
+    }),
+);
+
+/**
+ * Formats a donation date as the source published it. Year-only dates
+ * (`"2025"`) stay a bare year instead of becoming 1 January. ISO dates
+ * (`"2025-05-09"`, `"2025-05"`) parse as UTC midnight, so they are formatted
+ * in UTC: the reader's time zone can't shift them by a day, and server and
+ * browser render the same text.
+ */
+export const formatDonationDate = (
+  locale: ConstLocale | BrowserBasedLocale | ImageLocale | MetadataLocale,
+  date: string,
+  style: DonationDateStyle = "long",
+) => {
+  if (isYearOnlyDate(date)) return date;
+  return donationDateFormatter(locale, style).format(new Date(date));
 };
 
 const mediumDateFormatter = createIntlCache(

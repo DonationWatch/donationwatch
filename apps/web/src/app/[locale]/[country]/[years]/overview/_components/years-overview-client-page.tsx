@@ -150,9 +150,9 @@ export const YearsOverviewClientPage = ({
 
   if (error) return <div>{tData("error")}</div>;
 
-  if (!isLoading && isEmptyFiltered) {
-    return <FilterEmptyState onReset={resetFilters} />;
-  }
+  // Only the filtered content is replaced: the h1 and the server-rendered
+  // summary (`children`) don't depend on the filters.
+  const showEmptyState = !isLoading && isEmptyFiltered;
 
   return (
     <>
@@ -166,71 +166,83 @@ export const YearsOverviewClientPage = ({
               tocTitle={sectionTocTitle}
             />
             {children}
-            {topDonationSums.length ? (
-              <p className="mb-6">
-                <Translation
-                  t={t}
-                  translationId={"overview.detail.highest_sum"}
-                  variables={{
-                    years: formatAnd(browserBasedLocale, activeYears),
-                    parties: (
-                      <FormatAnd
-                        locale={locale}
-                        items={topDonationSums.map(([receiverId, sum]) => (
-                          <span key={receiverId}>
-                            <TextPartyLink party={receiverId} locale={locale} />
-                            (
-                            {formatCountryCurrency(
-                              browserBasedLocale,
-                              sum.sum,
-                              countryConfig,
-                            )}
-                            )
-                          </span>
-                        ))}
-                      />
-                    ),
-                  }}
+            {showEmptyState ? (
+              <FilterEmptyState onReset={resetFilters} />
+            ) : (
+              <>
+                {topDonationSums.length ? (
+                  <p className="mb-6">
+                    <Translation
+                      t={t}
+                      translationId={"overview.detail.highest_sum"}
+                      variables={{
+                        years: formatAnd(browserBasedLocale, activeYears),
+                        parties: (
+                          <FormatAnd
+                            locale={locale}
+                            items={topDonationSums.map(([receiverId, sum]) => (
+                              <span key={receiverId}>
+                                <TextPartyLink
+                                  party={receiverId}
+                                  locale={locale}
+                                />
+                                (
+                                {formatCountryCurrency(
+                                  browserBasedLocale,
+                                  sum.sum,
+                                  countryConfig,
+                                )}
+                                )
+                              </span>
+                            ))}
+                          />
+                        ),
+                      }}
+                    />
+                  </p>
+                ) : null}
+                {mostDonations && (
+                  <p className="mb-6">
+                    <Translation
+                      t={t}
+                      translationId={"overview.detail.most_donations"}
+                      variables={{
+                        party: (
+                          <TextPartyLink
+                            party={mostDonations[0]}
+                            locale={locale}
+                          />
+                        ),
+                        count: mostDonations[1].count,
+                        sum: formatCountryCurrency(
+                          browserBasedLocale,
+                          mostDonations[1].sum,
+                          countryConfig,
+                        ),
+                      }}
+                    />
+                  </p>
+                )}
+                <div className="mb-6">
+                  <DonationsPieChart
+                    years={activeYears}
+                    partyYearsSums={partyYearSums}
+                    sums={sums}
+                  />
+                </div>
+                <LoadedTopPartyDonations
+                  locale={locale}
+                  donations={filteredDonations}
+                  sums={sums}
+                  sum={sum}
                 />
-              </p>
-            ) : null}
-            {mostDonations && (
-              <p className="mb-6">
-                <Translation
-                  t={t}
-                  translationId={"overview.detail.most_donations"}
-                  variables={{
-                    party: (
-                      <TextPartyLink party={mostDonations[0]} locale={locale} />
-                    ),
-                    count: mostDonations[1].count,
-                    sum: formatCountryCurrency(
-                      browserBasedLocale,
-                      mostDonations[1].sum,
-                      countryConfig,
-                    ),
-                  }}
-                />
-              </p>
+              </>
             )}
-            <div className="mb-6">
-              <DonationsPieChart
-                years={activeYears}
-                partyYearsSums={partyYearSums}
-                sums={sums}
-              />
-            </div>
-            <LoadedTopPartyDonations
-              locale={locale}
-              donations={filteredDonations}
-              sums={sums}
-              sum={sum}
-            />
           </ArticleSectionColumn>
         </ArticleSectionOneColumns>
       </ArticleSectionWrapper>
 
-      {count > 0 ? (
+      {!showEmptyState && count > 0 ? (
         <ArticleSectionWrapper id={"sec-scatter"}>
           <ArticleSectionOneColumns>
             <ArticleSectionColumn>

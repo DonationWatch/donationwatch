@@ -2,11 +2,10 @@
 
 import type { BiggestDonation } from "@donationwatch/data/queries/get-year-donation-stats";
 
-import { isYearOnlyDate } from "@donationwatch/core/utils/date";
 import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
-  formatDate,
+  formatDonationDate,
   formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
@@ -95,12 +94,10 @@ export const YearsOverviewSummary = ({
                             locale={locale}
                           />
                         ),
-                        date: isYearOnlyDate(donation.date)
-                          ? donation.date
-                          : formatDate(
-                              browserBasedLocale,
-                              new Date(donation.date),
-                            ),
+                        date: formatDonationDate(
+                          browserBasedLocale,
+                          donation.date,
+                        ),
                       }}
                     />
                   ))}

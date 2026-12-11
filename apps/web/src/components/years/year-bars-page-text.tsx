@@ -7,7 +7,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
-  formatMonthYear,
+  formatDonationDate,
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
 
@@ -115,9 +115,10 @@ export const YearBarsPageText = ({
             t={t}
             translationId={"per_month.highest_sum"}
             variables={{
-              month: formatMonthYear(
+              month: formatDonationDate(
                 browserBasedLocale,
-                new Date(monthWithHighestDonationSum.date),
+                monthWithHighestDonationSum.date,
+                "monthYear",
               ),
               sum: formatCountryCurrency(
                 browserBasedLocale,
@@ -158,9 +159,10 @@ export const YearBarsPageText = ({
             t={t}
             translationId={"per_month.month_most_donations"}
             variables={{
-              month: formatMonthYear(
+              month: formatDonationDate(
                 browserBasedLocale,
-                new Date(monthWithMostDonations.date),
+                monthWithMostDonations.date,
+                "monthYear",
               ),
               count: monthWithMostDonations.count,
             }}

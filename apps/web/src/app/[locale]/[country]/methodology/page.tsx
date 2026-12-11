@@ -15,11 +15,11 @@ import {
 } from "@donationwatch/core/utils/config";
 import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { isYearOnlyDate } from "@donationwatch/core/utils/date";
 import { ENTITY_KINDS } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatDate,
+  formatDonationDate,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { LOCALES } from "@donationwatch/core/utils/locales";
@@ -161,9 +161,7 @@ export default async function Page(
   const yearsRange = formatYearsRange(countryConfig.years);
   const formattedBuildDate = formatDate(locale, new Date(buildMeta.t));
   const formattedLatestTransaction = countryConfig.lastDonationDate
-    ? isYearOnlyDate(countryConfig.lastDonationDate)
-      ? countryConfig.lastDonationDate
-      : formatDate(locale, new Date(countryConfig.lastDonationDate))
+    ? formatDonationDate(locale, countryConfig.lastDonationDate)
     : null;
 
   const categorizedDonors = await getCountryCategorizedDonors(countryConfig.id);

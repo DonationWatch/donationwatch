@@ -7,9 +7,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
-  formatDate,
-  formatMonthYear,
-  formatYear,
+  formatDonationDate,
 } from "@donationwatch/core/utils/formatter";
 
 import {
@@ -23,6 +21,13 @@ import {
 } from "./shared";
 
 type LineDatum = [number | Date, number, string?];
+
+/**
+ * Every x position here is a UTC-midnight timestamp (`new Date("2024-05-09")`,
+ * `new Date("2024")`), so dates are read back as their UTC calendar day.
+ */
+const utcDay = (date: number | Date) =>
+  new Date(date).toISOString().slice(0, 10);
 
 const SYMBOLS = ["circle", "rect", "triangle", "diamond", "pin", "arrow"];
 
@@ -121,12 +126,14 @@ function buildTimeseriesEChartsOption({
       formatter: (partyId) =>
         partiesMap[partyId as ReceiverId][PartyField.Short],
     },
-    dataZoom: buildSharedDataZoom(locale, minValueSpan),
+    dataZoom: buildSharedDataZoom(locale, minValueSpan, (value) =>
+      formatDonationDate(locale, utcDay(value), "twoDigit"),
+    ),
     tooltip: {
       confine: true,
       trigger: "axis",
       axisPointer: buildSharedAxisPointer(locale, country, (date) =>
-        formatMonthYear(locale, date),
+        formatDonationDate(locale, utcDay(date), "monthYear"),
       ),
       formatter: (params) => {
         if (!Array.isArray(params)) return "";
@@ -260,7 +267,7 @@ export function buildDonationSumTimeseriesOption(
     formatLineItem: (marker, partyShort, formattedSum) =>
       `${marker} ${partyShort}: ${formattedSum}`,
     formatTooltipHeader: (date) =>
-      `<div style="font-size:14px;color:#666;font-weight:600;line-height:1;margin-bottom:5px">${formatDate(locale, date)}</div>`,
+      `<div style="font-size:14px;color:#666;font-weight:600;line-height:1;margin-bottom:5px">${formatDonationDate(locale, utcDay(date))}</div>`,
   });
 
   return { option, filteredYearDonationCount, filteredYearDonationSum };
@@ -385,9 +392,11 @@ export function buildDonationStackedTimeseriesOption(
     formatLineItem: (marker, partyShort, formattedSum) =>
       `${marker} <span class="font-medium">${partyShort}</span>: ${formattedSum}`,
     formatTooltipHeader: (date) => {
-      const formattedDate = donationsHaveYearsOnly
-        ? formatYear(locale, date)
-        : formatDate(locale, date);
+      const formattedDate = formatDonationDate(
+        locale,
+        utcDay(date),
+        donationsHaveYearsOnly ? "year" : "long",
+      );
       return `<div class="text-sm font-semibold mb-2">${formattedDate}</div>`;
     },
   });

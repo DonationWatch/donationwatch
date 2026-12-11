@@ -1,15 +1,13 @@
-import type { MetadataLocale } from "@donationwatch/core/utils/locales";
 import type { Metadata } from "next";
 import type { DonateAction, WithContext } from "schema-dts";
 
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { BRAND_COLOR } from "@donationwatch/core/utils/config";
-import { isYearOnlyDate } from "@donationwatch/core/utils/date";
 import { parseId } from "@donationwatch/core/utils/entity-id";
 import {
   formatCountryCurrency,
-  formatDate,
+  formatDonationDate,
 } from "@donationwatch/core/utils/formatter";
 import { isValidMetadataLocale } from "@donationwatch/core/utils/validate";
 import { getParty } from "@donationwatch/data/config/parties";
@@ -46,9 +44,6 @@ import {
 import { loadDonationRecord } from "@/utils/load-donation-record";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
-
-const formatDonationDate = (locale: MetadataLocale, date: string) =>
-  isYearOnlyDate(date) ? date : formatDate(locale, new Date(date));
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/donation/[donationId]">,

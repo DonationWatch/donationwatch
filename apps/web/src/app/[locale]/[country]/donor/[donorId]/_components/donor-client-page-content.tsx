@@ -10,7 +10,7 @@ import { getDonorName } from "@donationwatch/core/utils/donor";
 import {
   formatAnd,
   formatCountryCurrency,
-  formatDate,
+  formatDonationDate,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
@@ -218,9 +218,9 @@ export const DonorClientPageContent = ({
                   translationId={"oldest"}
                   variables={{
                     minYear: countryConfig.minYear,
-                    date: formatDate(
+                    date: formatDonationDate(
                       browserBasedLocale,
-                      new Date(oldestDonation[DonationField.Date]),
+                      oldestDonation[DonationField.Date],
                     ),
                     amount: formatCountryCurrency(
                       browserBasedLocale,
@@ -246,9 +246,9 @@ export const DonorClientPageContent = ({
                   t={tDonor}
                   translationId={"newest"}
                   variables={{
-                    date: formatDate(
+                    date: formatDonationDate(
                       browserBasedLocale,
-                      new Date(newestDonation[DonationField.Date]),
+                      newestDonation[DonationField.Date],
                     ),
                     amount: formatCountryCurrency(
                       browserBasedLocale,
@@ -313,9 +313,9 @@ export const DonorClientPageContent = ({
                       biggestDonation[DonationField.Amount],
                       countryConfig,
                     ),
-                    date: formatDate(
+                    date: formatDonationDate(
                       browserBasedLocale,
-                      new Date(biggestDonation[DonationField.Date]),
+                      biggestDonation[DonationField.Date],
                     ),
                     party: (
                       <TextPartyLink

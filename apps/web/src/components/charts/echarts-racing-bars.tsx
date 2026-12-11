@@ -8,7 +8,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatCompactCurrency,
   formatPercentFormat,
-  formatTwoDigitDate,
+  formatDonationDate,
 } from "@donationwatch/core/utils/formatter";
 import { Button } from "@donationwatch/ui/components/button";
 import { Download, Pause, Play, RotateCcw } from "lucide-react";
@@ -320,7 +320,7 @@ export const EChartsRacingBars = ({
     const currentDate =
       currentDateIndex >= 0 ? sortedDates[currentDateIndex] : null;
     const formattedCurrentDate = currentDate
-      ? formatTwoDigitDate(browserBasedLocale, new Date(currentDate))
+      ? formatDonationDate(browserBasedLocale, currentDate, "twoDigit")
       : "";
 
     return {
@@ -404,16 +404,18 @@ export const EChartsRacingBars = ({
           style: {
             text: `${
               sortedDates[0]
-                ? formatTwoDigitDate(
+                ? formatDonationDate(
                     browserBasedLocale,
-                    new Date(sortedDates[0]),
+                    sortedDates[0],
+                    "twoDigit",
                   )
                 : ""
             } - ${
               sortedDates[sortedDates.length - 1]
-                ? formatTwoDigitDate(
+                ? formatDonationDate(
                     browserBasedLocale,
-                    new Date(sortedDates[sortedDates.length - 1]),
+                    sortedDates[sortedDates.length - 1],
+                    "twoDigit",
                   )
                 : ""
             }`,

@@ -12,9 +12,8 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
-  formatDate,
+  formatDonationDate,
   formatNumber,
-  formatYear,
 } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
 
@@ -41,9 +40,10 @@ export const PartyDonorPageIntro = ({ stats }: { stats: PartyDonorStats }) => {
       <p>
         {t("party.donors.summary", {
           party: party[PartyField.Short],
-          minYear: formatYear(
+          minYear: formatDonationDate(
             browserBasedLocale,
-            new Date(stats.firstDonationDate),
+            stats.firstDonationDate,
+            "year",
           ),
           minSum: formatCompactCountryCurrency(
             browserBasedLocale,
@@ -90,7 +90,11 @@ export const PartyDonorPageFindings = ({
         party: party[PartyField.Short],
         sum: formatCountryCurrency(browserBasedLocale, sum, country),
         count,
-        minYear: formatYear(browserBasedLocale, new Date(firstDonationDate)),
+        minYear: formatDonationDate(
+          browserBasedLocale,
+          firstDonationDate,
+          "year",
+        ),
         minSum: formatCompactCountryCurrency(
           browserBasedLocale,
           country.minPublicDonationAmount,
@@ -127,9 +131,9 @@ export const PartyDonorPageFindings = ({
                   country,
                 ),
                 donor: <DonorLink donor={biggestSingularDonation.donor} />,
-                date: formatDate(
+                date: formatDonationDate(
                   browserBasedLocale,
-                  new Date(biggestSingularDonation.date),
+                  biggestSingularDonation.date,
                 ),
               }}
             />

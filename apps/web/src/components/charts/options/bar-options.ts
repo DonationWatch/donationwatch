@@ -116,10 +116,11 @@ export function buildDonationPerMonthBarOption({
       stack: "total",
       color: party[PartyField.Color],
       data: Object.entries(monthYearData).map(([timeKey, partyData]) => {
-        const date =
-          resolution === "year"
-            ? new Date(`${timeKey}-01-01`)
-            : new Date(`${timeKey}-01`);
+        // Local midnight, not UTC (`new Date("2024-02")`): the time axis,
+        // tooltip and labels all work in local time, and a UTC bar would read
+        // as the previous month west of UTC.
+        const [year, month = 1] = timeKey.split("-").map(Number);
+        const date = new Date(year, month - 1, 1);
         return [date, partyData[party[PartyField.Id]] ?? 0];
       }),
     };

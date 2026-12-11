@@ -1,8 +1,7 @@
 import type { DonationId } from "@donationwatch/core/utils/entity-id";
 import type { BrowserBasedLocale } from "@donationwatch/core/utils/locales";
 
-import { isYearOnlyDate } from "@donationwatch/core/utils/date";
-import { formatTwoDigitDate } from "@donationwatch/core/utils/formatter";
+import { formatDonationDate } from "@donationwatch/core/utils/formatter";
 import { cn } from "@donationwatch/ui/lib/utils";
 
 import { DonationPageLink } from "@/components/donations/donation-id";
@@ -15,9 +14,7 @@ export const DonationShortDate = ({
   date: string;
   locale: BrowserBasedLocale;
 }) => (
-  <time dateTime={date}>
-    {isYearOnlyDate(date) ? date : formatTwoDigitDate(locale, new Date(date))}
-  </time>
+  <time dateTime={date}>{formatDonationDate(locale, date, "twoDigit")}</time>
 );
 
 /** The leading cell of a donation row: page link, then the compact date. */

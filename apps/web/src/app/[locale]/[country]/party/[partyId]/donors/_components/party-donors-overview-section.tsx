@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
@@ -62,6 +64,34 @@ export const PartyDonorsOverviewSection = () => {
           />
         )}
         <PartyDonorPageFindings stats={stats} />
+      </div>
+    </ArticleSection>
+  );
+};
+
+/**
+ * The overview when the filters match nothing: keeps the section title and
+ * the unfiltered server-rendered intro, with `children` (the empty state) in
+ * place of the filtered content.
+ */
+export const PartyDonorsOverviewEmptySection = ({
+  children,
+}: {
+  children: ReactNode;
+}) => {
+  const {
+    meta: { party, ssrStats },
+  } = usePartyDonations();
+  const t = useTranslations("party.donors");
+
+  return (
+    <ArticleSection
+      id={SECTION_ID}
+      title={t("title", { party: party[PartyField.Short] })}
+    >
+      <div className="mb-8 flex min-w-0 flex-col gap-6">
+        {ssrStats ? <PartyDonorPageIntro stats={ssrStats} /> : null}
+        {children}
       </div>
     </ArticleSection>
   );
