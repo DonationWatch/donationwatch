@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "I {year} mottok {parties} partier i {country} totalt {sum} fra {count} donasjoner over {minAmount}. Utforsk detaljerte oppdelinger per parti og giver, samt trender i politisk finansiering.",
+      "description": "{partial, select, true {{year}: så langt har {parties} partier i {country} mottatt {sum} fra {count} donasjoner over {minAmount}.} other {{year}: {parties} partier i {country} mottok totalt {sum} fra {count} donasjoner over {minAmount}.}}",
+      "largest_donation": "Største donasjon: {amount} fra {donor} til {party}.",
+      "top_parties": "Største mottakere: {parties}.",
       "overview": "Politiske donasjoner i {country} ({year}) – Årsoversikt og finansiering",
       "changes": "Siste endringer i politiske partidonasjoner i {country} for {year}",
       "donors": "Partidonorliste og største bidragsytere i {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Oversikt",
     "detail": {
-      "title": "Topp politiske partier og totale donasjoner",
-      "summary": "Denne listen viser de største politiske partiene og deres samlede donasjoner innenfor et bestemt intervall, sortert synkende etter totalsum.",
-      "summary2": "I årene {years} mottok totalt {partyCount} partier til sammen {donationSum} gjennom {donationCount} donasjoner over {minimumAmount}.",
+      "title": "Partidonasjoner i {country}, {years}",
+      "lead": "{partial, select, true {{years}: så langt har {partyCount, plural, one {# parti} other {# partier}} i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.} other {{years}: {partyCount, plural, one {# parti} other {# partier}} i {country} mottok {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Den største enkeltdonasjonen var {donations}.} other {De største enkeltdonasjonene var {donations}.}}",
+      "donation_item": "{amount} fra {donor} til {party} ({date})",
       "most_donations": "{party} mottok flest donasjoner med totalt {count} bidrag, som utgjør {sum}.",
       "highest_sum": "De 5 partiene med høyest totalsum i donasjoner er {parties}.",
       "toc_title": "Største partier"

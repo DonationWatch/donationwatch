@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "{year}. gadā {parties} partijas {country} saņēma kopā {sum} no {count} ziedojumiem virs {minAmount}. Izpētiet detalizētu sadalījumu pa partijām, ziedotājiem un politiskās finansēšanas tendencēm.",
+      "description": "{partial, select, true {{country}, {year}: līdz šim {parties} partijas saņēmušas {sum} no {count} ziedojumiem virs {minAmount}.} other {{country}, {year}: {parties} partijas saņēma kopā {sum} no {count} ziedojumiem virs {minAmount}.}}",
+      "largest_donation": "Lielākais ziedojums: {amount} no {donor} partijai {party}.",
+      "top_parties": "Lielākie saņēmēji: {parties}.",
       "overview": "Politiskie ziedojumi {country} ({year}) – Gada pārskats un finansējums",
       "changes": "Jaunākās izmaiņas politisko partiju ziedojumos {country} gadā {year}",
       "donors": "Politisko partiju ziedotāju saraksts un lielākie ziedotāji {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Pārskats",
     "detail": {
-      "title": "Lielākās politiskās partijas un to ziedojumu kopsumma",
-      "summary": "Šajā sarakstā ir norādītas svarīgākās politiskās partijas un to kumulatīvie ziedojumi noteiktā laika periodā, kas sakārtoti pēc ziedojumu apjoma.",
-      "summary2": "{years}. gadā kopumā {partyCount} partijas saņēma {donationSum}, izmantojot {donationCount} ziedojumus {minimumAmount} apmērā.",
+      "title": "Partiju ziedojumi – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: līdz šim {partyCount, plural, one {# partija ir saņēmusi} other {# partijas ir saņēmušas}} {sum} no {count, plural, one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {# partija saņēma} other {# partijas saņēma}} {sum} no {count, plural, one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Lielākais atsevišķais ziedojums bija {donations}.} other {Lielākie atsevišķie ziedojumi bija {donations}.}}",
+      "donation_item": "{amount} no {donor} partijai {party} ({date})",
       "most_donations": "Visvairāk ziedojumu saņēma {party} - {count} ziedojumi, kuru kopējā summa bija {sum}.",
       "highest_sum": "Piecas partijas ar vislielāko ziedojumu kopsummu ir {parties}.",
       "toc_title": "Lielākās partijas"

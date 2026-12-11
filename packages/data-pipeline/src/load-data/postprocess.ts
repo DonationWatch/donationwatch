@@ -48,6 +48,7 @@ import { getWikiArticles } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getHistory } from "@donationwatch/data/queries/get-history";
 import { computePartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
+import { computeYearDonationStats } from "@donationwatch/data/queries/get-year-donation-stats";
 import assert from "assert";
 import fs from "fs/promises";
 import { isMainThread } from "node:worker_threads";
@@ -922,6 +923,22 @@ const postprocess = async (
           name: "CountryPartyDonorStats",
           import:
             "import type {CountryPartyDonorStats} from '../../loader/party-donor-stats';",
+        },
+      ),
+    ),
+    fs.writeFile(
+      path.join(dataDir, "year-donation-stats.ts"),
+      jsonAsTsModuleWithType(
+        JSON.stringify(
+          computeYearDonationStats(donations, {
+            years: countryConfig.years,
+            parties: new Set(parties.map((party) => party[PartyField.Id])),
+          }),
+        ),
+        {
+          name: "CountryYearDonationStats",
+          import:
+            "import type {CountryYearDonationStats} from '../../loader/year-donation-stats';",
         },
       ),
     ),

@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "Aastal {year} said {parties} parteid riigis {country} kokku {sum} {count} annetusest, mis ületasid {minAmount}. Uurige üksikasjalikke jaotusi parteide, annetajate ja poliitilise rahastamise trendide lõikes.",
+      "description": "{partial, select, true {{country}, {year}: seni on {parties} erakonda saanud {sum} {count} annetusest üle {minAmount}.} other {{country}, {year}: {parties} erakonda said kokku {sum} {count} annetusest üle {minAmount}.}}",
+      "largest_donation": "Suurim annetus: {amount} annetajalt {donor} erakonnale {party}.",
+      "top_parties": "Suurimad saajad: {parties}.",
       "overview": "Poliitilised annetused {country} ({year}) – Aastaülevaade ja rahastamine",
       "changes": "Viimased muudatused poliitiliste parteide annetustes {country} aastal {year}",
       "donors": "Erakondade annetajate nimekiri ja suurimad toetajad riigis {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Ülevaade",
     "detail": {
-      "title": "Suurimad erakonnad ja nende annetuste kogusumma",
-      "summary": "Selles nimekirjas on esitatud kõige olulisemad erakonnad ja nende kumulatiivsed annetused teatud ajavahemiku jooksul, sorteeritud annetuste summa järgi.",
-      "summary2": "In den Jahren {years} erhielten insgesamt {partyCount} Parteien durch {donationCount} Spenden über {minimumAmount} eine Gesamtsumme von {donationSum}.",
+      "title": "Erakondade annetused – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: seni on {partyCount, plural, one {# erakond} other {# erakonda}} saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {# erakond sai} other {# erakonda said}} {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Suurim üksikannetus oli {donations}.} other {Suurimad üksikannetused olid {donations}.}}",
+      "donation_item": "{amount} annetajalt {donor} erakonnale {party} ({date})",
       "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count} Zuwendungen und einer Gesamtsumme von {sum}.",
       "highest_sum": "5 erakonda, kes on saanud kõige rohkem annetusi, on {parties}.",
       "toc_title": "Suurimad erakonnad"

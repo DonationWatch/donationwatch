@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "V roce {year} obdrželo {parties} stran v {country} celkem {sum} z {count} darů nad {minAmount}. Prozkoumejte podrobné rozdělení podle strany, dárce a trendů ve financování politiky.",
+      "description": "{partial, select, true {{country}, {year}: zatím obdrželo {parties} stran {sum} z {count} darů nad {minAmount}.} other {{country}, {year}: {parties} stran obdrželo celkem {sum} z {count} darů nad {minAmount}.}}",
+      "largest_donation": "Největší dar: {amount} od {donor} pro {party}.",
+      "top_parties": "Největší příjemci: {parties}.",
       "overview": "Politické dary v {country} ({year}) – Roční přehled a financování",
       "changes": "Nedávné změny v politických stranových darech v {country} pro rok {year}",
       "donors": "Seznam dárců politických stran a největší dárci v {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Přehled",
     "detail": {
-      "title": "Top politické strany a jejich celkové dary",
-      "summary": "Tento seznam představuje hlavní politické strany a jejich kumulované dary v určitém období, seřazené podle výše darů.",
-      "summary2": "V letech {years} obdrželo celkem {partyCount} stran od {donationCount} darů přes {minimumAmount} celkovou částku {donationSum}.",
+      "title": "Dary politickým stranám – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: zatím {partyCount, plural, one {obdržela # strana} few {obdržely # strany} other {obdrželo # stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {obdržela # strana} few {obdržely # strany} other {obdrželo # stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Největším jednotlivým darem byl {donations}.} other {Největšími jednotlivými dary byly {donations}.}}",
+      "donation_item": "{amount} od {donor} pro {party} ({date})",
       "most_donations": "{party} obdržela nejvíce darů s celkovým počtem {count} příspěvků a celkovou částkou {sum}.",
       "highest_sum": "5 stran s nejvyšším celkovým objemem darů jsou {parties}.",
       "toc_title": "Největší strany"

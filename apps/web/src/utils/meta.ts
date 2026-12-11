@@ -23,6 +23,29 @@ export const isCanonicalYearRange = (
   );
 };
 
+// Search engines cut meta descriptions at about this length
+export const META_DESCRIPTION_MAX_LENGTH = 160;
+
+/**
+ * Appends to `base`, from each group, the first sentence that still fits in
+ * `maxLength`. Order sentences in a group from most to least detailed, e.g.
+ * three top donors, then two, then one.
+ */
+export const fitMetaDescription = (
+  base: string,
+  groups: readonly (readonly string[])[],
+  maxLength = META_DESCRIPTION_MAX_LENGTH,
+): string => {
+  let description = base;
+  for (const group of groups) {
+    const sentence = group.find(
+      (candidate) => `${description} ${candidate}`.length <= maxLength,
+    );
+    if (sentence) description = `${description} ${sentence}`;
+  }
+  return description;
+};
+
 export const generateAlternates = (
   path?: string,
 ): Required<Pick<AlternateURLs, "canonical" | "languages">> => {

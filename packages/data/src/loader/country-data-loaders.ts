@@ -8,6 +8,7 @@ import type { HistoryEntry } from "../queries/get-history";
 import type { BigDonor } from "./biggest-donors";
 import type { CountryPartyDonorStats } from "./party-donor-stats";
 import type { PartyYearStatsByYear } from "./party-year-stats";
+import type { CountryYearDonationStats } from "./year-donation-stats";
 
 type DefaultExport<T> = { default: T };
 
@@ -32,6 +33,9 @@ interface CountryLoaders {
   biggestDonations: (
     country: TrackedCountry,
   ) => Promise<DefaultExport<Donation[]>>;
+  yearDonationStats: (
+    country: TrackedCountry,
+  ) => Promise<DefaultExport<CountryYearDonationStats>>;
 }
 
 // Note: anything that's imported here will be bundled in the server bundle
@@ -52,6 +56,8 @@ const loaders: CountryLoaders = {
     import(`../countries/${country}/parties.ts`),
   biggestDonations: (country: TrackedCountry) =>
     import(`../countries/${country}/biggest-donations.ts`),
+  yearDonationStats: (country: TrackedCountry) =>
+    import(`../countries/${country}/year-donation-stats.ts`),
 };
 
 export const loadCountryData = async <KIND extends keyof CountryLoaders>(

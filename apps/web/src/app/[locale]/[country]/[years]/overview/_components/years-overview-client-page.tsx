@@ -4,12 +4,12 @@ import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import type { PartySum } from "@donationwatch/data/queries/get-parties-sum";
+import type { ReactNode } from "react";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import {
   formatAnd,
-  formatCompactCountryCurrency,
   formatCountryCurrency,
 } from "@donationwatch/core/utils/formatter";
 import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
@@ -41,7 +41,8 @@ interface YearsOverviewClientPageProps {
   partyYearSums: PartyYearStatsByYear;
   sectionTitle: string;
   sectionTocTitle: string;
-  summary: string;
+  // Lead summary shown first in the section
+  children?: ReactNode;
   scatterTitle: string;
   scatterSummary: string;
   scatterSubtitle: string;
@@ -53,7 +54,7 @@ export const YearsOverviewClientPage = ({
   partyYearSums,
   sectionTitle,
   sectionTocTitle,
-  summary,
+  children,
   scatterTitle,
   scatterSummary,
   scatterSubtitle,
@@ -164,24 +165,7 @@ export const YearsOverviewClientPage = ({
               title={sectionTitle}
               tocTitle={sectionTocTitle}
             />
-            <p className="mb-6">{summary}</p>
-            <p className="mb-6">
-              {t("overview.detail.summary2", {
-                years: formatAnd(browserBasedLocale, activeYears),
-                partyCount: sums.length,
-                donationCount: count,
-                minimumAmount: formatCompactCountryCurrency(
-                  browserBasedLocale,
-                  countryConfig.minPublicDonationAmount,
-                  countryConfig,
-                ),
-                donationSum: formatCountryCurrency(
-                  browserBasedLocale,
-                  sum,
-                  countryConfig,
-                ),
-              })}
-            </p>
+            {children}
             {topDonationSums.length ? (
               <p className="mb-6">
                 <Translation

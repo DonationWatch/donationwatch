@@ -8,10 +8,7 @@ import {
 import { DonorType } from "@donationwatch/core/types/donor";
 import { describe, expect, test } from "vitest";
 
-import {
-  computePartyDonorStats,
-  isLatestYearInProgress,
-} from "./get-party-donor-stats";
+import { computePartyDonorStats } from "./get-party-donor-stats";
 
 describe("computePartyDonorStats", () => {
   test("aggregates party donor statistics accurately", () => {
@@ -138,15 +135,5 @@ describe("computePartyDonorStats", () => {
         { name: "C", sum: 300 },
       ],
     });
-  });
-
-  test("treats the latest year as in progress only in the current year", () => {
-    const latestYear = { year: "2026", sum: 1, count: 1, topDonors: [] };
-    expect(isLatestYearInProgress(latestYear, new Date("2026-12-07"))).toBe(
-      true,
-    );
-    expect(isLatestYearInProgress(latestYear, new Date("2027-01-02"))).toBe(
-      false,
-    );
   });
 });

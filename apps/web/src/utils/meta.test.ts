@@ -1,6 +1,10 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
-import { generateAlternates, isCanonicalYearRange } from "@/utils/meta";
+import {
+  fitMetaDescription,
+  generateAlternates,
+  isCanonicalYearRange,
+} from "@/utils/meta";
 
 test("generateAlternates", () => {
   expect(generateAlternates()).toEqual({
@@ -75,4 +79,24 @@ test("isCanonicalYearRange", () => {
   ).toBe(false);
   expect(isCanonicalYearRange(["2021", "2022"], config)).toBe(false);
   expect(isCanonicalYearRange(["2021", "2022"], {})).toBe(false);
+});
+
+describe("fitMetaDescription", () => {
+  test("adds the first sentence of each group that still fits", () => {
+    expect(
+      fitMetaDescription(
+        "Base.",
+        [
+          ["Too long for the limit.", "Short."],
+          ["Never fits at all."],
+          ["End."],
+        ],
+        20,
+      ),
+    ).toBe("Base. Short. End.");
+  });
+
+  test("keeps the base when nothing fits", () => {
+    expect(fitMetaDescription("Base.", [["Way too long."]], 8)).toBe("Base.");
+  });
 });

@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "In {year}, {parties} parties in {country} received a total of {sum} from {count} donations over {minAmount}. Explore detailed breakdowns by party, donor, and trends in political funding.",
+      "description": "{partial, select, true {So far in {year}, {parties} parties in {country} have received {sum} from {count} donations over {minAmount}.} other {In {year}, {parties} parties in {country} received a total of {sum} from {count} donations over {minAmount}.}}",
+      "largest_donation": "Largest donation: {amount} from {donor} to {party}.",
+      "top_parties": "Top recipients: {parties}.",
       "overview": "Political Party Donations in {country} ({year}) – Annual Overview & Funding Breakdown",
       "changes": "Recent changes in political party donations in {country} for {year}",
       "donors": "Political Party Donors List & Top Contributors in {country} ({year})",
@@ -261,9 +263,10 @@
   "overview": {
     "title": "Overview",
     "detail": {
-      "title": "Top political parties and their total donations",
-      "summary": "This list presents the top political parties and their cumulative donations within a specific interval, arranged in descending order based on the sum of donations",
-      "summary2": "In the years {years}, a total of {partyCount} parties received a combined total of {donationSum} through {donationCount} donations exceeding {minimumAmount}.",
+      "title": "Political party donations in {country}, {years}",
+      "lead": "{partial, select, true {So far in {years}, {partyCount, plural, one {# party} other {# parties}} in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.} other {In {years}, {partyCount, plural, one {# party} other {# parties}} in {country} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.}}",
+      "biggest": "{count, plural, one {The largest single donation was {donations}.} other {The largest single donations were {donations}.}}",
+      "donation_item": "{amount} from {donor} to {party} ({date})",
       "most_donations": "The {party} received the most donations with a total of {count} contributions, amounting to {sum}.",
       "highest_sum": "The 5 parties with the highest total donations are {parties}.",
       "toc_title": "Top parties"

@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "Im Jahr {year} erhielten {parties} Parteien in {country} insgesamt {sum} aus {count} Spenden über {minAmount}. Entdecken Sie detaillierte Aufschlüsselungen nach Partei, Spender und Trends in der Parteienfinanzierung.",
+      "description": "{partial, select, true {{year}: Bisher haben {parties} Parteien in {country} {sum} aus {count} Spenden über {minAmount} erhalten.} other {{year}: {parties} Parteien in {country} erhielten insgesamt {sum} aus {count} Spenden über {minAmount}.}}",
+      "largest_donation": "Größte Spende: {amount} von {donor} an {party}.",
+      "top_parties": "Top-Empfänger: {parties}.",
       "overview": "Parteispenden {year} ({country}) – Übersicht & Parteienfinanzierung",
       "changes": "Aktuelle Änderungen bei politischen Parteispenden in {country} für {year}",
       "donors": "Parteispenden-Liste & Top-Spender in {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Übersicht",
     "detail": {
-      "title": "Top politische Parteien und ihre Gesamtspenden",
-      "summary": "Diese Liste präsentiert die wichtigsten politischen Parteien und ihre kumulierten Spenden innerhalb eines bestimmten Zeitraums, geordnet nach der Höhe der Spendenbeiträge.",
-      "summary2": "In den Jahren {years} erhielten insgesamt {partyCount} Parteien durch {donationCount} Spenden über {minimumAmount} eine Gesamtsumme von {donationSum}.",
+      "title": "Parteispenden in {country} {years}",
+      "lead": "{partial, select, true {{years}: Bisher {partyCount, plural, one {hat # Partei} other {haben # Parteien}} in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten.} other {{years}: {partyCount, plural, one {# Partei erhielt} other {# Parteien erhielten}} in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Die größte Einzelspende war {donations}.} other {Die größten Einzelspenden waren {donations}.}}",
+      "donation_item": "{amount} von {donor} an {party} ({date})",
       "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count} Zuwendungen und einer Gesamtsumme von {sum}.",
       "highest_sum": "Die 5 Parteien mit den höchsten Gesamtsummen an Spenden sind {parties}.",
       "toc_title": "Top-Parteien"

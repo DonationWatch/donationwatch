@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { isYearInProgress } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
@@ -15,7 +16,6 @@ import { getPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
-import { isLatestYearInProgress } from "@donationwatch/data/queries/get-party-donor-stats";
 import {
   isValidCountry,
   isValidLocale,
@@ -90,7 +90,7 @@ export async function generateMetadata(
 
   if (showLatestYear) {
     baseDescription = tPageTitle("party.description_latest", {
-      partial: String(isLatestYearInProgress(latestYear)),
+      partial: String(isYearInProgress(latestYear.year)),
       party: partyDisplayName,
       country: countryName,
       year: latestYear.year,
@@ -207,7 +207,7 @@ export default async function DonorPage(
           ssrStats={ssrStats}
           latestYearInProgress={
             ssrStats?.latestYear
-              ? isLatestYearInProgress(ssrStats.latestYear)
+              ? isYearInProgress(ssrStats.latestYear.year)
               : false
           }
           donorInterests={donorInterests}

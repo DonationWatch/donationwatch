@@ -1,10 +1,16 @@
 import type { TrackedCountry } from "@donationwatch/core/types/country";
+import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import type { Metadata } from "next";
 
+import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { isYearInProgress } from "@donationwatch/core/utils/date";
+import { getDonorName } from "@donationwatch/core/utils/donor";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
+  formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { hasYearSums } from "@donationwatch/core/utils/party";
@@ -14,15 +20,21 @@ import {
   isValidLocale,
   isValidMetadataLocale,
 } from "@donationwatch/core/utils/validate";
-import { getPartiesSync } from "@donationwatch/data/config/parties";
+import { getParty, getPartiesSync } from "@donationwatch/data/config/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
+import { getYearDonationStats } from "@donationwatch/data/loader/year-donation-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
-import { getPartiesSum } from "@donationwatch/data/queries/get-parties-sum";
+import {
+  getPartiesSum,
+  type PartySum,
+} from "@donationwatch/data/queries/get-parties-sum";
+import { getBiggestDonationsInYears } from "@donationwatch/data/queries/get-year-donation-stats";
 import { cardVariants } from "@donationwatch/ui/components/card";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 import { DynamicStackedPartyDonations } from "@/components/charts/dynamic-stacked-party-line";
 import {
@@ -32,10 +44,51 @@ import {
   ArticleTitle,
 } from "@/components/layout/article";
 import { FilteredYearsCard } from "@/components/years/filtered-years-header";
-import { generateAlternates, isCanonicalYearRange } from "@/utils/meta";
+import { YearsOverviewSummary } from "@/components/years/years-overview-summary";
+import {
+  fitMetaDescription,
+  generateAlternates,
+  isCanonicalYearRange,
+} from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 import { YearsOverviewClientPage } from "./_components/years-overview-client-page";
+
+/** Parties that received at least one donation in the selected years. */
+const withDonations = (sums: PartySum[]) =>
+  sums.filter(([, partySum]) => partySum.count > 0);
+
+const loadYearOverviewData = cache(
+  async (country: TrackedCountry, yearsParam: string) => {
+    const years = deserializeYears(yearsParam);
+    const [countryConfig, partyYearSums] = await Promise.all([
+      getCountryConfig(country),
+      getPartyYearStatsByYear(country),
+    ]);
+    const parties = getPartiesByYears(years, getPartiesSync(countryConfig.id));
+    const { sum, count, sums } = getPartiesSum(
+      countryConfig,
+      partyYearSums,
+      parties,
+      years,
+    );
+    const biggestDonations =
+      count > 0 && hasFeature(countryConfig, Features.Donors)
+        ? getBiggestDonationsInYears(await getYearDonationStats(country), years)
+        : [];
+
+    return {
+      years,
+      countryConfig,
+      partyYearSums,
+      parties,
+      sum,
+      count,
+      sums,
+      biggestDonations,
+    };
+  },
+);
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/[years]/overview">,
@@ -49,40 +102,68 @@ export async function generateMetadata(
   const { locale, country } = params;
   const years = params.years;
 
-  const [tCountries, tPageTitle, countryConfig, partyYearSums] =
-    await Promise.all([
-      getTranslations({ locale, namespace: "countries" }),
-      getTranslations({ locale, namespace: "page_title" }),
-      getCountryConfig(country),
-      getPartyYearStatsByYear(country),
-    ]);
+  const [tCommon, tCountries, tPageTitle, overviewData] = await Promise.all([
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "countries" }),
+    getTranslations({ locale, namespace: "page_title" }),
+    loadYearOverviewData(country, years),
+  ]);
 
-  const countryName = getCountryName(countryConfig, tCountries);
-  const deserializedYears = deserializeYears(years);
-  const yearRange = formatYearsRange(deserializedYears);
-  const parties = getPartiesByYears(
-    deserializedYears,
-    getPartiesSync(countryConfig.id),
-  );
-  const { sum, count } = getPartiesSum(
+  const {
+    years: deserializedYears,
     countryConfig,
-    partyYearSums,
-    parties,
-    deserializedYears,
-  );
+    sum,
+    count,
+    sums,
+    biggestDonations,
+  } = overviewData;
+  const countryName = getCountryName(countryConfig, tCountries);
+  const yearRange = formatYearsRange(deserializedYears);
+  const fundedParties = withDonations(sums);
+  const formatAmount = (amount: number) =>
+    formatCompactCountryCurrency(locale, amount, countryConfig);
 
-  const description = tPageTitle("years.description", {
+  const baseDescription = tPageTitle("years.description", {
+    partial: String(isYearInProgress(deserializedYears)),
     year: yearRange,
     country: countryName,
-    parties: parties.length,
-    sum: formatCompactCountryCurrency(locale, sum, countryConfig),
-    count,
-    minAmount: formatCompactCountryCurrency(
-      locale,
-      countryConfig.minPublicDonationAmount,
-      countryConfig,
-    ),
+    parties: fundedParties.length,
+    sum: formatAmount(sum),
+    count: formatNumber(locale, count),
+    minAmount: formatAmount(countryConfig.minPublicDonationAmount),
   });
+
+  const partyName = (partyId: ReceiverId) =>
+    getParty(countryConfig.id, partyId)[PartyField.Short];
+  const [largestDonation] = biggestDonations;
+  const largestDonationSentences = largestDonation
+    ? [
+        tPageTitle("years.largest_donation", {
+          amount: formatAmount(largestDonation.amount),
+          donor: getDonorName(largestDonation.donor, tCommon),
+          party: partyName(largestDonation.receiver),
+        }),
+      ]
+    : [];
+  // Three top recipients, then two, then one
+  const topPartiesSentences = [3, 2, 1]
+    .filter((n) => n <= fundedParties.length)
+    .map((n) =>
+      tPageTitle("years.top_parties", {
+        parties: fundedParties
+          .slice(0, n)
+          .map(
+            ([partyId, partySum]) =>
+              `${partyName(partyId)} (${formatAmount(partySum.sum)})`,
+          )
+          .join(", "),
+      }),
+    );
+  // Top recipients first: most overview queries ask which parties received how much
+  const description = fitMetaDescription(baseDescription, [
+    topPartiesSentences,
+    largestDonationSentences,
+  ]);
 
   return {
     title: tPageTitle("years.overview", {
@@ -116,13 +197,21 @@ export default async function OverviewPage(props: {
   setRequestLocale(params.locale);
 
   const { locale } = params;
-  const years = deserializeYears(params.years);
-  const [t, tCountries, countryConfig, partyYearSums] = await Promise.all([
+  const [t, tCountries, overviewData] = await Promise.all([
     getTranslations({ locale }),
     getTranslations({ locale, namespace: "countries" }),
-    getCountryConfig(params.country),
-    getPartyYearStatsByYear(params.country),
+    loadYearOverviewData(params.country, params.years),
   ]);
+  const {
+    years,
+    countryConfig,
+    partyYearSums,
+    parties,
+    sum,
+    count,
+    sums,
+    biggestDonations,
+  } = overviewData;
 
   if (!hasYearSums(partyYearSums, years)) {
     const lastYearWithData = Object.entries(partyYearSums)
@@ -169,7 +258,7 @@ export default async function OverviewPage(props: {
     );
   }
 
-  const parties = getPartiesByYears(years, getPartiesSync(countryConfig.id));
+  const countryName = getCountryName(countryConfig, tCountries);
 
   return (
     <Article>
@@ -177,16 +266,28 @@ export default async function OverviewPage(props: {
         years={years}
         parties={parties}
         partyYearSums={partyYearSums}
-        sectionTitle={t("overview.detail.title")}
+        sectionTitle={t("overview.detail.title", {
+          country: countryName,
+          years: formatYearsRange(years),
+        })}
         sectionTocTitle={t("overview.detail.toc_title")}
-        summary={t("overview.detail.summary")}
         scatterTitle={t("overview.scatter.title")}
         scatterSummary={t("overview.scatter.summary")}
         scatterSubtitle={t("overview.scatter.subtitle", {
-          country: getCountryName(countryConfig, tCountries),
+          country: countryName,
           years: formatYearsRange(years),
         })}
-      />
+      >
+        <YearsOverviewSummary
+          years={years}
+          countryName={countryName}
+          inProgress={isYearInProgress(years)}
+          partyCount={withDonations(sums).length}
+          sum={sum}
+          count={count}
+          biggestDonations={biggestDonations}
+        />
+      </YearsOverviewClientPage>
     </Article>
   );
 }

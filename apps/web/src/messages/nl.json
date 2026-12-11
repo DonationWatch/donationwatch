@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "In {year} ontvingen {parties} partijen in {country} in totaal {sum} uit {count} donaties boven {minAmount}. Bekijk gedetailleerde overzichten per partij, donor en trends in politieke financiering.",
+      "description": "{partial, select, true {{year}: tot nu toe hebben {parties} partijen in {country} {sum} ontvangen uit {count} donaties boven {minAmount}.} other {{year}: {parties} partijen in {country} ontvingen in totaal {sum} uit {count} donaties boven {minAmount}.}}",
+      "largest_donation": "Grootste donatie: {amount} van {donor} aan {party}.",
+      "top_parties": "Grootste ontvangers: {parties}.",
       "overview": "Politieke donaties in {country} ({year}) – Jaaroverzicht & financiering",
       "changes": "Recente veranderingen in donaties aan politieke partijen in {country} voor {year}",
       "donors": "Lijst van partijdonoren & topdonateurs in {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Overzicht",
     "detail": {
-      "title": "Top politieke partijen en hun totale giften",
-      "summary": "Deze lijst toont de belangrijkste politieke partijen en hun cumulatieve giften binnen een bepaalde periode, gesorteerd op het bedrag aan giften.",
-      "summary2": "In de jaren {years} ontvingen in totaal {partyCount} partijen een totaalbedrag van {donationSum} via {donationCount} giften vanaf {minimumAmount}.",
+      "title": "Partijdonaties in {country}, {years}",
+      "lead": "{partial, select, true {{years}: tot nu toe {partyCount, plural, one {heeft # partij} other {hebben # partijen}} in {country} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.} other {{years}: {partyCount, plural, one {# partij ontving} other {# partijen ontvingen}} in {country} {sum} uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.}}",
+      "biggest": "{count, plural, one {De grootste afzonderlijke donatie was {donations}.} other {De grootste afzonderlijke donaties waren {donations}.}}",
+      "donation_item": "{amount} van {donor} aan {party} ({date})",
       "most_donations": "De {party} ontving de meeste giften met een totaal van {count} giften en een totaalbedrag van {sum}.",
       "highest_sum": "De 5 partijen met de hoogste totale donaties zijn {parties}.",
       "toc_title": "Grootste partijen"

@@ -32,16 +32,6 @@ export interface PartyLatestYearStats {
   topDonors: DonorSum[];
 }
 
-/**
- * Whether the latest year is the current calendar year, so its figures are
- * still incomplete. Read the clock on the server only: party pages are
- * statically generated and a client-side read would mismatch on hydration.
- */
-export const isLatestYearInProgress = (
-  latestYear: PartyLatestYearStats,
-  now = new Date(),
-) => latestYear.year >= String(now.getFullYear());
-
 const rankDonorSums = (
   donorSums: Record<string, number>,
   limit: number,

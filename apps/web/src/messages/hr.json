@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "U {year}. godini {parties} stranaka u {country} primilo je ukupno {sum} iz {count} donacija iznad {minAmount}. Istražite detaljne prikaze po stranci, donatoru i trendovima u političkom financiranju.",
+      "description": "{partial, select, true {{country}, {year}: dosad je {parties} stranaka primilo {sum} iz {count} donacija iznad {minAmount}.} other {{country}, {year}: {parties} stranaka primilo je ukupno {sum} iz {count} donacija iznad {minAmount}.}}",
+      "largest_donation": "Najveća donacija: {amount} od {donor} za {party}.",
+      "top_parties": "Najveći primatelji: {parties}.",
       "overview": "Političke donacije u {country} ({year}) – Godišnji pregled i financiranje",
       "changes": "Nedavne promjene u donacijama političkim strankama u {country} za {year}",
       "donors": "Popis donatora političkih stranaka i najveći donatori u {country} ({year})",
@@ -271,9 +273,10 @@
   "overview": {
     "title": "Pregled",
     "detail": {
-      "title": "Vodeće političke stranke i njihove ukupne donacije",
-      "summary": "Ovaj popis prikazuje vodeće političke stranke i njihove kumulativne donacije unutar određenog intervala, poredane silazno prema zbroju donacija",
-      "summary2": "U godinama {years}, ukupno {partyCount} stranaka primilo je ukupno {donationSum} kroz {donationCount} donacija koje premašuju {minimumAmount}.",
+      "title": "Donacije političkim strankama – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: dosad {partyCount, plural, one {je # stranka primila} few {su # stranke primile} other {je # stranaka primilo}} {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {# stranka primila je} few {# stranke primile su} other {# stranaka primilo je}} {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Najveća pojedinačna donacija bila je {donations}.} other {Najveće pojedinačne donacije bile su {donations}.}}",
+      "donation_item": "{amount} od {donor} za {party} ({date})",
       "most_donations": "{party} je primila najviše donacija s ukupno {count} doprinosa, u iznosu od {sum}.",
       "highest_sum": "Pet stranaka s najvećim ukupnim donacijama su {parties}.",
       "toc_title": "Najveće stranke"

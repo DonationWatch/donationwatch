@@ -53,7 +53,9 @@
   },
   "page_title": {
     "years": {
-      "description": "У {year} році {parties} партій у {country} отримали загалом {sum} від {count} пожертв на суму понад {minAmount}. Ознайомтеся з детальним розподілом за партіями, донорами та тенденціями політичного фінансування.",
+      "description": "{partial, select, true {{country}, {year}: наразі {parties} партій отримали {sum} із {count} пожертв понад {minAmount}.} other {{country}, {year}: {parties} партій отримали загалом {sum} із {count} пожертв понад {minAmount}.}}",
+      "largest_donation": "Найбільша пожертва: {amount} від {donor} для {party}.",
+      "top_parties": "Найбільші отримувачі: {parties}.",
       "overview": "Політичні пожертви в {country} ({year}) – Річний огляд та фінансування",
       "changes": "Останні зміни у пожертвах політичним партіям у {country} за {year} рік",
       "donors": "Список донорів політичних партій та найбільші вкладники у {country} ({year})",
@@ -261,9 +263,10 @@
   "overview": {
     "title": "Огляд",
     "detail": {
-      "title": "Найбільші політичні партії та їхні загальні пожертви",
-      "summary": "Цей список представляє провідні політичні партії та їхні сукупні пожертви за певний інтервал, відсортовані за спаданням суми.",
-      "summary2": "У {years} роках загалом {partyCount} партій отримали сукупно {donationSum} через {donationCount} пожертв на суму понад {minimumAmount}.",
+      "title": "Пожертви політичним партіям – {country}, {years}",
+      "lead": "{partial, select, true {{country}, {years}: наразі {partyCount, plural, one {# партія отримала} few {# партії отримали} other {# партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {# партія отримала} few {# партії отримали} other {# партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
+      "biggest": "{count, plural, one {Найбільшою окремою пожертвою була {donations}.} other {Найбільшими окремими пожертвами були {donations}.}}",
+      "donation_item": "{amount} від {donor} для {party} ({date})",
       "most_donations": "Партія {party} отримала найбільше пожертв — загалом {count} внесків на суму {sum}.",
       "highest_sum": "5 партій з найбільшою загальною сумою пожертв: {parties}.",
       "toc_title": "Найбільші партії"

@@ -19,6 +19,21 @@ export const donationYear = (
 /** Some sources only publish the year of a donation (`"2024"`). */
 export const isYearOnlyDate = (date: string): boolean => date.length <= 4;
 
+/**
+ * Whether any of `years` is the current calendar year or later, so its
+ * figures are still incomplete. Call it on the server only: pages are
+ * statically generated and a client-side clock read would mismatch on hydration.
+ */
+export const isYearInProgress = (
+  years: string | readonly string[],
+  now = new Date(),
+): boolean => {
+  const currentYear = String(now.getFullYear());
+  return (typeof years === "string" ? [years] : years).some(
+    (year) => year >= currentYear,
+  );
+};
+
 export const adjustDays = (isoDate: IsoDate, deltaInDays: number): IsoDate => {
   const date = new Date(isoDate + "T00:00:00Z");
   date.setUTCDate(date.getUTCDate() + deltaInDays);
