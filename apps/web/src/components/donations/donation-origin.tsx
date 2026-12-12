@@ -9,8 +9,8 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { sumOriginBuckets } from "@donationwatch/data/queries/origin-stats";
-import { useState } from "react";
 
+import { RankingList } from "@/components/donations/ranking-item";
 import {
   ArticleSectionColumn,
   ArticleSectionOneColumns,
@@ -32,16 +32,6 @@ import { useOriginStats } from "./origin-stats-context";
 const mostDonationsBucket = (buckets: OriginBucket[]) =>
   buckets.reduce((most, bucket) => (most.count < bucket.count ? bucket : most));
 
-const useExpandedKeys = () => {
-  const [expanded, setExpanded] = useState<string[]>([]);
-  const toggle = (key: string) => {
-    setExpanded((prev) =>
-      prev.includes(key) ? prev.filter((id) => id !== key) : [...prev, key],
-    );
-  };
-  return [expanded, toggle] as const;
-};
-
 const CurrentCountryPart = ({ subtitle }: { subtitle: string }) => {
   const {
     state: { stats, loadedDonations, donationsByBucket },
@@ -52,7 +42,6 @@ const CurrentCountryPart = ({ subtitle }: { subtitle: string }) => {
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const browserBasedLocale = useBrowserBasedLocale();
-  const [expandedKeys, toggleExpanded] = useExpandedKeys();
 
   if (!stats || buckets.length === 0) return null;
 
@@ -124,8 +113,6 @@ const CurrentCountryPart = ({ subtitle }: { subtitle: string }) => {
                 bucket={bucket}
                 sum={stats.sum}
                 donations={donationsByBucket?.get(bucket.key)}
-                expanded={expandedKeys.includes(bucket.key)}
-                onToggleExpanded={() => toggleExpanded(bucket.key)}
               />
             ))}
           </ul>
@@ -145,7 +132,6 @@ const OtherCountryPart = () => {
   const t = useTranslations();
   const tCountries = useTranslations("countries");
   const browserBasedLocale = useBrowserBasedLocale();
-  const [expandedKeys, toggleExpanded] = useExpandedKeys();
 
   if (!stats || buckets.length === 0) return null;
 
@@ -195,8 +181,6 @@ const OtherCountryPart = () => {
                 bucket={bucket}
                 sum={stats.sum}
                 donations={donationsByBucket?.get(bucket.key)}
-                expanded={expandedKeys.includes(bucket.key)}
-                onToggleExpanded={() => toggleExpanded(bucket.key)}
               />
             ))}
           </ul>
@@ -258,8 +242,12 @@ export const DonationOriginBreakdown = ({ subtitle }: { subtitle: string }) => {
 
   return (
     <>
-      <CurrentCountryPart subtitle={subtitle} />
-      <OtherCountryPart />
+      <RankingList.Provider>
+        <CurrentCountryPart subtitle={subtitle} />
+      </RankingList.Provider>
+      <RankingList.Provider>
+        <OtherCountryPart />
+      </RankingList.Provider>
     </>
   );
 };

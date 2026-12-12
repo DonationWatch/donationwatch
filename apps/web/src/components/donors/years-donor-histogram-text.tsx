@@ -14,9 +14,12 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-import { UnrankedRankingItem } from "@/components/donations/ranking-item";
+import {
+  RankingList,
+  UnrankedRankingItem,
+} from "@/components/donations/ranking-item";
 import { DonorLink } from "@/components/donors/donor-link";
 import Loading from "@/components/loading/loading";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
@@ -191,44 +194,36 @@ const DonorHistogramTextList = ({
 }) => {
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
-  const [expandedBuckets, setExpandedBuckets] = useState<number[]>([]);
-  const onToggleExpanded = (partyCount: number) => {
-    setExpandedBuckets((prev) =>
-      prev.includes(partyCount)
-        ? prev.filter((id) => id !== partyCount)
-        : [...prev, partyCount],
-    );
-  };
-
   return (
-    <ul className="mb-6 space-y-1">
-      {buckets.map(({ parties, donors }, idx) => {
-        const donorSums = donorSumsByPartyCount?.get(parties);
-        return (
-          <li key={parties}>
-            <UnrankedRankingItem
-              rank={idx + 1}
-              expanded={expandedBuckets.includes(parties)}
-              onToggleExpanded={() => onToggleExpanded(parties)}
-              detail={
-                donorSums ? (
-                  <HistogramItemDetail sums={donorSums} />
-                ) : (
-                  <Loading heightClass="h-20" />
-                )
-              }
-            >
-              {t("donors.histogram.item", {
-                donors,
-                formattedDonors: formatNumber(browserBasedLocale, donors),
-                parties,
-                formattedParties: formatNumber(browserBasedLocale, parties),
-              })}
-            </UnrankedRankingItem>
-          </li>
-        );
-      })}
-    </ul>
+    <RankingList.Provider>
+      <ul className="mb-6 space-y-1">
+        {buckets.map(({ parties, donors }, idx) => {
+          const donorSums = donorSumsByPartyCount?.get(parties);
+          return (
+            <li key={parties}>
+              <UnrankedRankingItem
+                rank={idx + 1}
+                itemKey={parties}
+                detail={
+                  donorSums ? (
+                    <HistogramItemDetail sums={donorSums} />
+                  ) : (
+                    <Loading heightClass="h-20" />
+                  )
+                }
+              >
+                {t("donors.histogram.item", {
+                  donors,
+                  formattedDonors: formatNumber(browserBasedLocale, donors),
+                  parties,
+                  formattedParties: formatNumber(browserBasedLocale, parties),
+                })}
+              </UnrankedRankingItem>
+            </li>
+          );
+        })}
+      </ul>
+    </RankingList.Provider>
   );
 };
 

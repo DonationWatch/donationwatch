@@ -27,6 +27,7 @@ apps/web/AGENTS.md
 # misc
 .DS_Store
 *.pem
+mise.local.toml
 
 # IDE
 .idea/

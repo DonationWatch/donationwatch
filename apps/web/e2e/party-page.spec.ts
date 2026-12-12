@@ -107,6 +107,49 @@ test.describe("Party page", () => {
     });
   });
 
+  test("keeps a donor expanded while its virtualized row is unmounted", async ({
+    page,
+    baseURL,
+    partyPage,
+    donorsPage,
+  }) => {
+    await page.goto(`${baseURL}/germany/party/${CHECK_PARTY}/donors`);
+    await expect(partyPage.pageTitle).toBeVisible();
+
+    const firstRow = donorsPage.donorList.locator('li[data-index="0"]');
+    const secondRow = donorsPage.donorList.locator('li[data-index="1"]');
+    const item = donorsPage.getRankingItemByIndex(0);
+
+    await test.step("expand the first donor", async () => {
+      await item.toggle();
+      await item.expectDetailVisible();
+    });
+
+    await test.step("scroll down until the first row unmounts", async () => {
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      await expect(firstRow).toHaveCount(0);
+    });
+
+    await test.step("scroll back and find the donor still expanded", async () => {
+      await donorsPage.search.scrollIntoViewIfNeeded();
+      await expect(firstRow).toHaveCount(1);
+      await item.expectDetailVisible();
+    });
+
+    await test.step("the next row starts below the expanded row", async () => {
+      await expect
+        .poll(async () => {
+          const first = await firstRow.boundingBox();
+          const second = await secondRow.boundingBox();
+          if (!first || !second) return false;
+          return second.y >= first.y + first.height - 1;
+        })
+        .toBe(true);
+    });
+  });
+
   test("donor type section", async ({ page, baseURL, partyPage }) => {
     await page.goto(`${baseURL}/unitedkingdom/party/REFORM/donors`);
     await partyPage.donorTypeSection.perYearBar.expectHasFeature();

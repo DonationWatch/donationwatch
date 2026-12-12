@@ -28,6 +28,7 @@ import { AppLink } from "@/components/app-link";
 import {
   CurrencyRankingItem,
   RankBadge,
+  RankingList,
 } from "@/components/donations/ranking-item";
 import { PercentageHint } from "@/components/percentage-hint";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
@@ -244,9 +245,6 @@ export const PartyInterestsFindings = () => {
     },
     meta: { scope },
   } = useInterestsContext();
-  const [expandedDomains, setExpandedDomains] = useState<PolicyMacroDomain[]>(
-    [],
-  );
   const [showAllFlat, setShowAllFlat] = useState(false);
   const [prevViewMode, setPrevViewMode] = useState(viewMode);
   if (prevViewMode !== viewMode) {
@@ -291,215 +289,210 @@ export const PartyInterestsFindings = () => {
       ? activeTags
       : activeTags.slice(0, 10);
 
-  const toggleDomain = (domain: PolicyMacroDomain, expanded: boolean) => {
-    setExpandedDomains((prev) =>
-      expanded ? [...prev, domain] : prev.filter((d) => d !== domain),
-    );
-  };
-
   return (
-    <div className="min-w-0 space-y-4">
-      {isGrouped ? (
-        /* Expandable 2-level list using CurrencyRankingItem */
-        <ul className="space-y-1 py-1">
-          {activeMacroDomains.map((domainStat, idx) => {
-            const domainAmount =
-              viewMode === "exposure"
-                ? domainStat.totalExposureAmount
-                : domainStat.coreAmount;
-            const childTags = tagsByDomain.get(domainStat.domain) ?? [];
-            const domainLabel = tInterests(
-              `domains.${domainStat.slug}.label` as Parameters<
-                typeof tInterests
-              >[0],
-            );
-            const domainDesc = tInterests(
-              `domains.${domainStat.slug}.description` as Parameters<
-                typeof tInterests
-              >[0],
-            );
-
-            return (
-              <li key={domainStat.domain}>
-                <CurrencyRankingItem
-                  rank={idx + 1}
-                  amount={domainAmount}
-                  sum={totalPartyDonations}
-                  country={country}
-                  expanded={expandedDomains.includes(domainStat.domain)}
-                  onToggleExpanded={(expanded) =>
-                    toggleDomain(domainStat.domain, expanded)
-                  }
-                  detail={
-                    childTags.length > 0 ? (
-                      <ul className="space-y-1">
-                        {childTags.map((tagStat) => {
-                          const tagAmount =
-                            viewMode === "exposure"
-                              ? tagStat.totalExposureAmount
-                              : tagStat.coreAmount;
-                          const tagShare =
-                            viewMode === "exposure"
-                              ? tagStat.shareOfTotalPartyDonations
-                              : tagStat.coreShareOfTotalPartyDonations;
-                          const tagLabel = tInterests(
-                            `tags.${tagStat.slug}.label` as Parameters<
-                              typeof tInterests
-                            >[0],
-                          );
-                          const tagDesc = tInterests(
-                            `tags.${tagStat.slug}.description` as Parameters<
-                              typeof tInterests
-                            >[0],
-                          );
-
-                          return (
-                            <li
-                              key={tagStat.tag}
-                              title={`${tagLabel}: ${tagDesc}`}
-                              className="flex w-full min-w-0 items-center justify-between px-1.5 py-1"
-                            >
-                              <div className="flex min-w-0 items-center overflow-x-hidden">
-                                <span
-                                  className="mr-2 size-2 shrink-0 rounded-full"
-                                  style={{
-                                    backgroundColor: interestColorFor(
-                                      tagStat.tag,
-                                    ),
-                                  }}
-                                  aria-hidden="true"
-                                />
-                                <span className="truncate">{tagLabel}</span>
-                              </div>
-                              <div className="ml-2 flex shrink-0 tabular-nums">
-                                <span className="lg:mr-1">
-                                  {formatCountryCurrency(
-                                    locale,
-                                    tagAmount,
-                                    country,
-                                  )}
-                                </span>
-                                <PercentageHint
-                                  browserBasedLocale={locale}
-                                  percentage={tagShare}
-                                />
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    ) : null
-                  }
-                >
-                  <span
-                    title={`${domainLabel}: ${domainDesc}`}
-                    className="flex min-w-0 items-center overflow-x-hidden"
-                  >
-                    <span
-                      className="mr-2 size-2.5 shrink-0 rounded-full"
-                      style={{
-                        backgroundColor: macroDomainColorFor(domainStat.domain),
-                      }}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{domainLabel}</span>
-                  </span>
-                </CurrencyRankingItem>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        /* Flat ranked list of specific industries */
-        <>
+    <RankingList.Provider>
+      <div className="min-w-0 space-y-4">
+        {isGrouped ? (
+          /* Expandable 2-level list using CurrencyRankingItem */
           <ul className="space-y-1 py-1">
-            {displayedFlatTags.map((stat, idx) => {
-              const activeAmount =
+            {activeMacroDomains.map((domainStat, idx) => {
+              const domainAmount =
                 viewMode === "exposure"
-                  ? stat.totalExposureAmount
-                  : stat.coreAmount;
-              const activeShare =
-                viewMode === "exposure"
-                  ? stat.shareOfTotalPartyDonations
-                  : stat.coreShareOfTotalPartyDonations;
-              const catColor = interestColorFor(stat.tag);
-              const tagLabel = tInterests(
-                `tags.${stat.slug}.label` as Parameters<typeof tInterests>[0],
-              );
-              const tagDesc = tInterests(
-                `tags.${stat.slug}.description` as Parameters<
+                  ? domainStat.totalExposureAmount
+                  : domainStat.coreAmount;
+              const childTags = tagsByDomain.get(domainStat.domain) ?? [];
+              const domainLabel = tInterests(
+                `domains.${domainStat.slug}.label` as Parameters<
                   typeof tInterests
                 >[0],
               );
-              const domainLabel = tInterests(
-                `domains.${POLICY_MACRO_DOMAIN_SLUGS[stat.macroDomain]}.label` as Parameters<
+              const domainDesc = tInterests(
+                `domains.${domainStat.slug}.description` as Parameters<
                   typeof tInterests
                 >[0],
               );
 
               return (
-                <li
-                  key={stat.tag}
-                  title={`${domainLabel} / ${tagLabel}: ${tagDesc}`}
-                  className="flex w-full items-center justify-between rounded-sm px-1.5 py-1 text-left text-sm font-semibold"
-                >
-                  <div className="flex min-w-0 grow items-center overflow-x-hidden">
-                    <RankBadge rank={idx + 1} />
+                <li key={domainStat.domain}>
+                  <CurrencyRankingItem
+                    rank={idx + 1}
+                    amount={domainAmount}
+                    sum={totalPartyDonations}
+                    country={country}
+                    itemKey={domainStat.domain}
+                    detail={
+                      childTags.length > 0 ? (
+                        <ul className="space-y-1">
+                          {childTags.map((tagStat) => {
+                            const tagAmount =
+                              viewMode === "exposure"
+                                ? tagStat.totalExposureAmount
+                                : tagStat.coreAmount;
+                            const tagShare =
+                              viewMode === "exposure"
+                                ? tagStat.shareOfTotalPartyDonations
+                                : tagStat.coreShareOfTotalPartyDonations;
+                            const tagLabel = tInterests(
+                              `tags.${tagStat.slug}.label` as Parameters<
+                                typeof tInterests
+                              >[0],
+                            );
+                            const tagDesc = tInterests(
+                              `tags.${tagStat.slug}.description` as Parameters<
+                                typeof tInterests
+                              >[0],
+                            );
+
+                            return (
+                              <li
+                                key={tagStat.tag}
+                                title={`${tagLabel}: ${tagDesc}`}
+                                className="flex w-full min-w-0 items-center justify-between px-1.5 py-1"
+                              >
+                                <div className="flex min-w-0 items-center overflow-x-hidden">
+                                  <span
+                                    className="mr-2 size-2 shrink-0 rounded-full"
+                                    style={{
+                                      backgroundColor: interestColorFor(
+                                        tagStat.tag,
+                                      ),
+                                    }}
+                                    aria-hidden="true"
+                                  />
+                                  <span className="truncate">{tagLabel}</span>
+                                </div>
+                                <div className="ml-2 flex shrink-0 tabular-nums">
+                                  <span className="lg:mr-1">
+                                    {formatCountryCurrency(
+                                      locale,
+                                      tagAmount,
+                                      country,
+                                    )}
+                                  </span>
+                                  <PercentageHint
+                                    browserBasedLocale={locale}
+                                    percentage={tagShare}
+                                  />
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ) : null
+                    }
+                  >
                     <span
-                      className="mr-2 size-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: catColor }}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{tagLabel}</span>
-                  </div>
-                  <div className="ml-2 flex shrink-0 tabular-nums">
-                    <span className="lg:mr-1">
-                      {formatCountryCurrency(locale, activeAmount, country)}
+                      title={`${domainLabel}: ${domainDesc}`}
+                      className="flex min-w-0 items-center overflow-x-hidden"
+                    >
+                      <span
+                        className="mr-2 size-2.5 shrink-0 rounded-full"
+                        style={{
+                          backgroundColor: macroDomainColorFor(
+                            domainStat.domain,
+                          ),
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{domainLabel}</span>
                     </span>
-                    <PercentageHint
-                      browserBasedLocale={locale}
-                      percentage={activeShare}
-                    />
-                  </div>
+                  </CurrencyRankingItem>
                 </li>
               );
             })}
           </ul>
+        ) : (
+          /* Flat ranked list of specific industries */
+          <>
+            <ul className="space-y-1 py-1">
+              {displayedFlatTags.map((stat, idx) => {
+                const activeAmount =
+                  viewMode === "exposure"
+                    ? stat.totalExposureAmount
+                    : stat.coreAmount;
+                const activeShare =
+                  viewMode === "exposure"
+                    ? stat.shareOfTotalPartyDonations
+                    : stat.coreShareOfTotalPartyDonations;
+                const catColor = interestColorFor(stat.tag);
+                const tagLabel = tInterests(
+                  `tags.${stat.slug}.label` as Parameters<typeof tInterests>[0],
+                );
+                const tagDesc = tInterests(
+                  `tags.${stat.slug}.description` as Parameters<
+                    typeof tInterests
+                  >[0],
+                );
+                const domainLabel = tInterests(
+                  `domains.${POLICY_MACRO_DOMAIN_SLUGS[stat.macroDomain]}.label` as Parameters<
+                    typeof tInterests
+                  >[0],
+                );
 
-          {activeTags.length > 10 && (
-            <div className="px-2">
-              <button
-                type="button"
-                onClick={() => setShowAllFlat((prev) => !prev)}
-                className="hover:text-foreground text-muted-foreground cursor-pointer text-sm font-medium hover:underline"
-              >
-                {showAllFlat
-                  ? t("show_top")
-                  : t("show_all", {
-                      count: activeTags.length,
-                      formattedCount: formatNumber(locale, activeTags.length),
-                    })}
-              </button>
-            </div>
-          )}
-        </>
-      )}
+                return (
+                  <li
+                    key={stat.tag}
+                    title={`${domainLabel} / ${tagLabel}: ${tagDesc}`}
+                    className="flex w-full items-center justify-between rounded-sm px-1.5 py-1 text-left text-sm font-semibold"
+                  >
+                    <div className="flex min-w-0 grow items-center overflow-x-hidden">
+                      <RankBadge rank={idx + 1} />
+                      <span
+                        className="mr-2 size-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: catColor }}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{tagLabel}</span>
+                    </div>
+                    <div className="ml-2 flex shrink-0 tabular-nums">
+                      <span className="lg:mr-1">
+                        {formatCountryCurrency(locale, activeAmount, country)}
+                      </span>
+                      <PercentageHint
+                        browserBasedLocale={locale}
+                        percentage={activeShare}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
 
-      {/* Methodological Note: in text-sm without artificial darkening */}
-      <p className="pt-2 text-sm leading-relaxed">
-        {t("note.prefix")}{" "}
-        {t(viewMode === "exposure" ? "note.exposure" : "note.core")}{" "}
-        {party
-          ? t("note.share", { party: party[PartyField.Short] })
-          : t("note.share_years", { years: yearsLabel })}{" "}
-        <AppLink
-          href={`/${routeLocale}/${country.id}/methodology#sec-policy-domains`}
-          className="underline"
-        >
-          {t("note.methodology_link")}
-        </AppLink>
-        .
-      </p>
-    </div>
+            {activeTags.length > 10 && (
+              <div className="px-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllFlat((prev) => !prev)}
+                  className="hover:text-foreground text-muted-foreground cursor-pointer text-sm font-medium hover:underline"
+                >
+                  {showAllFlat
+                    ? t("show_top")
+                    : t("show_all", {
+                        count: activeTags.length,
+                        formattedCount: formatNumber(locale, activeTags.length),
+                      })}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Methodological Note: in text-sm without artificial darkening */}
+        <p className="pt-2 text-sm leading-relaxed">
+          {t("note.prefix")}{" "}
+          {t(viewMode === "exposure" ? "note.exposure" : "note.core")}{" "}
+          {party
+            ? t("note.share", { party: party[PartyField.Short] })
+            : t("note.share_years", { years: yearsLabel })}{" "}
+          <AppLink
+            href={`/${routeLocale}/${country.id}/methodology#sec-policy-domains`}
+            className="underline"
+          >
+            {t("note.methodology_link")}
+          </AppLink>
+          .
+        </p>
+      </div>
+    </RankingList.Provider>
   );
 };

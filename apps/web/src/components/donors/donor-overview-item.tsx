@@ -14,8 +14,6 @@ export const DonorOverviewItem = ({
   amount,
   sum,
   detail,
-  expanded,
-  onToggleExpanded,
 }: {
   name: string;
   amount: number;
@@ -23,8 +21,6 @@ export const DonorOverviewItem = ({
   sum: number;
   detail: ReactNode | undefined;
   country: CountryConfig;
-  expanded: boolean;
-  onToggleExpanded: (expanded: boolean) => void;
 }) => {
   return (
     <CurrencyRankingItem
@@ -33,8 +29,7 @@ export const DonorOverviewItem = ({
       sum={sum}
       detail={detail}
       country={country}
-      expanded={expanded}
-      onToggleExpanded={onToggleExpanded}
+      itemKey={name}
       openAction={
         <DonorLink
           className="m-0.5 ml-2 shrink-0 cursor-pointer rounded-full p-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-50/10"

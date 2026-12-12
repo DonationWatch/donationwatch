@@ -5,13 +5,78 @@ import type { PropsWithChildren, ReactNode } from "react";
 
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { ChevronRight } from "lucide-react";
-import { createContext, use, useId } from "react";
+import { createContext, use, useId, useState } from "react";
 
 import { RankBadge } from "@/components/donations/rank-badge";
 import { PercentageHint } from "@/components/percentage-hint";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 
 export { RankBadge };
+
+export type RankingItemKey = string | number;
+
+export interface RankingListState {
+  expandedKeys: ReadonlySet<RankingItemKey>;
+}
+
+export interface RankingListActions {
+  toggleExpanded: (key: RankingItemKey) => void;
+}
+
+export interface RankingListContextValue {
+  state: RankingListState;
+  actions: RankingListActions;
+}
+
+const RankingListContext = createContext<RankingListContextValue | null>(null);
+
+function useRankingListContext(): RankingListContextValue {
+  const ctx = use(RankingListContext);
+  if (!ctx) {
+    throw new Error(
+      "RankingItem.Root must be used within RankingList.Provider",
+    );
+  }
+  return ctx;
+}
+
+/**
+ * Owns which items of one ranking list are expanded, keyed by `itemKey`.
+ * It renders no DOM, so the state survives when a virtualized list unmounts
+ * a row.
+ */
+const RankingListProvider = ({
+  onToggleExpanded,
+  children,
+}: PropsWithChildren<{
+  /** Runs before the state changes, e.g. to re-measure a virtualized row. */
+  onToggleExpanded?: (key: RankingItemKey) => void;
+}>) => {
+  const [expandedKeys, setExpandedKeys] = useState<ReadonlySet<RankingItemKey>>(
+    () => new Set(),
+  );
+
+  const toggleExpanded = (key: RankingItemKey) => {
+    onToggleExpanded?.(key);
+    setExpandedKeys((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  };
+
+  return (
+    <RankingListContext
+      value={{ state: { expandedKeys }, actions: { toggleExpanded } }}
+    >
+      {children}
+    </RankingListContext>
+  );
+};
+
+export const RankingList = {
+  Provider: RankingListProvider,
+};
 
 export interface RankingItemState {
   id: string;
@@ -42,21 +107,25 @@ function useRankingItemContext(): RankingItemContextValue {
 
 const RankingItemRoot = ({
   rank,
-  expanded,
-  onToggleExpanded,
+  itemKey,
   children,
 }: PropsWithChildren<{
   rank: number;
-  expanded: boolean;
-  onToggleExpanded: (expanded: boolean) => void;
+  /** Identifies this item in the surrounding `RankingList.Provider`. */
+  itemKey: RankingItemKey;
 }>) => {
   const id = useId();
+  const {
+    state: { expandedKeys },
+    actions: { toggleExpanded },
+  } = useRankingListContext();
+  const expanded = expandedKeys.has(itemKey);
 
   return (
     <RankingItemContext
       value={{
         state: { id, rank, expanded },
-        actions: { toggleExpanded: () => onToggleExpanded(!expanded) },
+        actions: { toggleExpanded: () => toggleExpanded(itemKey) },
       }}
     >
       <section
@@ -192,8 +261,7 @@ export const CurrencyRankingItem = ({
   sum,
   children,
   detail,
-  expanded,
-  onToggleExpanded,
+  itemKey,
   openAction,
 }: PropsWithChildren<{
   amount: number;
@@ -201,16 +269,11 @@ export const CurrencyRankingItem = ({
   sum: number;
   detail?: ReactNode;
   country: CountryConfig;
-  expanded: boolean;
-  onToggleExpanded: (expanded: boolean) => void;
+  itemKey: RankingItemKey;
   openAction?: ReactNode;
 }>) => {
   return (
-    <RankingItem.Root
-      rank={rank}
-      expanded={expanded}
-      onToggleExpanded={onToggleExpanded}
-    >
+    <RankingItem.Root rank={rank} itemKey={itemKey}>
       <RankingItem.Header>
         <RankingItem.Trigger>
           <RankingItem.RankedContent>{children}</RankingItem.RankedContent>
@@ -231,20 +294,14 @@ export const UnrankedRankingItem = ({
   rank,
   children,
   detail,
-  expanded,
-  onToggleExpanded,
+  itemKey,
 }: PropsWithChildren<{
   rank: number;
   detail?: ReactNode;
-  expanded: boolean;
-  onToggleExpanded: (expanded: boolean) => void;
+  itemKey: RankingItemKey;
 }>) => {
   return (
-    <RankingItem.Root
-      rank={rank}
-      expanded={expanded}
-      onToggleExpanded={onToggleExpanded}
-    >
+    <RankingItem.Root rank={rank} itemKey={itemKey}>
       <RankingItem.Header>
         <RankingItem.Trigger>
           <RankingItem.UnrankedContent>{children}</RankingItem.UnrankedContent>

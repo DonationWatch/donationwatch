@@ -63,10 +63,28 @@
     "@typescript-eslint/no-unnecessary-type-constraint": "error",
     "@typescript-eslint/no-unsafe-function-type": "error",
     "@typescript-eslint/require-array-sort-compare": "off",
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "React",
+        "property": "useContext",
+        "message": "React 19: read context with React.use()."
+      },
+      {
+        "object": "React",
+        "property": "forwardRef",
+        "message": "React 19: take ref as a normal prop."
+      }
+    ],
     "no-restricted-imports": [
       "error",
       {
         "paths": [
+          {
+            "name": "react",
+            "importNames": ["useContext", "forwardRef"],
+            "message": "React 19: read context with use() and take ref as a normal prop."
+          },
           {
             "name": "cn",
             "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
@@ -94,6 +112,11 @@
           "error",
           {
             "paths": [
+              {
+                "name": "react",
+                "importNames": ["useContext", "forwardRef"],
+                "message": "React 19: read context with use() and take ref as a normal prop."
+              },
               {
                 "name": "cn",
                 "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
@@ -124,6 +147,11 @@
           "error",
           {
             "paths": [
+              {
+                "name": "react",
+                "importNames": ["useContext", "forwardRef"],
+                "message": "React 19: read context with use() and take ref as a normal prop."
+              },
               {
                 "name": "cn",
                 "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
@@ -168,6 +196,11 @@
           {
             "paths": [
               {
+                "name": "react",
+                "importNames": ["useContext", "forwardRef"],
+                "message": "React 19: read context with use() and take ref as a normal prop."
+              },
+              {
                 "name": "cn",
                 "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
               },
@@ -206,6 +239,11 @@
           "error",
           {
             "paths": [
+              {
+                "name": "react",
+                "importNames": ["useContext", "forwardRef"],
+                "message": "React 19: read context with use() and take ref as a normal prop."
+              },
               {
                 "name": "cn",
                 "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."
@@ -278,6 +316,11 @@
           "error",
           {
             "paths": [
+              {
+                "name": "react",
+                "importNames": ["useContext", "forwardRef"],
+                "message": "React 19: read context with use() and take ref as a normal prop."
+              },
               {
                 "name": "cn",
                 "message": "Import cn from the local utils module (e.g. ../lib/utils) instead of the npm 'cn' package."

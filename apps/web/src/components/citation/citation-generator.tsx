@@ -83,12 +83,10 @@ const generateCitation = (
 };
 
 export function CitationGenerator({
-  disabled,
   title,
   url,
   locale,
 }: {
-  disabled?: boolean;
   title: string;
   url: string;
   locale: ConstLocale;
@@ -114,7 +112,6 @@ export function CitationGenerator({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger
-          disabled={disabled}
           onMouseEnter={prefetchCitationToast}
           onFocus={prefetchCitationToast}
           onClick={prefetchCitationToast}

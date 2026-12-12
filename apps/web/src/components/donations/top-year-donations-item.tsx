@@ -50,8 +50,6 @@ export const TopYearDonationsItem = ({
   amount,
   rank,
   sum,
-  expanded,
-  onToggleExpanded,
   donations,
   locale,
 }: {
@@ -60,8 +58,6 @@ export const TopYearDonationsItem = ({
   amount: number;
   rank: number;
   sum: number;
-  expanded: boolean;
-  onToggleExpanded: (expanded: boolean) => void;
   donations: Donation[];
 }) => {
   const country = useRequiredCountryConfig();
@@ -71,8 +67,7 @@ export const TopYearDonationsItem = ({
       rank={rank}
       sum={sum}
       country={country}
-      expanded={expanded}
-      onToggleExpanded={onToggleExpanded}
+      itemKey={partyId}
       openAction={
         <PartyLink
           className={

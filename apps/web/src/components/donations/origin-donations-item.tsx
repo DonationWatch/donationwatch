@@ -14,16 +14,12 @@ export const OriginDonationsItem = ({
   rank,
   sum,
   donations,
-  expanded,
-  onToggleExpanded,
 }: {
   bucket: OriginBucket;
   rank: number;
   sum: number;
   // The bucket's donations, once loaded; the detail shows a loader until then
   donations?: Donation[];
-  expanded: boolean;
-  onToggleExpanded: (expanded: boolean) => void;
 }) => {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
@@ -35,8 +31,7 @@ export const OriginDonationsItem = ({
         rank={rank}
         sum={sum}
         country={country}
-        expanded={expanded}
-        onToggleExpanded={onToggleExpanded}
+        itemKey={bucket.key}
         detail={
           donations ? (
             <TopDonationsItemDetailWithParty donations={donations} />

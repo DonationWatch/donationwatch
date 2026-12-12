@@ -5,7 +5,6 @@ import type { ComponentProps } from "react";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { Funnel } from "lucide-react";
 import { usePathname } from "next/navigation";
-import * as React from "react";
 import { use } from "react";
 
 import type { FilterContextValue } from "@/components/filter/filter-context";

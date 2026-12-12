@@ -11,6 +11,7 @@ import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { Search } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
+import { RankingList } from "@/components/donations/ranking-item";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
@@ -37,7 +38,6 @@ const DonorYearOverviewContent = ({
   > = {};
 
   const country = useRequiredCountryConfig();
-  const [expandedDonors, setExpandedDonors] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const tSearch = useTranslations("search");
 
@@ -115,53 +115,50 @@ const DonorYearOverviewContent = ({
         />
       </div>
 
-      {filteredDonors.length === 0 ? (
-        <div className="text-muted-foreground py-8 text-center text-sm">
-          {tSearch("empty")}
-        </div>
-      ) : (
-        <div className="@container">
-          <ul
-            className="relative w-full"
-            ref={listRef}
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`,
-            }}
-          >
-            {rowVirtualizer.getVirtualItems().map((virtualItem) => {
-              const donor = filteredDonors[virtualItem.index];
-              return (
-                <li
-                  data-index={virtualItem.index}
-                  key={virtualItem.key}
-                  className="border-border hover:bg-muted/50 absolute top-0 left-0 flex w-full justify-between space-x-2 border-b"
-                  style={{
-                    transform: `translateY(${virtualItem.start - rowVirtualizer.options.scrollMargin}px)`,
-                  }}
-                >
-                  <DonorOverviewItem
-                    name={donor.name}
-                    amount={donor.sum}
-                    rank={donor.originalRank}
-                    sum={sum}
-                    country={country}
-                    expanded={expandedDonors.includes(donor.name)}
-                    onToggleExpanded={(expanded) => {
-                      setExpandedDonors((prev) => {
-                        onVisibleChanged(virtualItem.index);
-
-                        if (expanded) return [...prev, donor.name];
-                        return prev.filter((id) => id !== donor.name);
-                      });
+      <RankingList.Provider
+        onToggleExpanded={(name) =>
+          onVisibleChanged(filteredDonors.findIndex((d) => d.name === name))
+        }
+      >
+        {filteredDonors.length === 0 ? (
+          <div className="text-muted-foreground py-8 text-center text-sm">
+            {tSearch("empty")}
+          </div>
+        ) : (
+          <div className="@container">
+            <ul
+              className="relative w-full"
+              ref={listRef}
+              style={{
+                height: `${rowVirtualizer.getTotalSize()}px`,
+              }}
+            >
+              {rowVirtualizer.getVirtualItems().map((virtualItem) => {
+                const donor = filteredDonors[virtualItem.index];
+                return (
+                  <li
+                    data-index={virtualItem.index}
+                    key={virtualItem.key}
+                    className="border-border hover:bg-muted/50 absolute top-0 left-0 flex w-full justify-between space-x-2 border-b"
+                    style={{
+                      transform: `translateY(${virtualItem.start - rowVirtualizer.options.scrollMargin}px)`,
                     }}
-                    detail={<DonorDonationsDetail donor={donor} />}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+                  >
+                    <DonorOverviewItem
+                      name={donor.name}
+                      amount={donor.sum}
+                      rank={donor.originalRank}
+                      sum={sum}
+                      country={country}
+                      detail={<DonorDonationsDetail donor={donor} />}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </RankingList.Provider>
     </div>
   );
 };

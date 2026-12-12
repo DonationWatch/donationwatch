@@ -84,18 +84,16 @@ function useChartCardContext(): ChartCardContextValue {
 const ChartCardProvider = ({
   years,
   title,
-  isFiltered: isFilteredProp,
   children,
 }: PropsWithChildren<{
   years: string[];
   title?: string;
-  isFiltered?: boolean;
 }>) => {
   const [isZoomed, setIsZoomed] = useState(false);
   const [isNearViewport, nearViewportRef] = useNearViewport();
   const echartsRef = useRef<EChartsPublicApi>(undefined);
   const filterContext = use(FilterContext);
-  const isFiltered = isFilteredProp ?? filterContext?.state.isFiltered ?? false;
+  const isFiltered = filterContext?.state.isFiltered ?? false;
 
   const handleZoom = useCallback(() => {
     setIsZoomed(true);
@@ -255,22 +253,14 @@ const ChartCardLoadingCanvas = ({
   );
 };
 
-const ChartCardFooter = ({
-  isFiltered: isFilteredProp,
-  children,
-}: PropsWithChildren<{
-  isFiltered?: boolean;
-}>) => {
+const ChartCardFooter = ({ children }: PropsWithChildren) => {
   const {
-    state: { isFiltered: providerIsFiltered },
+    state: { isFiltered },
     meta: { years },
   } = useChartCardContext();
 
   return (
-    <ExpandableCard.Footer
-      years={years}
-      isFiltered={isFilteredProp ?? providerIsFiltered}
-    >
+    <ExpandableCard.Footer years={years} isFiltered={isFiltered}>
       {children}
     </ExpandableCard.Footer>
   );
@@ -297,7 +287,6 @@ export const LoadingChartCard = ({
   heightMode = "screen",
   feature,
   footnotes = [],
-  isFiltered,
   children,
 }: PropsWithChildren<{
   years?: string[];
@@ -308,10 +297,9 @@ export const LoadingChartCard = ({
   feature?: ChartFeature;
   /** Chart-specific caveats, one footer part each. */
   footnotes?: readonly string[];
-  isFiltered?: boolean;
 }>): JSX.Element => {
   return (
-    <ChartCard.Provider years={years} title={title} isFiltered={isFiltered}>
+    <ChartCard.Provider years={years} title={title}>
       <ChartCard.Frame>
         <ChartCard.Header subtitle={subtitle} />
         {children}
@@ -339,7 +327,6 @@ type BaseChartVariantProps = ReactEChartsProps & {
   onClick?: OnClickFn;
   years: string[];
   heightMode?: ChartHeightMode;
-  isFiltered?: boolean;
 };
 
 export const ExpandableReactEchart = ({
@@ -354,10 +341,9 @@ export const ExpandableReactEchart = ({
   onZrClick,
   onClick,
   heightMode = "screen",
-  isFiltered,
 }: BaseChartVariantProps): JSX.Element => {
   return (
-    <ChartCard.Provider years={years} title={title} isFiltered={isFiltered}>
+    <ChartCard.Provider years={years} title={title}>
       <ChartCard.Frame>
         <ChartCard.Header subtitle={subtitle}>
           <ChartCard.ResetZoomTool />
@@ -391,10 +377,9 @@ export const StaticReactEchart = ({
   onZrClick,
   onClick,
   heightMode = "fixed",
-  isFiltered,
 }: BaseChartVariantProps): JSX.Element => {
   return (
-    <ChartCard.Provider years={years} title={title} isFiltered={isFiltered}>
+    <ChartCard.Provider years={years} title={title}>
       <ChartCard.Frame>
         <ChartCard.Header subtitle={subtitle}>
           <ChartCard.ResetZoomTool />
@@ -426,7 +411,7 @@ export const BareReactEchart = ({
   onClick,
 }: Omit<
   BaseChartVariantProps,
-  "title" | "subtitle" | "heightMode" | "isFiltered"
+  "title" | "subtitle" | "heightMode"
 >): JSX.Element => {
   return (
     <ChartCard.Provider years={years}>
