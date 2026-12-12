@@ -73,6 +73,11 @@ To test data loader changes, you need to run the ingestion pipeline:
     ```bash
     # Generates the final JSON files for the app
     pnpm data:postprocess
+
+    # OR only for the countries you work on (fast). This does not update the
+    # global biggest donations and donors on the home page. CI and deploy run
+    # the script for all countries.
+    pnpm data:postprocess -- --countries=UK
     ```
 3.  **Verify**: Start the app (`pnpm dev:turbo`) and check if the data looks correct.
 
@@ -142,7 +147,7 @@ export const donorMeta: DonorMetaSource = {
 };
 ```
 
-After modifying this file, run `pnpm data:postprocess` to apply changes.
+After modifying this file, run `pnpm data:postprocess` to apply changes. To process only that country, add `-- --countries=<CODE>`.
 
 ## Wikipedia Integration
 

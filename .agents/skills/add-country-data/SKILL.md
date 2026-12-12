@@ -93,7 +93,7 @@ Run, in order:
 ```bash
 pnpm run data:rebuild:cached -- --countries=<CODE> --years=all  # should complete with no unknown-parties error now
 pnpm run data:wikipedia -- --countries=<CODE>                   # fetches article summaries for the wiki ids from step 7
-pnpm run data:postprocess                                       # derives party-sums/biggest-donors/most-recent/ai-docs, reads the wiki articles
+pnpm run data:postprocess -- --countries=<CODE>                 # derives party-sums/biggest-donors/most-recent/ai-docs, reads the wiki articles
 pnpm run test:unit                                              # tests/data-integrity.test.ts and tests/countries.test.ts iterate all COUNTRIES automatically
 pnpm run test:i18n
 ```

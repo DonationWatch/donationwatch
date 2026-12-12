@@ -170,6 +170,8 @@ Each country has its own loader (e.g., `de/de-loader.ts`, `uk/uk-loader.ts`) tha
 pnpm data:postprocess
 ```
 
+To process only some countries, add `-- --countries=<CODES>` (for example `pnpm data:postprocess -- --countries=UK,DE`). With the flag, the script does not update the global biggest donations and donors on the home page. CI and `pre-deploy` run the script without the flag.
+
 The `postprocess.ts` script transforms the raw donation data into optimized JSON files for the frontend:
 
 - Builds party statistics and yearly sums

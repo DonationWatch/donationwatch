@@ -69,23 +69,37 @@ export const resolveCountryInput = (raw: string): TrackedCountry => {
   return byId;
 };
 
+/**
+ * Reads the countries from `--countries` / `--country` (comma-separated codes
+ * or IDs, or `all`). Returns `undefined` when neither flag is given.
+ */
+export const getCliCountries = (
+  argv: string[] = process.argv.slice(2),
+): TrackedCountry[] | undefined => {
+  const rawCountries = getCliFlag(["countries", "country"], argv);
+  if (rawCountries === undefined) return undefined;
+  if (rawCountries.trim().toLowerCase() === "all") {
+    return [...COUNTRIES];
+  }
+  const entries = rawCountries
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  assert(
+    entries.length > 0,
+    "Empty --countries flag. Pass at least one 2-letter code (e.g. UK, US, DE), country ID (e.g. unitedkingdom), or all.",
+  );
+  return entries.map(resolveCountryInput);
+};
+
 // Non-interactive override for scripting/agents: skips the checkbox prompt entirely.
 // Example: pnpm run data:rebuild:cached -- --countries=UK,DE (or --countries=all)
 export const promptCountries = async (
   message: string,
   autoSelectAll: boolean = process.env["CI"] === "true",
 ) => {
-  const rawCountries = getCliFlag(["countries", "country"]);
-  if (rawCountries?.trim().toLowerCase() === "all") {
-    return [...COUNTRIES];
-  }
-  if (rawCountries) {
-    return rawCountries
-      .split(",")
-      .map((entry) => entry.trim())
-      .filter(Boolean)
-      .map(resolveCountryInput);
-  }
+  const cliCountries = getCliCountries();
+  if (cliCountries) return cliCountries;
 
   return autoSelectAll
     ? [...COUNTRIES]

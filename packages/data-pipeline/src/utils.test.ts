@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import {
+  getCliCountries,
   jsonAsTsModule,
   jsonAsTsModuleWithType,
   parseJsonTsModule,
@@ -31,5 +32,36 @@ describe("parseJsonTsModule", () => {
 
   test("rejects a file that is not a JSON-as-TS module", () => {
     expect(() => parseJsonTsModule("export default [];")).toThrow();
+  });
+});
+
+describe("getCliCountries", () => {
+  test("resolves country codes and IDs from --countries", () => {
+    expect(getCliCountries(["--", "--countries=fi,unitedkingdom"])).toEqual([
+      "finland",
+      "unitedkingdom",
+    ]);
+  });
+
+  test("accepts --country as an alias", () => {
+    expect(getCliCountries(["--country", "DE"])).toEqual(["germany"]);
+  });
+
+  test("returns every country for --countries=all", () => {
+    expect(getCliCountries(["--countries=all"])).toContain("finland");
+    expect(getCliCountries(["--countries=all"])).toContain("austria");
+  });
+
+  test("returns undefined without the flag", () => {
+    expect(getCliCountries(["--dataset=fake"])).toBeUndefined();
+  });
+
+  test("rejects an unknown country", () => {
+    expect(() => getCliCountries(["--countries=XX"])).toThrow(/Unknown/);
+  });
+
+  test("rejects an empty --countries value", () => {
+    expect(() => getCliCountries(["--countries="])).toThrow(/Empty/);
+    expect(() => getCliCountries(["--countries=,"])).toThrow(/Empty/);
   });
 });

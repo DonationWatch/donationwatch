@@ -67,7 +67,11 @@ import {
   WEB_PUBLIC_DIR,
   taskDataFile,
 } from "../paths";
-import { jsonAsTsModuleWithType, parseJsonTsModule } from "../utils";
+import {
+  getCliCountries,
+  jsonAsTsModuleWithType,
+  parseJsonTsModule,
+} from "../utils";
 import { runCountryWorkers, serveCountryWorker } from "./country-workers";
 import { buildLegacyDonorIdTable } from "./entity-ids";
 import {
@@ -1042,8 +1046,23 @@ const postprocess = async (
   ]);
 };
 
+/**
+ * Postprocesses the countries from `--countries` / `--country`, or every
+ * country without the flag. The data index always lists every country: it
+ * reads the stored config and parties of the countries that are not selected.
+ * The global biggest donations and donors need the donations of every
+ * country, so a run with the flag does not write them.
+ *
+ * The `data:postprocess` script runs `data:ai-documentation` first: pnpm
+ * appends the CLI flags to the last command of a script, and the AI
+ * documentation reads no generated data.
+ */
 const main = async () => {
-  const countries = [...COUNTRIES];
+  const allCountries = [...COUNTRIES];
+  const selected = new Set(getCliCountries() ?? allCountries);
+  // keep the fixed country order, so ties in the global lists resolve the same way
+  const countries = allCountries.filter((country) => selected.has(country));
+  const isSubset = countries.length < allCountries.length;
 
   const [{ results: globalBiggest }] = await Promise.all([
     runCountryWorkers<void, GlobalBiggestCandidates>({
@@ -1056,11 +1075,17 @@ const main = async () => {
   ]);
 
   // after the workers, which create the data directory the index is written to
-  await buildDataIndex(countries);
+  await buildDataIndex(allCountries);
 
-  await writeGlobalBiggestFiles(
-    countries.map((country) => globalBiggest.get(country)!),
-  );
+  if (isSubset) {
+    console.log(
+      `Postprocessed ${countries.join(", ")} only. Skipped the global biggest donations and donors (countries/global): run without --countries to update them.`,
+    );
+  } else {
+    await writeGlobalBiggestFiles(
+      countries.map((country) => globalBiggest.get(country)!),
+    );
+  }
 };
 
 if (isMainThread) {

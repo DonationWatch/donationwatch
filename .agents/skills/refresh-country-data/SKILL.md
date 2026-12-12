@@ -95,7 +95,7 @@ If Steps 2–4 modified any loader, party, PAC, interest, or `donor-meta.ts` fil
 
 ```bash
 pnpm run data:rebuild:cached -- --countries=<CODES> --years=<YEARS>
-pnpm run data:postprocess
+pnpm run data:postprocess -- --countries=<CODES>
 pnpm -C packages/data-pipeline typecheck
 ```
 
