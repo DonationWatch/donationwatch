@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
 
 import { cn } from "@donationwatch/ui/lib/utils";
-import Link from "next/link";
+
+import { AppLink } from "@/components/app-link";
 
 /** The prose link look, for the rare control that is not a link. */
 export const textLinkClassName =
@@ -11,8 +12,8 @@ export const textLinkClassName =
 export const TextLink = ({
   className,
   ...props
-}: ComponentProps<typeof Link>) => (
-  <Link className={cn(textLinkClassName, className)} {...props} />
+}: ComponentProps<typeof AppLink>) => (
+  <AppLink className={cn(textLinkClassName, className)} {...props} />
 );
 
 /** A link in running text to another site; opens in a new tab. */

@@ -18,8 +18,8 @@ import {
 } from "@donationwatch/ui/components/dropdown-menu";
 import { PageLogo } from "@donationwatch/ui/components/page-logo";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { createLucideSpriteIcon } from "@/components/icons/lucide-sprite-icon";
 import { useOptionalCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
@@ -48,8 +48,7 @@ export const RootLink = ({
   const rootHref = activeCountry ? `/${locale}/${activeCountry}` : `/${locale}`;
 
   return (
-    <Link
-      prefetch={false}
+    <AppLink
       title={t("header.home")}
       href={rootHref}
       className={
@@ -58,7 +57,7 @@ export const RootLink = ({
       }
     >
       {children}
-    </Link>
+    </AppLink>
   );
 };
 

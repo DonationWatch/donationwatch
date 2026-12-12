@@ -1,7 +1,7 @@
 import { Server } from "lucide-react";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { SidebarTriggerButtons } from "@/components/layout/sidebar-trigger-buttons";
 import { GlobalSearchHeaderTrigger } from "@/components/search/global-search";
 import { useClientTranslations } from "@/hooks/use-client-translations";
@@ -14,15 +14,14 @@ const EnterpriseApiButton = () => {
   const label = t("navigation.enterprise");
 
   return (
-    <Link
+    <AppLink
       href={`/${locale}/enterprise`}
-      prefetch={false}
       aria-label={label}
       title={label}
       className="bg-primary-700 hover:bg-primary-500 flex size-10 shrink-0 items-center justify-center rounded-full p-1 font-semibold text-white"
     >
       <Server />
-    </Link>
+    </AppLink>
   );
 };
 

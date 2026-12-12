@@ -29,6 +29,7 @@ import {
 } from "@donationwatch/data/queries/server-loaders";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import { PageWithToc } from "@/components/layout/article";
@@ -41,6 +42,13 @@ import { notFoundMetadata } from "@/utils/not-found-metadata";
 import { DonorClientPage } from "./donor-client-page";
 import { DonorPageHead } from "./donor-page-head";
 import { canonicalDonorIdOrRedirect } from "./resolve-donor-id";
+
+// `generateMetadata` and the page both need the donor's donations and meta.
+// The loaders read through the Cloudflare `ASSETS` binding, not the global
+// `fetch`, so Next does not deduplicate them; `cache` loads and parses each
+// file once per render.
+const loadDonorDonations = cache(getDonationsByDonorId);
+const loadDonorMeta = cache(getDonorMeta);
 
 // Canonical `dnr_` pages render the same for every visitor. No donor is
 // prerendered (empty params), but `revalidate = false` makes Next render each
@@ -82,9 +90,9 @@ export async function generateMetadata(
     getTranslations({ locale: params.locale, namespace: "countries" }),
     getTranslations({ locale: params.locale, namespace: "page_title" }),
     getCountryConfig(country),
-    getDonationsByDonorId(country, donorId),
+    loadDonorDonations(country, donorId),
     getBiggestDonors(country),
-    getDonorMeta(country, donorId),
+    loadDonorMeta(country, donorId),
     getTranslations({ locale: params.locale, namespace: "common" }),
   ]);
 
@@ -200,8 +208,8 @@ export default async function DonorPageLayout(
   });
 
   const [donations, donorMeta, countryConfig, tCommon] = await Promise.all([
-    getDonationsByDonorId(params.country, donorId),
-    getDonorMeta(params.country, donorId),
+    loadDonorDonations(params.country, donorId),
+    loadDonorMeta(params.country, donorId),
     getCountryConfig(params.country),
     getTranslations({ locale: params.locale, namespace: "common" }),
   ]);

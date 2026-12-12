@@ -136,6 +136,10 @@
                 "name": "next-intl",
                 "importNames": ["useTranslations"],
                 "message": "Use useClientTranslations from apps/web/src/hooks/use-client-translations.ts, which only accepts namespaces that reach the browser."
+              },
+              {
+                "name": "next/link",
+                "message": "Use AppLink from apps/web/src/components/app-link.tsx, which does not prefetch (each prefetch is an uncacheable ?_rsc= Worker request)."
               }
             ],
             "patterns": [
@@ -171,6 +175,10 @@
                 "name": "next-intl",
                 "importNames": ["useTranslations"],
                 "message": "Use useClientTranslations from apps/web/src/hooks/use-client-translations.ts, which only accepts namespaces that reach the browser."
+              },
+              {
+                "name": "next/link",
+                "message": "Use AppLink from apps/web/src/components/app-link.tsx, which does not prefetch (each prefetch is an uncacheable ?_rsc= Worker request)."
               }
             ],
             "patterns": [

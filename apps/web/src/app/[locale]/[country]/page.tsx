@@ -24,10 +24,10 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import { getCountryDonationTotals } from "@donationwatch/data/queries/get-country-donation-totals";
 import { Card, cardVariants } from "@donationwatch/ui/components/card";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
+import { AppLink } from "@/components/app-link";
 import {
   FormattedCompactCountryCurrency,
   FormattedCountryCurrency,
@@ -186,7 +186,7 @@ export default async function YearsPage(
                 variant="action"
                 className="mt-2"
                 render={
-                  <Link
+                  <AppLink
                     title={tHome("previous_period")}
                     scroll={true}
                     href={`/${locale}/${countryConfig.id}/${previousYear}/overview`}

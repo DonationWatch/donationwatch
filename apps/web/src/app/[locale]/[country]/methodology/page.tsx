@@ -361,7 +361,7 @@ export default async function Page(
 
             <KeyValueWideRow label={tMethodology("profile.access")}>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
-                <TextLink href={exportPageHref} prefetch={false}>
+                <TextLink href={exportPageHref}>
                   {tMethodology("profile.export_link")}
                 </TextLink>
                 <ExternalTextLink href={loaderGithubUrl}>
@@ -662,7 +662,7 @@ export default async function Page(
                 variables={{
                   country: countryName,
                   exportLink: (
-                    <TextLink href={exportPageHref} prefetch={false}>
+                    <TextLink href={exportPageHref}>
                       {tMethodology("profile.export_link")}
                     </TextLink>
                   ),

@@ -21,9 +21,9 @@ import {
   Link2,
 } from "lucide-react";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 import { useState } from "react";
 
+import { AppLink } from "@/components/app-link";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { methodologyIdentifiersPath } from "@/utils/entity-routes";
@@ -140,7 +140,9 @@ export const EntityActionsMenu = ({
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem
-            render={<Link href={methodologyIdentifiersPath(locale, country)} />}
+            render={
+              <AppLink href={methodologyIdentifiersPath(locale, country)} />
+            }
           >
             <BookOpen />
             {t("how_it_works")}

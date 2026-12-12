@@ -6,8 +6,8 @@ import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import { PartyField, type Party } from "@donationwatch/core/types/party";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { Card } from "@donationwatch/ui/components/card";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations } from "@/hooks/use-client-translations";
 import { partyPath } from "@/utils/entity-routes";
@@ -32,7 +32,7 @@ const PartyLinkPill = ({
         variant="action"
         className="flex rounded-md p-2 hover:saturate-100"
         render={
-          <Link
+          <AppLink
             href={partyPath(locale, country.id, party[PartyField.Id], "donors")}
           />
         }

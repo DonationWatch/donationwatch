@@ -159,7 +159,6 @@ export default async function Page(
                   methodology: (
                     <TextLink
                       href={`/${locale}/${countryConfig.id}/methodology`}
-                      prefetch={false}
                     >
                       {tNavigation("methodology")}
                     </TextLink>
@@ -235,7 +234,7 @@ export default async function Page(
                 translationId={"community.enterprise"}
                 variables={{
                   link: (
-                    <TextLink href={`/${locale}/enterprise`} prefetch={false}>
+                    <TextLink href={`/${locale}/enterprise`}>
                       {tNavigation("enterprise")}
                     </TextLink>
                   ),

@@ -5,10 +5,10 @@ import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { Card } from "@donationwatch/ui/components/card";
-import Link from "next/link";
 
 import type { StackedPartiesConfig } from "@/components/charts/stacked-party-line-config";
 
+import { AppLink } from "@/components/app-link";
 import { StackedPartyDonations } from "@/components/charts/stacked-party-line";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations } from "@/hooks/use-client-translations";
@@ -41,12 +41,7 @@ const YearCard = ({
     <li key={year}>
       <Card
         variant="action"
-        render={
-          <Link
-            prefetch={false}
-            href={`/${locale}/${country.id}/${year}/overview`}
-          />
-        }
+        render={<AppLink href={`/${locale}/${country.id}/${year}/overview`} />}
       >
         <div className="mb-2 flex w-full justify-between leading-none">
           <span className="font-semibold">{year}</span>

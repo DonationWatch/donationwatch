@@ -5,8 +5,8 @@ import type { PropsWithChildren } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { cn } from "@donationwatch/ui/lib/utils";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import {
   useParty,
   useRequiredCountryConfig,
@@ -29,8 +29,7 @@ export const PartyLink = ({
   const party = useParty(partyId);
 
   return (
-    <Link
-      prefetch={false}
+    <AppLink
       href={partyPath(locale, country.id, partyId, "donors")}
       className={cn(
         "hover:text-primary-700 dark:hover:text-primary-400 flex items-center rounded-sm font-medium",
@@ -41,6 +40,6 @@ export const PartyLink = ({
       })}
     >
       {children}
-    </Link>
+    </AppLink>
   );
 };

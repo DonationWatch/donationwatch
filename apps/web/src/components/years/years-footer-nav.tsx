@@ -2,8 +2,8 @@
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
@@ -19,8 +19,7 @@ const YearsFooterLink = ({
   const country = useRequiredCountryConfig();
   const t = useTranslations("years");
   return (
-    <Link
-      prefetch={false}
+    <AppLink
       title={t("goto_year", { year })}
       className="hover:text-primary-800 dark:hover:text-primary-400 flex items-center space-x-2 rounded-sm border border-transparent px-5 py-2 font-semibold uppercase hover:border-zinc-300 dark:hover:border-zinc-700"
       href={`/${locale}/${country.id}/${year}`}
@@ -28,7 +27,7 @@ const YearsFooterLink = ({
       {!next && <ArrowLeft size={16} />}
       <span>{year}</span>
       {next && <ArrowRight size={16} />}
-    </Link>
+    </AppLink>
   );
 };
 

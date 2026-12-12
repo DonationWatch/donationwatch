@@ -7,10 +7,10 @@ import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { Card } from "@donationwatch/ui/components/card";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 
 import type { StackedPartiesConfig } from "@/components/charts/stacked-party-line-config";
 
+import { AppLink } from "@/components/app-link";
 import { StackedPartyDonations } from "@/components/charts/stacked-party-line";
 import { DonorName } from "@/components/donors/donor-name";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
@@ -43,12 +43,7 @@ export const BigDonorPill = ({
       <Card
         variant="action"
         className="flex rounded-md p-2 hover:saturate-100"
-        render={
-          <Link
-            prefetch={false}
-            href={donorPath(locale, country.id, donor.id)}
-          />
-        }
+        render={<AppLink href={donorPath(locale, country.id, donor.id)} />}
       >
         <div className="w-2 shrink-0 overflow-hidden rounded-full">
           <StackedPartyDonations

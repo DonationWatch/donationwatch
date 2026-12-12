@@ -104,6 +104,21 @@ describe("entityRouteAction", () => {
     ).toEqual({ kind: "rewrite", path: `/en/germany/donor-legacy/${SHA1}` });
   });
 
+  test("a country-free donor id redirects to the donor page of its country", () => {
+    expect(entityRouteAction("en", `/en/donor/${DNR}`)).toEqual({
+      kind: "redirect",
+      path: `/en/germany/donor/${DNR}`,
+    });
+    expect(
+      entityRouteAction("de", "/de/donor/DNR-DE-B653-EKT4-VP4E-KQZQ"),
+    ).toEqual({
+      kind: "redirect",
+      path: `/de/germany/donor/${DNR}`,
+    });
+    expect(entityRouteAction("en", "/en/donor/nope")).toBeUndefined();
+    expect(entityRouteAction("en", `/en/donor/${SHA1}`)).toBeUndefined();
+  });
+
   test("unknown ids, other routes and malformed escapes are left to the page", () => {
     expect(entityRouteAction("en", "/en/germany/donor/nope")).toBeUndefined();
     expect(entityRouteAction("en", `/en/austria/donor/${DNR}`)).toBeUndefined();

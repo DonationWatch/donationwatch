@@ -125,6 +125,9 @@ test.describe("Donor page", () => {
         { maxRedirects: 0 },
       );
       expect(response.status()).toBe(308);
+      expect(response.headers()["cache-control"]).toBe(
+        "public, max-age=86400, s-maxage=31536000",
+      );
       expect(response.headers()["location"]).toContain(
         `/germany/donor/${donorId}?ref=test`,
       );
@@ -139,6 +142,9 @@ test.describe("Donor page", () => {
         { maxRedirects: 0 },
       );
       expect(response.status()).toBe(308);
+      expect(response.headers()["cache-control"]).toBe(
+        "public, max-age=86400, s-maxage=31536000",
+      );
       expect(response.headers()["location"]).toContain(
         `/germany/donor/${donorId}`,
       );
@@ -153,6 +159,9 @@ test.describe("Donor page", () => {
         maxRedirects: 0,
       });
       expect(response.status()).toBe(308);
+      expect(response.headers()["cache-control"]).toBe(
+        "public, max-age=86400, s-maxage=31536000",
+      );
       expect(response.headers()["location"]).toContain(
         `/${locale}/germany/donor/${donorId}`,
       );

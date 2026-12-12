@@ -33,10 +33,10 @@ import {
   SidebarMenuSubItem,
 } from "@donationwatch/ui/components/sidebar";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
+import { AppLink } from "@/components/app-link";
 import { Github } from "@/components/icons/Github";
 import { createLucideSpriteIcon } from "@/components/icons/lucide-sprite-icon";
 import { PartyDot } from "@/components/parties/party-dot";
@@ -90,7 +90,7 @@ export function SidebarActiveMenuButton({
       children as React.ReactElement<{ children?: React.ReactNode }>
     ).props.children;
   } else if (!effectiveRender && href) {
-    effectiveRender = <Link prefetch={false} href={href} />;
+    effectiveRender = <AppLink href={href} />;
   }
 
   return (
@@ -128,7 +128,7 @@ export function SidebarActiveMenuSubButton({
       children as React.ReactElement<{ children?: React.ReactNode }>
     ).props.children;
   } else if (!effectiveRender && href) {
-    effectiveRender = <Link prefetch={false} href={href} />;
+    effectiveRender = <AppLink href={href} />;
   }
 
   return (
@@ -389,13 +389,12 @@ export function AppSidebar() {
         />
         <SidebarGroup className="mt-2 pt-0 lg:hidden">
           <SidebarGroupContent className="px-2">
-            <Link
+            <AppLink
               href={`/${locale}/enterprise`}
-              prefetch={false}
               className="block rounded-none border border-zinc-300 bg-white px-3 py-1.5 text-center font-mono text-[10px] font-bold tracking-widest text-zinc-900 uppercase transition-colors hover:bg-black hover:text-white md:text-xs dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-white dark:hover:text-black"
             >
               Enterprise API
-            </Link>
+            </AppLink>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
@@ -425,7 +424,7 @@ export function NavSecondary({
             <SidebarActiveMenuButton
               activeHref={href}
               href={href}
-              render={<Link target={target} prefetch={false} href={href} />}
+              render={<AppLink target={target} href={href} />}
             >
               {Icon && <Icon />}
               <span>{label}</span>

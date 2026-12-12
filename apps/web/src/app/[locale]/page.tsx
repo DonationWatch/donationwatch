@@ -25,10 +25,10 @@ import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
 import { Server } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
+import { AppLink } from "@/components/app-link";
 import {
   FormattedCompactCurrency,
   FormattedNumber,
@@ -212,9 +212,7 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
                     padding="none"
                     key={countryId}
                     className="flex gap-2 rounded-sm px-2 py-1 xl:p-2"
-                    render={
-                      <Link prefetch={false} href={`/${locale}/${countryId}`} />
-                    }
+                    render={<AppLink href={`/${locale}/${countryId}`} />}
                   >
                     <div className="flex w-8 shrink-0 items-center justify-center 2xl:w-16">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -263,10 +261,10 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
                 variant={"outline"}
                 nativeButton={false}
                 render={
-                  <Link href={`/${locale}/enterprise`}>
+                  <AppLink href={`/${locale}/enterprise`}>
                     <Server />
                     Join the Waitlist
-                  </Link>
+                  </AppLink>
                 }
               />
             </div>

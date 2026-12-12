@@ -6,7 +6,8 @@ import { getBuild } from "@donationwatch/data/loader/build";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { PageLogo } from "@donationwatch/ui/components/page-logo";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
+
+import { AppLink } from "@/components/app-link";
 
 export interface CountryFooterProps {
   locale: ConstLocale;
@@ -26,14 +27,13 @@ export const CountryFooter = async ({
     <section className="text-muted-foreground container mx-auto shrink-0 px-4">
       <div className="grid-cols-3 items-start justify-between py-2 sm:grid sm:justify-items-center">
         <div className="sm:justify-self-start">
-          <Link
-            prefetch={false}
+          <AppLink
             href={`/${locale}/${country}`}
             className="group hover:text-primary-700 dark:hover:text-primary-400 flex items-center space-x-1 p-2 dark:text-white"
           >
             <PageLogo size={16} />
             <div className="text-sm font-semibold">DonationWatch</div>
-          </Link>
+          </AppLink>
         </div>
 
         <div className="px-2 text-sm sm:p-2" suppressHydrationWarning>
@@ -51,13 +51,12 @@ export const CountryFooter = async ({
           >
             {t("navigation.sources")}
           </a>
-          <Link
+          <AppLink
             className="hover:text-primary-800 dark:hover:text-primary-400 p-2 text-sm"
             href={`/${locale}/${country}/methodology`}
-            prefetch={false}
           >
             {t("navigation.methodology")}
-          </Link>
+          </AppLink>
         </div>
       </div>
       <div className="border-t border-t-zinc-200 dark:border-t-zinc-800"></div>

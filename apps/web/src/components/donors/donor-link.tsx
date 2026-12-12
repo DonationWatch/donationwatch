@@ -5,8 +5,8 @@ import type { PropsWithChildren } from "react";
 import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { cn } from "@donationwatch/ui/lib/utils";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { DonorName } from "@/components/donors/donor-name";
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
@@ -28,8 +28,7 @@ export const DonorLink = ({
     return <span className={cn("font-semibold", className)}>{donor}</span>;
 
   return (
-    <Link
-      prefetch={false}
+    <AppLink
       href={donorPath(locale, country.id, donorIdFor(country, donor))}
       rel={"nofollow"}
       className={cn(
@@ -39,6 +38,6 @@ export const DonorLink = ({
       title={t("donor_dialog.title")}
     >
       {children ?? <DonorName donor={donor} />}
-    </Link>
+    </AppLink>
   );
 };

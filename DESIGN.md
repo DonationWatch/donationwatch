@@ -244,7 +244,7 @@ Reach for these before writing markup. Props live in the files; this table says 
 | Need                                                             | Component                                                                                                                                                           | Path                                                                     |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Primitive (button, input, dialog, sheet, tooltip, toast, …)      | `@donationwatch/ui/components/*`                                                                                                                                    | `packages/ui/src/components/` (list the directory)                       |
-| Bordered surface; clickable surface                              | `Card` (`variant`: `default` / `action`; `padding`; `render` to make it a `Link`, `section`, or `dl`)                                                               | `@packages/ui/src/components/card.tsx`                                   |
+| Bordered surface; clickable surface                              | `Card` (`variant`: `default` / `action`; `padding`; `render` to make it an `AppLink`, `section`, or `dl`)                                                           | `@packages/ui/src/components/card.tsx`                                   |
 | Chart with title, tools, fullscreen, and provenance footer       | `ExpandableReactEchart`, or compose `ChartCard.*` for custom toolbars                                                                                               | `@apps/web/src/components/charts/expandable-react-echart.tsx`            |
 | Non-chart content that needs the same card chrome and fullscreen | `ExpandableCard.*`                                                                                                                                                  | `@apps/web/src/components/layout/expandable-card.tsx`                    |
 | Ranked list row with amount, share, and expandable detail        | `CurrencyRankingItem`, `UnrankedRankingItem`, or `RankingItem.*`                                                                                                    | `@apps/web/src/components/donations/ranking-item.tsx`                    |
@@ -257,6 +257,7 @@ Reach for these before writing markup. Props live in the files; this table says 
 | Subpage tabs                                                     | `NavigationTabs`                                                                                                                                                    | `@apps/web/src/components/tabs.tsx`                                      |
 | Filters                                                          | `DonationFilterSheet` with `FilterChecklistSection`; `FilterEmptyState` when nothing matches                                                                        | `apps/web/src/components/donations-filter/`, `components/filter/`        |
 | Notice beside the content                                        | `InfoAlert`, `SuccessAlert`, `ErrorAlert`, `WarnAlert` (content as children, optional `icon`); `AlertLink` when the whole notice is a link, as in `DetectedCountry` | `@apps/web/src/components/alert.tsx`                                     |
+| Link to a site page                                              | `AppLink` (`next/link` with viewport prefetch off)                                                                                                                  | `@apps/web/src/components/app-link.tsx`                                  |
 | Link in running text                                             | `TextLink` (site page), `ExternalTextLink` (other site, new tab), `TextAnchor` (`mailto:` and raw data URLs)                                                        | `@apps/web/src/components/text-link.tsx`                                 |
 | Translated sentence with embedded components                     | `Translation`                                                                                                                                                       | `@apps/web/src/components/translation.tsx`                               |
 | Download and citation blocks                                     | `DataExport`, `CitationGenerator`                                                                                                                                   | `@apps/web/src/components/data-export.tsx`, `components/citation/`       |
@@ -266,9 +267,8 @@ Recurring recipes that have no component yet:
 - **Entity link:** `font-medium`, no underline, `hover:text-primary-700 dark:hover:text-primary-400` (what `PartyLink` and `DonorLink` apply).
 - **Icon tool button:** `p-2`, `hover:text-primary-800 dark:hover:text-primary-400`, with translated `title` and `aria-label`.
 - **Inline code chip:** `rounded-sm bg-zinc-200 px-1 py-0.5 font-mono dark:bg-zinc-900`.
-- **Internal link to a data page:** `<Link prefetch={false}>`, as `PartyLink` and `DonorLink` do, so lists of entities do not prefetch hundreds of routes.
 
-Primitives are built on `@base-ui/react`: polymorphism goes through the `render` prop (`<Card render={<Link href=… />}>`, `<CollapsibleTrigger render={<Button … />} />`), where Radix-style shadcn code would use `asChild`.
+Primitives are built on `@base-ui/react`: polymorphism goes through the `render` prop (`<Card render={<AppLink href=… />}>`, `<CollapsibleTrigger render={<Button … />} />`), where Radix-style shadcn code would use `asChild`.
 
 Compound components (`ChartCard.*`, `ExpandableCard.*`, `RankingItem.*`, `SiteShell.*`) share state through context; extend them by composing parts, and add a new part when a variation needs a new slot.
 
@@ -294,6 +294,6 @@ A UI change is done when every check passes:
 - Do show each figure's scope and source: years, filters, threshold, link to the official record.
 - Do mention parties through `PartyDot` / `TextPartyLink`, so color and short name travel together.
 - Do route every string (including `title` and `aria-label`) through translations and every amount, percentage, and date through the shared formatters.
-- Do make every click target a native `<button type="button">` or a `Link`.
+- Do make every click target a native `<button type="button">` or an `AppLink`.
 - Do pass `pnpm run check`.
 - Don't editorialize with visuals (red/green for "bad/good" donations, alarm icons, rankings framed as accusations). Status colors describe the data's state: stale, preliminary, filtered.

@@ -3,8 +3,9 @@
 import type { ComponentProps, JSX, PropsWithChildren } from "react";
 
 import { cn } from "@donationwatch/ui/lib/utils";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+import { AppLink } from "@/components/app-link";
 
 export const NavigationLink = ({
   label,
@@ -46,7 +47,7 @@ export const ActiveLink = ({
     activeHref?: string;
     activeClass: string;
     className?: string;
-  } & ComponentProps<typeof Link>
+  } & ComponentProps<typeof AppLink>
 >) => {
   const pathname = usePathname();
   const isActive = activeHref
@@ -54,7 +55,7 @@ export const ActiveLink = ({
     : pathname.startsWith(href);
 
   return (
-    <Link
+    <AppLink
       {...others}
       href={href}
       className={cn(
@@ -64,6 +65,6 @@ export const ActiveLink = ({
       )}
     >
       {children}
-    </Link>
+    </AppLink>
   );
 };

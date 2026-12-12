@@ -7,8 +7,8 @@ import {
   DATA_LICENSE_URL,
 } from "@donationwatch/core/utils/config";
 import { Button } from "@donationwatch/ui/components/button";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { SocialLinks } from "@/components/layout/social-links";
 import { Translation } from "@/components/translation";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
@@ -68,14 +68,13 @@ export const PageFooter = ({ locale }: { locale: ConstLocale }) => {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
             {rightLinks.map((link) => (
-              <Link
+              <AppLink
                 key={link.url}
-                prefetch={false}
                 className="hover:text-primary-800 dark:hover:text-primary-400 block"
                 href={link.url}
               >
                 {link.text}
-              </Link>
+              </AppLink>
             ))}
           </div>
           <div className="text-center sm:text-end">

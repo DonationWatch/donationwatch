@@ -6,6 +6,10 @@ import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { LOCALES_SET } from "@donationwatch/core/utils/locales";
 import { NextResponse } from "next/server";
 
+import {
+  NO_SHARED_CACHE_CONTROL,
+  PERMANENT_REDIRECT_CACHE_CONTROL,
+} from "./utils/cache-control";
 import { entityRouteAction } from "./utils/entity-routes";
 import { getLocale } from "./utils/middleware";
 
@@ -22,6 +26,13 @@ const PATHS_WITHOUT_COUNTRY = [
 ];
 
 const countriesArray = [...COUNTRIES];
+
+/** A 308 that depends only on the URL, so shared caches may store it. */
+const cacheablePermanentRedirect = (url: URL) =>
+  NextResponse.redirect(url, {
+    status: 308,
+    headers: { "Cache-Control": PERMANENT_REDIRECT_CACHE_CONTROL },
+  });
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -44,7 +55,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(
       new URL(`${url}${request.nextUrl.search}`, request.url),
       {
-        headers: { "Cache-Control": "private, no-store" },
+        headers: { "Cache-Control": NO_SHARED_CACHE_CONTROL },
       },
     );
   }
@@ -75,7 +86,7 @@ export async function middleware(request: NextRequest) {
       request.url,
     );
     return entityAction.kind === "redirect"
-      ? NextResponse.redirect(url, 308)
+      ? cacheablePermanentRedirect(url)
       : NextResponse.rewrite(url);
   }
 
@@ -96,9 +107,8 @@ export async function middleware(request: NextRequest) {
 
       // e.g. incoming request is /de/foo/bar/baz
       // The new URL is now /de/DEFAULT_COUNTRY/foo/bar/baz
-      return NextResponse.redirect(
+      return cacheablePermanentRedirect(
         new URL(`${newUrl}${request.nextUrl.search}`, request.url),
-        308,
       );
     }
   }

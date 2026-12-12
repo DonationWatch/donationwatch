@@ -22,9 +22,9 @@ import { getPartyFullAndShortName } from "@donationwatch/core/utils/party";
 import { Switch } from "@donationwatch/ui/components/switch";
 import { ChevronRight } from "lucide-react";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 import { useState } from "react";
 
+import { AppLink } from "@/components/app-link";
 import {
   CurrencyRankingItem,
   RankBadge,
@@ -492,13 +492,12 @@ export const PartyInterestsFindings = () => {
         {party
           ? t("note.share", { party: party[PartyField.Short] })
           : t("note.share_years", { years: yearsLabel })}{" "}
-        <Link
+        <AppLink
           href={`/${routeLocale}/${country.id}/methodology#sec-policy-domains`}
-          prefetch={false}
           className="underline"
         >
           {t("note.methodology_link")}
-        </Link>
+        </AppLink>
         .
       </p>
     </div>

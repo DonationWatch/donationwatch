@@ -11,8 +11,8 @@ import { serializeYears } from "@donationwatch/core/utils/serializers";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { getPartiesSum } from "@donationwatch/data/queries/years-overview-stats";
 import { cn } from "@donationwatch/ui/lib/utils";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import {
   FormattedCountryCurrency,
   FormattedNumber,
@@ -45,13 +45,12 @@ const HighscoreHeaderLinkFrame = ({
   const yearsParam = serializeYears(years);
 
   return (
-    <Link
-      prefetch={false}
+    <AppLink
       href={`/${locale}/${country.id}/${yearsParam}/overview`}
       className={cn(className, "block")}
     >
       {children}
-    </Link>
+    </AppLink>
   );
 };
 

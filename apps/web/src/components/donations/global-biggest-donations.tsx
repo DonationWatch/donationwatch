@@ -16,8 +16,8 @@ import { donationIdFor } from "@donationwatch/core/utils/entity-id";
 import { getPartySync } from "@donationwatch/data/config/parties";
 import { Card } from "@donationwatch/ui/components/card";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { ConvertedCurrency } from "@/components/donations/converted-currency";
 import { DonationPageLink } from "@/components/donations/donation-id";
 import { RankBadge } from "@/components/donations/rank-badge";
@@ -94,14 +94,13 @@ export const GlobalBiggestDonations = async ({
                     />
                     <div className="flex min-w-0 grow flex-col">
                       <div className="flex min-w-0 items-center justify-between gap-2">
-                        <Link
-                          prefetch={false}
+                        <AppLink
                           href={donorPath(locale, item.country, item.donorId)}
                           className="hover:text-primary-700 dark:hover:text-primary-400 min-w-0 truncate text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100"
                           title={item.donor}
                         >
                           {item.donor}
-                        </Link>
+                        </AppLink>
                         <div className="shrink-0 text-right text-sm font-semibold text-zinc-900 tabular-nums dark:text-zinc-100">
                           <ConvertedCurrency
                             valueInEur={item.amountInEur}
@@ -112,8 +111,7 @@ export const GlobalBiggestDonations = async ({
                       </div>
 
                       <div className="flex min-w-0 items-center justify-between gap-2 text-sm">
-                        <Link
-                          prefetch={false}
+                        <AppLink
                           href={partyPath(
                             locale,
                             item.country,
@@ -127,9 +125,8 @@ export const GlobalBiggestDonations = async ({
                             style={{ backgroundColor: partyColor }}
                           />
                           <span className="truncate">{partyShort}</span>
-                        </Link>
-                        <Link
-                          prefetch={false}
+                        </AppLink>
+                        <AppLink
                           href={`/${locale}/${item.country}`}
                           className="inline-flex min-w-0 shrink items-center gap-1.5 hover:underline"
                         >
@@ -143,7 +140,7 @@ export const GlobalBiggestDonations = async ({
                             />
                           </span>
                           <span className="truncate">{countryName}</span>
-                        </Link>
+                        </AppLink>
                       </div>
                     </div>
                   </li>
@@ -188,14 +185,13 @@ export const GlobalBiggestDonations = async ({
                   >
                     <RankBadge rank={idx + 1} className="mr-0 shrink-0" />
                     <div className="flex min-w-0 grow flex-col">
-                      <Link
-                        prefetch={false}
+                      <AppLink
                         href={donorPath(locale, donor.country, donor.donorId)}
                         className="hover:text-primary-700 dark:hover:text-primary-400 min-w-0 truncate text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100"
                         title={donor.donor}
                       >
                         {donor.donor}
-                      </Link>
+                      </AppLink>
                       <div className="flex min-w-0 items-center gap-1.5 text-sm">
                         <span className="flex h-3.5 w-5 shrink-0 items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -206,13 +202,12 @@ export const GlobalBiggestDonations = async ({
                             alt=""
                           />
                         </span>
-                        <Link
-                          prefetch={false}
+                        <AppLink
                           href={`/${locale}/${donor.country}`}
                           className="min-w-0 truncate hover:underline"
                         >
                           {countryName}
-                        </Link>
+                        </AppLink>
                       </div>
                     </div>
                     <div className="shrink-0 text-right text-sm font-semibold text-zinc-900 tabular-nums dark:text-zinc-100">

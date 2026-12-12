@@ -314,7 +314,6 @@ export default async function Page(props: PageProps<"/[locale]/enterprise">) {
             </div>
             <TextLink
               href={`/${locale}/about#sec-citations`}
-              prefetch={false}
               className="text-sm"
             >
               {tEnterprise("monitoring.citations_link")}

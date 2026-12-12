@@ -4,8 +4,8 @@ import type { DonationId } from "@donationwatch/core/utils/entity-id";
 
 import { ReceiptText } from "lucide-react";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 
+import { AppLink } from "@/components/app-link";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 import { donationPath } from "@/utils/entity-routes";
 
@@ -14,8 +14,7 @@ export const DonationPageLink = ({ id }: { id: DonationId }) => {
   const t = useTranslations("common");
   const locale = useLocale();
   return (
-    <Link
-      prefetch={false}
+    <AppLink
       rel="nofollow"
       href={donationPath(locale, id)}
       // negative margins keep the row height and align the icon with the row edge
@@ -24,6 +23,6 @@ export const DonationPageLink = ({ id }: { id: DonationId }) => {
       title={t("open_donation")}
     >
       <ReceiptText size={16} aria-hidden />
-    </Link>
+    </AppLink>
   );
 };

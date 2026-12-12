@@ -70,7 +70,11 @@ test("adds country if it's missing", async () => {
       "https://example.com/en/germany/2024/overview?party=CDU",
     ],
     // country-free id routes: the country comes from the id
-    ["/en/donor/dnr_de_b653ekt4vp4ekqzq", 200, null],
+    [
+      "/en/donor/dnr_de_b653ekt4vp4ekqzq?ref=test",
+      308,
+      "https://example.com/en/germany/donor/dnr_de_b653ekt4vp4ekqzq?ref=test",
+    ],
     ["/en/donation/txn_de_b4w3ytejee3y14pc", 200, null],
     // only whole segments match: `donors` still gets the default country
     ["/en/donors", 308, "https://example.com/en/germany/donors"],
@@ -91,7 +95,10 @@ test("adds country if it's missing", async () => {
     expect(response?.headers.get("location")).toEqual(expected);
     if (status === 308) {
       expect(response?.headers.get("cookie")).toBeNull();
-      expect(response?.headers.get("cache-control")).toBeNull();
+      // deterministic: the edge cache may keep it, not the request's own header
+      expect(response?.headers.get("cache-control")).toBe(
+        "public, max-age=86400, s-maxage=31536000",
+      );
     }
   }
 });
@@ -151,6 +158,9 @@ test("redirects non-canonical entity ids and rewrites legacy sha1 donors, preser
     "https://example.com/de/germany/donor/dnr_de_b653ekt4vp4ekqzq?ref=test",
   );
   expect(donorRes.headers.get("cookie")).toBeNull();
+  expect(donorRes.headers.get("cache-control")).toBe(
+    "public, max-age=86400, s-maxage=31536000",
+  );
 
   const nonCanonicalDonationReq = {
     url: new URL(
@@ -165,6 +175,9 @@ test("redirects non-canonical entity ids and rewrites legacy sha1 donors, preser
   expect(donationRes.status).toBe(308);
   expect(donationRes.headers.get("location")).toBe(
     "https://example.com/en/donation/txn_de_b4w3ytejee3y14pc?ref=test",
+  );
+  expect(donationRes.headers.get("cache-control")).toBe(
+    "public, max-age=86400, s-maxage=31536000",
   );
 
   const legacyDonorReq = {

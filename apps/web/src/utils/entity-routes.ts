@@ -20,6 +20,12 @@ export const safeDecode = (segment: string): string | undefined => {
   }
 };
 
+/** Parse a URL-encoded `dnr_` route param; `null` if it is not a valid id. */
+export const parseDonorIdParam = (param: string) => {
+  const raw = safeDecode(param);
+  return raw === undefined ? null : parseId(raw, "dnr");
+};
+
 /**
  * Decide what a donor page does with its `[donorId]` route param:
  * render (canonical `dnr_` id), 308 to the canonical spelling, resolve a
@@ -54,7 +60,7 @@ export const donorPath = (
   donorId: DonorId,
 ): string => `/${locale}/${country}/donor/${donorId}`;
 
-/** Internal dynamic route that resolves a legacy SHA-1 donor id (see middleware). */
+/** Internal Route Handler that resolves a legacy SHA-1 donor id (see middleware). */
 export const legacyDonorPath = (
   locale: ConstLocale,
   country: TrackedCountry,
@@ -71,7 +77,9 @@ export type EntityRouteAction =
  * string, so the middleware handles the URLs that must keep it:
  *
  * - non-canonical `dnr_`/`txn_` spelling: 308 to the canonical path
- * - legacy SHA-1 donor id: rewrite to the dynamic `donor-legacy` route, which
+ * - country-free donor URL (`/{locale}/donor/dnr_…`): 308 to the donor page
+ *   of the country the id names
+ * - legacy SHA-1 donor id: rewrite to the `donor-legacy` Route Handler, which
  *   reads the legacy table and 308s with the query string
  *
  * Returns `undefined` for every other path. The caller adds the query string.
@@ -87,6 +95,16 @@ export const entityRouteAction = (
     const parsed = raw === undefined ? null : parseId(raw, "txn");
     if (!parsed || parsed.canonical === raw) return undefined;
     return { kind: "redirect", path: donationPath(locale, parsed.canonical) };
+  }
+
+  // ["", locale, "donor", id]: the id names the country
+  if (segments.length === 4 && segments[2] === "donor") {
+    const parsed = parseDonorIdParam(segments[3]);
+    if (!parsed) return undefined;
+    return {
+      kind: "redirect",
+      path: donorPath(locale, parsed.country, parsed.canonical),
+    };
   }
 
   // ["", locale, country, "donor", id]

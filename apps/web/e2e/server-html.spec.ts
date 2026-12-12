@@ -3,7 +3,6 @@ import type { Page } from "@playwright/test";
 import { TrackedCountry } from "@donationwatch/core/types/country";
 import { DONOR_WITH_WIKIPEDIA_ARTICLE } from "@donationwatch/core/utils/config";
 import { generateDonorId } from "@donationwatch/core/utils/entity-id";
-import { sha1Sync } from "@donationwatch/core/utils/hash";
 import { expect } from "@playwright/test";
 import { globSync } from "node:fs";
 import path from "node:path";
@@ -25,7 +24,6 @@ const COUNTRY = TrackedCountry.germany;
 const YEAR = 2023;
 const PARTY = "CSU";
 const DONOR = generateDonorId(COUNTRY, DONOR_WITH_WIKIPEDIA_ARTICLE);
-const LEGACY_DONOR = sha1Sync(DONOR_WITH_WIKIPEDIA_ARTICLE);
 type PageCheck = {
   path: string;
   /** Finds the page URL at run time, for ids the spec cannot compute. */
@@ -71,10 +69,6 @@ const PAGES: Record<string, PageCheck> = {
   "[locale]/[country]/tools/data": { path: `/${COUNTRY}/tools/data` },
   "[locale]/[country]/donor/[donorId]": {
     path: `/${COUNTRY}/donor/${DONOR}`,
-  },
-  // internal middleware rewrite target; redirects to the donor page
-  "[locale]/[country]/donor-legacy/[sha1]": {
-    path: `/${COUNTRY}/donor-legacy/${LEGACY_DONOR}`,
   },
   "[locale]/[country]/[years]": { path: `/${COUNTRY}/${YEAR}` },
   "[locale]/[country]/[years]/overview": {

@@ -1,12 +1,14 @@
-import { parseId } from "@donationwatch/core/utils/entity-id";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
 import { notFound, permanentRedirect } from "next/navigation";
 
-import { donorPath, safeDecode, withQuery } from "@/utils/entity-routes";
+import { donorPath, parseDonorIdParam, withQuery } from "@/utils/entity-routes";
 
 /**
  * Country-free donor URL (`/{locale}/donor/dnr_de_…`), e.g. a Wikidata
  * formatter URL: the id names the country, so 308 to the full donor page.
+ *
+ * The middleware already sends this 308 with a shared-cache header, so this
+ * page only runs as a fallback if the middleware is bypassed.
  */
 export default async function CountryFreeDonorPage(
   props: PageProps<"/[locale]/donor/[donorId]">,
@@ -14,8 +16,7 @@ export default async function CountryFreeDonorPage(
   const params = await props.params;
   if (!isValidLocale(params.locale)) return notFound();
 
-  const raw = safeDecode(params.donorId);
-  const parsed = raw === undefined ? null : parseId(raw, "dnr");
+  const parsed = parseDonorIdParam(params.donorId);
   if (!parsed) return notFound();
 
   permanentRedirect(
