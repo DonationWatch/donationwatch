@@ -656,6 +656,41 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
     },
     states: [],
   },
+  [TrackedCountry.finland]: {
+    id: TrackedCountry.finland,
+    minYear: "2011",
+    preliminaryDataSince: "2026",
+    features:
+      Features.Date |
+      Features.Donors |
+      Features.DonorType |
+      Features.DonationType |
+      Features.DonorRegistrationNumber,
+    // The legal threshold is cumulative per donor and calendar year
+    // (EUR 1,500, EUR 2,000 from July 2025), so one row can be a smaller instalment.
+    minPublicDonationAmount: 1,
+    currency: "EUR",
+    source: {
+      name: "Valtiontalouden tarkastusvirasto (VTV)",
+      url: "https://www.vaalirahoitusvalvonta.fi/fi/index/puoluerahoitus/haetietoailmoituksista/tietoaineistot.html",
+    },
+    legislativeYears: [
+      ["2011", "2012", "2013", "2014"],
+      ["2015", "2016", "2017", "2018"],
+      ["2019", "2020", "2021", "2022"],
+      ["2023", "2024", "2025", "2026"],
+    ],
+    // The source lists every local association as its own recipient. Parties
+    // without an entry in the loader stay out until they pass this sum.
+    knownPartyRequirements: { count: -1, sum: 40_000 },
+    code: "FI",
+    wikiCountry: "en",
+    markers: {
+      label: "Eduskuntavaalit",
+      dates: ["2011-04-17", "2015-04-19", "2019-04-14", "2023-04-02"],
+    },
+    states: [],
+  },
   [TrackedCountry.southafrica]: {
     id: TrackedCountry.southafrica,
     minYear: "2021",

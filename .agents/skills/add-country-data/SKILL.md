@@ -99,3 +99,14 @@ pnpm run test:i18n
 ```
 
 Completion criterion: every command above passes, and `packages/data/src/countries/<country>/party-sums.ts` and `wikipedia-articles.ts` exist and are non-empty.
+
+### 9. Reconcile with official figures
+
+Reconcile the generated data with one aggregate that the source authority publishes for a closed period: an oversight report, register statistics, or a "support per party" table. News reports on single large donations are a weaker fallback; when no aggregate exists, say so in the PR description.
+
+1. Sum the cached raw files and the generated `packages/data-pipeline/src/data/<code>/donations.ts` the way the official table does. A table per central party organisation counts only rows without `DonationField.OriginalReceiver`.
+2. Trace each difference to its rows. Raw files against the official figure: the source (late filings, corrections). Generated data against raw files: a loader rule (see `donorFilters` in [references/loader-reference.md](references/loader-reference.md)).
+3. After a loader change, repeat step 8.
+4. Put the reconciliation table in the PR description.
+
+Completion criterion: every per-party or per-year sum of the closed period equals the official figure, or the rows that make up the difference are named and their cause is in `home.what.source.<country>`.

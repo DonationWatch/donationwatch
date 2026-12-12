@@ -55,6 +55,7 @@ const countryTranslations: Record<TrackedCountry, ConstLocale> = {
   [TrackedCountry.ukraine]: "uk",
   [TrackedCountry.france]: "fr",
   [TrackedCountry.sweden]: "en",
+  [TrackedCountry.finland]: "en",
   [TrackedCountry.southafrica]: "en",
   [TrackedCountry.unitedstates]: "en",
 };
@@ -78,6 +79,7 @@ const countryFlags: Record<TrackedCountry, string> = {
   [TrackedCountry.ukraine]: "🇺🇦",
   [TrackedCountry.france]: "🇫🇷",
   [TrackedCountry.sweden]: "🇸🇪",
+  [TrackedCountry.finland]: "🇫🇮",
   [TrackedCountry.southafrica]: "🇿🇦",
   [TrackedCountry.unitedstates]: "🇺🇸",
 };

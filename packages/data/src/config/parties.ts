@@ -11,6 +11,7 @@ import croatia from "@donationwatch/data/countries/croatia/parties";
 import czechrepublic from "@donationwatch/data/countries/czechrepublic/parties";
 import estonia from "@donationwatch/data/countries/estonia/parties";
 import europeanunion from "@donationwatch/data/countries/europeanunion/parties";
+import finland from "@donationwatch/data/countries/finland/parties";
 import france from "@donationwatch/data/countries/france/parties";
 import georgia from "@donationwatch/data/countries/georgia/parties";
 import germany from "@donationwatch/data/countries/germany/parties";
@@ -33,6 +34,7 @@ export const PARTIES: Record<TrackedCountry, Party[]> = {
   czechrepublic,
   estonia,
   europeanunion,
+  finland,
   france,
   georgia,
   germany,

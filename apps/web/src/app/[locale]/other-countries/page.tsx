@@ -255,14 +255,6 @@ const sources: {
     },
   },
   {
-    country: "FI",
-    note: CountryNote.PDF_ONLY,
-    source: {
-      name: "Valtiontalouden tarkastusvirasto",
-      url: "https://www.vaalirahoitusvalvonta.fi/fi/index/puoluerahoitus/Puoluerahoitusvalvonnanilmoitukset/tilinpaatostiedot.html",
-    },
-  },
-  {
     country: "IT",
     note: CountryNote.PDF_ONLY,
     source: {

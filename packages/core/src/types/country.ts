@@ -17,6 +17,7 @@ export const enum TrackedCountry {
   ukraine = "ukraine",
   france = "france",
   sweden = "sweden",
+  finland = "finland",
   southafrica = "southafrica",
   unitedstates = "unitedstates",
 }
@@ -40,6 +41,7 @@ export type TrackedCountryCode =
   | "UA"
   | "FR"
   | "SE"
+  | "FI"
   | "ZA"
   | "US";
 

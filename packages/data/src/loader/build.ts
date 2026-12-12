@@ -6,6 +6,7 @@ import BuildCroatia from "@donationwatch/data/countries/croatia/build";
 import BuildCzechRepublic from "@donationwatch/data/countries/czechrepublic/build";
 import BuildEstonia from "@donationwatch/data/countries/estonia/build";
 import BuildEuropeanUnion from "@donationwatch/data/countries/europeanunion/build";
+import BuildFinland from "@donationwatch/data/countries/finland/build";
 import BuildFrance from "@donationwatch/data/countries/france/build";
 import BuildGeorgia from "@donationwatch/data/countries/georgia/build";
 import BuildGermany from "@donationwatch/data/countries/germany/build";
@@ -44,6 +45,7 @@ const countryDonation: Record<TrackedCountry, BuildMeta> = {
   [TrackedCountry.ukraine]: BuildUkraine,
   [TrackedCountry.france]: BuildFrance,
   [TrackedCountry.sweden]: BuildSweden,
+  [TrackedCountry.finland]: BuildFinland,
   [TrackedCountry.southafrica]: BuildSouthAfrica,
   [TrackedCountry.unitedstates]: BuildUnitedStates,
 };

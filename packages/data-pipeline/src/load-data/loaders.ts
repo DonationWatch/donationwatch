@@ -39,6 +39,8 @@ const loaderFactories: Record<TrackedCountry, () => Promise<DataLoader>> = {
     new (await import("./fr/fr-loader")).FrLoader(),
   [TrackedCountry.sweden]: async () =>
     new (await import("./se/se-loader")).SeLoader(),
+  [TrackedCountry.finland]: async () =>
+    new (await import("./fi/fi-loader")).FiLoader(),
   [TrackedCountry.southafrica]: async () =>
     new (await import("./za/za-loader")).ZaLoader(),
   [TrackedCountry.unitedstates]: async () =>
