@@ -33,7 +33,7 @@ _Note: This is purely a voluntary tip to keep the servers running. There are no 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) >= 24
-- [pnpm](https://pnpm.io/) (package manager)
+- [pnpm](https://pnpm.io/) 12 (package manager; the exact version is pinned in `packageManager` in `package.json`)
 - [libreoffice](https://www.libreoffice.org/) (for converting odt to csv in some data loaders)
 - [oxipng](https://github.com/oxipng/oxipng) (for optimizing PNG images)
 

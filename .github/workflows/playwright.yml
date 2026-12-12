@@ -21,14 +21,17 @@ jobs:
         shardIndex: [1, 2]
         shardTotal: [2]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
+      # setup-node runs first: the self-hosted runner has no system npm, and
+      # pnpm/action-setup@v6 installs itself with npm.
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: "pnpm"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -39,7 +42,7 @@ jobs:
 
       - name: Cache Playwright Browsers
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
@@ -61,7 +64,7 @@ jobs:
 
       - name: Upload blob report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shardIndex }}
           path: apps/web/blob-report/
@@ -73,20 +76,23 @@ jobs:
     needs: [test]
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
+      # setup-node runs first: the self-hosted runner has no system npm, and
+      # pnpm/action-setup@v6 installs itself with npm.
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: "pnpm"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Download blob reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: all-blob-reports
           pattern: blob-report-*
@@ -96,7 +102,7 @@ jobs:
         run: pnpm --filter @donationwatch/web exec playwright merge-reports --reporter html ../../all-blob-reports
 
       - name: Upload HTML report artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: apps/web/playwright-report/

@@ -41,7 +41,7 @@
     "fmt:check": "oxfmt --check",
     "icons:generate": "turbo run icons:generate",
     "lint": "turbo boundaries && oxlint",
-    "lint:design": "designmd lint DESIGN.md",
+    "lint:design": "node scripts/lint-design.ts",
     "pre-deploy": "pnpm run data:postprocess && pnpm run icons:generate && rm -rf packages/data-pipeline apps/web/e2e packages/*/tests && env && df -h",
     "prepare": "husky",
     "ssr:check": "pnpm -C apps/web ssr:check",
@@ -54,7 +54,7 @@
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
-    "@google/design.md": "0.4.0",
+    "@google/design.md": "0.5.0",
     "@types/node": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/coverage-v8": "^5.1.2",
@@ -62,8 +62,8 @@
     "husky": "^9.1.7",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
-    "tsrs": "7.1.0-rc.1",
-    "turbo": "^2.11.13",
+    "tsrs": "7.1.0-rc.3",
+    "turbo": "^2.11.14",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
@@ -71,14 +71,5 @@
   "engines": {
     "node": ">= 24"
   },
-  "packageManager": "pnpm@10.1.0+sha512.c89847b0667ddab50396bbbd008a2a43cf3b581efd59cf5d9aa8923ea1fb4b8106c041d540d08acb095037594d73ebc51e1ec89ee40c88b30b8a66c0fae0ac1b",
-  "pnpm": {
-    "minimumReleaseAge": 10080,
-    "ignoredBuiltDependencies": [
-      "esbuild",
-      "workerd",
-      "sharp",
-      "@tailwindcss/oxide"
-    ]
-  }
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }

@@ -23,13 +23,16 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      # setup-node runs first: the self-hosted runner has no system npm, and
+      # pnpm/action-setup@v6 installs itself with npm.
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "pnpm"
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Lint code
@@ -104,7 +107,7 @@ jobs:
           '
 
       - name: Upload build metrics artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-metrics
           path: build-metrics/metrics.json

@@ -107,6 +107,8 @@ export const renderChartToPng = async (
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     fonts,
+    // Snap edges and baselines to the pixels of the RENDER_WIDTH raster.
+    pointScaleFactor: RENDER_WIDTH / CARD_WIDTH,
   });
 
   const resvg = new Resvg(svg, {

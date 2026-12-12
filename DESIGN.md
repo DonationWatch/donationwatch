@@ -91,6 +91,26 @@ spacing:
   header-clearance: 56px
   prose-width: 54rem
   page-width: 1280px
+motion:
+  # Tailwind's default transition: transition-colors, button transition-all (1px press)
+  state-change:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.4, 0, 0.2, 1)
+  # transition-transform duration-200: 90° chevron turn on expand
+  transform-change:
+    duration: 200ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.4, 0, 0.2, 1)
+  # Floating popovers entering and leaving (.detected-country-popover in globals.css)
+  surface-enter:
+    duration: 180ms
+    delay: 0ms
+    timingFunction: ease-out
+  surface-exit:
+    duration: 180ms
+    delay: 0ms
+    timingFunction: ease-out
 components:
   page:
     backgroundColor: "{colors.background}"
@@ -112,7 +132,7 @@ components:
 
 # DonationWatch Design
 
-How DonationWatch UIs look and are assembled, for agents adding or restyling pages, sections, cards, and charts in `apps/web` and `packages/ui`. The front matter follows the [DESIGN.md format](https://github.com/google-labs-code/design.md); hex values there are a readable copy of `apps/web/src/app/globals.css`, which wins on any mismatch.
+How DonationWatch UIs look and are assembled, for agents adding or restyling pages, sections, cards, and charts in `apps/web` and `packages/ui`. The front matter follows the [DESIGN.md format](https://github.com/google-labs-code/design.md); hex values there are a readable copy of `@apps/web/src/app/globals.css`, which wins on any mismatch.
 
 ## Overview
 
@@ -129,7 +149,7 @@ Three consequences shape every screen:
 Two color systems share the word `primary`, so read the suffix:
 
 - `primary`, `primary-foreground` (no number) is the shadcn **semantic** pair: near-black on light, near-white on dark. It fills default buttons and badges.
-- `primary-50` … `primary-950` is the **brand indigo ramp**. `primary-700` (light) and `primary-400` (dark) are the interactive accent: prose links, hover on entity links and card tools, the header action. `primary-800` (`BRAND_COLOR` in `packages/core/src/utils/config.ts`) is the brand mark and the hero gradient bar.
+- `primary-50` … `primary-950` is the **brand indigo ramp**. `primary-700` (light) and `primary-400` (dark) are the interactive accent: prose links, hover on entity links and card tools, the header action. `primary-800` (`BRAND_COLOR` in `@packages/core/src/utils/config.ts`) is the brand mark and the hero gradient bar.
 
 Choosing a color:
 
@@ -144,7 +164,7 @@ Choosing a color:
 | Non-party chart series (totals, map intensity)            | Brand ramp: `#4338ca` light / `#818cf8` dark for lines, `primary-100`→`primary-800` for sequential scales                  |
 | Status                                                    | `InfoAlert` blue, `SuccessAlert` green, `ErrorAlert` red, `WarnAlert` amber for stale, preliminary, or incomplete data     |
 
-**Zinc is the only neutral family** (`baseColor: zinc` in `packages/ui/components.json`); `gray-*`, `neutral-*`, `slate-*`, and `stone-*` are unused.
+**Zinc is the only neutral family** (`baseColor: zinc` in `@packages/ui/components.json`); `gray-*`, `neutral-*`, `slate-*`, and `stone-*` are unused.
 
 **`Card` paints its own surface** (`bg-white dark:bg-zinc-900`), which in dark mode differs from the `bg-card` token (`#262626`). Use `Card` for card surfaces; chart canvases match it through `useChart()`.
 
@@ -167,13 +187,13 @@ The site uses the **system font stack** (Tailwind's default `font-sans`); it loa
 | Stat value           | `text-2xl` (or `text-lg` small) under a `text-muted-foreground` label | `MetaCard`                                                             |
 
 - **Weights:** `font-semibold` for headings and row headers, `font-medium` for entity names and links, regular for prose. `font-bold` is rare.
-- **Numbers:** amounts and counts get `tabular-nums` and sit right-aligned in rows so digits line up. Format them with the `Formatted*` components in `apps/web/src/components/browser-based-formatter.tsx` or the `@donationwatch/core/utils/formatter` functions with `useBrowserBasedLocale()`; compact form (`formatCompactCountryCurrency`) in charts, cards, and tight rows, full form in tables and ranking rows.
+- **Numbers:** amounts and counts get `tabular-nums` and sit right-aligned in rows so digits line up. Format them with the `Formatted*` components in `@apps/web/src/components/browser-based-formatter.tsx` or the `@donationwatch/core/utils/formatter` functions with `useBrowserBasedLocale()`; compact form (`formatCompactCountryCurrency`) in charts, cards, and tight rows, full form in tables and ranking rows.
 - **Mono:** `font-mono` marks machine-readable strings: entity IDs (`pty_`, `dnr_`, `txn_`), source reference numbers, field names, code. Add `select-all` when the reader will copy it and `break-all` for long IDs.
 - **Long names:** donor and party names truncate (`truncate` inside a `min-w-0` flex child) in rows and wrap in titles.
 
 ## Layout
 
-Every route renders inside `SiteShell` (`apps/web/src/components/layout/site-shell.tsx`): a collapsible sidebar on the tinted `bg-sidebar` background, and an inset white panel holding the page. The sticky header is a pair of **floating pills** in the top corners, so page content starts 56px down (`mt-14` on `ArticleHeader`, `pt-14` on `PageHeader`); new page heads keep that clearance.
+Every route renders inside `SiteShell` (`@apps/web/src/components/layout/site-shell.tsx`): a collapsible sidebar on the tinted `bg-sidebar` background, and an inset white panel holding the page. The sticky header is a pair of **floating pills** in the top corners, so page content starts 56px down (`mt-14` on `ArticleHeader`, `pt-14` on `PageHeader`); new page heads keep that clearance.
 
 Pick the page skeleton by content type:
 
@@ -209,7 +229,7 @@ Icons are `lucide-react` line icons with `currentColor`: 16px inline with text a
 
 ## Motion
 
-Motion **confirms state changes** and stays under a quarter second: color and transform transitions at 200ms (`transition-colors`, `transition-transform duration-200`), a 90° chevron turn on expand, a 1px press on buttons. Loading uses the `Loading` spinner or `Skeleton`.
+Motion **confirms state changes** and stays short, at most 300ms: use the `motion` tokens above for state changes (color and 1px button press), 90° chevron turns, and floating popovers; `@donationwatch/ui` primitives (dialogs, toasts) and the TOC indicator (300ms) keep their own. Loading uses the `Loading` spinner or `Skeleton`.
 
 Charts render with `animation: false` so figures appear at their final values. Scripted motion (smooth scroll, the 404 eyes) checks `prefers-reduced-motion` first.
 
@@ -221,25 +241,25 @@ Copy rules (US English, neutral and verifiable, scannable) live in [CODING_STAND
 
 Reach for these before writing markup. Props live in the files; this table says **when**.
 
-| Need                                                             | Component                                                                                                                                                           | Path                                                                    |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Primitive (button, input, dialog, sheet, tooltip, toast, …)      | `@donationwatch/ui/components/*`                                                                                                                                    | `packages/ui/src/components/` (list the directory)                      |
-| Bordered surface; clickable surface                              | `Card` (`variant`: `default` / `action`; `padding`; `render` to make it a `Link`, `section`, or `dl`)                                                               | `packages/ui/src/components/card.tsx`                                   |
-| Chart with title, tools, fullscreen, and provenance footer       | `ExpandableReactEchart`, or compose `ChartCard.*` for custom toolbars                                                                                               | `apps/web/src/components/charts/expandable-react-echart.tsx`            |
-| Non-chart content that needs the same card chrome and fullscreen | `ExpandableCard.*`                                                                                                                                                  | `apps/web/src/components/layout/expandable-card.tsx`                    |
-| Ranked list row with amount, share, and expandable detail        | `CurrencyRankingItem`, `UnrankedRankingItem`, or `RankingItem.*`                                                                                                    | `apps/web/src/components/donations/ranking-item.tsx`                    |
-| Sortable table column header                                     | `SortableHeader`                                                                                                                                                    | `apps/web/src/components/table/sortable-header.tsx`                     |
-| Short facts as label/value pairs                                 | `KeyValueCard`, `KeyValueRow`, `KeyValueWideRow`                                                                                                                    | `apps/web/src/components/layout/key-value-card.tsx`                     |
-| Headline statistic                                               | `MetaCard`                                                                                                                                                          | `apps/web/src/components/meta-card.tsx`                                 |
-| Party mention (dot + short name, linked)                         | `TextPartyLink` in text and rows; `PartyDot` unlinked; `PartyLink` for custom children                                                                              | `apps/web/src/components/parties/`                                      |
-| Donor mention                                                    | `DonorLink` (renders `DonorName`)                                                                                                                                   | `apps/web/src/components/donors/donor-link.tsx`                         |
-| Title with actions on the right (copy ID, share, cite)           | `TitleRow` + `EntityActionsMenu`                                                                                                                                    | `apps/web/src/components/layout/title-row.tsx`, `components/entity-id/` |
-| Subpage tabs                                                     | `NavigationTabs`                                                                                                                                                    | `apps/web/src/components/tabs.tsx`                                      |
-| Filters                                                          | `DonationFilterSheet` with `FilterChecklistSection`; `FilterEmptyState` when nothing matches                                                                        | `apps/web/src/components/donations-filter/`, `components/filter/`       |
-| Notice beside the content                                        | `InfoAlert`, `SuccessAlert`, `ErrorAlert`, `WarnAlert` (content as children, optional `icon`); `AlertLink` when the whole notice is a link, as in `DetectedCountry` | `apps/web/src/components/alert.tsx`                                     |
-| Link in running text                                             | `TextLink` (site page), `ExternalTextLink` (other site, new tab), `TextAnchor` (`mailto:` and raw data URLs)                                                        | `apps/web/src/components/text-link.tsx`                                 |
-| Translated sentence with embedded components                     | `Translation`                                                                                                                                                       | `apps/web/src/components/translation.tsx`                               |
-| Download and citation blocks                                     | `DataExport`, `CitationGenerator`                                                                                                                                   | `apps/web/src/components/data-export.tsx`, `components/citation/`       |
+| Need                                                             | Component                                                                                                                                                           | Path                                                                     |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Primitive (button, input, dialog, sheet, tooltip, toast, …)      | `@donationwatch/ui/components/*`                                                                                                                                    | `packages/ui/src/components/` (list the directory)                       |
+| Bordered surface; clickable surface                              | `Card` (`variant`: `default` / `action`; `padding`; `render` to make it a `Link`, `section`, or `dl`)                                                               | `@packages/ui/src/components/card.tsx`                                   |
+| Chart with title, tools, fullscreen, and provenance footer       | `ExpandableReactEchart`, or compose `ChartCard.*` for custom toolbars                                                                                               | `@apps/web/src/components/charts/expandable-react-echart.tsx`            |
+| Non-chart content that needs the same card chrome and fullscreen | `ExpandableCard.*`                                                                                                                                                  | `@apps/web/src/components/layout/expandable-card.tsx`                    |
+| Ranked list row with amount, share, and expandable detail        | `CurrencyRankingItem`, `UnrankedRankingItem`, or `RankingItem.*`                                                                                                    | `@apps/web/src/components/donations/ranking-item.tsx`                    |
+| Sortable table column header                                     | `SortableHeader`                                                                                                                                                    | `@apps/web/src/components/table/sortable-header.tsx`                     |
+| Short facts as label/value pairs                                 | `KeyValueCard`, `KeyValueRow`, `KeyValueWideRow`                                                                                                                    | `@apps/web/src/components/layout/key-value-card.tsx`                     |
+| Headline statistic                                               | `MetaCard`                                                                                                                                                          | `@apps/web/src/components/meta-card.tsx`                                 |
+| Party mention (dot + short name, linked)                         | `TextPartyLink` in text and rows; `PartyDot` unlinked; `PartyLink` for custom children                                                                              | `apps/web/src/components/parties/`                                       |
+| Donor mention                                                    | `DonorLink` (renders `DonorName`)                                                                                                                                   | `@apps/web/src/components/donors/donor-link.tsx`                         |
+| Title with actions on the right (copy ID, share, cite)           | `TitleRow` + `EntityActionsMenu`                                                                                                                                    | `@apps/web/src/components/layout/title-row.tsx`, `components/entity-id/` |
+| Subpage tabs                                                     | `NavigationTabs`                                                                                                                                                    | `@apps/web/src/components/tabs.tsx`                                      |
+| Filters                                                          | `DonationFilterSheet` with `FilterChecklistSection`; `FilterEmptyState` when nothing matches                                                                        | `apps/web/src/components/donations-filter/`, `components/filter/`        |
+| Notice beside the content                                        | `InfoAlert`, `SuccessAlert`, `ErrorAlert`, `WarnAlert` (content as children, optional `icon`); `AlertLink` when the whole notice is a link, as in `DetectedCountry` | `@apps/web/src/components/alert.tsx`                                     |
+| Link in running text                                             | `TextLink` (site page), `ExternalTextLink` (other site, new tab), `TextAnchor` (`mailto:` and raw data URLs)                                                        | `@apps/web/src/components/text-link.tsx`                                 |
+| Translated sentence with embedded components                     | `Translation`                                                                                                                                                       | `@apps/web/src/components/translation.tsx`                               |
+| Download and citation blocks                                     | `DataExport`, `CitationGenerator`                                                                                                                                   | `@apps/web/src/components/data-export.tsx`, `components/citation/`       |
 
 Recurring recipes that have no component yet:
 
@@ -259,7 +279,7 @@ Charts are Apache ECharts on canvas, loaded lazily per chart type.
 - **Option builders are pure functions** in `apps/web/src/components/charts/options/` with unit tests beside them; the React component gathers inputs (`useChart()`, `useBrowserBasedLocale()`, `usePartiesMap()`, `useRequiredCountryConfig()`) and passes the option to `ExpandableReactEchart` with its `feature` (`line`, `bar`, `pie`, `treemap`, `sankey`, `scatter`, `map`).
 - **Title and subtitle go in the card header** as translated props; the ECharts canvas holds only the plot. To list a chart in the page TOC, compose `ChartCard.*` and pass `titleId` to `ChartCard.Header`.
 - **Header strip:** `ChartCard.Header` (shared with `ExpandableCard.Header`) renders a fixed-height strip above the title block, holding the donation.watch mark (keeps screenshots attributable) and the tools passed as its children. Tools are icon buttons in that slot; the title block keeps the full card width, so tools that mount late or appear on zoom cause no layout shift.
-- **Colors:** series for a party use that party's color; inflow/outflow cohort charts (e.g. new/returned vs. lost donors) may use emerald/teal for inflow, zinc for baseline, and rose for outflow; multi-cycle comparisons may also use rose for an in-progress series alongside brand indigo (latest) and zinc (older); everything else uses the brand ramp or zinc. Take `backgroundColor`, border colors, and `isDark` from `useChart()` so the canvas matches the card in both schemes. ECharts cannot parse `oklch()` or `var(--…)`: pass hex or `rgb()` strings, and resolve theme variables with `resolveCssVarColor` from `apps/web/src/hooks/use-chart.ts`.
+- **Colors:** series for a party use that party's color; inflow/outflow cohort charts (e.g. new/returned vs. lost donors) may use emerald/teal for inflow, zinc for baseline, and rose for outflow; multi-cycle comparisons may also use rose for an in-progress series alongside brand indigo (latest) and zinc (older); everything else uses the brand ramp or zinc. Take `backgroundColor`, border colors, and `isDark` from `useChart()` so the canvas matches the card in both schemes. ECharts cannot parse `oklch()` or `var(--…)`: pass hex or `rgb()` strings, and resolve theme variables with `resolveCssVarColor` from `@apps/web/src/hooks/use-chart.ts`.
 - **Axes and tooltips** format through the shared builders in `options/shared.ts` and `options/tooltip-html.ts`: compact country currency on value axes, locale dates on time axes.
 - **Height:** pass a pixel `height`; the default `heightMode="screen"` keeps the whole card within the viewport.
 - **Empty data:** return `null` so the section collapses.
