@@ -143,7 +143,7 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
 
       <header
         aria-labelledby="hero-title"
-        className="relative flex min-h-64 flex-row items-center justify-center p-4 pt-14 sm:py-10 sm:pt-20"
+        className="relative flex flex-row items-center justify-center p-4 pt-16 pb-6 sm:min-h-64 sm:py-10 sm:pt-20"
       >
         <div className="z-1 container mx-auto lg:text-center">
           <h1
@@ -153,14 +153,10 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
             DonationWatch
           </h1>
           <p className="mb-4 text-xl sm:text-2xl">{tRoot("title")}</p>
-          <p className="mx-auto mb-4 text-base sm:text-lg lg:max-w-2xl">
+          <p className="mx-auto text-base sm:text-lg lg:max-w-2xl">
             {tRoot("subtitle")}
           </p>
-          <div className="flex justify-center">
-            <div className="inline-block text-left">
-              <DetectedCountry />
-            </div>
-          </div>
+          <DetectedCountry />
         </div>
       </header>
 

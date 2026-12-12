@@ -143,6 +143,45 @@ html.sidebar-collapsed [data-slot="sidebar"][data-state="expanded"] {
   display: none !important;
 }
 
+/* Floating detected-country suggestion popover (Top Layer, zero layout shift) */
+.detected-country-popover {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out,
+    overlay 180ms ease-out,
+    display 180ms ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.detected-country-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .detected-country-popover:popover-open {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* Fallback for browsers without native Popover API */
+@supports not selector(:popover-open) {
+  .detected-country-popover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detected-country-popover {
+    transition: none;
+    transform: none;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: oklch(0.205 0 0);

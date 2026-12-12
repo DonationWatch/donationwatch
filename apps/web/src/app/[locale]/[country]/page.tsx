@@ -138,11 +138,11 @@ export default async function YearsPage(
 
       <section
         aria-labelledby="hero-label"
-        className="relative flex min-h-75 flex-row items-center justify-end p-4 pt-14 sm:min-h-[350px] sm:py-10"
+        className="relative flex flex-row items-center justify-end p-4 pt-14 sm:min-h-[350px] sm:py-10"
       >
-        <div className="z-1 container mx-auto grid items-center max-lg:gap-10 lg:grid-cols-2 lg:gap-2">
+        <div className="z-1 container mx-auto grid items-center max-lg:gap-6 lg:grid-cols-2 lg:gap-2">
           <div className="flex flex-col">
-            <h1 className="mb-6 lg:mt-20">
+            <h1 className="mb-4 sm:mb-6 lg:mt-20">
               <div className="mb-2 flex items-center text-3xl font-semibold tracking-tight">
                 DonationWatch
               </div>
@@ -156,14 +156,8 @@ export default async function YearsPage(
               referencingCountryName={referencingCountryName}
               totals={totals}
             />
-            <div className="space-y-2">
-              <div className="lg:inline-block">
-                <OldDataWarning />
-              </div>
-              <div className="lg:inline-block">
-                <DetectedCountry countryCode={countryConfig.code} />
-              </div>
-            </div>
+            <OldDataWarning />
+            <DetectedCountry countryCode={countryConfig.code} />
           </div>
           <div className="">
             {currentYear ? (

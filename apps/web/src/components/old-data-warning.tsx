@@ -48,7 +48,11 @@ export const OldDataWarning = () => {
   const formattedDate = formatDonationDate(locale, lastDonationDate);
 
   return (
-    <WarnAlert role="alert" icon={Snail} className="inline-flex">
+    <WarnAlert
+      role="alert"
+      icon={Snail}
+      className="mt-4 inline-flex self-start"
+    >
       <span className="whitespace-pre-wrap">
         {t("description", {
           country: getCountryName(countryConfig, tCountries),

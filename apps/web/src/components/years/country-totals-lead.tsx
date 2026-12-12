@@ -31,7 +31,7 @@ export const CountryTotalsLead = ({
   if (count === 0 || firstYear === undefined) return null;
 
   return (
-    <p className="mb-6 max-w-prose">
+    <p className="max-w-prose">
       {t("lead", {
         firstYear,
         country: referencingCountryName,
