@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import {
   type JSX,
   type PropsWithChildren,
+  type RefCallback,
   type RefObject,
   createContext,
   use,
@@ -21,6 +22,7 @@ import {
 import Loading from "@/components/loading/loading";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
+import { useNearViewport } from "@/hooks/use-near-viewport";
 
 import type {
   ChartFeature,
@@ -43,6 +45,8 @@ export type ChartHeightMode = "fixed" | "screen";
 export interface ChartCardState {
   isZoomed: boolean;
   isFiltered: boolean;
+  /** Latched once the chart came near the viewport; survives expand/collapse. */
+  isNearViewport: boolean;
 }
 
 export interface ChartCardActions {
@@ -52,6 +56,8 @@ export interface ChartCardActions {
 
 export interface ChartCardMeta {
   echartsRef: RefObject<EChartsPublicApi | undefined>;
+  /** Attach to the canvas container; latches `state.isNearViewport`. */
+  nearViewportRef: RefCallback<Element>;
   years: string[];
 }
 
@@ -86,6 +92,7 @@ const ChartCardProvider = ({
   isFiltered?: boolean;
 }>) => {
   const [isZoomed, setIsZoomed] = useState(false);
+  const [isNearViewport, nearViewportRef] = useNearViewport();
   const echartsRef = useRef<EChartsPublicApi>(undefined);
   const filterContext = use(FilterContext);
   const isFiltered = isFilteredProp ?? filterContext?.state.isFiltered ?? false;
@@ -103,9 +110,9 @@ const ChartCardProvider = ({
     <ExpandableCard.Provider title={title}>
       <ChartCardContext
         value={{
-          state: { isZoomed, isFiltered },
+          state: { isZoomed, isFiltered, isNearViewport },
           actions: { handleZoom, resetZoom },
-          meta: { echartsRef, years },
+          meta: { echartsRef, nearViewportRef, years },
         }}
       >
         {children}
@@ -165,13 +172,21 @@ const ChartCardCanvas = ({
     state: { isExpanded },
   } = useExpandableCardContext();
   const {
+    state: { isNearViewport },
     actions: { handleZoom },
-    meta: { echartsRef },
+    meta: { echartsRef, nearViewportRef },
   } = useChartCardContext();
   const browserBasedLocale = useBrowserBasedLocale();
+  // Mount ECharts only once the chart nears the viewport (or is expanded),
+  // so offscreen charts don't load feature chunks or allocate canvases.
+  const shouldMount = isNearViewport || isExpanded;
 
   return (
     <div
+      ref={nearViewportRef}
+      // Marks the placeholder of a chart that waits to be scrolled near, not
+      // for data, so scripts/read-section-texts.ts does not wait on it
+      data-chart-deferred={shouldMount ? undefined : ""}
       style={
         isExpanded
           ? undefined
@@ -185,17 +200,21 @@ const ChartCardCanvas = ({
           : "flex w-full grow items-center justify-center"
       }
     >
-      <DynamicEchart
-        ref={echartsRef}
-        feature={feature}
-        option={option}
-        settings={settings}
-        theme={theme}
-        locale={browserBasedLocale}
-        onZrClick={onZrClick}
-        onClick={onClick}
-        onZoom={handleZoom}
-      />
+      {shouldMount ? (
+        <DynamicEchart
+          ref={echartsRef}
+          feature={feature}
+          option={option}
+          settings={settings}
+          theme={theme}
+          locale={browserBasedLocale}
+          onZrClick={onZrClick}
+          onClick={onClick}
+          onZoom={handleZoom}
+        />
+      ) : (
+        <Loading />
+      )}
     </div>
   );
 };
@@ -209,16 +228,23 @@ const ChartCardLoadingCanvas = ({
   heightMode?: ChartHeightMode;
   feature?: ChartFeature;
 }) => {
+  const {
+    state: { isNearViewport },
+    meta: { nearViewportRef },
+  } = useChartCardContext();
+
   useEffect(() => {
+    if (!isNearViewport) return;
     void import("./echart").then((mod) => {
       if (feature) {
         void mod.preloadChartFeature(feature);
       }
     });
-  }, [feature]);
+  }, [feature, isNearViewport]);
 
   return (
     <div
+      ref={nearViewportRef}
       style={{
         height: getChartCanvasHeight(height, heightMode),
       }}

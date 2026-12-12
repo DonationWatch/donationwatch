@@ -15,7 +15,7 @@ export class DonorsPage extends PageObject {
     .describe("Histogram section");
   public readonly histogramChart = new Chart(
     "bar",
-    this.histogramSection.getByTestId("chart"),
+    this.histogramSection,
     this.props,
   );
   public readonly histogramRankingItems =

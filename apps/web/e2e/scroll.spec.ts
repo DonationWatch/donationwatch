@@ -48,7 +48,6 @@ test.describe("Scroll behavior", () => {
     const canvas = interestsSection
       .locator('[data-testid="chart"][data-testid-feature="treemap"] canvas')
       .first();
-    await expect(canvas).toBeVisible();
 
     const tocLink = page.locator(
       'a[data-toc-link][href="#sec-party-interests"]',
@@ -57,6 +56,8 @@ test.describe("Scroll behavior", () => {
     await tocLink.click();
 
     await expect(page.locator("#sec-party-interests").first()).toBeInViewport();
+    // The treemap is below the fold: ECharts mounts only once it nears the viewport.
+    await expect(canvas).toBeVisible();
 
     await expect
       .poll(async () => {

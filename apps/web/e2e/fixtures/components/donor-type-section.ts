@@ -4,12 +4,12 @@ import { Chart } from "./chart";
 export class DonorTypeSection extends LocatorObject {
   public readonly perYearBar: Chart = new Chart(
     "bar",
-    this.locator.getByTestId("chart"),
+    this.locator,
     this.props,
   );
   public readonly treemap: Chart = new Chart(
     "treemap",
-    this.locator.getByTestId("chart"),
+    this.locator,
     this.props,
   );
   public readonly treemapTab = this.locator.getByRole("tab", {

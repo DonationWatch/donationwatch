@@ -23,17 +23,13 @@ export class TimelinePage extends PageObject {
     .describe("Years per year section");
   public readonly timelineChart = new Chart(
     "line",
-    this.timelineSection.getByTestId("chart"),
+    this.timelineSection,
     this.props,
   );
   public readonly monthChart = new Chart(
     "bar",
-    this.perMonthSection.getByTestId("chart"),
+    this.perMonthSection,
     this.props,
   );
-  public readonly yearChart = new Chart(
-    "bar",
-    this.perYearSection.getByTestId("chart"),
-    this.props,
-  );
+  public readonly yearChart = new Chart("bar", this.perYearSection, this.props);
 }

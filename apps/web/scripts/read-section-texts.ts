@@ -21,11 +21,13 @@ export const readSectionTexts = (page: Page): Promise<SectionTexts[]> =>
 
 /**
  * Waits until no section shows a loading spinner (`role="status"`), so the
- * charts and lists that wait for the donations have rendered.
+ * charts and lists that wait for the donations have rendered. Offscreen
+ * charts (`data-chart-deferred`) mount only once scrolled near, so their
+ * placeholders are skipped.
  */
 export const waitForSectionsLoaded = (page: Page, timeout: number) =>
   page.waitForFunction(
     (selector) => document.querySelector(selector) === null,
-    `${SECTION_SELECTOR} [role="status"]`,
+    `${SECTION_SELECTOR} [role="status"]:not([data-chart-deferred] *)`,
     { timeout },
   );

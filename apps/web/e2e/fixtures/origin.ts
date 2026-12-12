@@ -13,14 +13,16 @@ export class OriginPage extends PageObject {
     }),
     this.props,
   );
+  public readonly currentCountrySection = this.page
+    .locator('[aria-labelledby="sec-current-country"]')
+    .describe("Current country section");
   public readonly originMap = new Chart(
     "map",
-    this.page.getByTestId("chart"),
+    this.currentCountrySection,
     this.props,
   );
-  public readonly stateRankingItems = this.page
-    .locator('[aria-labelledby="sec-current-country"]')
-    .getByTestId("ranking-item");
+  public readonly stateRankingItems =
+    this.currentCountrySection.getByTestId("ranking-item");
   public readonly countryRankingItems = this.page
     .locator('[aria-labelledby="sec-other-country"]')
     .getByTestId("ranking-item");

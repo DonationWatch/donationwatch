@@ -18,7 +18,7 @@ export class DonorPage extends PageObject {
   );
   public readonly donationTypeSankey = new Chart(
     "sankey",
-    this.donationTypes.getByTestId("chart"),
+    this.donationTypes,
     this.props,
   );
 }
