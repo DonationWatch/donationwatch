@@ -16,10 +16,15 @@ import {
  * Returns the canonical `dnr_` id for a donor route, or ends the request:
  * 308 for legacy SHA-1 and non-canonical ids (keeping locale and query
  * string), 404 for anything else. The legacy table is only read for 40-hex ids.
+ *
+ * The static donor page passes no `searchParams` (reading them would make it
+ * dynamic). The middleware already 308s or rewrites all non-canonical and
+ * legacy ids (preserving any query string), so the page only hits those
+ * branches as a fallback if middleware is bypassed.
  */
 export const canonicalDonorIdOrRedirect = async (
   params: { locale: ConstLocale; country: TrackedCountry; donorId: string },
-  searchParams: Record<string, string | string[] | undefined>,
+  searchParams: Record<string, string | string[] | undefined> = {},
 ): Promise<DonorId> => {
   const result = classifyDonorIdParam(params.country, params.donorId);
 

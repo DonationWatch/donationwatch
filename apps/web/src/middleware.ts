@@ -6,6 +6,7 @@ import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { LOCALES_SET } from "@donationwatch/core/utils/locales";
 import { NextResponse } from "next/server";
 
+import { entityRouteAction } from "./utils/entity-routes";
 import { getLocale } from "./utils/middleware";
 
 const PATHS_WITHOUT_COUNTRY = [
@@ -25,8 +26,9 @@ const countriesArray = [...COUNTRIES];
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
+  const segments = pathname.split("/");
   // Extract the first path segment: e.g. "/de/germany/2024" -> "de"
-  const firstSegment = pathname.split("/")[1] ?? "";
+  const firstSegment = segments[1] ?? "";
   const pathnameIsMissingLocale = !LOCALES_SET.has(firstSegment as ConstLocale);
 
   // Redirect if there is no locale
@@ -37,26 +39,46 @@ export async function middleware(request: NextRequest) {
 
     // e.g. incoming request is /products
     // The new URL is now /en-US/products
-    return NextResponse.redirect(new URL(url, request.url), {
-      headers: request.headers,
-    });
+    // The target depends on `Accept-Language`, so
+    // shared caches such as the Cloudflare Workers Cache must not store it.
+    return NextResponse.redirect(
+      new URL(`${url}${request.nextUrl.search}`, request.url),
+      {
+        headers: { "Cache-Control": "private, no-store" },
+      },
+    );
   }
 
   const localeRoot = `/${firstSegment}`;
-  const secondSegment = pathname.split("/")[2] ?? "";
+  const secondSegment = segments[2] ?? "";
 
   // `/{locale}/donation/{id}?format=json` -> machine-readable record
   if (
+    segments.length === 4 &&
     secondSegment === "donation" &&
     request.nextUrl.searchParams.get("format") === "json"
   ) {
-    const donationId = pathname.split("/")[3] ?? "";
+    const donationId = segments[3] ?? "";
     const url = new URL(
       `/api/v1/donation/${donationId}?locale=${firstSegment}`,
       request.url,
     );
     return NextResponse.rewrite(url);
   }
+
+  // Donor and donation pages are static and never read the query string, so
+  // id redirects that keep it happen here.
+  const entityAction = entityRouteAction(firstSegment as ConstLocale, pathname);
+  if (entityAction) {
+    const url = new URL(
+      `${entityAction.path}${request.nextUrl.search}`,
+      request.url,
+    );
+    return entityAction.kind === "redirect"
+      ? NextResponse.redirect(url, 308)
+      : NextResponse.rewrite(url);
+  }
+
   const isAllowedWithoutCountry = PATHS_WITHOUT_COUNTRY.includes(secondSegment);
 
   // Allow locale root paths (e.g., /en, /de) to show the homepage
@@ -74,10 +96,10 @@ export async function middleware(request: NextRequest) {
 
       // e.g. incoming request is /de/foo/bar/baz
       // The new URL is now /de/DEFAULT_COUNTRY/foo/bar/baz
-      return NextResponse.redirect(new URL(newUrl, request.url), {
-        headers: request.headers,
-        status: 308,
-      });
+      return NextResponse.redirect(
+        new URL(`${newUrl}${request.nextUrl.search}`, request.url),
+        308,
+      );
     }
   }
 

@@ -2,7 +2,7 @@ import { parseId } from "@donationwatch/core/utils/entity-id";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
 import { notFound, permanentRedirect } from "next/navigation";
 
-import { donorPath, withQuery } from "@/utils/entity-routes";
+import { donorPath, safeDecode, withQuery } from "@/utils/entity-routes";
 
 /**
  * Country-free donor URL (`/{locale}/donor/dnr_de_…`), e.g. a Wikidata
@@ -14,7 +14,8 @@ export default async function CountryFreeDonorPage(
   const params = await props.params;
   if (!isValidLocale(params.locale)) return notFound();
 
-  const parsed = parseId(decodeURIComponent(params.donorId), "dnr");
+  const raw = safeDecode(params.donorId);
+  const parsed = raw === undefined ? null : parseId(raw, "dnr");
   if (!parsed) return notFound();
 
   permanentRedirect(

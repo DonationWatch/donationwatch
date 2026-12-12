@@ -4,12 +4,21 @@ import type { DonationId, DonorId } from "@donationwatch/core/utils/entity-id";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { isLegacyDonorId, parseId } from "@donationwatch/core/utils/entity-id";
+import { isValidCountry } from "@donationwatch/core/utils/validate";
 
 export type DonorIdParam =
   | { kind: "ok"; donorId: DonorId }
   | { kind: "redirect"; donorId: DonorId }
   | { kind: "legacy"; sha1: string }
   | { kind: "notFound" };
+
+export const safeDecode = (segment: string): string | undefined => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return undefined;
+  }
+};
 
 /**
  * Decide what a donor page does with its `[donorId]` route param:
@@ -20,7 +29,10 @@ export const classifyDonorIdParam = (
   country: TrackedCountry,
   param: string,
 ): DonorIdParam => {
-  const raw = decodeURIComponent(param);
+  const raw = safeDecode(param);
+  if (raw === undefined) {
+    return { kind: "notFound" };
+  }
 
   if (isLegacyDonorId(raw)) {
     return { kind: "legacy", sha1: raw.toLowerCase() };
@@ -41,6 +53,66 @@ export const donorPath = (
   country: TrackedCountry,
   donorId: DonorId,
 ): string => `/${locale}/${country}/donor/${donorId}`;
+
+/** Internal dynamic route that resolves a legacy SHA-1 donor id (see middleware). */
+export const legacyDonorPath = (
+  locale: ConstLocale,
+  country: TrackedCountry,
+  sha1: string,
+): string => `/${locale}/${country}/donor-legacy/${sha1}`;
+
+export type EntityRouteAction =
+  | { kind: "redirect"; path: string }
+  | { kind: "rewrite"; path: string };
+
+/**
+ * What the middleware does with a donor or donation URL before a page
+ * renders. The pages are static (edge cached) and cannot read the query
+ * string, so the middleware handles the URLs that must keep it:
+ *
+ * - non-canonical `dnr_`/`txn_` spelling: 308 to the canonical path
+ * - legacy SHA-1 donor id: rewrite to the dynamic `donor-legacy` route, which
+ *   reads the legacy table and 308s with the query string
+ *
+ * Returns `undefined` for every other path. The caller adds the query string.
+ */
+export const entityRouteAction = (
+  locale: ConstLocale,
+  pathname: string,
+): EntityRouteAction | undefined => {
+  const segments = pathname.split("/");
+  // ["", locale, "donation", id]
+  if (segments.length === 4 && segments[2] === "donation") {
+    const raw = safeDecode(segments[3]);
+    const parsed = raw === undefined ? null : parseId(raw, "txn");
+    if (!parsed || parsed.canonical === raw) return undefined;
+    return { kind: "redirect", path: donationPath(locale, parsed.canonical) };
+  }
+
+  // ["", locale, country, "donor", id]
+  if (
+    segments.length === 5 &&
+    segments[3] === "donor" &&
+    isValidCountry(segments[2])
+  ) {
+    const country = segments[2];
+    const result = classifyDonorIdParam(country, segments[4]);
+    if (result.kind === "redirect") {
+      return {
+        kind: "redirect",
+        path: donorPath(locale, country, result.donorId),
+      };
+    }
+    if (result.kind === "legacy") {
+      return {
+        kind: "rewrite",
+        path: legacyDonorPath(locale, country, result.sha1),
+      };
+    }
+  }
+
+  return undefined;
+};
 
 export const donationPath = (
   locale: ConstLocale,

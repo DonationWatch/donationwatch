@@ -42,6 +42,18 @@ import { DonorClientPage } from "./donor-client-page";
 import { DonorPageHead } from "./donor-page-head";
 import { canonicalDonorIdOrRedirect } from "./resolve-donor-id";
 
+// Canonical `dnr_` pages render the same for every visitor. No donor is
+// prerendered (empty params), but `revalidate = false` makes Next render each
+// one on demand as a static page with `s-maxage=31536000` instead of
+// `private, no-store`, so the Cloudflare Workers Cache can serve it. That
+// cache resets on every deploy.
+export const dynamicParams = true;
+export const revalidate = false;
+
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/donor/[donorId]">,
 ): Promise<Metadata> {
@@ -52,10 +64,11 @@ export async function generateMetadata(
   setRequestLocale(params.locale);
 
   const { locale, country } = params;
-  const donorId = await canonicalDonorIdOrRedirect(
-    { locale, country, donorId: params.donorId },
-    await props.searchParams,
-  );
+  const donorId = await canonicalDonorIdOrRedirect({
+    locale,
+    country,
+    donorId: params.donorId,
+  });
 
   const [
     tCountries,
@@ -180,14 +193,11 @@ export default async function DonorPageLayout(
   if (!isValidCountry(params.country)) return notFound();
   setRequestLocale(params.locale);
 
-  const donorId = await canonicalDonorIdOrRedirect(
-    {
-      locale: params.locale,
-      country: params.country,
-      donorId: params.donorId,
-    },
-    await props.searchParams,
-  );
+  const donorId = await canonicalDonorIdOrRedirect({
+    locale: params.locale,
+    country: params.country,
+    donorId: params.donorId,
+  });
 
   const [donations, donorMeta, countryConfig, tCommon] = await Promise.all([
     getDonationsByDonorId(params.country, donorId),

@@ -1,6 +1,7 @@
 import { parseId } from "@donationwatch/core/utils/entity-id";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
 
+import { safeDecode } from "@/utils/entity-routes";
 import { loadDonationRecord } from "@/utils/load-donation-record";
 
 /**
@@ -16,7 +17,8 @@ export async function GET(
   const locale =
     requestedLocale && isValidLocale(requestedLocale) ? requestedLocale : "en";
 
-  const parsed = parseId(decodeURIComponent(donationId), "txn");
+  const raw = safeDecode(donationId);
+  const parsed = raw === undefined ? null : parseId(raw, "txn");
   if (!parsed) {
     return Response.json(
       { error: "invalid_id", message: "Not a valid txn_ donation id." },
@@ -38,6 +40,11 @@ export async function GET(
   }
 
   return Response.json(loaded.record, {
-    headers: { "X-Robots-Tag": "noindex" },
+    headers: {
+      "X-Robots-Tag": "noindex",
+      // the record only changes with a deploy, and the Cloudflare Workers
+      // Cache resets on every deploy
+      "Cache-Control": "public, s-maxage=31536000, max-age=3600",
+    },
   });
 }

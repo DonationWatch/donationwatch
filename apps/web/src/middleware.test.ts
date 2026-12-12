@@ -28,6 +28,12 @@ test("redirects with locale if missing", async () => {
       "/germany/2024/donors",
       "https://example.com/en/germany/2024/donors",
     ],
+    [
+      "de-DE",
+      307,
+      "/germany/donor/3b2c6e3b3c3e1f7a0d7c8b6a5f4e3d2c1b0a9f8e?ref=test",
+      "https://example.com/de/germany/donor/3b2c6e3b3c3e1f7a0d7c8b6a5f4e3d2c1b0a9f8e?ref=test",
+    ],
 
     ["de-DE", 200, "/en/germany/2024/donors", null],
   ];
@@ -36,12 +42,20 @@ test("redirects with locale if missing", async () => {
     const request = {
       url: new URL(`https://example.com${path}`),
       nextUrl: new URL(`https://example.com${path}`),
-      headers: new Headers({ "accept-language": lang }),
+      headers: new Headers({
+        "accept-language": lang,
+        cookie: "session=secret",
+      }),
     } as unknown as NextRequest;
     const response = await middleware(request);
 
     expect(response?.status).toEqual(statusCode);
     expect(response?.headers.get("location")).toEqual(expectedLocation);
+    if (statusCode === 307) {
+      expect(response?.headers.get("cache-control")).toBe("private, no-store");
+      expect(response?.headers.get("cookie")).toBeNull();
+      expect(response?.headers.get("accept-language")).toBeNull();
+    }
   }
 });
 
@@ -50,6 +64,11 @@ test("adds country if it's missing", async () => {
     ["/de/about", 200, null],
     ["/de", 200, null],
     ["/en/2024/overview", 308, "https://example.com/en/germany/2024/overview"],
+    [
+      "/en/2024/overview?party=CDU",
+      308,
+      "https://example.com/en/germany/2024/overview?party=CDU",
+    ],
     // country-free id routes: the country comes from the id
     ["/en/donor/dnr_de_b653ekt4vp4ekqzq", 200, null],
     ["/en/donation/txn_de_b4w3ytejee3y14pc", 200, null],
@@ -61,12 +80,19 @@ test("adds country if it's missing", async () => {
     const request = {
       url: new URL(`https://example.com${path}`),
       nextUrl: new URL(`https://example.com${path}`),
-      headers: new Headers(),
+      headers: new Headers({
+        cookie: "session=secret",
+        "cache-control": "public, s-maxage=3600",
+      }),
     } as unknown as NextRequest;
     const response = await middleware(request);
 
     expect(response?.status).toEqual(status);
     expect(response?.headers.get("location")).toEqual(expected);
+    if (status === 308) {
+      expect(response?.headers.get("cookie")).toBeNull();
+      expect(response?.headers.get("cache-control")).toBeNull();
+    }
   }
 });
 
@@ -104,5 +130,55 @@ test("serves donation pages as JSON with ?format=json", async () => {
 
   expect(response.headers.get("x-middleware-rewrite")).toBe(
     "https://example.com/api/v1/donation/txn_de_b4w3ytejee3y14pc?locale=de",
+  );
+});
+
+test("redirects non-canonical entity ids and rewrites legacy sha1 donors, preserving query strings", async () => {
+  const sha1 = "3b2c6e3b3c3e1f7a0d7c8b6a5f4e3d2c1b0a9f8e";
+
+  const nonCanonicalDonorReq = {
+    url: new URL(
+      "https://example.com/de/germany/donor/DNR-DE-B653-EKT4-VP4E-KQZQ?ref=test",
+    ),
+    nextUrl: new URL(
+      "https://example.com/de/germany/donor/DNR-DE-B653-EKT4-VP4E-KQZQ?ref=test",
+    ),
+    headers: new Headers({ cookie: "session=secret" }),
+  } as unknown as NextRequest;
+  const donorRes = await middleware(nonCanonicalDonorReq);
+  expect(donorRes.status).toBe(308);
+  expect(donorRes.headers.get("location")).toBe(
+    "https://example.com/de/germany/donor/dnr_de_b653ekt4vp4ekqzq?ref=test",
+  );
+  expect(donorRes.headers.get("cookie")).toBeNull();
+
+  const nonCanonicalDonationReq = {
+    url: new URL(
+      "https://example.com/en/donation/TXN_DE_B4W3YTEJEE3Y14PC?ref=test",
+    ),
+    nextUrl: new URL(
+      "https://example.com/en/donation/TXN_DE_B4W3YTEJEE3Y14PC?ref=test",
+    ),
+    headers: new Headers(),
+  } as unknown as NextRequest;
+  const donationRes = await middleware(nonCanonicalDonationReq);
+  expect(donationRes.status).toBe(308);
+  expect(donationRes.headers.get("location")).toBe(
+    "https://example.com/en/donation/txn_de_b4w3ytejee3y14pc?ref=test",
+  );
+
+  const legacyDonorReq = {
+    url: new URL(
+      `https://example.com/en/germany/donor/${sha1.toUpperCase()}?ref=test`,
+    ),
+    nextUrl: new URL(
+      `https://example.com/en/germany/donor/${sha1.toUpperCase()}?ref=test`,
+    ),
+    headers: new Headers(),
+  } as unknown as NextRequest;
+  const legacyRes = await middleware(legacyDonorReq);
+  expect(legacyRes.status).toBe(200);
+  expect(legacyRes.headers.get("x-middleware-rewrite")).toBe(
+    `https://example.com/en/germany/donor-legacy/${sha1}?ref=test`,
   );
 });

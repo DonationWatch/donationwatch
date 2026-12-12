@@ -24,6 +24,7 @@ const SEGMENT_SAMPLES: Record<string, string> = {
   partyId: "CSU",
   donorId: "warmup",
   donationId: "warmup",
+  sha1: "warmup",
 };
 
 const WARMUP_TIMEOUT_MS = 5 * 60 * 1000;

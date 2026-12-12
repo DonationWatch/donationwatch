@@ -39,11 +39,21 @@ import {
   donorPath,
   methodologyIdentifiersPath,
   partyPath,
-  withQuery,
+  safeDecode,
 } from "@/utils/entity-routes";
 import { loadDonationRecord } from "@/utils/load-donation-record";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
+
+// No donation is prerendered (empty params). Each one renders on demand with
+// `s-maxage=86400`, so the Cloudflare Workers Cache keeps it for a day, which
+// matches the daily `retrieved` date below.
+export const dynamicParams = true;
+export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/donation/[donationId]">,
@@ -52,7 +62,8 @@ export async function generateMetadata(
   if (!isValidMetadataLocale(params.locale)) return notFoundMetadata;
   setRequestLocale(params.locale);
 
-  const parsed = parseId(decodeURIComponent(params.donationId), "txn");
+  const raw = safeDecode(params.donationId);
+  const parsed = raw === undefined ? null : parseId(raw, "txn");
   if (!parsed) return notFoundMetadata;
 
   const loaded = await loadDonationRecord(params.locale, parsed.canonical);
@@ -95,17 +106,14 @@ export default async function DonationPage(
   setRequestLocale(params.locale);
   const locale = params.locale;
 
-  const raw = decodeURIComponent(params.donationId);
-  const parsed = parseId(raw, "txn");
+  const raw = safeDecode(params.donationId);
+  const parsed = raw === undefined ? null : parseId(raw, "txn");
   // unknown ids and withdrawn records render the segment's not-found page
   if (!parsed) return notFound();
+  // the middleware already 308s non-canonical ids with their query string;
+  // reading `searchParams` here would make this static page dynamic
   if (parsed.canonical !== raw) {
-    return permanentRedirect(
-      withQuery(
-        donationPath(locale, parsed.canonical),
-        await props.searchParams,
-      ),
-    );
+    return permanentRedirect(donationPath(locale, parsed.canonical));
   }
 
   const loaded = await loadDonationRecord(locale, parsed.canonical);

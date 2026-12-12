@@ -3,7 +3,12 @@ import type { DonorId } from "@donationwatch/core/utils/entity-id";
 import { TrackedCountry } from "@donationwatch/core/types/country";
 import { describe, expect, test } from "vitest";
 
-import { classifyDonorIdParam, donorPath, withQuery } from "./entity-routes";
+import {
+  classifyDonorIdParam,
+  donorPath,
+  entityRouteAction,
+  withQuery,
+} from "./entity-routes";
 
 const SHA1 = "3b2c6e3b3c3e1f7a0d7c8b6a5f4e3d2c1b0a9f8e";
 const DNR = "dnr_de_b653ekt4vp4ekqzq" as DonorId;
@@ -42,14 +47,17 @@ describe("classifyDonorIdParam", () => {
     });
   });
 
-  test.each(["", "foo", "txn_de_b4w3ytejee3y14pc", "pty_de_fngsrhz377scz2d0"])(
-    "%j is not found",
-    (input) => {
-      expect(classifyDonorIdParam(TrackedCountry.germany, input)).toEqual({
-        kind: "notFound",
-      });
-    },
-  );
+  test.each([
+    "",
+    "foo",
+    "%E0%A4%A",
+    "txn_de_b4w3ytejee3y14pc",
+    "pty_de_fngsrhz377scz2d0",
+  ])("%j is not found", (input) => {
+    expect(classifyDonorIdParam(TrackedCountry.germany, input)).toEqual({
+      kind: "notFound",
+    });
+  });
 });
 
 describe("donorPath", () => {
@@ -67,5 +75,45 @@ describe("donorPath", () => {
     expect(withQuery(donorPath("en", TrackedCountry.germany, DNR), {})).toBe(
       `/en/germany/donor/${DNR}`,
     );
+  });
+});
+
+describe("entityRouteAction", () => {
+  const TXN = "txn_de_b653ekt4vp4ekqzq";
+
+  test("a canonical donor or donation id needs no action", () => {
+    expect(entityRouteAction("en", `/en/germany/donor/${DNR}`)).toBeUndefined();
+    expect(entityRouteAction("en", `/en/donation/${TXN}`)).toBeUndefined();
+  });
+
+  test("a non-canonical donor id redirects to the canonical page", () => {
+    expect(
+      entityRouteAction("de", "/de/germany/donor/DNR-DE-B653-EKT4-VP4E-KQZQ"),
+    ).toEqual({ kind: "redirect", path: `/de/germany/donor/${DNR}` });
+  });
+
+  test("a non-canonical donation id redirects to the canonical page", () => {
+    expect(
+      entityRouteAction("en", `/en/donation/${TXN.toUpperCase()}`),
+    ).toEqual({ kind: "redirect", path: `/en/donation/${TXN}` });
+  });
+
+  test("a legacy sha1 donor id is rewritten to the dynamic legacy route", () => {
+    expect(
+      entityRouteAction("en", `/en/germany/donor/${SHA1.toUpperCase()}`),
+    ).toEqual({ kind: "rewrite", path: `/en/germany/donor-legacy/${SHA1}` });
+  });
+
+  test("unknown ids, other routes and malformed escapes are left to the page", () => {
+    expect(entityRouteAction("en", "/en/germany/donor/nope")).toBeUndefined();
+    expect(entityRouteAction("en", `/en/austria/donor/${DNR}`)).toBeUndefined();
+    expect(
+      entityRouteAction("en", "/en/nowhere/donor/" + SHA1),
+    ).toBeUndefined();
+    expect(
+      entityRouteAction("en", "/en/germany/donor/%E0%A4%A"),
+    ).toBeUndefined();
+    expect(entityRouteAction("en", "/en/donation/%E0%A4%A")).toBeUndefined();
+    expect(entityRouteAction("en", "/en/germany/2024")).toBeUndefined();
   });
 });

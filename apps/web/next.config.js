@@ -58,6 +58,27 @@ const nextConfig = {
     // remove sourcemaps https://opennext.js.org/aws/common_issues#remove-sourcemaps
     "*": ["./**/*.js.map", "./**/*.mjs.map", "./**/*.cjs.map"],
   },
+  // Next.js serves metadata routes with `max-age=0, must-revalidate`. They only
+  // change with a deploy, and the Cloudflare Workers Cache resets on every
+  // deploy, so the edge may keep them for a year. Browsers keep them briefly.
+  headers() {
+    const edgeCached = (source, maxAge) => ({
+      source,
+      headers: [
+        {
+          key: "Cache-Control",
+          value: `public, max-age=${maxAge}, s-maxage=31536000`,
+        },
+      ],
+    });
+    return [
+      edgeCached("/robots.txt", 3600),
+      edgeCached("/apple-icon.png", 86400),
+      // Match the 2-letter locale pattern excluded in `middleware.ts` so this
+      // public cache header never overlaps with the `Accept-Language` redirect.
+      edgeCached("/sitemap/:id([a-z]{2}).xml", 3600),
+    ];
+  },
   rewrites() {
     return {
       beforeFiles: isFakeDataset

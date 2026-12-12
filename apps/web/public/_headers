@@ -1,2 +1,33 @@
+# Content-hashed build output: never changes under the same URL.
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Generated data and docs change with each deploy. The app requests `/data/*`
+# with a `?t=<build>` query, so a deploy changes those URLs. Bulk downloads and
+# other unversioned URLs may be up to an hour stale after a deploy.
+/data/*
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/schema/*
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/.well-known/*
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/llms.txt
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/sitemap_index.xml
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/sitemap-global.xml
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+
+# Unversioned files that seldom change.
+/geojson/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/flags/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/img/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/favicon.ico
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/favicon-dark.svg
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/icons.svg
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
