@@ -559,8 +559,7 @@ export abstract class DataLoader {
     let extractedDonations = extractedData
       .filter((d) => {
         // Filter out donations before minimumProcessedYear
-        if (d[DonationField.Date].substring(0, 4) < this.minimumProcessedYear)
-          return false;
+        if (donationYear(d) < this.minimumProcessedYear) return false;
 
         // Filter out lower than minPublicDonationAmount
         // Uses absolute value to also filter out negative donations below the threshold

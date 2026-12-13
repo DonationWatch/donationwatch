@@ -5,6 +5,7 @@ import type { PartyYearStatsByYear } from "../types/party-stats";
 
 import { PartyField } from "../types/party";
 import { PartyStatField } from "../types/party-stats";
+import { toIsoDate } from "./date";
 import { Features, hasFeature } from "./features";
 
 export const getLongName = (party: Party): string =>
@@ -132,9 +133,7 @@ export const lastPartyStatsDonation = (
     lastDonation += "-12-31";
   }
 
-  const buildIsoString = new Date(buildTimestamp)
-    .toISOString()
-    .substring(0, "2020-01-01".length);
+  const buildIsoString = toIsoDate(buildTimestamp);
 
   if (lastDonation && lastDonation > buildIsoString) {
     // if the last donation is after the build date, use the build date

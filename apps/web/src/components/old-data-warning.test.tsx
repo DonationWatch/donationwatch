@@ -1,6 +1,7 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 
 import { OLD_DATA_MONTHS_THRESHOLD } from "@donationwatch/core/utils/config";
+import { toIsoDate } from "@donationwatch/core/utils/date";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
@@ -55,7 +56,7 @@ describe("OldDataWarning date logic", () => {
     // OLD_DATA_MONTHS_THRESHOLD months ago is old. Let's calculate a date older than it.
     const olderDate = new Date("2026-07-16T12:00:00Z");
     olderDate.setMonth(olderDate.getMonth() - (OLD_DATA_MONTHS_THRESHOLD + 2));
-    const olderDateStr = olderDate.toISOString().slice(0, 10);
+    const olderDateStr = toIsoDate(olderDate);
 
     const result = checkOldData(olderDateStr);
     expect(result.isOld).toBe(true);

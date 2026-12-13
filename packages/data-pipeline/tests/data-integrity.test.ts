@@ -3,6 +3,7 @@ import type { Donation } from "@donationwatch/core/types/donation";
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
+import { donationYear } from "@donationwatch/core/utils/date";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getWikiArticles } from "@donationwatch/data/loader/wiki";
 import fs from "node:fs/promises";
@@ -41,9 +42,7 @@ describe.each(countryConfigs)(
       expect(donations.length).toBeGreaterThan(0);
 
       const years = new Set(
-        donations.map((d) =>
-          parseInt(d[DonationField.Date].substring(0, 4), 10),
-        ),
+        donations.map((d) => parseInt(donationYear(d), 10)),
       );
 
       const yearsArray = Array.from(years);

@@ -4,6 +4,7 @@ import type { DonateAction, WithContext } from "schema-dts";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { BRAND_COLOR } from "@donationwatch/core/utils/config";
+import { toIsoDate } from "@donationwatch/core/utils/date";
 import { parseId } from "@donationwatch/core/utils/entity-id";
 import {
   formatCountryCurrency,
@@ -134,7 +135,7 @@ export default async function DonationPage(
     getParty(countryConfig.id, record.party.receiverId)?.[PartyField.Color] ??
     BRAND_COLOR;
   const date = formatDonationDate(locale, record.date);
-  const retrieved = new Date().toISOString().slice(0, 10);
+  const retrieved = toIsoDate();
   const isAnonymized = record.donor.type === DonorType.AnonymizedDonor;
 
   const jsonLd: WithContext<DonateAction> = {

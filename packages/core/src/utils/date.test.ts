@@ -2,7 +2,20 @@ import { describe, expect, test } from "vitest";
 
 import type { IsoDate } from "../types/brand";
 
-import { adjustDays, isYearInProgress, preliminaryPeriod } from "./date";
+import {
+  adjustDays,
+  isYearInProgress,
+  preliminaryPeriod,
+  toIsoDate,
+} from "./date";
+
+describe("toIsoDate", () => {
+  test("formats Date and epoch ms as YYYY-MM-DD in UTC", () => {
+    const d = new Date("2026-12-13T23:59:59Z");
+    expect(toIsoDate(d)).toBe("2026-12-13");
+    expect(toIsoDate(d.getTime())).toBe("2026-12-13");
+  });
+});
 
 describe("adjustDays", () => {
   test(`works`, async () => {

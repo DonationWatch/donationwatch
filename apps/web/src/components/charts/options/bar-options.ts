@@ -54,7 +54,7 @@ export function buildDonationPerMonthBarOption({
   resolution = "month",
 }: DonationPerMonthBarInput): EChartsOption {
   const leftmostYear = limitToFirstDateYear
-    ? donations[0][DonationField.Date].substring(0, 4)
+    ? donationYear(donations[0])
     : years.at(0)!;
   const rightmostYear = years.at(-1)!;
   const yearsCount = years.length;

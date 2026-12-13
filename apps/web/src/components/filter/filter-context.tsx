@@ -11,6 +11,7 @@ import {
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { BRAND_COLOR } from "@donationwatch/core/utils/config";
+import { donationYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { createParser, useQueryStates, parseAsInteger, throttle } from "nuqs";
 import {
@@ -456,8 +457,7 @@ export const FilterProvider = ({
   const filterDonation = useCallback(
     (donation: Donation): boolean => {
       // 1. Year range filter
-      const dateStr = donation[DonationField.Date];
-      const year = parseInt(dateStr.substring(0, 4), 10);
+      const year = parseInt(donationYear(donation), 10);
       if (year < clampedFrom || year > clampedTo) return false;
 
       // 2. Party filter
@@ -506,8 +506,7 @@ export const FilterProvider = ({
         const amount = d[DonationField.Amount];
         total += amount;
 
-        const dateStr = d[DonationField.Date];
-        const yr = parseInt(dateStr.substring(0, 4), 10);
+        const yr = parseInt(donationYear(d), 10);
         perYear[yr] = (perYear[yr] || 0) + amount;
 
         const receiver = d[DonationField.Receiver];

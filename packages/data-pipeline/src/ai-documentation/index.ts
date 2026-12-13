@@ -1,3 +1,4 @@
+import { toIsoDate } from "@donationwatch/core/utils/date";
 import fs from "fs/promises";
 import path from "path";
 
@@ -39,7 +40,7 @@ const writeWellKnownAi = async () => {
 };
 
 const writeGlobalSitemap = async () => {
-  const lastMod = new Date().toISOString().substring(0, "2020-01-01".length);
+  const lastMod = toIsoDate();
   const globalSitemap = buildGlobalSitemap(lastMod);
   await fs.writeFile(globalSitemapFile, globalSitemap);
 };

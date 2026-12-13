@@ -3,6 +3,7 @@
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { SITE_NAME } from "@donationwatch/core/utils/config";
+import { toIsoDate } from "@donationwatch/core/utils/date";
 import { buttonVariants } from "@donationwatch/ui/components/button";
 import {
   DropdownMenu,
@@ -53,7 +54,7 @@ const generateCitation = (
 
   if (style === "biblatex") {
     // BibLaTeX format requires standard ISO date (YYYY-MM-DD) for urldate
-    const isoDate = now.toISOString().split("T")[0];
+    const isoDate = toIsoDate(now);
     return `@dataset{${SITE_NAME}${currentYear}Data,
 \ttitle = {${title}},
 \tauthor = {{${SITE_NAME}}},

@@ -34,10 +34,16 @@ export const isYearInProgress = (
   );
 };
 
+/** Format a Date or epoch timestamp as a UTC ISO calendar date (`YYYY-MM-DD`). */
+export const toIsoDate = (date: Date | number = new Date()): IsoDate =>
+  (date instanceof Date ? date : new Date(date))
+    .toISOString()
+    .slice(0, 10) as IsoDate;
+
 export const adjustDays = (isoDate: IsoDate, deltaInDays: number): IsoDate => {
   const date = new Date(isoDate + "T00:00:00Z");
   date.setUTCDate(date.getUTCDate() + deltaInDays);
-  return date.toISOString().split("T")[0] as IsoDate;
+  return toIsoDate(date);
 };
 
 export const fillYears = (from: string, to: string): string[] => {

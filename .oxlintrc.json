@@ -12,6 +12,7 @@
     "react",
     "promise"
   ],
+  "jsPlugins": ["./scripts/oxlint-plugins/date-helpers.mjs"],
   "categories": {
     "correctness": "error"
   },
@@ -63,6 +64,8 @@
     "@typescript-eslint/no-unnecessary-type-constraint": "error",
     "@typescript-eslint/no-unsafe-function-type": "error",
     "@typescript-eslint/require-array-sort-compare": "off",
+    "donationwatch/prefer-to-iso-date": "error",
+    "donationwatch/prefer-donation-year": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -100,6 +103,13 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["packages/core/src/utils/date.ts"],
+      "rules": {
+        "donationwatch/prefer-to-iso-date": "off",
+        "donationwatch/prefer-donation-year": "off"
+      }
+    },
     {
       "files": [
         "apps/**/*",

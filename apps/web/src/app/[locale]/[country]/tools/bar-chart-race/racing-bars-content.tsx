@@ -5,6 +5,7 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { donationYear } from "@donationwatch/core/utils/date";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { Button } from "@donationwatch/ui/components/button";
 import { useMemo } from "react";
@@ -109,9 +110,7 @@ export const RacingBarsChart = ({
     }
 
     const yearSet = new Set(selectedYears);
-    return allDonations.filter((d) =>
-      yearSet.has(d[DonationField.Date].substring(0, 4)),
-    );
+    return allDonations.filter((d) => yearSet.has(donationYear(d)));
   }, [allDonations, selectedYears, countryConfig.years.length]);
 
   if (!filteredDonations.length) return tBarChartRace("no_data");

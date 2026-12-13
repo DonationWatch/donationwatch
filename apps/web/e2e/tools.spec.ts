@@ -1,6 +1,7 @@
 import type { Download } from "@playwright/test";
 
 import { PROD_URL, SITE_NAME } from "@donationwatch/core/utils/config";
+import { toIsoDate } from "@donationwatch/core/utils/date";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -30,7 +31,7 @@ test.describe("Tools", () => {
 
       await test.step("copy citation action", async () => {
         const now = new Date();
-        const isoDate = now.toISOString().substring(0, "2020-01-01".length);
+        const isoDate = toIsoDate(now);
         const year = now.getFullYear();
         const country = translations("countries.DE");
         const formattedDate = new Intl.DateTimeFormat(locale, {

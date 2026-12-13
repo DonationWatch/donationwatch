@@ -12,6 +12,7 @@ import {
 import { PartyField } from "@donationwatch/core/types/party";
 import { PROD_URL } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { toIsoDate } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import {
   donationIdFor,
@@ -218,7 +219,7 @@ export function DataExport({ locale, notice }: DataExportProps) {
       format === "csv"
         ? generateCSV(donations, country, partiesMap, t, tCommon)
         : generateJSON(donations, country, partiesMap, t, tCommon, notice);
-    const baseName = `DonationWatch-donations-${country.id}-${new Date().toISOString().split("T")[0]}`;
+    const baseName = `DonationWatch-donations-${country.id}-${toIsoDate()}`;
 
     downloadFile(
       format === "csv" ? "text/csv" : "application/json",

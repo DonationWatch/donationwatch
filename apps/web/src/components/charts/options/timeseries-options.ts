@@ -4,7 +4,7 @@ import type { EChartsOption, LineSeriesOption } from "echarts";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
-import { donationYear } from "@donationwatch/core/utils/date";
+import { donationYear, toIsoDate } from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
   formatDonationDate,
@@ -20,14 +20,9 @@ import {
   buildTimeXAxis,
 } from "./shared";
 
+// Every x position here is a UTC-midnight timestamp (`new Date("2024-05-09")`,
+// `new Date("2024")`), so dates are read back with `toIsoDate` (UTC calendar day).
 type LineDatum = [number | Date, number, string?];
-
-/**
- * Every x position here is a UTC-midnight timestamp (`new Date("2024-05-09")`,
- * `new Date("2024")`), so dates are read back as their UTC calendar day.
- */
-const utcDay = (date: number | Date) =>
-  new Date(date).toISOString().slice(0, 10);
 
 const SYMBOLS = ["circle", "rect", "triangle", "diamond", "pin", "arrow"];
 
@@ -127,13 +122,13 @@ function buildTimeseriesEChartsOption({
         partiesMap[partyId as ReceiverId][PartyField.Short],
     },
     dataZoom: buildSharedDataZoom(locale, minValueSpan, (value) =>
-      formatDonationDate(locale, utcDay(value), "twoDigit"),
+      formatDonationDate(locale, toIsoDate(value), "twoDigit"),
     ),
     tooltip: {
       confine: true,
       trigger: "axis",
       axisPointer: buildSharedAxisPointer(locale, country, (date) =>
-        formatDonationDate(locale, utcDay(date), "monthYear"),
+        formatDonationDate(locale, toIsoDate(date), "monthYear"),
       ),
       formatter: (params) => {
         if (!Array.isArray(params)) return "";
@@ -191,7 +186,7 @@ export function buildDonationSumTimeseriesOption(
     input;
 
   const leftmostYear = limitToFirstDateYear
-    ? donations[0][DonationField.Date].substring(0, 4)
+    ? donationYear(donations[0])
     : years.at(0)!;
   const rightmostYear = years.at(-1)!;
   const isOngoing = parseInt(rightmostYear, 10) >= new Date(now).getFullYear();
@@ -267,7 +262,7 @@ export function buildDonationSumTimeseriesOption(
     formatLineItem: (marker, partyShort, formattedSum) =>
       `${marker} ${partyShort}: ${formattedSum}`,
     formatTooltipHeader: (date) =>
-      `<div style="font-size:14px;color:#666;font-weight:600;line-height:1;margin-bottom:5px">${formatDonationDate(locale, utcDay(date))}</div>`,
+      `<div style="font-size:14px;color:#666;font-weight:600;line-height:1;margin-bottom:5px">${formatDonationDate(locale, toIsoDate(date))}</div>`,
   });
 
   return { option, filteredYearDonationCount, filteredYearDonationSum };
@@ -291,7 +286,7 @@ export function buildDonationStackedTimeseriesOption(
   } = input;
 
   const leftmostYear = limitToFirstDateYear
-    ? donations[0][DonationField.Date].substring(0, 4)
+    ? donationYear(donations[0])
     : years.at(0)!;
   const rightmostYear = years.at(-1)!;
   const isOngoing = parseInt(rightmostYear, 10) >= new Date(now).getFullYear();
@@ -394,7 +389,7 @@ export function buildDonationStackedTimeseriesOption(
     formatTooltipHeader: (date) => {
       const formattedDate = formatDonationDate(
         locale,
-        utcDay(date),
+        toIsoDate(date),
         donationsHaveYearsOnly ? "year" : "long",
       );
       return `<div class="text-sm font-semibold mb-2">${formattedDate}</div>`;

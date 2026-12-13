@@ -278,9 +278,9 @@ const computeLatestYearStats = (
 ): PartyLatestYearStats | undefined => {
   let year: string | undefined;
   for (const donation of partyDonations) {
-    const donationYear = donation[DonationField.Date].slice(0, 4);
-    if (year === undefined || donationYear > year) {
-      year = donationYear;
+    const dYear = donationYear(donation);
+    if (year === undefined || dYear > year) {
+      year = dYear;
     }
   }
   if (year === undefined) return undefined;
