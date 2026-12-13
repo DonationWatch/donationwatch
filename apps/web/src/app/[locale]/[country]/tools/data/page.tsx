@@ -4,12 +4,14 @@ import {
   BASE_URL,
   BMAC_URL,
   CONTACT_MAIL,
-  DATA_LICENSE,
-  DATA_LICENSE_URL,
 } from "@donationwatch/core/utils/config";
 import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { LOCALES } from "@donationwatch/core/utils/locales";
+import {
+  dataLicenseFor,
+  sourceNoticeFor,
+} from "@donationwatch/core/utils/source-terms";
 import {
   isValidCountry,
   isValidLocale,
@@ -30,8 +32,10 @@ import {
   ArticleWithToc,
 } from "@/components/layout/article";
 import { DatasetSchema } from "@/components/schema";
+import { SourceTerms } from "@/components/source-terms";
 import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
+import { dataDateFor } from "@/utils/data-date";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -71,7 +75,7 @@ export async function generateMetadata(
     title: `${tExport("title")} - ${localizedCountryName}`,
     description: tExport("p0", {
       country: localizedCountryName,
-      license: DATA_LICENSE,
+      license: dataLicenseFor(country).name,
     }),
     alternates: generateAlternates(`${country}/tools/data`),
   };
@@ -98,6 +102,7 @@ export default async function Page(
   const firstYear = countryConfig.years.at(0);
   const lastYear = countryConfig.years.at(-1);
   const yearsRange = formatYearsRange(countryConfig.years);
+  const dataLicense = dataLicenseFor(country);
 
   return (
     <CountryScopedIntl locale={params.locale} namespaces={["citation"]}>
@@ -105,7 +110,7 @@ export default async function Page(
         name={`${tExport("title")} - ${localizedCountryName}`}
         description={tExport("p0", {
           country: localizedCountryName,
-          license: DATA_LICENSE,
+          license: dataLicense.name,
         })}
         url={`${BASE_URL}/${locale}/${country}/tools/data`}
         temporalCoverage={
@@ -115,6 +120,7 @@ export default async function Page(
         }
         spatialCoverage={localizedCountryName}
         sourceUrl={countryConfig.source.url}
+        license={dataLicense.url}
       />
       <ArticleWithToc
         tocHeader={{
@@ -134,8 +140,8 @@ export default async function Page(
                 variables={{
                   country: localizedCountryName,
                   license: (
-                    <ExternalTextLink href={DATA_LICENSE_URL}>
-                      {DATA_LICENSE}
+                    <ExternalTextLink href={dataLicense.url}>
+                      {dataLicense.name}
                     </ExternalTextLink>
                   ),
                 }}
@@ -166,20 +172,14 @@ export default async function Page(
                 }}
               />
             </p>
-            <p>
-              <Translation
-                t={tExport}
-                translationId={"license"}
-                variables={{
-                  license: (
-                    <ExternalTextLink href={DATA_LICENSE_URL}>
-                      {DATA_LICENSE}
-                    </ExternalTextLink>
-                  ),
-                }}
-              />
-            </p>
-            <DataExport locale={locale} />
+            <SourceTerms locale={locale} country={country} />
+            <DataExport
+              locale={locale}
+              notice={sourceNoticeFor(country, {
+                dataDate: dataDateFor(country),
+                source: countryConfig.source,
+              })}
+            />
           </div>
         </ArticleSection>
 

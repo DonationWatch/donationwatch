@@ -83,6 +83,17 @@ export const extractDate = (year: string, dateHtml: string[]): string => {
   return `${y}-${m}-${d}`;
 };
 
+interface RawDonationRow {
+  tr: number;
+  columns: string[][];
+  // BT-Drs. number of the row's publication column
+  drucksache?: string;
+}
+
+// "11.12.2024 Drs. 20/14692" -> "20/14692" (electoral term/number)
+export const extractDrucksache = (text: string): string | undefined =>
+  text.match(/Drs\.\s*(\d{1,2}\/\d{1,5})/)?.[1];
+
 export class DeLoader extends DataLoader {
   constructor() {
     super("DE", TrackedCountry.germany);
@@ -555,14 +566,14 @@ export class DeLoader extends DataLoader {
     return donor;
   }
 
-  public parseHtmlToRawDonations(
-    html: string,
-  ): { tr: number; columns: string[][] }[] {
+  public parseHtmlToRawDonations(html: string): RawDonationRow[] {
     const $ = cheerio.load(html);
-    const rawDonationData: { tr: number; columns: string[][] }[] = [];
+    const rawDonationData: RawDonationRow[] = [];
 
     $(".bt-standard-content tbody tr").each((trI, tr) => {
       const rawDonation: string[][] = [];
+      // read before the links are removed: older years link the number
+      const drucksache = extractDrucksache($(tr).text());
       $(tr)
         .find("td")
         .each((tdI, td) => {
@@ -585,14 +596,14 @@ export class DeLoader extends DataLoader {
           });
           rawDonation.push(tdContent);
         });
-      rawDonationData.push({ tr: trI, columns: rawDonation });
+      rawDonationData.push({ tr: trI, columns: rawDonation, drucksache });
     });
 
     return rawDonationData;
   }
 
   public transformRawDonation(
-    data: { tr: number; columns: string[][] },
+    data: RawDonationRow,
     year: string,
   ): ExtractedYearData | undefined {
     const trId = data.tr;
@@ -619,8 +630,15 @@ export class DeLoader extends DataLoader {
       return;
     }
 
+    // rows not yet printed in a Drucksache have none
+    const drucksache =
+      data.drucksache ?? extractDrucksache((donation[4] ?? []).join(""));
+
     return {
       idx: `r${trId}`,
+      ...(drucksache
+        ? { [DonationField.SourceDocument]: drucksache }
+        : undefined),
       [DonationField.Receiver]: receiver as ReceiverId,
       [DonationField.Amount]: toEurFloat(stripEuroDot(donation[1][0])),
       [DonationField.DonorName]: donor,

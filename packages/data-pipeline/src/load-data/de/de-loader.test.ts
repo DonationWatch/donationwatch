@@ -9,7 +9,7 @@ import { beforeEach, expect, test } from "vitest";
 
 import type { ExtractedYearData } from "../data-loader";
 
-import { DeLoader, extractDate } from "./de-loader";
+import { DeLoader, extractDate, extractDrucksache } from "./de-loader";
 
 let loader: DeLoader;
 
@@ -342,6 +342,7 @@ test("parses HTML with span after br in td and does not append to the previous t
         ["10.12.2024"],
         ["11.12.2024 Drs. 20/14692"],
       ],
+      drucksache: "20/14692",
     },
   ]);
 });
@@ -377,4 +378,31 @@ test("parses HTML and ignores anchors (links)", () => {
       ],
     },
   ]);
+});
+
+test("keeps the Drucksache number of a linked publication", () => {
+  const html = `
+    <div class="bt-standard-content">
+      <table>
+        <tbody>
+          <tr>
+            <td><p>CDU</p></td>
+            <td><p>60.000 Euro</p></td>
+            <td><p>Example GmbH<br>Musterweg 1<br>10117 Berlin</p></td>
+            <td><p>01.02.2013</p></td>
+            <td><p>05.02.2013 Drs. <a class="dipLink" href="https://dserver.bundestag.de/btd/17/122/1712267.pdf">17/12267</a></p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+  const [row] = loader.parseHtmlToRawDonations(html);
+  expect(row.drucksache).toBe("17/12267");
+  expect(
+    loader.transformRawDonation(row, "2013")?.[DonationField.SourceDocument],
+  ).toBe("17/12267");
+});
+
+test("leaves out the Drucksache for rows not yet printed in one", () => {
+  expect(extractDrucksache("02.12.2026")).toBeUndefined();
 });

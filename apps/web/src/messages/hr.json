@@ -130,7 +130,7 @@
     "build": "Stanje na dan {date}",
     "build_since": "Od {date}, od {year}",
     "published_by": "Kako je objavio {source}",
-    "charts_license": "Grafikoni licencirani pod {license} s navođenjem izvora"
+    "charts_license": "Grafikoni licencirani pod <licenseLink>{license}</licenseLink> s <attribution>navođenjem izvora</attribution>"
   },
   "header": {
     "home": "Početna stranica",
@@ -1071,7 +1071,6 @@
     "title": "Izvoz podataka",
     "p0": "Preuzmite cjeloviti skup podataka o političkim donacijama za {country} koji se koristi na ovoj stranici. Izvoz uključuje normalizirana imena donatora, iznose, datume i stranke primateljice.",
     "p1": "Važno: Ovo nisu sirovi podaci iz {source}. Ovaj skup podataka sadrži samo donacije koje je naš tim normalizirao i filtrirao. Molimo pogledajte našu {methodology}.",
-    "license": "Licenca: {license}",
     "community": {
       "title": "Koristite ovaj skup podataka?",
       "share": "Bilo da se radi o članku, istraživanju, završnom radu ili vizualizaciji: ako izradite ili objavite nešto koristeći ove podatke, slobodno nam se javite kratkom porukom na {email}.",
@@ -1322,7 +1321,6 @@
       "by_request": "Anonimizirano na zahtjev: {count, plural, one {{formattedCount} ime donatora uklonjeno je} few {{formattedCount} imena donatora uklonjena su} other {{formattedCount} imena donatora uklonjeno je}} na zahtjev, uz očuvanje iznosa transakcija i ukupnih iznosa stranaka."
     },
     "licence": {
-      "output": "Naš kompilirani, normalizirani skup podataka i vizualizacije objavljeni su pod licencom {licence}.",
       "export_prompt": "Za istraživače, novinare i podatkovne znanstvenike, cjeloviti normalizirani skup podataka za zemlju {country} može se preuzeti putem naše stranice {exportLink}, a točna pravila učitavanja i normalizacije mogu se provjeriti u našem {pipelineLink}."
     },
     "version": {
@@ -1495,5 +1493,14 @@
     "source_ref": "Službena referenca",
     "methodology": "Kako nastaju ovi ID-ovi",
     "json": "Strojno čitljivo (JSON)"
+  },
+  "source_terms": {
+    "title": "Licenca",
+    "own": "Naši normalizirani zapisi, identifikatori i vizualizacije objavljeni su pod licencom {license}.",
+    "terms": "Izvorne zapise objavljuje {source} pod ovim uvjetima: {terms}.",
+    "share_alike": "Ti uvjeti zahtijevaju da prerađeni podaci zadrže licencu iste vrste. Zato za zapise ove zemlje vrijedi {license}.",
+    "restricted": "Izvor ograničava ponovnu uporabu svojih zapisa, na primjer u komercijalne svrhe. Naša licenca pokriva samo ono što dodaje DonationWatch. Za svaku ponovnu uporabu zapisa vrijede uvjeti izvora.",
+    "unverified": "Izvor ne objavljuje licencu za svoje zapise. Naša licenca pokriva samo ono što dodaje DonationWatch. Prije ponovne uporabe zapisa obratite se izvoru.",
+    "credit": "Pri ponovnoj uporabi podataka navedite ovu napomenu o izvoru:"
   }
 }

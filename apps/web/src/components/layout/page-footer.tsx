@@ -1,16 +1,11 @@
 "use client";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
-import {
-  BMAC_URL,
-  DATA_LICENSE,
-  DATA_LICENSE_URL,
-} from "@donationwatch/core/utils/config";
+import { BMAC_URL } from "@donationwatch/core/utils/config";
 import { Button } from "@donationwatch/ui/components/button";
 
 import { AppLink } from "@/components/app-link";
 import { SocialLinks } from "@/components/layout/social-links";
-import { Translation } from "@/components/translation";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
 const currentYear = new Date().getFullYear();
@@ -43,24 +38,6 @@ export const PageFooter = ({ locale }: { locale: ConstLocale }) => {
         <div className="self-center text-center sm:text-left">
           <span aria-label={t("copyright")}>&copy;</span> {currentYear}{" "}
           DonationWatch
-          <div className="mt-1 text-xs">
-            <Translation
-              t={t}
-              translationId={"footer.charts_license"}
-              variables={{
-                license: (
-                  <a
-                    href={DATA_LICENSE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary-800 dark:hover:text-primary-400"
-                  >
-                    {DATA_LICENSE}
-                  </a>
-                ),
-              }}
-            />
-          </div>
         </div>
 
         <SocialLinks />

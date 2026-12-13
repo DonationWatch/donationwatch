@@ -5,6 +5,34 @@ import type { Currency, TrackedCountry, TrackedCountryCode } from "./country";
 import type { DonationType } from "./donation";
 import type { DonorType } from "./donor";
 
+// How far the source's terms let its records be reused:
+// - open: no conditions (CC0, public domain, or reuse free by law)
+// - attribution: free reuse if the source's credit line is kept
+// - share-alike: adaptations must keep the source's licence, so our records
+//   for the country cannot be CC BY 4.0
+// - restricted: the source limits reuse (e.g. commercial use) or the data is
+//   used with its permission, so our licence covers only our own contribution
+// - unverified: the source publishes no terms we could confirm
+export type SourceReuse =
+  | "open"
+  | "attribution"
+  | "share-alike"
+  | "restricted"
+  | "unverified";
+
+// The terms the official source publishes its data under.
+export interface SourceTerms {
+  readonly reuse: SourceReuse;
+  // licence or legal basis, with the page that states it where one exists
+  readonly terms?: { readonly name: string; readonly url?: string };
+  // credit line in the wording the source requires (or, without a
+  // requirement, a plain source credit)
+  readonly attribution?: string;
+  // appended to `attribution` where the source asks for the date of the data,
+  // `{date}` is the ISO date of our last data update
+  readonly attributionDate?: string;
+}
+
 // This is the raw country config containing everything relevant to the country.
 // This will get stripped down before being available to the next app.
 export interface CountrySourceConfig {
@@ -16,6 +44,7 @@ export interface CountrySourceConfig {
   readonly lastDonationDate?: string;
   readonly minPublicDonationAmount: number;
   readonly source: { name: string; url: string };
+  // its licence and required credit line are in `utils/source-terms.ts`
   readonly currency: Currency;
   readonly code: TrackedCountryCode;
 

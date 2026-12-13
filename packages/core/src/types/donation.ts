@@ -53,6 +53,10 @@ export const enum DonationField {
   // Counts earlier rows with the same (donor, party, date, amount); only set when > 0.
   // Input of the donation's stable `txn_` id, see utils/entity-id.ts
   DuplicateIndex,
+  // Official publication that lists the donation, where the source publishes
+  // one per row (e.g. the German "BT-Drs." number "20/14692"). Several
+  // donations can share a document, so this is not an id.
+  SourceDocument,
 }
 
 export interface Donation {
@@ -71,4 +75,5 @@ export interface Donation {
   [DonationField.DonorRegistrationNumber]?: string;
   [DonationField.OriginalReceiver]?: string;
   [DonationField.DuplicateIndex]?: number;
+  [DonationField.SourceDocument]?: string;
 }

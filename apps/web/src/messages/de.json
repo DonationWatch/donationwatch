@@ -130,7 +130,7 @@
     "build": "Stand {date}",
     "build_since": "Ab {date}, seit {year}",
     "published_by": "Wie veröffentlicht von {source}",
-    "charts_license": "Diagramme lizenziert unter {license} mit Namensnennung"
+    "charts_license": "Diagramme lizenziert unter <licenseLink>{license}</licenseLink> mit <attribution>Namensnennung</attribution>"
   },
   "header": {
     "home": "Startseite",
@@ -1071,7 +1071,6 @@
     "title": "Datenexport",
     "p0": "Erhalten Sie den vollständigen Datensatz politischer Spenden für {country}, der auf dieser Website verwendet wird. Der Export enthält normalisierte Spendernamen, Beträge, Daten und Empfängerparteien.",
     "p1": "Wichtig: Dies sind nicht die Rohdaten aus {source}. Dieser Datensatz enthält nur Spenden, die von unserem Team normalisiert und gefiltert wurden. Bitte lesen Sie unsere {methodology}.",
-    "license": "Lizenz: {license}",
     "community": {
       "title": "Sie nutzen diesen Datensatz?",
       "share": "Ob Artikel, Recherche, Abschlussarbeit oder Visualisierung: Wenn Sie etwas mit diesen Daten erstellen oder veröffentlichen, freuen wir uns über eine kurze Nachricht an {email}.",
@@ -1322,7 +1321,6 @@
       "by_request": "Auf Anfrage anonymisiert: {count, plural, one {{formattedCount} Spendername wurde} other {{formattedCount} Spendernamen wurden}} auf Antrag entfernt, wobei Transaktionssummen und Parteigesamtwerte vollständig erhalten bleiben."
     },
     "licence": {
-      "output": "Unser aufbereiteter, normalisierter Datensatz und die Visualisierungen stehen unter der {licence}-Lizenz.",
       "export_prompt": "Für Forschende, Journalistinnen und Journalisten sowie Data Scientists kann der vollständige normalisierte Datensatz für {country} über unseren {exportLink} heruntergeladen werden; die genauen Einlese- und Normalisierungsregeln können in unserem {pipelineLink} überprüft werden."
     },
     "version": {
@@ -1495,5 +1493,14 @@
     "source_ref": "Offizielle Referenz",
     "methodology": "Wie diese IDs gebildet werden",
     "json": "Maschinenlesbar (JSON)"
+  },
+  "source_terms": {
+    "title": "Lizenz",
+    "own": "Unsere normalisierten Datensätze, IDs und Visualisierungen stehen unter der Lizenz {license}.",
+    "terms": "Die zugrunde liegenden Daten veröffentlicht {source} unter diesen Bedingungen: {terms}.",
+    "share_alike": "Diese Bedingungen verlangen, dass bearbeitete Daten unter einer gleichartigen Lizenz bleiben. Deshalb gilt für die Datensätze dieses Landes {license}.",
+    "restricted": "Die Quelle schränkt die Weiterverwendung ihrer Daten ein, zum Beispiel für kommerzielle Zwecke. Unsere Lizenz deckt nur ab, was DonationWatch hinzufügt. Für jede Weiterverwendung der Daten gelten die Bedingungen der Quelle.",
+    "unverified": "Die Quelle veröffentlicht keine Lizenz für ihre Daten. Unsere Lizenz deckt nur ab, was DonationWatch hinzufügt. Vor einer Weiterverwendung der Daten sollte die Quelle gefragt werden.",
+    "credit": "Bei Weiterverwendung der Daten ist dieser Quellenhinweis anzugeben:"
   }
 }

@@ -32,6 +32,7 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { TitleRow } from "@/components/layout/title-row";
 import { CountryScope } from "@/components/providers/country-scope";
 import { JsonLdScript } from "@/components/schema";
+import { SourceTerms } from "@/components/source-terms";
 import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { wikidataReference } from "@/utils/donation-record";
 import {
@@ -120,8 +121,9 @@ export default async function DonationPage(
   if (!loaded) return notFound();
 
   const { record, countryConfig } = loaded;
-  const [t, tDonationType, tDonorType] = await Promise.all([
+  const [t, tSourceTerms, tDonationType, tDonorType] = await Promise.all([
     getTranslations({ locale, namespace: "donation" }),
+    getTranslations({ locale, namespace: "source_terms" }),
     getTranslations({ locale, namespace: "donation_type" }),
     getTranslations({ locale, namespace: "donor_type" }),
   ]);
@@ -301,6 +303,14 @@ export default async function DonationPage(
                 </TextAnchor>
               </li>
             </ul>
+          </ArticleSection>
+
+          <ArticleSection id="sec-license" title={tSourceTerms("title")}>
+            <SourceTerms
+              locale={locale}
+              country={record.country}
+              attribution={record.attribution}
+            />
           </ArticleSection>
         </ArticleWithToc>
       </SiteShell>

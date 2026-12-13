@@ -8,11 +8,7 @@ import {
   POLICY_MACRO_DOMAIN_SLUGS,
 } from "@donationwatch/core/types/interests";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
-import {
-  CONTACT_MAIL,
-  DATA_LICENSE,
-  GITHUB_URL,
-} from "@donationwatch/core/utils/config";
+import { CONTACT_MAIL, GITHUB_URL } from "@donationwatch/core/utils/config";
 import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { ENTITY_KINDS } from "@donationwatch/core/utils/entity-id";
@@ -57,9 +53,13 @@ import {
   KeyValueRow,
   KeyValueWideRow,
 } from "@/components/layout/key-value-card";
+import { SourceTerms } from "@/components/source-terms";
 import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
-import { METHODOLOGY_IDENTIFIERS_SECTION_ID } from "@/utils/entity-routes";
+import {
+  METHODOLOGY_IDENTIFIERS_SECTION_ID,
+  METHODOLOGY_LICENSE_SECTION_ID,
+} from "@/utils/entity-routes";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -648,13 +648,12 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 6: Licence & Provenance */}
-        <ArticleSection title={tMethodology("sections.licence")}>
+        <ArticleSection
+          id={METHODOLOGY_LICENSE_SECTION_ID}
+          title={tMethodology("sections.licence")}
+        >
           <div className="space-y-3">
-            <p>
-              {tMethodology("licence.output", {
-                licence: DATA_LICENSE,
-              })}
-            </p>
+            <SourceTerms locale={locale} country={country} />
             <p>
               <Translation
                 t={tMethodology}

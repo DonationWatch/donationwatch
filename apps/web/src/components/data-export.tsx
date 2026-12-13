@@ -2,6 +2,7 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
+import type { SourceNotice } from "@donationwatch/core/utils/source-terms";
 import type { Messages, createTranslator } from "next-intl";
 
 import {
@@ -46,15 +47,38 @@ const entityIds = (country: CountryConfig, donation: Donation) => ({
   partyId: partyIdFor(country, donation[DonationField.Receiver]),
 });
 
+// plain-text companion of the CSV, whose rows cannot carry a notice
+const noticeText = (notice: SourceNotice): string =>
+  [
+    `License: ${notice.license.name} (${notice.license.url})`,
+    "The license covers what DonationWatch adds (normalization, IDs, compilation).",
+    ...(notice.source.reuse === "share-alike"
+      ? [
+          `Because the source uses a share-alike license, this dataset uses ${notice.license.name} instead of CC BY 4.0.`,
+        ]
+      : []),
+    `Source: ${notice.source.name} (${notice.source.url})`,
+    notice.source.terms
+      ? `Source terms: ${[notice.source.terms.name, notice.source.terms.url].filter(Boolean).join(", ")}`
+      : "Source terms: none published",
+    `Source reuse class: ${notice.source.reuse}`,
+    "",
+    "Credit line:",
+    notice.attribution,
+    "",
+  ].join("\n");
+
 function generateJSON(
   donations: Donation[],
   country: CountryConfig,
   partiesMap: PartiesMap,
   t: ReturnType<typeof createTranslator<Messages>>,
   tCommon: StrictNamespacedTranslator<"common">,
+  notice: SourceNotice,
 ): string {
-  return JSON.stringify(
-    donations.map((d) => {
+  return JSON.stringify({
+    ...notice,
+    donations: donations.map((d) => {
       const receiver = d[DonationField.Receiver];
       const donorType = d[DonationField.DonorType];
 
@@ -77,7 +101,7 @@ function generateJSON(
         state: d[DonationField.Address]?.[AddressField.State],
       };
     }),
-  );
+  });
 }
 
 function generateCSV(
@@ -151,7 +175,7 @@ function generateCSV(
   return rows.join("\n");
 }
 
-function downloadCSV(
+function downloadFile(
   mimeType: string,
   fileContent: string,
   fileName: string,
@@ -169,9 +193,10 @@ function downloadCSV(
 
 interface DataExportProps {
   locale: ConstLocale;
+  notice: SourceNotice;
 }
 
-export function DataExport({ locale }: DataExportProps) {
+export function DataExport({ locale, notice }: DataExportProps) {
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const tCountries = useTranslations("countries");
@@ -192,13 +217,18 @@ export function DataExport({ locale }: DataExportProps) {
     const fileContent =
       format === "csv"
         ? generateCSV(donations, country, partiesMap, t, tCommon)
-        : generateJSON(donations, country, partiesMap, t, tCommon);
+        : generateJSON(donations, country, partiesMap, t, tCommon, notice);
+    const baseName = `DonationWatch-donations-${country.id}-${new Date().toISOString().split("T")[0]}`;
 
-    downloadCSV(
+    downloadFile(
       format === "csv" ? "text/csv" : "application/json",
       fileContent,
-      `DonationWatch-donations-${country.id}-${new Date().toISOString().split("T")[0]}.${extension}`,
+      `${baseName}.${extension}`,
     );
+    // the JSON carries the notice itself
+    if (format === "csv") {
+      downloadFile("text/plain", noticeText(notice), `${baseName}-LICENSE.txt`);
+    }
   };
 
   if (error) return <div>{tData("error")}</div>;

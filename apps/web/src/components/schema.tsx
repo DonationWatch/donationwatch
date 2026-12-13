@@ -18,7 +18,6 @@ import {
   GITHUB_ORG,
   SITE_NAME,
   TWITTER_URL,
-  DATA_LICENSE_URL,
 } from "@donationwatch/core/utils/config";
 import {
   getLongName,
@@ -44,6 +43,7 @@ export const DatasetSchema = ({
   temporalCoverage,
   spatialCoverage,
   sourceUrl,
+  license,
 }: {
   name: string;
   description: string;
@@ -51,6 +51,7 @@ export const DatasetSchema = ({
   temporalCoverage: string;
   spatialCoverage: string;
   sourceUrl: string;
+  license: string;
 }) => {
   const jsonLd: WithContext<Dataset> = {
     "@context": "https://schema.org",
@@ -58,7 +59,7 @@ export const DatasetSchema = ({
     name,
     description,
     url,
-    license: DATA_LICENSE_URL,
+    license,
     creator: {
       "@type": "Organization",
       name: SITE_NAME,

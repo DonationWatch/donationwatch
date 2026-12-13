@@ -416,6 +416,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
             [DonationField.OriginalReceiver, "OriginalReceiver"],
             [DonationField.OriginalReceiverIndex, "OriginalReceiverIndex"],
             [DonationField.DuplicateIndex, "DuplicateIndex"],
+            [DonationField.SourceDocument, "SourceDocument"],
           ]),
         },
 
@@ -532,6 +533,12 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               minimum: 1,
               description:
                 "DuplicateIndex: Counts earlier rows with the same donor, party, date and amount; only present when > 0. Input of the donation's `txn_` ID.",
+            },
+            [DonationField.SourceDocument]: {
+              type: "string",
+              description:
+                "SourceDocument: Official document that lists the donation, where the source publishes one per row (Germany: Bundestag printed paper number, BT-Drs.). Several donations can share one document.",
+              example: "20/14692",
             },
             [DonationField.Date]: {
               type: "string",

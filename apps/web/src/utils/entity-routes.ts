@@ -163,9 +163,16 @@ export const withQuery = (
 };
 
 export const METHODOLOGY_IDENTIFIERS_SECTION_ID = "sec-identifiers";
+export const METHODOLOGY_LICENSE_SECTION_ID = "sec-license";
 
 export const methodologyIdentifiersPath = (
   locale: ConstLocale,
   country: TrackedCountry,
 ): string =>
   `/${locale}/${country}/methodology#${METHODOLOGY_IDENTIFIERS_SECTION_ID}`;
+
+export const methodologyLicensePath = (
+  locale: ConstLocale,
+  country: TrackedCountry,
+): string =>
+  `/${locale}/${country}/methodology#${METHODOLOGY_LICENSE_SECTION_ID}`;

@@ -63,8 +63,20 @@ describe("buildDonationRecord", () => {
       url: "https://creativecommons.org/licenses/by/4.0/",
     });
     expect(record.attribution).toBe(
-      "DonationWatch (donation.watch), based on Electoral Commission",
+      "DonationWatch (donation.watch), CC BY 4.0. Electoral Commission, political finance register (https://search.electoralcommission.org.uk/). Contains public sector information licensed under the Open Government Licence v3.0.",
     );
+  });
+
+  test("states the terms of the official source", () => {
+    expect(record.source).toEqual({
+      name: "Electoral Commission",
+      url: "https://example.org/ec",
+      reuse: "attribution",
+      terms: {
+        name: "Open Government Licence v3.0",
+        url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      },
+    });
   });
 
   test("exposes the official source reference where the country has one", () => {
@@ -89,6 +101,43 @@ describe("buildDonationRecord", () => {
     });
     expect(de.sourceRef).toBeUndefined();
     expect(de.sourceRefUrl).toBeUndefined();
+  });
+
+  test("cites the official document and the data date in the credit line", () => {
+    const de = buildDonationRecord({
+      found: {
+        ...found,
+        country: TrackedCountry.germany,
+        donation: {
+          ...found.donation,
+          [DonationField.SourceDocument]: "21/200",
+        },
+      },
+      countryConfig: {
+        ...ukConfig,
+        id: TrackedCountry.germany,
+        code: "DE",
+        features: 0,
+      } as CountryConfig,
+      locale: "en",
+      donorName: "x",
+      partyName: "y",
+    });
+    expect(de.sourceRef).toBe("BT-Drs. 21/200");
+    expect(de.sourceRefUrl).toBe(
+      "https://dserver.bundestag.de/btd/21/002/2100200.pdf",
+    );
+    expect(de.attribution).toMatch(/BT-Drs\. 21\/200\.$/);
+
+    const uk = buildDonationRecord({
+      found,
+      countryConfig: ukConfig,
+      locale: "en",
+      donorName: "x",
+      partyName: "y",
+      dataDate: "2026-12-01",
+    });
+    expect(uk.attribution).toMatch(/Accessed 2026-12-01\.$/);
   });
 });
 

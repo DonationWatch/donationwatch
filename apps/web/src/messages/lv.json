@@ -130,7 +130,7 @@
     "build": "Stāvoklis {date}",
     "build_since": "No {date}, kopš {year}",
     "published_by": "Kā publicējis {source}",
-    "charts_license": "Diagrammas licencētas saskaņā ar {license} ar norādi uz autoru"
+    "charts_license": "Diagrammas licencētas saskaņā ar <licenseLink>{license}</licenseLink> ar <attribution>norādi uz autoru</attribution>"
   },
   "header": {
     "home": "Sākumlapa",
@@ -1071,7 +1071,6 @@
     "title": "Datu eksports",
     "p0": "Iegūstiet pilnu politisko ziedojumu datu kopu par {country}, kas tiek izmantota šajā vietnē. Eksports ietver normalizētus ziedotāju vārdus, summas, datumus un saņēmējpartijas.",
     "p1": "Svarīgi: Tie nav neapstrādātie dati no {source}. Šajā datu kopā ir tikai tie ziedojumi, kurus mūsu komanda ir normalizējusi un filtrējusi. Lūdzu, iepazīstieties ar mūsu {methodology}.",
-    "license": "Licence: {license}",
     "community": {
       "title": "Izmantojat šo datu kopu?",
       "share": "Neatkarīgi no tā, vai tas ir raksts, pētījums, noslēguma darbs vai vizualizācija: ja izveidojat vai publicējat ko balstītu uz šiem datiem, priecāsimies saņemt īsu ziņu uz {email}.",
@@ -1322,7 +1321,6 @@
       "by_request": "Anonimizēts pēc pieprasījuma: pēc pieprasījuma {count, plural, zero {ir noņemti {formattedCount} ziedotāju vārdi} one {ir noņemts {formattedCount} ziedotāja vārds} other {ir noņemti {formattedCount} ziedotāju vārdi}}, saglabājot darījumu summas un partiju kopsummas."
     },
     "licence": {
-      "output": "Mūsu apkopotā datu kopa un vizualizācijas tiek publicētas saskaņā ar {licence} licenci.",
       "export_prompt": "Pētniekiem, žurnālistiem un datu zinātniekiem pilna normalizētā datu kopa valstij {country} ir lejupielādējama mūsu lapā {exportLink}, un precīzus datu ielādes un normalizācijas noteikumus var pārbaudīt mūsu {pipelineLink}."
     },
     "version": {
@@ -1495,5 +1493,14 @@
     "source_ref": "Oficiālā atsauce",
     "methodology": "Kā tiek veidoti šie ID",
     "json": "Mašīnlasāms (JSON)"
+  },
+  "source_terms": {
+    "title": "Licence",
+    "own": "Mūsu normalizētie ieraksti, identifikatori un vizualizācijas ir publicēti ar licenci {license}.",
+    "terms": "Sākotnējos ierakstus publicē {source} ar šādiem noteikumiem: {terms}.",
+    "share_alike": "Šie noteikumi prasa, lai pārveidotie dati saglabātu tāda paša veida licenci. Tāpēc šīs valsts ierakstiem piemēro {license}.",
+    "restricted": "Avots ierobežo savu ierakstu atkalizmantošanu, piemēram, komerciāliem mērķiem. Mūsu licence attiecas tikai uz to, ko pievieno DonationWatch. Jebkurai ierakstu atkalizmantošanai piemēro avota noteikumus.",
+    "unverified": "Avots saviem ierakstiem nav publicējis licenci. Mūsu licence attiecas tikai uz to, ko pievieno DonationWatch. Pirms ierakstu atkalizmantošanas sazinieties ar avotu.",
+    "credit": "Atkalizmantojot datus, norādiet šo atsauci uz avotu:"
   }
 }

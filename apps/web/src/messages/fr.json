@@ -130,7 +130,7 @@
     "build": "Au {date}",
     "build_since": "Au {date}, depuis {year}",
     "published_by": "Publié par {source}",
-    "charts_license": "Graphiques sous licence {license} avec attribution"
+    "charts_license": "Graphiques sous licence <licenseLink>{license}</licenseLink> avec <attribution>attribution</attribution>"
   },
   "header": {
     "home": "Accueil",
@@ -1055,7 +1055,6 @@
     "title": "Exportation de données",
     "p0": "Obtenez le jeu de données complet des dons politiques pour {country}. L'export inclut les noms normalisés, montants, dates et partis bénéficiaires.",
     "p1": "Important : Il ne s'agit pas des données brutes de {source}, mais des données normalisées et filtrées par notre équipe. Voir la {methodology}.",
-    "license": "Licence : {license}",
     "community": {
       "title": "Vous utilisez ce jeu de données ?",
       "share": "Qu’il s’agisse d’un article, d’une étude, d’un mémoire ou d’une visualisation : si vous réalisez ou publiez quelque chose à partir de ces données, n’hésitez pas à nous écrire à {email}.",
@@ -1306,7 +1305,6 @@
       "by_request": "Anonymisé sur demande : {count, plural, one {{formattedCount} nom de donateur a été retiré} other {{formattedCount} noms de donateurs ont été retirés}} sur demande, tout en conservant les montants et totaux par parti."
     },
     "licence": {
-      "output": "Nos données compilées et nos visualisations sont publiées sous licence {licence}.",
       "export_prompt": "Pour les chercheurs, journalistes et data scientists, le jeu de données complet et normalisé pour {country} peut être téléchargé via notre page {exportLink}, et les règles exactes d'ingestion et de normalisation peuvent être vérifiées dans notre {pipelineLink}."
     },
     "version": {
@@ -1479,5 +1477,14 @@
     "source_ref": "Référence officielle",
     "methodology": "Comment ces ID sont construits",
     "json": "Lisible par machine (JSON)"
+  },
+  "source_terms": {
+    "title": "Licence",
+    "own": "Nos données normalisées, nos identifiants et nos visualisations sont publiés sous licence {license}.",
+    "terms": "Les données d'origine sont publiées par {source} selon ces conditions : {terms}.",
+    "share_alike": "Ces conditions imposent que les données adaptées conservent une licence du même type. Les données de ce pays sont donc publiées sous {license}.",
+    "restricted": "La source limite la réutilisation de ses données, par exemple à des fins commerciales. Notre licence ne couvre que ce que DonationWatch ajoute. Les conditions de la source s'appliquent à toute réutilisation des données.",
+    "unverified": "La source ne publie aucune licence pour ses données. Notre licence ne couvre que ce que DonationWatch ajoute. Il convient de consulter la source avant de réutiliser les données.",
+    "credit": "En cas de réutilisation des données, cette mention doit être indiquée :"
   }
 }

@@ -1,6 +1,9 @@
+import type { Download } from "@playwright/test";
+
 import { PROD_URL, SITE_NAME } from "@donationwatch/core/utils/config";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 import { test } from "./util/fixture";
 
@@ -75,6 +78,72 @@ test.describe("Tools", () => {
 \turldate = {${isoDate}}
 }`);
         });
+      });
+    });
+
+    test("downloads CSV with companion LICENSE.txt and wrapped JSON", async ({
+      page,
+      tools,
+    }) => {
+      await expect(tools.dataExport.downloadCSV).toBeEnabled();
+
+      await test.step("CSV triggers dual download with LICENSE.txt", async () => {
+        const downloads: Download[] = [];
+        const onDownload = (download: Download) => {
+          downloads.push(download);
+        };
+        page.on("download", onDownload);
+
+        try {
+          await tools.dataExport.downloadCSV.click();
+          await expect.poll(() => downloads.length).toBe(2);
+        } finally {
+          page.off("download", onDownload);
+        }
+
+        const csvDownload = downloads.find((d) =>
+          /^DonationWatch-donations-germany-\d{4}-\d{2}-\d{2}\.csv$/.test(
+            d.suggestedFilename(),
+          ),
+        );
+        const licenseDownload = downloads.find((d) =>
+          /^DonationWatch-donations-germany-\d{4}-\d{2}-\d{2}-LICENSE\.txt$/.test(
+            d.suggestedFilename(),
+          ),
+        );
+        expect(csvDownload).toBeDefined();
+        expect(licenseDownload).toBeDefined();
+
+        const licensePath = await licenseDownload!.path();
+        expect(licensePath).toBeTruthy();
+        const licenseText = await readFile(licensePath!, "utf8");
+        expect(licenseText).toContain("License: CC BY 4.0");
+        expect(licenseText).toContain("Nutzungsbedingungen DIP");
+        expect(licenseText).toContain("Credit line:");
+      });
+
+      await test.step("JSON download wraps donations with license notice", async () => {
+        const downloadPromise = page.waitForEvent("download");
+        await tools.dataExport.downloadJSON.click();
+        const download = await downloadPromise;
+
+        expect(download.suggestedFilename()).toMatch(
+          /^DonationWatch-donations-germany-\d{4}-\d{2}-\d{2}\.json$/,
+        );
+
+        const jsonPath = await download.path();
+        expect(jsonPath).toBeTruthy();
+        const payload = JSON.parse(await readFile(jsonPath!, "utf8")) as {
+          license: { name: string; url: string };
+          attribution: string;
+          source: { name: string; url: string; reuse: string };
+          donations: unknown[];
+        };
+        expect(payload.license.name).toBe("CC BY 4.0");
+        expect(payload.source.reuse).toBe("attribution");
+        expect(payload.attribution).toContain("Deutscher Bundestag");
+        expect(Array.isArray(payload.donations)).toBe(true);
+        expect(payload.donations.length).toBeGreaterThan(0);
       });
     });
   });

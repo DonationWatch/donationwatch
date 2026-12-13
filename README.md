@@ -10,7 +10,7 @@ A Next.js application for tracking and visualizing political party donations acr
 ## License
 
 - **Code**: Licensed under the [GNU Affero General Public License v3.0](./LICENSE) (AGPL-3.0)
-- **Generated Data** (contents of `packages/data/src/countries/`): Licensed under the [Creative Commons Attribution 4.0 International License](./LICENSE-DATA) (CC BY 4.0)
+- **Generated Data** (contents of `packages/data/src/countries/`): What DonationWatch adds (normalization, IDs, compilation) is licensed under the [Creative Commons Attribution 4.0 International License](./LICENSE-DATA) (CC BY 4.0). The records of each official source stay under that source's terms, which can require a credit line, a share-alike license (Estonia: CC BY-SA 4.0), or restrict reuse. The terms are recorded per country in [`packages/core/src/utils/source-terms.ts`](packages/core/src/utils/source-terms.ts) and listed in [`llms.txt`](https://donation.watch/llms.txt) and on each country's methodology page.
 
 ## Contributing
 

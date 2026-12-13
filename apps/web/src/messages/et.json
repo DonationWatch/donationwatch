@@ -130,7 +130,7 @@
     "build": "Seisund {date}",
     "build_since": "Alates {date}, aastast {year}",
     "published_by": "Nagu avaldanud {source}",
-    "charts_license": "Diagrammid on litsentseeritud {license} alusel viitega autorile"
+    "charts_license": "Diagrammid on litsentseeritud <licenseLink>{license}</licenseLink> alusel <attribution>viitega autorile</attribution>"
   },
   "header": {
     "home": "Koduleht",
@@ -1071,7 +1071,6 @@
     "title": "Andmete eksport",
     "p0": "Hankige sellel saidil kasutatav täielik poliitiliste annetuste andmestik riigi {country} kohta. Eksport sisaldab normaliseeritud annetajate nimesid, summasid, kuupäevi ja saajaparteisid.",
     "p1": "Oluline: Need ei ole {source} toorandmed. See andmestik sisaldab ainult annetusi, mille meie meeskond on normaliseerinud ja filtreerinud. Vaadake palun meie {methodology}.",
-    "license": "Litsents: {license}",
     "community": {
       "title": "Kasutate seda andmestikku?",
       "share": "Olgu selleks artikkel, uurimistöö, lõputöö või visualiseering: kui loote või avaldate nende andmetega midagi, saatke meile julgelt lühike teade aadressile {email}.",
@@ -1322,7 +1321,6 @@
       "by_request": "Taotluse alusel anonümiseeritud: {count, plural, one {{formattedCount} annetaja nimi eemaldati} other {{formattedCount} annetaja nime eemaldati}} taotluse alusel, säilitades summad ja erakondade kogusummad."
     },
     "licence": {
-      "output": "Meie koostatud ja normaliseeritud andmestik ning visualiseeringud on avaldatud litsentsi {licence} all.",
       "export_prompt": "Teadlastele, ajakirjanikele ja andmeteadlastele on riigi {country} täielik normaliseeritud andmestik allalaaditav lehelt {exportLink} ning täpsete sissevõtu- ja normaliseerimisreeglitega saab tutvuda meie lehel {pipelineLink}."
     },
     "version": {
@@ -1495,5 +1493,14 @@
     "source_ref": "Ametlik viide",
     "methodology": "Kuidas need ID-d luuakse",
     "json": "Masinloetav (JSON)"
+  },
+  "source_terms": {
+    "title": "Litsents",
+    "own": "Meie normaliseeritud kirjed, ID-d ja visualiseeringud on avaldatud litsentsi {license} alusel.",
+    "terms": "Algandmed avaldab {source} järgmistel tingimustel: {terms}.",
+    "share_alike": "Need tingimused nõuavad, et töödeldud andmed jääksid sama liiki litsentsi alla. Seetõttu kehtib selle riigi kirjetele {license}.",
+    "restricted": "Allikas piirab oma andmete taaskasutamist, näiteks ärilistel eesmärkidel. Meie litsents hõlmab ainult seda, mida DonationWatch lisab. Andmete igasugusel taaskasutamisel kehtivad allika tingimused.",
+    "unverified": "Allikas ei ole oma andmetele litsentsi avaldanud. Meie litsents hõlmab ainult seda, mida DonationWatch lisab. Enne andmete taaskasutamist võtke ühendust allikaga.",
+    "credit": "Andmete taaskasutamisel lisage see viide allikale:"
   }
 }

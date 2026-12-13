@@ -130,7 +130,7 @@
     "build": "Per {date}",
     "build_since": "Per {date}, siden {year}",
     "published_by": "Som publisert av {source}",
-    "charts_license": "Diagrammer lisensiert under {license} med kildehenvisning"
+    "charts_license": "Diagrammer lisensiert under <licenseLink>{license}</licenseLink> med <attribution>kildehenvisning</attribution>"
   },
   "header": {
     "home": "Hjem",
@@ -1071,7 +1071,6 @@
     "title": "Dataeksport",
     "p0": "Få hele datasettet med politiske donasjoner for {country} som brukes på dette nettstedet. Eksporten inkluderer normaliserte donornavn, beløp, datoer og mottakerpartier.",
     "p1": "Viktig: Dette er ikke rådataene fra {source}. Dette datasettet inneholder kun donasjoner som er normalisert og filtrert av teamet vårt. Se vår {methodology}.",
-    "license": "Lisens: {license}",
     "community": {
       "title": "Bruker du dette datasettet?",
       "share": "Enten det er en artikkel, forskning, oppgave eller visualisering: hvis du lager eller publiserer noe med disse dataene, send gjerne en kort melding til {email}.",
@@ -1322,7 +1321,6 @@
       "by_request": "Anonymisert etter forespørsel: {count, plural, one {{formattedCount} navn} other {{formattedCount} navn}} har blitt fjernet etter forespørsel, mens beløp og partitotaler opprettholdes."
     },
     "licence": {
-      "output": "Vårt sammenstilte, normaliserte datasett og visualiseringer er utgitt under {licence}-lisensen.",
       "export_prompt": "For forskere, journalister og dataforskere kan hele det normaliserte datasettet for {country} lastes ned via vår side {exportLink}, og de nøyaktige innlesings- og normaliseringsreglene kan etterprøves i vår {pipelineLink}."
     },
     "version": {
@@ -1495,5 +1493,14 @@
     "source_ref": "Offisiell referanse",
     "methodology": "Hvordan disse ID-ene lages",
     "json": "Maskinlesbar (JSON)"
+  },
+  "source_terms": {
+    "title": "Lisens",
+    "own": "Våre normaliserte data, ID-er og visualiseringer er utgitt under {license}.",
+    "terms": "De underliggende dataene publiseres av {source} på disse vilkårene: {terms}.",
+    "share_alike": "Disse vilkårene krever at bearbeidede data beholder en lisens av samme type. Derfor gjelder {license} for dataene for dette landet.",
+    "restricted": "Kilden begrenser viderebruk av dataene sine, for eksempel til kommersielle formål. Lisensen vår dekker bare det DonationWatch legger til. Kildens vilkår gjelder for all viderebruk av dataene.",
+    "unverified": "Kilden har ikke publisert noen lisens for dataene sine. Lisensen vår dekker bare det DonationWatch legger til. Kontakt kilden før dataene brukes videre.",
+    "credit": "Ved viderebruk av dataene skal denne kildehenvisningen tas med:"
   }
 }

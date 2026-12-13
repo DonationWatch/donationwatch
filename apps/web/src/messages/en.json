@@ -130,7 +130,7 @@
     "build": "As of {date}",
     "build_since": "As of {date}, since {year}",
     "published_by": "As published by {source}",
-    "charts_license": "Charts licensed {license} with attribution"
+    "charts_license": "Charts licensed <licenseLink>{license}</licenseLink> with <attribution>attribution</attribution>"
   },
   "header": {
     "home": "Homepage",
@@ -1055,7 +1055,6 @@
     "title": "Data export",
     "p0": "Get the complete dataset of political donations for {country} used on this site. The export includes normalized donor names, amounts, dates, and recipient parties.",
     "p1": "Important: This is not the raw data from the {source}. This dataset contains only donations that have been normalized and filtered by our team. Please review our {methodology} section.",
-    "license": "License: {license}",
     "community": {
       "title": "Using this dataset?",
       "share": "Whether it is an article, research paper, thesis, or visualization: if you build or publish something with this data, feel free to send a short note to {email}.",
@@ -1306,7 +1305,6 @@
       "by_request": "Anonymised by request: {count, plural, one {{formattedCount} donor name has been removed} other {{formattedCount} donor names have been removed}} upon request, while preserving transaction sums and party totals."
     },
     "licence": {
-      "output": "Our compiled, normalized dataset and visualizations are released under the {licence} licence.",
       "export_prompt": "For researchers, journalists, and data scientists, the complete normalized dataset for {country} can be downloaded via our {exportLink}, and the exact ingestion and normalization rules can be audited in our {pipelineLink}."
     },
     "version": {
@@ -1479,5 +1477,14 @@
     "source_ref": "Official reference",
     "methodology": "How these IDs are built",
     "json": "Machine-readable (JSON)"
+  },
+  "source_terms": {
+    "title": "License",
+    "own": "Our normalized records, IDs, and visualizations are released under {license}.",
+    "terms": "The underlying records are published by {source} under these terms: {terms}.",
+    "share_alike": "These terms require adapted data to keep the same kind of license, so the records for this country use {license}.",
+    "restricted": "The source limits how its records may be reused, for example for commercial purposes. Our license covers only what DonationWatch adds. The source's terms apply to any reuse of the records.",
+    "unverified": "The source does not publish a license for its records. Our license covers only what DonationWatch adds. Ask the source before reusing the records.",
+    "credit": "If you reuse the data, include this credit line:"
   }
 }

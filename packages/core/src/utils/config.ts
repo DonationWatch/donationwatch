@@ -54,6 +54,10 @@ export const DONOR_TO_PARTY_BY_YEAR = "\uE002";
 
 export const DATA_LICENSE = "CC BY 4.0";
 export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+// for countries whose source licence is share-alike, see `utils/source-terms.ts`
+export const DATA_LICENSE_SHARE_ALIKE = "CC BY-SA 4.0";
+export const DATA_LICENSE_SHARE_ALIKE_URL =
+  "https://creativecommons.org/licenses/by-sa/4.0/";
 
 export const LLMS_URL = `${PROD_URL}/llms.txt`;
 export const OPENAPI_URL = `${PROD_URL}/schema/openapi.json`;

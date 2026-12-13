@@ -130,7 +130,7 @@
     "build": "Status {date}",
     "build_since": "Vanaf {date}, sinds {year}",
     "published_by": "Zoals gepubliceerd door {source}",
-    "charts_license": "Grafieken gelicentieerd onder {license} met vermelding van de bron"
+    "charts_license": "Grafieken gelicentieerd onder <licenseLink>{license}</licenseLink> met <attribution>vermelding van de bron</attribution>"
   },
   "header": {
     "home": "Startpagina",
@@ -1071,7 +1071,6 @@
     "title": "Gegevensexport",
     "p0": "Download de volledige dataset met politieke donaties voor {country} die op deze site wordt gebruikt. De export bevat genormaliseerde donornamen, bedragen, datums en ontvangende partijen.",
     "p1": "Belangrijk: Dit zijn niet de ruwe gegevens van {source}. Deze dataset bevat alleen donaties die door ons team zijn genormaliseerd en gefilterd. Bekijk onze {methodology}.",
-    "license": "Licentie: {license}",
     "community": {
       "title": "Gebruikt u deze dataset?",
       "share": "Of het nu gaat om een artikel, onderzoek, scriptie of visualisatie: als u iets maakt of publiceert met deze gegevens, horen wij graag van u via {email}.",
@@ -1322,7 +1321,6 @@
       "by_request": "Geanonimiseerd op verzoek: {count, plural, one {{formattedCount} donateursnaam is} other {{formattedCount} donateursnamen zijn}} op verzoek verwijderd, waarbij transactiebedragen en partijtotalen behouden blijven."
     },
     "licence": {
-      "output": "Onze samengestelde, genormaliseerde dataset en visualisaties worden vrijgegeven onder de {licence}-licentie.",
       "export_prompt": "Voor onderzoekers, journalisten en data scientists kan de volledige genormaliseerde dataset voor {country} worden gedownload via onze pagina {exportLink}, en kunnen de exacte inlees- en normalisatieregels worden gecontroleerd in onze {pipelineLink}."
     },
     "version": {
@@ -1495,5 +1493,14 @@
     "source_ref": "Officiële referentie",
     "methodology": "Hoe deze ID’s worden opgebouwd",
     "json": "Machineleesbaar (JSON)"
+  },
+  "source_terms": {
+    "title": "Licentie",
+    "own": "Onze genormaliseerde gegevens, ID's en visualisaties zijn beschikbaar onder {license}.",
+    "terms": "De onderliggende gegevens worden door {source} gepubliceerd onder deze voorwaarden: {terms}.",
+    "share_alike": "Deze voorwaarden vereisen dat bewerkte gegevens onder een gelijksoortige licentie blijven. Daarom geldt voor de gegevens van dit land {license}.",
+    "restricted": "De bron beperkt het hergebruik van haar gegevens, bijvoorbeeld voor commerciële doeleinden. Onze licentie dekt alleen wat DonationWatch toevoegt. Voor elk hergebruik van de gegevens gelden de voorwaarden van de bron.",
+    "unverified": "De bron publiceert geen licentie voor haar gegevens. Onze licentie dekt alleen wat DonationWatch toevoegt. Vraag de bron om toestemming vóór hergebruik van de gegevens.",
+    "credit": "Vermeld bij hergebruik van de gegevens deze bronvermelding:"
   }
 }

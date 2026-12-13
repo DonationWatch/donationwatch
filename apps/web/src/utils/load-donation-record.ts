@@ -1,5 +1,6 @@
-import "server-only";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+
+import "server-only";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { DonationField } from "@donationwatch/core/types/donation";
@@ -10,6 +11,8 @@ import { getCountryConfig } from "@donationwatch/data/queries/get-country-config
 import { getDonationById } from "@donationwatch/data/queries/server-loaders";
 import { getTranslations } from "next-intl/server";
 import { cache } from "react";
+
+import { dataDateFor } from "@/utils/data-date";
 
 import { buildDonationRecord, type DonationRecord } from "./donation-record";
 
@@ -48,6 +51,7 @@ export const loadDonationRecord = cache(
           tCommon,
         ),
         partyName: party ? getLongName(party) : receiverId,
+        dataDate: dataDateFor(found.country),
       }),
     };
   },

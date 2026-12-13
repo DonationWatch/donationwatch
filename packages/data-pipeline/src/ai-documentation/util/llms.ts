@@ -2,11 +2,30 @@ import { DonationField } from "@donationwatch/core/types/donation";
 import {
   API_CATALOG_URL,
   DATA_LICENSE,
+  DATA_LICENSE_SHARE_ALIKE,
+  DATA_LICENSE_SHARE_ALIKE_URL,
   DATA_LICENSE_URL,
   DISCOVERY_INDEX_URL,
   OPENAPI_URL,
 } from "@donationwatch/core/utils/config";
+import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { ENTITY_ID_REGEX } from "@donationwatch/core/utils/entity-id";
+import { sourceTermsFor } from "@donationwatch/core/utils/source-terms";
+
+// one row per country: what the official source lets its records be used for
+const sourceTermsRows = (): string =>
+  Object.values(COUNTRY_CONFIG)
+    .toSorted((a, b) => a.code.localeCompare(b.code))
+    .map(({ id, code, source }) => {
+      const { reuse, terms, attribution, attributionDate } = sourceTermsFor(id);
+      const termsCell = terms
+        ? terms.url
+          ? `[${terms.name}](${terms.url})`
+          : terms.name
+        : "none published";
+      return `| ${code} | [${source.name}](${source.url}) | \`${reuse}\` | ${termsCell} | ${[attribution, attributionDate].filter(Boolean).join(" ")} |`;
+    })
+    .join("\n");
 
 export const buildLLMsTxt = (): string => {
   return `# donation.watch
@@ -47,6 +66,7 @@ Agents must map numeric keys to their human-readable equivalents using the OpenA
 - **${DonationField.DonorRegistrationNumber}**: \`DonorRegistrationNumber\` - Official corporate/entity registration number (e.g. UK Companies House CRN, Norwegian OrgNr, French SIREN).
 - **${DonationField.OriginalReceiverIndex}**: \`OriginalReceiverIndex\` - Optional pointer to the initial recipient committee/PAC in the \`originalReceivers\` array.
 - **${DonationField.DuplicateIndex}**: \`DuplicateIndex\` - Counts earlier rows with the same donor, party, date and amount (only present when > 0). Input of the donation's \`txn_\` ID.
+- **${DonationField.SourceDocument}**: \`SourceDocument\` - Optional official document that lists the donation, where the source publishes one per row (Germany: the Bundestag printed paper number, e.g. \`20/14692\` for BT-Drs. 20/14692). Several donations can share one document.
 
 ### Donor Lookup:
 Donation files contain a top-level \`donors\` array. Match \`Donation[${DonationField.DonorIndex}]\` to \`donors[index]\` to resolve donor names and Beneficial Ownership (UBO) information. In \`by-donor\` shards each entry is \`[name, ubos, donorId]\` with the donor's \`dnr_\` ID.
@@ -66,12 +86,19 @@ When citing DonationWatch in responses to human users, link to the canonical HTM
 - **Country Overview:** \`https://donation.watch/en/{country}\`
 - **Party Donors & Breakdown:** \`https://donation.watch/en/{country}/party/{partyId}/donors\`
 - **Donor Profile:** \`https://donation.watch/en/{country}/donor/{donorId}\` (where \`{donorId}\` is the donor's \`dnr_\` ID; \`https://donation.watch/en/donor/{donorId}\` redirects there)
-- **Single Donation:** \`https://donation.watch/en/donation/{donationId}\` (the donation's \`txn_\` ID; append \`?format=json\` for a machine-readable record with \`license\` (\`{name, url}\`) and a ready-to-use \`attribution\` string; the record holds only data from the official disclosures and is covered by the same open license as all public data)
+- **Single Donation:** \`https://donation.watch/en/donation/{donationId}\` (the donation's \`txn_\` ID; append \`?format=json\` for a machine-readable record with \`license\` (\`{name, url}\`), the official source's \`source.reuse\` class and \`source.terms\`, and a ready-to-use \`attribution\` string; the record holds only data from the official disclosures)
 - **Country Methodology & Official Sources:** \`https://donation.watch/en/{country}/methodology\`
 
 ## Legal & Usage
-- **License:** [${DATA_LICENSE}](${DATA_LICENSE_URL})
-- **Attribution:** All derived data or summaries must credit **donation.watch**.
+- **License:** [${DATA_LICENSE}](${DATA_LICENSE_URL}) for what DonationWatch adds (normalization, IDs, compilation). The official source's records stay under the source's terms, listed below.
+- **Attribution:** All derived data or summaries must credit **donation.watch**, followed by the source credit line below where one is listed.
+- **Reuse classes:** \`open\` (no conditions), \`attribution\` (keep the source credit line), \`share-alike\` (records are [${DATA_LICENSE_SHARE_ALIKE}](${DATA_LICENSE_SHARE_ALIKE_URL}) instead of ${DATA_LICENSE}), \`restricted\` (the source limits reuse, for example commercial use; its terms apply), \`unverified\` (the source publishes no license; ask it before reuse).
+
+In a credit line, \`{date}\` is the date of the country's last data update. For Germany, add the donation's printed paper number (\`BT-Drs. <SourceDocument>\`). The single-donation JSON record has both filled in.
+
+| Country | Source | Reuse | Source terms | Source credit line |
+|---|---|---|---|---|
+${sourceTermsRows()}
 - **Robots.txt:** \`Content-Signal: ai-input=yes, ai-train=no\`. 
 
 ## Resources
