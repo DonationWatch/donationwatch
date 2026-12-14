@@ -19,6 +19,7 @@ import { createIntlCache } from "./intl-cache";
  */
 const CURRENCY_FRACTION_DIGITS: Record<Currency, number> = {
   AUD: 2,
+  BRL: 2,
   CAD: 2,
   CHF: 2,
   CZK: 2,

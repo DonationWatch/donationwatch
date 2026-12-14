@@ -102,7 +102,8 @@ interface PaymentReportModel {
 }
 
 let codeCounter = 0;
-const IGNORE_CODE = () => `OVERWRITE_WITH_UPSTREAM_ID_${codeCounter++}`;
+const IGNORE_CODE = (): Uppercase<string> =>
+  `OVERWRITE_WITH_UPSTREAM_ID_${codeCounter++}` as Uppercase<string>;
 
 // util for parallel execution with concurrency limit
 const inParallel = async <T, R>(
@@ -448,13 +449,13 @@ export class UaLoader extends DataLoader {
 
         const existingParty = this.parties[partyName];
         this.parties[partyName] = existingParty
-          ? { ...existingParty, code: doc.party.id }
+          ? { ...existingParty, code: doc.party.id as Uppercase<string> }
           : {
               name: partyName,
               short: partyName,
               color: RANDOM_COLOR_MARKER,
               // patch our party code with the upstream id
-              code: doc.party.id,
+              code: doc.party.id as Uppercase<string>,
             };
 
         return doc.reports

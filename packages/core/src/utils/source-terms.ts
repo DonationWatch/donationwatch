@@ -194,6 +194,15 @@ export const SOURCE_TERMS: Record<TrackedCountry, SourceTerms> = {
     attribution:
       "Source: Federal Election Commission. Information on individual contributors may not be sold or used for soliciting contributions or for commercial purposes (52 U.S.C. § 30111(a)(4)).",
   },
+  [TrackedCountry.brazil]: {
+    reuse: "attribution",
+    terms: {
+      name: "Creative Commons Attribution",
+      url: "https://dadosabertos.tse.jus.br/",
+    },
+    attribution:
+      "Tribunal Superior Eleitoral (TSE), Portal de Dados Abertos (https://dadosabertos.tse.jus.br/), CC BY",
+  },
 };
 
 export interface DataLicense {

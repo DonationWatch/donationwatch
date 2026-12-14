@@ -808,6 +808,36 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       "VI",
     ],
   },
+  [TrackedCountry.brazil]: {
+    id: TrackedCountry.brazil,
+    minYear: "2017",
+    preliminaryDataSince: "2025",
+    features: Features.Date | Features.Donors | Features.DonationType,
+    minPublicDonationAmount: 5_000,
+    currency: "BRL",
+    updateCadence: "annual",
+    source: {
+      name: "Tribunal Superior Eleitoral (TSE)",
+      url: "https://dadosabertos.tse.jus.br/",
+    },
+    legislativeYears: [
+      ["2015", "2016", "2017", "2018"],
+      ["2019", "2020", "2021", "2022"],
+      ["2023", "2024", "2025", "2026"],
+    ],
+    code: "BR",
+    wikiCountry: "en",
+    markers: {
+      label: "Eleições Gerais",
+      dates: ["2018-10-07", "2022-10-02", "2026-10-04"],
+    },
+    states: [],
+    donorFilters: [
+      ".*\\bpartido\\b.*",
+      ".*\\bdiret[oó]rio\\b.*",
+      ".*comiss[aã]o provis[oó]ri[ao].*",
+    ],
+  },
 };
 
 export const COUNTRY_CONFIG_BY_CODE = Object.fromEntries(

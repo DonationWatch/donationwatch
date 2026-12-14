@@ -17,6 +17,7 @@ export const CURRENCY_TO_EUR_RATES: Record<Currency, number> = {
   SEK: 0.088645, // EUR/SEK 11.2810
   ZAR: 0.053278, // EUR/ZAR 18.7695
   USD: 0.89238, // EUR/USD 1.1206
+  BRL: 0.167887, // EUR/BRL 5.9564
 };
 
 export const CURRENCY_RATES_DATE = "2026-09-15";

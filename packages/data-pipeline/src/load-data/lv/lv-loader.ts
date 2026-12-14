@@ -382,7 +382,8 @@ export class LvLoader extends DataLoader {
     "Latvijai un Ventspilij": {
       color: "#00958e",
       name: "Latvijai un Ventspilij",
-      code: "LuV",
+      // Legacy mixed-case code; kept to avoid breaking existing party URLs
+      code: "LuV" as Uppercase<string>,
       short: "LuV",
       wiki: 43162463,
     },

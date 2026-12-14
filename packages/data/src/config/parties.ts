@@ -6,6 +6,7 @@ import type { Party } from "@donationwatch/core/types/party";
 import { PartyField } from "@donationwatch/core/types/party";
 import australia from "@donationwatch/data/countries/australia/parties";
 import austria from "@donationwatch/data/countries/austria/parties";
+import brazil from "@donationwatch/data/countries/brazil/parties";
 import canada from "@donationwatch/data/countries/canada/parties";
 import croatia from "@donationwatch/data/countries/croatia/parties";
 import czechrepublic from "@donationwatch/data/countries/czechrepublic/parties";
@@ -29,6 +30,7 @@ import unitedstates from "@donationwatch/data/countries/unitedstates/parties";
 export const PARTIES: Record<TrackedCountry, Party[]> = {
   australia,
   austria,
+  brazil,
   canada,
   croatia,
   czechrepublic,

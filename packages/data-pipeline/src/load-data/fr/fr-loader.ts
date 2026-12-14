@@ -650,7 +650,7 @@ export class FrLoader extends DataLoader {
           this.parties[row.partyId] = {
             name: row.partyName,
             short: row.partyName,
-            code: row.partyId,
+            code: row.partyId.toUpperCase() as Uppercase<string>,
             color: "#11ccee",
           };
           party = this.parties[row.partyId];

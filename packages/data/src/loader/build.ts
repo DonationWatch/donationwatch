@@ -1,6 +1,7 @@
 import { TrackedCountry } from "@donationwatch/core/types/country";
 import BuildAustralia from "@donationwatch/data/countries/australia/build";
 import BuildAustria from "@donationwatch/data/countries/austria/build";
+import BuildBrazil from "@donationwatch/data/countries/brazil/build";
 import BuildCanada from "@donationwatch/data/countries/canada/build";
 import BuildCroatia from "@donationwatch/data/countries/croatia/build";
 import BuildCzechRepublic from "@donationwatch/data/countries/czechrepublic/build";
@@ -48,6 +49,7 @@ const countryDonation: Record<TrackedCountry, BuildMeta> = {
   [TrackedCountry.finland]: BuildFinland,
   [TrackedCountry.southafrica]: BuildSouthAfrica,
   [TrackedCountry.unitedstates]: BuildUnitedStates,
+  [TrackedCountry.brazil]: BuildBrazil,
 };
 
 export const getBuild = (country: TrackedCountry): BuildMeta => {

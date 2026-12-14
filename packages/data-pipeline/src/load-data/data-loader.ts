@@ -62,7 +62,7 @@ import {
 
 export interface PartyConfig {
   color: `#${string}`;
-  code: string;
+  code: Uppercase<string>;
   short: string;
   name: string;
   abbr?: string;
