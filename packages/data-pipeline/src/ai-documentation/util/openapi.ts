@@ -222,7 +222,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
       },
       "/data/{country}/normalized.json": {
         get: {
-          summary: "Complete TrackedCountry Donations Dataset",
+          summary: "Complete Country Donations Dataset",
           description:
             "Returns the complete donations document and donor lookup table for a country in a single file.",
           parameters: [

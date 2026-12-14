@@ -305,7 +305,10 @@ export function MethodologyAnonymisationSection() {
   }
 
   return (
-    <ArticleSection title={tMethodology("sections.anonymisation")}>
+    <ArticleSection
+      id="sec-anonymization"
+      title={tMethodology("sections.anonymisation")}
+    >
       <div className="space-y-3">
         <p>{tMethodology("anonymisation.summary")}</p>
         {anonymisation.redactedUpstreamCount > 0 && (

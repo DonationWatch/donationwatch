@@ -36,7 +36,7 @@ const componentTranslations = {
 Most formats work for us, including JSON, CSV, HTML tables, and XML.
 The main obstacle is PDF, which often contains scanned images rather than extractable text.
 Converting these PDFs into structured data typically requires substantial manual effort.`,
-    h1: `AddressCountryCode we currently don't track`,
+    h1: `Countries we currently don't track`,
     p1: `We currently do not track some countries because their published data cannot be reliably parsed due to format limitations.
 Based on our initial review, Italy, Slovenia, and Bosnia and Herzegovina may be easier to integrate because their PDFs appear relatively well structured.`,
     p2: `We’re continuously expanding our coverage. If you know of additional countries that publish political donation data in any form, please contact us and share a link or source. An informed list of countries (even when the data is only available as PDFs or on web pages) is helpful both for us to prioritize future integrations and for anyone interested in finding and comparing this information across countries:`,
@@ -341,7 +341,10 @@ export default async function Page(
             <p>{pageTranslations.p0}</p>
           </ArticleLead>
         </ArticleHeader>
-        <ArticleSection title={pageTranslations.h1}>
+        <ArticleSection
+          id="sec-untracked-countries"
+          title={pageTranslations.h1}
+        >
           <p>{pageTranslations.p1}</p>
 
           <div className="prose dark:prose-invert w-full max-w-full pt-2">

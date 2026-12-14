@@ -236,7 +236,10 @@ export default async function Page(
           </ArticleLead>
         </ArticleHeader>
         {/* Dataset Profile Summary Card */}
-        <ArticleSection title={tMethodology("sections.profile")}>
+        <ArticleSection
+          id="sec-profile"
+          title={tMethodology("sections.profile")}
+        >
           <KeyValueCard>
             <KeyValueRow label={tMethodology("profile.source")}>
               <ExternalTextLink href={countryConfig.source.url}>
@@ -373,7 +376,7 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 1: Data Source & Scope */}
-        <ArticleSection title={tMethodology("sections.source")}>
+        <ArticleSection id="sec-source" title={tMethodology("sections.source")}>
           <div className="space-y-4">
             {countrySourceOverride ? (
               countrySourceOverride
@@ -403,7 +406,10 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 2: Coverage & Thresholds */}
-        <ArticleSection title={tMethodology("sections.coverage")}>
+        <ArticleSection
+          id="sec-coverage"
+          title={tMethodology("sections.coverage")}
+        >
           <div className="space-y-3">
             <p>
               {tMethodology("coverage.default", {
@@ -466,7 +472,10 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 3: Update Cadence */}
-        <ArticleSection title={tMethodology("sections.cadence")}>
+        <ArticleSection
+          id="sec-cadence"
+          title={tMethodology("sections.cadence")}
+        >
           <p>
             {updateCadence
               ? tMethodology(`cadence.${updateCadence}`)
@@ -475,7 +484,10 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 4: Processing & Normalization (with Collapsibles) */}
-        <ArticleSection title={tMethodology("sections.processing")}>
+        <ArticleSection
+          id="sec-processing"
+          title={tMethodology("sections.processing")}
+        >
           <div className="space-y-4">
             <p>{tMethodology("processing.summary")}</p>
             <ul className="list-inside list-disc space-y-2">
@@ -677,7 +689,10 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 7: Data Version & Timestamps */}
-        <ArticleSection title={tMethodology("sections.version")}>
+        <ArticleSection
+          id="sec-version"
+          title={tMethodology("sections.version")}
+        >
           <div className="space-y-2">
             <p>
               {tMethodology("version.last_updated", {
@@ -696,7 +711,10 @@ export default async function Page(
         </ArticleSection>
 
         {/* Section 8: Disclaimer */}
-        <ArticleSection title={tMethodology("sections.disclaimer")}>
+        <ArticleSection
+          id="sec-disclaimer"
+          title={tMethodology("sections.disclaimer")}
+        >
           <p>{tMethodology("disclaimer.text")}</p>
         </ArticleSection>
       </ArticleWithToc>

@@ -69,7 +69,10 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
         </ArticleHeader>
 
         {/* Controller Section */}
-        <ArticleSection title={tPrivacy("controller.title")}>
+        <ArticleSection
+          id="sec-controller"
+          title={tPrivacy("controller.title")}
+        >
           <p>{tPrivacy("controller.p")}</p>
           <p className="whitespace-pre">{IMPRINT}</p>
           <TextAnchor href={`mailto:${CONTACT_MAIL}`} className="inline-block">
@@ -78,7 +81,7 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
         </ArticleSection>
 
         {/* Data Collection Section */}
-        <ArticleSection title={tPrivacy("data.title")}>
+        <ArticleSection id="sec-data-collection" title={tPrivacy("data.title")}>
           <p>{tPrivacy("data.p")}</p>
           <ul className="list-disc space-y-2 pl-6">
             <li>{tPrivacy("data.li0")}</li>
@@ -87,7 +90,7 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
           </ul>
         </ArticleSection>
 
-        <ArticleSection title={tPrivacy("logs.title")}>
+        <ArticleSection id="sec-server-logs" title={tPrivacy("logs.title")}>
           <p>{tPrivacy("logs.p")}</p>
           <ul className="list-disc space-y-2 pl-6">
             <li>{tPrivacy("logs.li0")}</li>
@@ -98,7 +101,7 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
         </ArticleSection>
 
         {/* Cloudflare Section */}
-        <ArticleSection title={tPrivacy("cf.title")}>
+        <ArticleSection id="sec-cloudflare" title={tPrivacy("cf.title")}>
           <p>{tPrivacy("cf.p")}</p>
           <p>{tPrivacy("cf.p2")}</p>
           <p>{tPrivacy("cf.p3")}</p>
@@ -114,7 +117,10 @@ export default async function Page(props: PageProps<"/[locale]/privacy">) {
           </ExternalTextLink>
         </ArticleSection>
 
-        <ArticleSection title={tPrivacy("user_rights.title")}>
+        <ArticleSection
+          id="sec-user-rights"
+          title={tPrivacy("user_rights.title")}
+        >
           <p>{tPrivacy("user_rights.p")}</p>
           <p>{tPrivacy("user_rights.erasure")}</p>
           <p>{tPrivacy("user_rights.discretionary")}</p>

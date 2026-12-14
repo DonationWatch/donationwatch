@@ -49,6 +49,7 @@ export async function generateMetadata(
 }
 
 const FunFact = ({
+  id,
   locale,
   title,
   text,
@@ -57,6 +58,7 @@ const FunFact = ({
   children,
   t,
 }: {
+  id: string;
   locale: ConstLocale;
   title: Record<ConstLocale, string>;
   text: Record<ConstLocale, string>;
@@ -66,7 +68,7 @@ const FunFact = ({
   t: StrictNamespacedTranslator<"fun">;
 }) => {
   return (
-    <ArticleSection title={title[locale]}>
+    <ArticleSection id={id} title={title[locale]}>
       <div className="space-y-4">
         <time dateTime={date} className="block text-sm">
           {formatMediumDate(locale, date)}
@@ -120,6 +122,7 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
           </ArticleLead>
         </ArticleHeader>
         <FunFact
+          id="sec-italy-stacked-headers"
           locale={locale}
           t={tFun}
           date={"2026-10-26"}
@@ -167,6 +170,7 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
 +AAESU  BCZCSAIRIOSOCALNIECIAO  ADTZUIIOEONME  "I CELS  AOOVNCETNRT  IROTDO"`}
         </FunFact>
         <FunFact
+          id="sec-czech-ico-typos"
           locale={locale}
           t={tFun}
           date={"2026-09-23"}
@@ -216,6 +220,7 @@ Actual:    25427989  ->  ALOX spol. s r.o.`}
         </FunFact>
 
         <FunFact
+          id="sec-uk-registration-number-typos"
           locale={locale}
           t={tFun}
           date={"2026-09-21"}
@@ -259,6 +264,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
         </FunFact>
 
         <FunFact
+          id="sec-western-britain"
           locale={locale}
           t={tFun}
           date={"2026-04-21"}
@@ -295,6 +301,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
         </FunFact>
 
         <FunFact
+          id="sec-eu-documents-mix-up"
           t={tFun}
           locale={locale}
           status={{
@@ -337,6 +344,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
 `}
         </FunFact>
         <FunFact
+          id="sec-czech-test-donations"
           t={tFun}
           locale={locale}
           title={{
@@ -387,6 +395,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           )}
         </FunFact>
         <FunFact
+          id="sec-aec-typo-challenge"
           t={tFun}
           locale={locale}
           title={{
@@ -434,6 +443,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           associaiton
         </FunFact>
         <FunFact
+          id="sec-uk-ssl-certificate-expiry"
           t={tFun}
           locale={locale}
           title={{
@@ -482,6 +492,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           Not After: Jun 6 23:59:59 2025 GMT
         </FunFact>
         <FunFact
+          id="sec-croatia-missing-documents"
           t={tFun}
           locale={locale}
           title={{
@@ -524,6 +535,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           </ul>
         </FunFact>
         <FunFact
+          id="sec-eu-greek-country-code"
           t={tFun}
           locale={locale}
           title={{
@@ -564,6 +576,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           NOVE SA;<span className="font-black text-green-800">BE</span>;6000
         </FunFact>
         <FunFact
+          id="sec-australia-year-2106"
           t={tFun}
           locale={locale}
           title={{
@@ -603,6 +616,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           <span className="font-black text-red-800">2106</span>;1500
         </FunFact>
         <FunFact
+          id="sec-austria-currency-format"
           t={tFun}
           locale={locale}
           title={{
@@ -639,6 +653,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           Bundespartei;
         </FunFact>
         <FunFact
+          id="sec-romania-incorrect-link"
           t={tFun}
           locale={locale}
           title={{
@@ -672,6 +687,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           date={"2024-09-29"}
         />
         <FunFact
+          id="sec-germany-date-format"
           t={tFun}
           locale={locale}
           title={{
@@ -705,6 +721,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           <span className="font-black text-green-800">03.04.2024</span>
         </FunFact>
         <FunFact
+          id="sec-germany-frankfurt-zipcode"
           t={tFun}
           locale={locale}
           title={{
@@ -745,6 +762,7 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
           Main
         </FunFact>
         <FunFact
+          id="sec-austria-macintosh-encoding"
           t={tFun}
           locale={locale}
           title={{

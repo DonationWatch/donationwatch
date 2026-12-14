@@ -4,12 +4,6 @@ import { cn } from "@donationwatch/ui/lib/utils";
 
 import { PageToc, type TocHeaderMeta } from "@/components/layout/page-toc";
 
-export const slugify = (text: string): string =>
-  text
-    .toLowerCase()
-    .replace(/ /g, "-")
-    .replace(/[^\w-]+/g, "");
-
 export const PageWithToc = ({
   children,
   tocTitle,
@@ -184,11 +178,11 @@ export const ArticleSection = ({
   children,
   title,
   tocTitle,
-  id = `sec-${slugify(title)}`,
+  id,
 }: PropsWithChildren<{
   title: string;
   tocTitle?: string;
-  id?: string;
+  id: string;
 }>) => {
   return (
     <ArticleSectionWrapper id={id}>

@@ -115,7 +115,7 @@ const renderCountrySample = async (
   }> = [
     {
       file: `${prefix}-country.png`,
-      label: `TrackedCountry overview (${localeCode.toUpperCase()} · ${country})`,
+      label: `Country overview (${localeCode.toUpperCase()} · ${country})`,
       route: `/${localeCode}/${country}`,
       prodUrl: `${PROD_THUMBNAIL_PREFIX}/${localeCode}/${country}/cover.png`,
       el: CountryPageImage(locale, getTranslations, countryConfig, yearSums),
