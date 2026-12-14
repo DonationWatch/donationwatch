@@ -838,6 +838,38 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       ".*comiss[aã]o provis[oó]ri[ao].*",
     ],
   },
+  [TrackedCountry.italy]: {
+    id: TrackedCountry.italy,
+    minYear: "2021",
+    preliminaryDataSince: "2026",
+    legislativeYears: [
+      ["2021", "2022"],
+      ["2023", "2024", "2025", "2026"],
+    ],
+    features:
+      Features.Date |
+      Features.Donors |
+      Features.DonorType |
+      Features.DonationType,
+    minPublicDonationAmount: 1,
+    currency: "EUR",
+    source: {
+      name: "Camera dei deputati",
+      url: "https://parlamento18.camera.it/199",
+    },
+    code: "IT",
+    wikiCountry: "en",
+    markers: {
+      label: "Elezioni politiche",
+      dates: ["2022-09-25"],
+    },
+    states: [],
+    // parties less than 100k EUR are skipped
+    knownPartyRequirements: {
+      sum: 100_000,
+      count: -1,
+    },
+  },
 };
 
 export const COUNTRY_CONFIG_BY_CODE = Object.fromEntries(

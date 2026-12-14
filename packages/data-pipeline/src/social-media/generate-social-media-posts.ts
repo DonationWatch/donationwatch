@@ -59,6 +59,7 @@ const countryTranslations: Record<TrackedCountry, ConstLocale> = {
   [TrackedCountry.southafrica]: "en",
   [TrackedCountry.unitedstates]: "en",
   [TrackedCountry.brazil]: "en",
+  [TrackedCountry.italy]: "en",
 };
 
 const countryFlags: Record<TrackedCountry, string> = {
@@ -84,6 +85,7 @@ const countryFlags: Record<TrackedCountry, string> = {
   [TrackedCountry.southafrica]: "🇿🇦",
   [TrackedCountry.unitedstates]: "🇺🇸",
   [TrackedCountry.brazil]: "🇧🇷",
+  [TrackedCountry.italy]: "🇮🇹",
 };
 
 const deltaPrefix = (delta: number): string => (delta > 0 ? `+` : "");

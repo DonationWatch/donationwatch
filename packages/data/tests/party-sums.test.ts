@@ -6,6 +6,7 @@ import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { hasYearSums } from "@donationwatch/core/utils/party";
 import euSums from "@donationwatch/data/countries/europeanunion/party-sums";
 import frSums from "@donationwatch/data/countries/france/party-sums";
+import itSums from "@donationwatch/data/countries/italy/party-sums";
 import nlSums from "@donationwatch/data/countries/netherlands/party-sums";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -423,6 +424,62 @@ describe("FR", () => {
         ["529", 142_485],
         // not in the blogpost
         ["1344", 169_564],
+      ],
+      true,
+    );
+  });
+});
+
+describe("IT", () => {
+  test("2021 has expected values", async () => {
+    const data = itSums["2021"];
+
+    // Data source: parlamento18.camera.it/199
+    hasExpectedDonations(
+      data,
+      [
+        ["LEGA", 10_232_532.36],
+        ["PD", 6_855_411.31],
+        ["M5S", 6_830_841.2],
+        ["FI", 1_802_839.67],
+        ["FDI", 1_357_416.58],
+        ["IV", 418_130.0],
+      ],
+      true,
+    );
+  });
+
+  test("2022 has expected values", async () => {
+    const data = itSums["2022"];
+
+    // Data source: parlamento18.camera.it/199
+    hasExpectedDonations(
+      data,
+      [
+        ["LEGA", 11_881_248.91],
+        ["PD", 9_154_337.57],
+        ["FDI", 5_755_958.81],
+        ["M5S", 3_778_053.0],
+        ["FI", 3_672_036.17],
+        ["IV", 2_034_972.6],
+      ],
+      true,
+    );
+  });
+
+  test("2024 has expected values", async () => {
+    const data = itSums["2024"];
+
+    // Data source: parlamento18.camera.it/199
+    hasExpectedDonations(
+      data,
+      [
+        ["PD", 8_561_064.56],
+        ["LEGA", 6_824_356.59],
+        ["FDI", 5_047_762.11],
+        ["FI", 4_455_608.81],
+        ["M5S", 2_714_219.31],
+        ["SVP", 1_658_216.73],
       ],
       true,
     );

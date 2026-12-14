@@ -203,6 +203,17 @@ export const SOURCE_TERMS: Record<TrackedCountry, SourceTerms> = {
     attribution:
       "Tribunal Superior Eleitoral (TSE), Portal de Dados Abertos (https://dadosabertos.tse.jus.br/), CC BY",
   },
+  // non-commercial use only, unchanged and with the source named; derived
+  // works need the Camera's prior written authorisation. The notice is the
+  // one of camera.it, the register's own portal publishes none
+  [TrackedCountry.italy]: {
+    reuse: "restricted",
+    terms: {
+      name: "Avviso legale (CC BY-NC-ND 4.0)",
+      url: "https://comunicazione.camera.it/policy/avvisolegale",
+    },
+    attribution: "Fonte: Camera dei deputati, parlamento18.camera.it",
+  },
 };
 
 export interface DataLicense {

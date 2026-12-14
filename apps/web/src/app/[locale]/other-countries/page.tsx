@@ -38,7 +38,7 @@ The main obstacle is PDF, which often contains scanned images rather than extrac
 Converting these PDFs into structured data typically requires substantial manual effort.`,
     h1: `Countries we currently don't track`,
     p1: `We currently do not track some countries because their published data cannot be reliably parsed due to format limitations.
-Based on our initial review, Italy, Slovenia, and Bosnia and Herzegovina may be easier to integrate because their PDFs appear relatively well structured.`,
+Based on our initial review, Slovenia and Bosnia and Herzegovina may be easier to integrate because their PDFs appear relatively well structured.`,
     p2: `We’re continuously expanding our coverage. If you know of additional countries that publish political donation data in any form, please contact us and share a link or source. An informed list of countries (even when the data is only available as PDFs or on web pages) is helpful both for us to prioritize future integrations and for anyone interested in finding and comparing this information across countries:`,
     notes: {
       [CountryNote.PDF_ONLY]: "PDF files only",
@@ -58,7 +58,7 @@ Das größte Hindernis sind PDFs, die häufig gescannte Bilder statt extrahierba
 Die Umwandlung dieser PDFs in strukturierte Daten erfordert in der Regel erheblichen manuellen Aufwand.`,
     h1: `Länder, die wir derzeit nicht verfolgen`,
     p1: `Einige Länder verfolgen wir derzeit nicht, weil sich ihre veröffentlichten Daten aufgrund von Formatbeschränkungen nicht zuverlässig parsen lassen.
-Basierend auf unserer ersten Prüfung könnten Italien, Slowenien sowie Bosnien und Herzegowina leichter zu integrieren sein, da ihre PDFs relativ gut strukturiert wirken.`,
+Basierend auf unserer ersten Prüfung könnten Slowenien sowie Bosnien und Herzegowina leichter zu integrieren sein, da ihre PDFs relativ gut strukturiert wirken.`,
     p2: `Wir erweitern unsere Abdeckung kontinuierlich. Wenn Sie von weiteren Ländern wissen, die politische Spendendaten in irgendeiner Form veröffentlichen, kontaktieren Sie uns bitte und teilen Sie einen Link oder eine Quelle. Eine gut informierte Länderliste (auch wenn die Daten nur als PDFs oder auf Webseiten verfügbar sind) hilft uns sowohl dabei, zukünftige Integrationen zu priorisieren, als auch allen, die daran interessiert sind, diese Informationen länderübergreifend zu finden und zu vergleichen:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Nur PDF-Dateien",
@@ -78,7 +78,7 @@ Hlavní překážkou jsou PDF, která často obsahují naskenované obrázky mí
 Převod těchto PDF do strukturovaných dat obvykle vyžaduje značné množství ruční práce.`,
     h1: `Země, které aktuálně nesledujeme`,
     p1: `Některé země v současnosti nesledujeme, protože jejich publikovaná data nelze kvůli omezením formátu spolehlivě parsovat.
-Na základě naší úvodní kontroly se zdá, že Itálie, Slovinsko a Bosna a Hercegovina mohou být jednodušší k integraci, protože jejich PDF vypadají relativně dobře strukturovaná.`,
+Na základě naší úvodní kontroly se zdá, že Slovinsko a Bosna a Hercegovina mohou být jednodušší k integraci, protože jejich PDF vypadají relativně dobře strukturovaná.`,
     p2: `Naše pokrytí průběžně rozšiřujeme. Pokud víte o dalších zemích, které v jakékoli formě zveřejňují údaje o politických darech, kontaktujte nás prosím a sdílejte odkaz nebo zdroj. Informovaný seznam zemí (i když jsou data dostupná pouze jako PDF nebo na webových stránkách) je užitečný jak pro nás při určování priorit budoucích integrací, tak pro každého, kdo má zájem tyto informace napříč zeměmi vyhledávat a porovnávat:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Pouze soubory PDF",
@@ -98,7 +98,7 @@ Het grootste obstakel is PDF, dat vaak gescande afbeeldingen bevat in plaats van
 Het omzetten van deze PDF's naar gestructureerde data vereist doorgaans aanzienlijke handmatige inspanning.`,
     h1: `Landen die we momenteel niet volgen`,
     p1: `We volgen sommige landen momenteel niet, omdat hun gepubliceerde data door formaatbeperkingen niet betrouwbaar te parseren is.
-Op basis van onze eerste beoordeling lijken Italië, Slovenië en Bosnië en Herzegovina mogelijk eenvoudiger te integreren, omdat hun PDF's relatief goed gestructureerd lijken.`,
+Op basis van onze eerste beoordeling lijken Slovenië en Bosnië en Herzegovina mogelijk eenvoudiger te integreren, omdat hun PDF's relatief goed gestructureerd lijken.`,
     p2: `We breiden onze dekking voortdurend uit. Als je weet van aanvullende landen die in welke vorm dan ook gegevens over politieke donaties publiceren, neem dan contact met ons op en deel een link of bron. Een goed onderbouwde landenlijst (ook wanneer de gegevens alleen beschikbaar zijn als pdf’s of op webpagina’s) helpt ons zowel om toekomstige integraties te prioriteren als iedereen die geïnteresseerd is in het vinden en vergelijken van deze informatie tussen landen:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Alleen PDF-bestanden",
@@ -118,7 +118,7 @@ Galvenais šķērslis ir PDF, kuros bieži ir ieskenēti attēli, nevis izvelkam
 Šo PDF pārveidošana strukturētos datos parasti prasa ievērojamu manuālu darbu.`,
     h1: `Valstis, kuras pašlaik neizsekojam`,
     p1: `Pašlaik mēs neizsekojam dažas valstis, jo to publicētos datus formāta ierobežojumu dēļ nevar uzticami parsēt.
-Balstoties uz mūsu sākotnējo izvērtējumu, Itāliju, Slovēniju un Bosniju un Hercegovinu varētu būt vieglāk integrēt, jo to PDF šķiet salīdzinoši labi strukturēti.`,
+Balstoties uz mūsu sākotnējo izvērtējumu, Slovēniju un Bosniju un Hercegovinu varētu būt vieglāk integrēt, jo to PDF šķiet salīdzinoši labi strukturēti.`,
     p2: `Mēs nepārtraukti paplašinām mūsu pārklājumu. Ja zināt par papildu valstīm, kas jebkādā formā publicē politisko ziedojumu datus, lūdzu, sazinieties ar mums un kopīgojiet saiti vai avotu. Labi informēts valstu saraksts (pat ja dati ir pieejami tikai PDF formātā vai tīmekļa lapās) ir noderīgs gan mums, lai noteiktu prioritātes turpmākajām integrācijām, gan ikvienam, kurš vēlas atrast un salīdzināt šo informāciju starp valstīm:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Tikai PDF faili",
@@ -138,7 +138,7 @@ Peamine takistus on PDF, mis sisaldab sageli skaneeritud pilte, mitte väljavõe
 Nende PDF-ide teisendamine struktureeritud andmeteks nõuab tavaliselt märkimisväärset käsitsi tööd.`,
     h1: `Riigid, mida me praegu ei jälgi`,
     p1: `Praegu me ei jälgi mõningaid riike, sest nende avaldatud andmeid ei saa vormingupiirangute tõttu usaldusväärselt parsida.
-Meie esialgse ülevaatuse põhjal võivad Itaalia, Sloveenia ning Bosnia ja Hertsegoviina olla lihtsamini integreeritavad, sest nende PDF-id näivad olevat suhteliselt hästi struktureeritud.`,
+Meie esialgse ülevaatuse põhjal võivad Sloveenia ning Bosnia ja Hertsegoviina olla lihtsamini integreeritavad, sest nende PDF-id näivad olevat suhteliselt hästi struktureeritud.`,
     p2: `Laiendame oma katvust pidevalt. Kui teate täiendavaid riike, mis avaldavad poliitiliste annetuste andmeid mis tahes kujul, võtke palun meiega ühendust ning jagage linki või allikat. Hästi informeeritud riikide loend (isegi siis, kui andmed on kättesaadavad ainult PDF-idena või veebilehtedel) on abiks nii meil tulevaste integratsioonide prioriseerimisel kui ka kõigile, kes soovivad seda teavet riikide lõikes leida ja võrrelda:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Ainult PDF-failid",
@@ -158,7 +158,7 @@ Glavna prepreka je PDF, koji često sadrži skenirane slike umjesto teksta koji 
 Pretvaranje tih PDF-ova u strukturirane podatke obično zahtijeva znatan ručni napor.`,
     h1: `Zemlje koje trenutačno ne pratimo`,
     p1: `Trenutačno ne pratimo neke zemlje jer se njihovi objavljeni podaci zbog ograničenja formata ne mogu pouzdano parsirati.
-Na temelju našeg početnog pregleda, Italiju, Sloveniju te Bosnu i Hercegovinu možda je lakše integrirati jer njihovi PDF-ovi djeluju relativno dobro strukturirani.`,
+Na temelju našeg početnog pregleda, Sloveniju te Bosnu i Hercegovinu možda je lakše integrirati jer njihovi PDF-ovi djeluju relativno dobro strukturirani.`,
     p2: `Kontinuirano proširujemo našu pokrivenost. Ako znate za dodatne zemlje koje u bilo kojem obliku objavljuju podatke o političkim donacijama, kontaktirajte nas i podijelite poveznicu ili izvor. Dobro informiran popis zemalja (čak i kada su podaci dostupni samo kao PDF-ovi ili na web-stranicama) koristan je i nama za određivanje prioriteta budućih integracija i svima koji su zainteresirani pronaći i usporediti te informacije među zemljama:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Samo PDF datoteke",
@@ -178,7 +178,7 @@ Den største hindringen er PDF, som ofte inneholder skannede bilder i stedet for
 Å konvertere disse PDF-ene til strukturerte data krever vanligvis betydelig manuelt arbeid.`,
     h1: `Land vi for øyeblikket ikke sporer`,
     p1: `Vi sporer for øyeblikket ikke enkelte land fordi de publiserte dataene deres ikke kan parses pålitelig på grunn av formatbegrensninger.
-Basert på vår innledende gjennomgang kan Italia, Slovenia og Bosnia-Hercegovina være enklere å integrere, fordi PDF-ene deres ser ut til å være relativt godt strukturerte.`,
+Basert på vår innledende gjennomgang kan Slovenia og Bosnia-Hercegovina være enklere å integrere, fordi PDF-ene deres ser ut til å være relativt godt strukturerte.`,
     p2: `Vi utvider dekningen vår kontinuerlig. Hvis du kjenner til flere land som publiserer data om politiske donasjoner i en eller annen form, ta kontakt med oss og del en lenke eller kilde. En oppdatert liste over land (selv når dataene bare er tilgjengelige som PDF-er eller på nettsider) er nyttig både for oss når vi prioriterer fremtidige integrasjoner, og for alle som er interessert i å finne og sammenligne denne informasjonen på tvers av land:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Kun PDF-filer",
@@ -198,7 +198,7 @@ Basert på vår innledende gjennomgang kan Italia, Slovenia og Bosnia-Hercegovin
 Перетворення цих PDF-файлів у структуровані дані зазвичай вимагає значних ручних зусиль.`,
     h1: `Країни, які ми наразі не відстежуємо`,
     p1: `Наразі ми не відстежуємо деякі країни через те, що їхні опубліковані дані неможливо надійно проаналізувати через обмеження формату.
-На основі нашого початкового огляду, Італію, Словенію та Боснію і Герцеговину може бути легше інтегрувати, оскільки їхні PDF-файли здаються відносно добре структурованими.`,
+На основі нашого початкового огляду, Словенію та Боснію і Герцеговину може бути легше інтегрувати, оскільки їхні PDF-файли здаються відносно добре структурованими.`,
     p2: `Ми постійно розширюємо наше охоплення. Якщо ви знаєте про додаткові країни, які публікують дані про політичні пожертвування в будь-якій формі, будь ласка, зв'яжіться з нами та поділіться посиланням або джерелом. Інформований список країн (навіть якщо дані доступні лише у форматі PDF або на веб-сторінках) корисний як для нас для визначення пріоритетів майбутніх інтеграцій, так і для всіх, хто зацікавлений у пошуку та порівнянні цієї інформації в різних країнах:`,
     notes: {
       [CountryNote.PDF_ONLY]: "Лише PDF-файли",
@@ -218,7 +218,7 @@ L'obstacle majeur reste le PDF, qui contient souvent des images numérisées plu
 La conversion de ces PDF en données structurées nécessite généralement un effort manuel substantiel.`,
     h1: `Pays que nous ne suivons pas actuellement`,
     p1: `Nous ne suivons pas encore certains pays car leurs données publiées ne peuvent pas être analysées de manière fiable en raison de limitations de format.
-Selon notre analyse initiale, l'Italie, la Slovénie et la Bosnie-Herzégovine pourraient être plus faciles à intégrer car leurs PDF semblent relativement bien structurés.`,
+Selon notre analyse initiale, la Slovénie et la Bosnie-Herzégovine pourraient être plus faciles à intégrer car leurs PDF semblent relativement bien structurés.`,
     p2: `Nous élargissons continuellement notre couverture. Si vous avez connaissance d'autres pays publiant des données de financement politique, quel que soit le format, n'hésitez pas à nous contacter pour partager un lien ou une source. Une liste documentée de pays (même si les données ne sont disponibles qu'en PDF ou sur des pages web) nous aide à prioriser nos futures intégrations et s'avère utile pour toute personne souhaitant comparer ces informations à l'échelle internationale :`,
     notes: {
       [CountryNote.PDF_ONLY]: "Fichiers PDF uniquement",

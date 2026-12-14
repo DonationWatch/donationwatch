@@ -157,7 +157,11 @@ class FakeDataLoader extends DataLoader {
 
     Object.keys(this.parties).forEach((partyName) => {
       if (this.parties[partyName].color === RANDOM_COLOR_MARKER) {
-        this.parties[partyName].color = generatePartyColor(partyName);
+        // same seed as `DataLoader.processYearData`, so the fake dataset gets
+        // the colors of the real one
+        this.parties[partyName].color = generatePartyColor(
+          this.parties[partyName].code,
+        );
       }
 
       for (let j = 0; j < donationsPerParty; j++) {

@@ -21,6 +21,7 @@ export const enum TrackedCountry {
   southafrica = "southafrica",
   unitedstates = "unitedstates",
   brazil = "brazil",
+  italy = "italy",
 }
 
 export type TrackedCountryCode =
@@ -45,7 +46,8 @@ export type TrackedCountryCode =
   | "FI"
   | "ZA"
   | "US"
-  | "BR";
+  | "BR"
+  | "IT";
 
 export type AddressCountryCode =
   | "??"
