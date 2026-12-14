@@ -3,6 +3,7 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 import type { Party } from "@donationwatch/core/types/party";
 
+import { currentYear } from "@donationwatch/core/utils/date";
 import { useState } from "react";
 
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
@@ -31,7 +32,7 @@ export const DonorTypesPerYearChart = ({
   const t = useTranslations();
   const locale = useBrowserBasedLocale();
   const { backgroundColor, isMobile } = useChart();
-  const [currentYear] = useState(() => String(new Date().getFullYear()));
+  const [thisYear] = useState(() => currentYear());
 
   if (!donations.length) return null;
 
@@ -43,7 +44,7 @@ export const DonorTypesPerYearChart = ({
       incompleteYear: t("party.donor_types.per_year.incomplete_year"),
       total: (sum) => t("party.donor_types.per_year.total", { sum }),
     },
-    currentYear,
+    currentYear: thisYear,
     backgroundColor,
     locale,
     country,

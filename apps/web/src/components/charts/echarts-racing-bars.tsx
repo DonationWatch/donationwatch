@@ -10,6 +10,7 @@ import {
   formatPercentFormat,
   formatDonationDate,
 } from "@donationwatch/core/utils/formatter";
+import { numbersSum } from "@donationwatch/core/utils/math";
 import { Button } from "@donationwatch/ui/components/button";
 import { Download, Pause, Play, RotateCcw } from "lucide-react";
 import { useLocale } from "next-intl";
@@ -244,10 +245,7 @@ export const EChartsRacingBars = ({
 
       const groupTotals = Object.entries(data).map(
         ([groupName, segmentAmounts]) => {
-          const total = Object.values(segmentAmounts).reduce(
-            (sum, amt) => sum + amt,
-            0,
-          );
+          const total = numbersSum(Object.values(segmentAmounts));
           return { groupName, total, segmentAmounts };
         },
       );

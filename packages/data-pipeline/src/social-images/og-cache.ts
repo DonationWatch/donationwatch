@@ -4,11 +4,9 @@ import type { ImageLocale } from "@donationwatch/core/utils/locales";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CACHE_PATH = path.resolve(
-  __dirname,
+  import.meta.dirname,
   "../../out/og-hash-cache.json",
 );
 

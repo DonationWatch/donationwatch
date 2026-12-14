@@ -10,6 +10,7 @@ import {
   formatNumber,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
+import { sumBy } from "@donationwatch/core/utils/math";
 import { capitalize } from "@donationwatch/core/utils/string";
 
 import { RankBadge } from "@/components/donations/ranking-item";
@@ -37,7 +38,7 @@ export function summarizePartyDonationTypes(
       stats,
     ])
     .toSorted(([, a], [, b]) => b.sum - a.sum);
-  const totalSum = entries.reduce((acc, [, stats]) => acc + stats.sum, 0);
+  const totalSum = sumBy(entries, ([, stats]) => stats.sum);
 
   return { entries, totalSum };
 }

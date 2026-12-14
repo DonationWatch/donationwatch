@@ -11,17 +11,19 @@ import { Resvg } from "@resvg/resvg-js";
 import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import satori from "satori";
 
 import type { PartyGradientSlice, UkChartFooterMeta } from "./uk-quarter-stats";
 
+import { hexWithAlpha, parseHexRgb } from "../../social-images/chart-helpers";
 import { formatChartDisclaimerLine } from "./uk-quarter-stats";
 
 const execFileAsync = promisify(execFile);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FONTS_DIR = path.resolve(__dirname, "../../social-images/fonts");
+const FONTS_DIR = path.resolve(
+  import.meta.dirname,
+  "../../social-images/fonts",
+);
 
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 675;
@@ -136,26 +138,6 @@ export const optimizePngBestEffort = async (
   }
 };
 
-const parseHexRgb = (hex: string): [number, number, number] | null => {
-  const raw = hex.replace("#", "");
-  const clean =
-    raw.length === 3
-      ? `${raw[0]}${raw[0]}${raw[1]}${raw[1]}${raw[2]}${raw[2]}`
-      : raw;
-  if (clean.length !== 6) return null;
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return null;
-  return [r, g, b];
-};
-
-export const hexWithAlpha = (hex: string, alpha: number): string => {
-  const rgb = parseHexRgb(hex);
-  if (!rgb) return hex;
-  return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
-};
-
 export const isLightColor = (hex: string): boolean => {
   const rgb = parseHexRgb(hex);
   if (!rgb) return false;
@@ -167,32 +149,6 @@ export const lightColorBorderStyle = (hex: string): { border?: string } => {
   return isLightColor(hex)
     ? { border: "1px solid rgba(24, 24, 27, 0.18)" }
     : {};
-};
-
-export const niceAxisTicks = (
-  maxValue: number,
-  tickCount = 4,
-): { niceMax: number; ticks: number[] } => {
-  if (maxValue <= 0) {
-    return { niceMax: 1, ticks: [0, 1] };
-  }
-  const roughStep = maxValue / tickCount;
-  const magnitude = Math.pow(10, Math.floor(Math.log10(roughStep)));
-  const normalized = roughStep / magnitude;
-  let niceNormalized = 10;
-  if (normalized <= 1) niceNormalized = 1;
-  else if (normalized <= 1.5) niceNormalized = 1.5;
-  else if (normalized <= 2) niceNormalized = 2;
-  else if (normalized <= 2.5) niceNormalized = 2.5;
-  else if (normalized <= 5) niceNormalized = 5;
-
-  const step = niceNormalized * magnitude;
-  const niceMax = Math.ceil(maxValue / step) * step;
-  const ticks: number[] = [];
-  for (let v = 0; v <= niceMax + step * 0.001; v += step) {
-    ticks.push(Math.round(v));
-  }
-  return { niceMax, ticks };
 };
 
 export interface HeaderStat {

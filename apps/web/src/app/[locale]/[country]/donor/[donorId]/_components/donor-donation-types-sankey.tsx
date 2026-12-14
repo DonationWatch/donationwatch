@@ -14,6 +14,7 @@ import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
 } from "@donationwatch/core/utils/formatter";
+import { numbersSum } from "@donationwatch/core/utils/math";
 import { capitalize, truncate } from "@donationwatch/core/utils/string";
 
 import { ExpandableReactEchart } from "@/components/charts/expandable-react-echart";
@@ -68,7 +69,7 @@ export const DonorDonationTypesSankey = ({
     partyTypeSum[receiver][type]! += amount;
   }
 
-  const totalSum = Object.values(partySum).reduce((s, v) => s + v, 0);
+  const totalSum = numbersSum(Object.values(partySum));
   if (totalSum === 0) return null;
 
   const receiverIds = Object.keys(partySum) as ReceiverId[];

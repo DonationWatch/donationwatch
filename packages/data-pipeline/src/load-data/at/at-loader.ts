@@ -1,3 +1,4 @@
+import type { IsoDate } from "@donationwatch/core/types/brand";
 import type {
   DonationAddress,
   ExtractedDonationAddress,
@@ -8,6 +9,7 @@ import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
+import { formatIsoDate } from "@donationwatch/core/utils/date";
 import assert from "assert";
 import { parse } from "csv-parse/sync";
 import fs from "fs/promises";
@@ -15,15 +17,13 @@ import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { extractAddress } from "./address.js";
 import { donorMeta } from "./donor-meta";
 
-const toEurFloat = (valueString: string): number => {
-  const usFormat = valueString.replaceAll(/\./g, "").replace(/,/, ".");
-
-  return parseFloat(usFormat);
-};
+const toEurFloat = (valueString: string): number =>
+  parseLocaleAmount(valueString, { decimal: "," });
 
 const before2020Years = new Set([
   "2012",
@@ -37,14 +37,10 @@ const before2020Years = new Set([
 const before2020Url =
   "https://www.rechnungshof.gv.at/rh/home/home_1/home_3/Parteispenden_bis_8.Juli_2019.csv";
 
-const toIsoDate = (stringValue: string): string => {
+// The source writes dates as DD.MM.YY.
+const parseShortYearDate = (stringValue: string): IsoDate => {
   const [dayPart, monthPart, yearPart] = stringValue.split(".");
-  assert(
-    dayPart && monthPart && yearPart,
-    `Has valid date parts: ${stringValue}`,
-  );
-
-  return `20${yearPart}-${monthPart}-${dayPart}`;
+  return formatIsoDate(`20${yearPart}`, monthPart, dayPart);
 };
 
 const urls: Record<string, { url: string; encoding?: string }> = {
@@ -98,7 +94,7 @@ export class AtLoader extends DataLoader {
     2012: (col) => {
       const [date, amount, donor, address, receiver] = col;
 
-      const isoDate = toIsoDate(date);
+      const isoDate = parseShortYearDate(date);
 
       return {
         year: isoDate.substring(0, 4),
@@ -128,7 +124,7 @@ export class AtLoader extends DataLoader {
         `row ${idx} has supported currency: ${JSON.stringify(col)}`,
       );
 
-      const isoDate = toIsoDate(date);
+      const isoDate = parseShortYearDate(date);
 
       return {
         year: isoDate.substring(0, 4),
@@ -162,7 +158,7 @@ export class AtLoader extends DataLoader {
         `row ${idx} has supported currency: ${JSON.stringify(col)}`,
       );
 
-      const isoDate = toIsoDate(date);
+      const isoDate = parseShortYearDate(date);
 
       return {
         year: isoDate.substring(0, 4),
@@ -183,7 +179,7 @@ export class AtLoader extends DataLoader {
         `row ${idx} has supported currency: ${JSON.stringify(col)}`,
       );
 
-      const isoDate = toIsoDate(date);
+      const isoDate = parseShortYearDate(date);
 
       return {
         year: isoDate.substring(0, 4),
@@ -213,7 +209,7 @@ export class AtLoader extends DataLoader {
         `row ${idx} has supported currency: ${JSON.stringify(col)}`,
       );
 
-      const isoDate = toIsoDate(date);
+      const isoDate = parseShortYearDate(date);
       const receiver = receiverParty;
 
       return {

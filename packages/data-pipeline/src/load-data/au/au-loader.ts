@@ -14,6 +14,7 @@ import {
   AttributionRole,
   PolicyInterestTag,
 } from "@donationwatch/core/types/interests";
+import { parseDmyDate } from "@donationwatch/core/utils/date";
 import { parse } from "csv-parse";
 import fs from "fs";
 import fsPromises from "fs/promises";
@@ -26,15 +27,6 @@ import { DataLoader } from "../data-loader";
 import { containsWords, Deferred } from "../util";
 import { AUSTRALIAN_DONOR_INTERESTS_BY_NAME } from "./donor-interests";
 import { donorMeta } from "./donor-meta";
-
-// convert day/month/year to local ISO date string
-const getLocalISODateString = (date: string): string => {
-  const [day, month, year] = date
-    .split("/")
-    .map((part) => part.padStart(2, "0"));
-
-  return `${year}-${month}-${day}`;
-};
 
 const isShortMatch = (short: string, string: string) => {
   string = string.toUpperCase();
@@ -1437,7 +1429,7 @@ export class AuLoader extends DataLoader {
           const [yearRange, donor, receiver, date, value] = record as string[];
 
           let isoDate = date
-            ? getLocalISODateString(date)
+            ? parseDmyDate(date, "/")
             : yearRange.split("-")[0];
 
           // workaround for data typo

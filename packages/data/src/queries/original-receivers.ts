@@ -1,6 +1,7 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 
 import { DonationField } from "@donationwatch/core/types/donation";
+import { sumBy } from "@donationwatch/core/utils/math";
 
 const TOP_ORIGINAL_RECEIVERS_TO_SHOW = 5;
 
@@ -56,7 +57,7 @@ export const summarizeOriginalReceivers = (
   partyDonations: Donation[],
 ): OriginalReceiversSummary | undefined => {
   const committees = computeOriginalReceivers(partyDonations);
-  const sum = committees.reduce((total, committee) => total + committee.sum, 0);
+  const sum = sumBy(committees, (committee) => committee.sum);
   if (committees.length === 0 || sum <= 0) return undefined;
 
   return {

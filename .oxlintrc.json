@@ -12,7 +12,7 @@
     "react",
     "promise"
   ],
-  "jsPlugins": ["./scripts/oxlint-plugins/date-helpers.mjs"],
+  "jsPlugins": ["./scripts/oxlint-plugins/donationwatch.mjs"],
   "categories": {
     "correctness": "error"
   },
@@ -66,6 +66,12 @@
     "@typescript-eslint/require-array-sort-compare": "off",
     "donationwatch/prefer-to-iso-date": "error",
     "donationwatch/prefer-donation-year": "error",
+    "donationwatch/prefer-replace-all": "error",
+    "donationwatch/no-local-copy-of-shared-helper": "error",
+    "donationwatch/prefer-escape-html": "error",
+    "donationwatch/prefer-sum-by": "error",
+    "donationwatch/no-get-full-year": "error",
+    "donationwatch/prefer-year-only-date": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -104,8 +110,38 @@
   },
   "overrides": [
     {
+      "files": ["packages/data-pipeline/src/load-data/**/*"],
+      "rules": {
+        "donationwatch/no-manual-iso-date": "error"
+      }
+    },
+    {
+      "files": ["apps/web/src/**/*", "packages/core/src/**/*"],
+      "rules": {
+        "donationwatch/no-raw-intl": "error"
+      }
+    },
+    {
+      "files": [
+        "packages/core/src/utils/formatter.ts",
+        "packages/core/src/utils/intl-cache.ts",
+        "packages/core/src/utils/sort.ts"
+      ],
+      "rules": {
+        "donationwatch/no-raw-intl": "off"
+      }
+    },
+    {
+      "files": ["packages/core/src/utils/math.ts"],
+      "rules": {
+        "donationwatch/prefer-sum-by": "off"
+      }
+    },
+    {
       "files": ["packages/core/src/utils/date.ts"],
       "rules": {
+        "donationwatch/prefer-year-only-date": "off",
+        "donationwatch/no-get-full-year": "off",
         "donationwatch/prefer-to-iso-date": "off",
         "donationwatch/prefer-donation-year": "off"
       }
@@ -279,6 +315,10 @@
                   "next-intl/*"
                 ],
                 "message": "@donationwatch/core must remain pure and framework-agnostic."
+              },
+              {
+                "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+                "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
               }
             ]
           }
@@ -313,6 +353,10 @@
                   "next-intl/*"
                 ],
                 "message": "@donationwatch/ui must not depend on Next.js, next-intl, data, or data-pipeline."
+              },
+              {
+                "regex": "^\\.{1,2}/(.*/)?countries(-fake)?/",
+                "message": "Import generated country modules as @donationwatch/data/countries/<country>/<module>, so the fake dataset can be swapped in."
               }
             ]
           }

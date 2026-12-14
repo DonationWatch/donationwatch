@@ -17,8 +17,6 @@ import {
   formatTwoDigitDate,
 } from "@donationwatch/core/utils/formatter";
 
-export const DAY_MS = 1000 * 60 * 60 * 24;
-
 export interface DonationChartBaseInput {
   donations: Donation[];
   partiesMap: Record<ReceiverId, Party>;

@@ -17,7 +17,6 @@ import path from "path";
 import { Readable } from "stream";
 import { finished } from "stream/promises";
 import unzipper from "unzipper";
-import { fileURLToPath } from "url";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
@@ -26,10 +25,7 @@ import { Deferred } from "../util";
 import { extractAddress } from "./address";
 import { donorMeta } from "./donor-meta";
 
-const ADDRESS_MODULE_PATH = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "address.ts",
-);
+const ADDRESS_MODULE_PATH = path.join(import.meta.dirname, "address.ts");
 
 const normalizeDonor = (donor: string): string => {
   // some donors have trailing commas and spaces, remove them, e.g. "Estate of Thomas Robinson, _"
@@ -335,7 +331,7 @@ export class CaLoader extends DataLoader {
     return this.cachedExtract(
       "extracted-donations",
       this.cacheFile(),
-      [fileURLToPath(import.meta.url), ADDRESS_MODULE_PATH],
+      [import.meta.filename, ADDRESS_MODULE_PATH],
       () => this.extractFromSource(),
     );
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import { PartyField } from "@donationwatch/core/types/party";
+import { currentYear } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import {
@@ -30,7 +31,7 @@ export const PartyDonorChurnSection = () => {
   // The chart needs the loaded donations; the text reads the stats
   const activeDonations = loadedDonations ?? undefined;
   const rows = activeDonations
-    ? computeDonorChurn(activeDonations, String(new Date(now).getFullYear()))
+    ? computeDonorChurn(activeDonations, currentYear(now))
     : null;
   const summary = stats?.churn;
 

@@ -5,6 +5,7 @@ import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyField } from "@donationwatch/core/types/party";
+import { currentYear } from "@donationwatch/core/utils/date";
 import { donorIdFor } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
@@ -133,9 +134,9 @@ export const buildCountryRenderItems = async (
     });
   }
 
-  const currentYear = `${new Date().getFullYear()}`;
+  const thisYear = currentYear();
   for (const year of countryConfig.years) {
-    if (year > currentYear) continue;
+    if (year > thisYear) continue;
     items.push({
       kind: "years",
       relPath: `years/${year}.png`,

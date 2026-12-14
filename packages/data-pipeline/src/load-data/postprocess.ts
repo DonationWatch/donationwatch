@@ -42,7 +42,7 @@ import {
 } from "@donationwatch/core/utils/config";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { convertToEur } from "@donationwatch/core/utils/currency";
-import { donationYear } from "@donationwatch/core/utils/date";
+import { donationYear, isYearOnlyDate } from "@donationwatch/core/utils/date";
 import { donorIdFor, donorShard } from "@donationwatch/core/utils/entity-id";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { sumPartySums } from "@donationwatch/core/utils/math";
@@ -58,7 +58,6 @@ import assert from "assert";
 import fs from "fs/promises";
 import { isMainThread } from "node:worker_threads";
 import path from "path";
-import { fileURLToPath } from "url";
 
 import { loadDonations } from "../load-donations";
 import {
@@ -78,8 +77,6 @@ import {
   donationsToDonationsDocumentWithDonorIds,
   donationsToDonationsDocumentWithoutDonorIds,
 } from "./util";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const FILE_WRITE_CONCURRENCY = 32;
 
@@ -203,7 +200,7 @@ const buildPartySums = (
       lastDonation: donation[DonationField.Date],
     };
 
-    if (donation[DonationField.Date].length === 4) {
+    if (isYearOnlyDate(donation[DonationField.Date])) {
       rawSums[year][receiver].hasYearOnlyDonations = true;
     }
 
@@ -884,7 +881,7 @@ const postprocess = async (
     donorMetaPath
   );
   const sourceDonorMetaPath = path.join(
-    __dirname,
+    import.meta.dirname,
     `./${countryConfig.code.toLowerCase()}/donor-meta.ts`,
   );
   let sourceDonorMeta = donorMeta;

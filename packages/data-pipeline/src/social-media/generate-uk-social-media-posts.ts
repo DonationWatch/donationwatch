@@ -3,7 +3,6 @@ import { DonationField } from "@donationwatch/core/types/donation";
 import { select } from "@inquirer/prompts";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import type { QuarterRef } from "./uk/uk-quarter-stats";
 
@@ -25,8 +24,7 @@ type QuarterSummary = Pick<QuarterRef, "year" | "quarter" | "key">;
 const log = (...args: unknown[]) =>
   console.log("[generate-uk-social-media-posts]", ...args);
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PIPELINE_ROOT = path.resolve(__dirname, "../..");
+const PIPELINE_ROOT = path.resolve(import.meta.dirname, "../..");
 
 const promptQuarterSelection = async (
   availableQuarters: QuarterSummary[],

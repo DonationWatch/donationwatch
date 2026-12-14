@@ -7,6 +7,7 @@ import {
   formatCompactCountryCurrency,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
+import { sumBy } from "@donationwatch/core/utils/math";
 
 import { buildHorizontalLegend, buildStandardCartesianGrid } from "./shared";
 import { renderTitleLinesTooltip } from "./tooltip-html";
@@ -19,9 +20,6 @@ export {
   type DonorConcentration,
   type DonorConcentrationSummary,
 } from "@donationwatch/core/utils/donor-insights";
-
-const sumOf = (donors: { sum: number }[]) =>
-  donors.reduce((acc, d) => acc + d.sum, 0);
 
 export const PARETO_TOP_DONORS = 20;
 
@@ -60,7 +58,7 @@ export function buildDonorParetoOption({
 }): EChartsOption {
   const top = c.donors.slice(0, PARETO_TOP_DONORS);
   const otherCount = c.donors.length - top.length;
-  const otherSum = sumOf(c.donors.slice(PARETO_TOP_DONORS));
+  const otherSum = sumBy(c.donors.slice(PARETO_TOP_DONORS), (d) => d.sum);
   const bars = [
     ...top.map((d) => ({
       name: d.name,

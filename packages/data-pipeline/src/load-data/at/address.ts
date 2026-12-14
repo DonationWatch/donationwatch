@@ -3,6 +3,7 @@ import type { DonationAddress } from "@donationwatch/core/types/donation";
 
 import { AddressField } from "@donationwatch/core/types/donation";
 
+import { findZipRegion } from "../zip-ranges";
 import { zipMappings } from "./zip-data";
 
 export const extractAddress = (zip: string): DonationAddress => {
@@ -35,20 +36,5 @@ export const extractAddress = (zip: string): DonationAddress => {
   return address;
 };
 
-/**
- *
- * @param zip
- * @return {string}
- */
-export const zipToBundesland = (zip: string): string => {
-  const number = parseInt(zip, 10);
-
-  const found = zipMappings.find(
-    (mapping) => mapping.from <= number && number <= mapping.till,
-  );
-  if (!found) {
-    throw new Error(`Unable to map zipcode: ${zip}`);
-  }
-
-  return found.region;
-};
+export const zipToBundesland = (zip: string): string =>
+  findZipRegion(zipMappings, zip);

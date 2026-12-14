@@ -2,8 +2,15 @@ export const capitalize = (text: string): string => {
   return text[0].toUpperCase() + text.slice(1);
 };
 
-export const truncate = (str: string, num: number): string =>
-  str.length <= num ? str : str.slice(0, num) + "…";
+/**
+ * Shortens `text` to at most `maxLen` characters in total, ending in "…".
+ * Trims spaces before the ellipsis.
+ */
+export const truncate = (text: string, maxLen: number): string => {
+  if (text.length <= maxLen) return text;
+  if (maxLen <= 1) return text.slice(0, Math.max(0, maxLen));
+  return `${text.slice(0, maxLen - 1).trimEnd()}…`;
+};
 
 const SEARCH_CHAR_MAP: Record<string, string> = {
   ß: "ss",
@@ -38,3 +45,12 @@ export const matchesSearch = (
   if (!text) return false;
   return normalizeSearch(text).includes(normalizedQuery);
 };
+
+/** Escapes text for use in HTML content and quoted attribute values. */
+export const escapeHtml = (value: string): string =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");

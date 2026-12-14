@@ -8,6 +8,7 @@ import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
+import { parseDmyDate } from "@donationwatch/core/utils/date";
 import fs from "fs/promises";
 import path from "path";
 
@@ -1008,11 +1009,6 @@ export class HrLoader extends DataLoader {
     );
   }
 
-  private parseDate(date: string): string {
-    const [day, month, year] = date.split(".");
-    return `${year}-${month}-${day}`;
-  }
-
   protected override normalizeReceiver(receiver: string): string {
     const normalized = super.normalizeReceiver(receiver);
 
@@ -1074,8 +1070,10 @@ export class HrLoader extends DataLoader {
         if (donation.iznosUNovcu === 0) return;
 
         idx++;
-        const date = this.normalizeIsoDate(
-          this.parseDate(donation.datumDonacije),
+        // Croatian dates end with a dot: "04.01.2019."
+        const date = parseDmyDate(
+          donation.datumDonacije.replace(/\.$/, ""),
+          ".",
         );
 
         const address = { [AddressField.Country]: "HR" } as DonationAddress;

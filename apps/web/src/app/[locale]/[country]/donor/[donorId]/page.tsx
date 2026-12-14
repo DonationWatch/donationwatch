@@ -1,4 +1,3 @@
-import type { ReceiverId } from "@donationwatch/core/types/donation";
 import type { Metadata } from "next";
 
 import { DonationField } from "@donationwatch/core/types/donation";
@@ -6,7 +5,11 @@ import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField } from "@donationwatch/core/types/party";
 import { BASE_URL, THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
-import { getDonationDonorName } from "@donationwatch/core/utils/donor";
+import {
+  getDonationDonorName,
+  sortedReceiverSums,
+  summarizeDonorDonations,
+} from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
@@ -103,21 +106,9 @@ export async function generateMetadata(
   const donorType = donations[0][DonationField.DonorType];
   const donorName = getDonationDonorName(donations[0], tCommon);
 
-  let count = 0;
-  let sum = 0;
-  const partySums: Record<string, number> = {};
+  const { count, sum, byReceiver } = summarizeDonorDonations(donations);
 
-  for (const donation of donations) {
-    count++;
-    sum += donation[DonationField.Amount];
-    const receiver = donation[DonationField.Receiver];
-    partySums[receiver] =
-      (partySums[receiver] ?? 0) + donation[DonationField.Amount];
-  }
-
-  const sortedPartyEntries = (
-    Object.entries(partySums) as [ReceiverId, number][]
-  ).toSorted(([, a], [, b]) => b - a);
+  const sortedPartyEntries = sortedReceiverSums(byReceiver);
   const topRecipientsText = sortedPartyEntries
     .slice(0, 3)
     .map(([partyId, partySum]) => {

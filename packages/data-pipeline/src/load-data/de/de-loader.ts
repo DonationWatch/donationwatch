@@ -9,12 +9,14 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import { formatIsoDate } from "@donationwatch/core/utils/date";
 import * as cheerio from "cheerio";
 import fs from "fs/promises";
 import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { containsWords, spawnBrowser, timeout, trimRow } from "../util";
 import { extractAddress } from "./address";
@@ -38,24 +40,12 @@ const normalizedReceivers: Record<string, string> = {
   "DIE GERECHTIGKEITS­PARTEI - TEAM TODENHÖFER": "TEAM TODENHÖFER",
 };
 
-const stripEuroDot = (str: string): string => str.replace(/\./g, "");
+// Amounts look like "50.000,00" and are sometimes approximate ("ca. 5.000").
 const toEurFloat = (str: string): number => {
-  str = str.replace("ca.", "").replace("ca", "").trim();
-
-  const hasPost = str.indexOf(",") !== -1;
-  const pre = hasPost
-    ? parseInt(str.substring(0, str.indexOf(",")), 10)
-    : parseInt(str, 10);
-  const post = parseFloat("0." + str.substring(str.indexOf(",") + 1));
-  let sum = 0;
-
-  if (!isNaN(pre)) {
-    sum = pre;
-  }
-  if (hasPost && !isNaN(post)) {
-    sum += post;
-  }
-  return sum;
+  const amount = parseLocaleAmount(str.replace(/ca\.?/, ""), {
+    decimal: ",",
+  });
+  return Number.isNaN(amount) ? 0 : amount;
 };
 
 export const extractDate = (year: string, dateHtml: string[]): string => {
@@ -77,10 +67,7 @@ export const extractDate = (year: string, dateHtml: string[]): string => {
   const match = lastPart.match(/(\d{1,2})\.(\d{1,2})\.(?:\s*(\d{4}))?/);
   if (!match) return "";
 
-  const d = match[1].padStart(2, "0");
-  const m = match[2].padStart(2, "0");
-  const y = match[3] || year;
-  return `${y}-${m}-${d}`;
+  return formatIsoDate(match[3] || year, match[2], match[1]);
 };
 
 interface RawDonationRow {
@@ -640,7 +627,7 @@ export class DeLoader extends DataLoader {
         ? { [DonationField.SourceDocument]: drucksache }
         : undefined),
       [DonationField.Receiver]: receiver as ReceiverId,
-      [DonationField.Amount]: toEurFloat(stripEuroDot(donation[1][0])),
+      [DonationField.Amount]: toEurFloat(donation[1][0]),
       [DonationField.DonorName]: donor,
       [DonationField.Address]: extractAddress(donorCell)!,
       [DonationField.Date]: this.normalizeIsoDate(parsedDate),

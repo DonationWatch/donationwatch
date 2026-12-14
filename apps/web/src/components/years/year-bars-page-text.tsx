@@ -10,6 +10,7 @@ import {
   formatDonationDate,
   formatNumber,
 } from "@donationwatch/core/utils/formatter";
+import { numbersSum } from "@donationwatch/core/utils/math";
 import { useLocale } from "next-intl";
 
 import { FormatAnd } from "@/components/formatter";
@@ -72,10 +73,7 @@ export const YearBarsPageText = ({
       };
 
   Object.keys(monthYearData).forEach((month) => {
-    const sum = Object.values(monthYearData[month]).reduce(
-      (acc, donation) => acc + donation,
-      0,
-    );
+    const sum = numbersSum(Object.values(monthYearData[month]));
     const count = Object.keys(monthYearData[month]).length;
 
     if (!monthWithMostDonations) {

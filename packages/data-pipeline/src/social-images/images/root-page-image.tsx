@@ -7,12 +7,13 @@ import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { formatNumber } from "@donationwatch/core/utils/formatter";
+import { truncate } from "@donationwatch/core/utils/string";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 
 import type { CreateTranslator } from "../utils";
 
 import { OgFrame } from "../components/og-frame";
-import { OG_THEME, truncateText } from "../components/og-helpers";
+import { OG_THEME } from "../components/og-helpers";
 
 export const RootPageImage = async (
   locale: ImageLocale,
@@ -56,7 +57,7 @@ export const RootPageImage = async (
   const footerSecondary =
     firstSentenceEnd > 0
       ? rawSub.slice(0, firstSentenceEnd + 1)
-      : truncateText(rawSub, 118);
+      : truncate(rawSub, 118);
 
   return (
     <OgFrame

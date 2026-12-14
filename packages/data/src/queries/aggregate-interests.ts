@@ -23,6 +23,7 @@ import {
   POLICY_MACRO_DOMAIN_SLUGS,
 } from "@donationwatch/core/types/interests";
 import { donorIdFor } from "@donationwatch/core/utils/entity-id";
+import { sumDonationAmounts } from "@donationwatch/core/utils/math";
 
 /**
  * Expands a name-keyed donor interest map so every donor can also be looked up
@@ -317,10 +318,7 @@ export const aggregateDonationInterests = (
   interestMap: DonorInterestMap,
   selectedTags?: readonly PolicyInterestTag[],
 ): InterestAggregationResult => {
-  const totalPartyDonations = donations.reduce(
-    (sum, d) => sum + (d[DonationField.Amount] || 0),
-    0,
-  );
+  const totalPartyDonations = sumDonationAmounts(donations);
 
   const tagStats = ALL_POLICY_INTEREST_TAGS.map((tag) =>
     aggregateSingleTagStats(tag, donations, interestMap, totalPartyDonations),

@@ -1,8 +1,9 @@
+import type { ZipRange } from "../zip-ranges";
+
 /**
  * Austria zip code to Land mappings based on https://www.post.at/en/g/c/postal-encyclopedia
- * @type {[{till: number, from: number, region: string}]}
  */
-export const zipMappings: { from: number; till: number; region: string }[] = [
+export const zipMappings: ZipRange[] = [
   { from: 1000, till: 1610, region: "9" },
   { from: 2000, till: 2413, region: "3" },
   { from: 2421, till: 2425, region: "1" },

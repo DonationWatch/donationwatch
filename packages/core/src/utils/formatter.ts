@@ -241,11 +241,38 @@ export const andFormatter = createIntlCache(
     }),
 );
 export const formatAnd = (
-  locale: BrowserBasedLocale | ImageLocale,
+  locale: ConstLocale | BrowserBasedLocale | ImageLocale,
   values: string[],
 ): string => {
   return andFormatter(locale).format(values);
 };
+
+const monthNameFormatter = createIntlCache(
+  (locale: ConstLocale | BrowserBasedLocale, month: "long" | "short") =>
+    new Intl.DateTimeFormat(locale, { month }),
+);
+/** The 12 month names, January first. */
+export const formatMonthNames = (
+  locale: ConstLocale | BrowserBasedLocale,
+  width: "long" | "short",
+): string[] =>
+  Array.from({ length: 12 }, (_, i) =>
+    monthNameFormatter(locale, width).format(new Date(2021, i, 1)),
+  );
+
+const weekdayNameFormatter = createIntlCache(
+  (locale: ConstLocale | BrowserBasedLocale, weekday: "long" | "short") =>
+    new Intl.DateTimeFormat(locale, { weekday }),
+);
+/** The 7 weekday names, Sunday first. */
+export const formatWeekdayNames = (
+  locale: ConstLocale | BrowserBasedLocale,
+  width: "long" | "short",
+): string[] =>
+  Array.from({ length: 7 }, (_, i) =>
+    // 6 June 2021 is a Sunday.
+    weekdayNameFormatter(locale, width).format(new Date(2021, 5, 6 + i)),
+  );
 
 const numberFormatter = createIntlCache(
   (locale: BrowserBasedLocale | ImageLocale | MetadataLocale) =>

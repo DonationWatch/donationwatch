@@ -7,6 +7,7 @@ import {
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import { parseDmyDate } from "@donationwatch/core/utils/date";
 import assert from "assert";
 import fs from "fs/promises";
 import path from "path";
@@ -34,16 +35,11 @@ export interface EeDonation {
   party: string;
 }
 
-const normalizeName = (name: string): string => {
+const titleCaseName = (name: string): string => {
   return name
     .split(" ")
     .map((part) => part[0].toUpperCase() + part.slice(1).toLowerCase())
     .join(" ");
-};
-
-const toIsoDate = (date: string): string => {
-  const [day, month, year] = date.split(".");
-  return `${year}-${month}-${day}`;
 };
 
 const receiptCategoryMapping: Partial<Record<EeReceiptCategory, DonationType>> =
@@ -308,8 +304,8 @@ export class EeLoader extends DataLoader {
     return {
       idx: `r${idx}`,
       [DonationField.Amount]: recipe.amount,
-      [DonationField.DonorName]: normalizeName(recipe.name),
-      [DonationField.Date]: this.normalizeIsoDate(toIsoDate(recipe.date)),
+      [DonationField.DonorName]: titleCaseName(recipe.name),
+      [DonationField.Date]: parseDmyDate(recipe.date, "."),
       [DonationField.Address]: { [AddressField.Country]: "EE" },
       [DonationField.Receiver]: recipe.party as ReceiverId,
       [DonationField.DonationType]:

@@ -33,6 +33,7 @@ import {
 } from "@donationwatch/core/utils/config";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import {
+  currentYear,
   donationYear,
   fillYears,
   isYearOnlyDate,
@@ -44,7 +45,6 @@ import fs, { constants } from "fs/promises";
 import { createHash } from "node:crypto";
 import { format } from "node:util";
 import path from "path";
-import { fileURLToPath } from "url";
 
 import { DATA_COUNTRIES_DIR, TASK_DATA_DIR } from "../paths";
 import {
@@ -59,8 +59,6 @@ import {
   generatePartyColor,
   RANDOM_COLOR_MARKER,
 } from "./util";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export interface PartyConfig {
   color: `#${string}`;
@@ -297,7 +295,7 @@ export abstract class DataLoader {
   ) {
     this.minimumProcessedYear = COUNTRY_CONFIG[country].minYear;
     this.cacheDir = path.join(
-      __dirname,
+      import.meta.dirname,
       countryCode.toLowerCase(),
       ".donations-cache",
     );
@@ -313,7 +311,7 @@ export abstract class DataLoader {
     this.buildMetaPath = path.join(this.dataDir, "build.ts");
 
     this.anonymizedDonorsPath = path.join(
-      __dirname,
+      import.meta.dirname,
       countryCode.toLowerCase(),
       "anonymized-donors.json",
     );
@@ -711,7 +709,7 @@ export abstract class DataLoader {
     }
 
     const yearDonations: Record<string, Donation[]> = {};
-    const yearsSet = new Set<string>([`${new Date().getFullYear()}`]);
+    const yearsSet = new Set<string>([currentYear()]);
     const donations: Donation[] = [];
 
     const donorMappings: Record<string, string> = {};

@@ -9,6 +9,7 @@ import {
   DonationField,
   DonationType,
 } from "@donationwatch/core/types/donation";
+import { formatIsoDate } from "@donationwatch/core/utils/date";
 import { existsSync } from "fs";
 import fs from "fs/promises";
 import { parse } from "node-xlsx";
@@ -35,10 +36,7 @@ function parseDate(dateStr: string): string | null {
   if (!dateStr || typeof dateStr !== "string") return null;
   const match = dateStr.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (!match) return null;
-  const day = match[1].padStart(2, "0");
-  const month = match[2].padStart(2, "0");
-  const year = match[3];
-  return `${year}-${month}-${day}`;
+  return formatIsoDate(match[3], match[2], match[1]);
 }
 
 export class ZaLoader extends DataLoader {

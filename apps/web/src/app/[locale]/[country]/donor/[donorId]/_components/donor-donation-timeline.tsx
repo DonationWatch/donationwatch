@@ -9,7 +9,10 @@ import {
   fillYears,
   isYearOnlyDate,
 } from "@donationwatch/core/utils/date";
-import { getDonorName } from "@donationwatch/core/utils/donor";
+import {
+  getDonorName,
+  summarizeDonorDonations,
+} from "@donationwatch/core/utils/donor";
 import {
   formatCountryCurrency,
   formatPercentFormat,
@@ -52,24 +55,11 @@ export const DonorDonationTimeline = ({
     tCommon,
   );
 
-  const parties = new Set<ReceiverId>();
-  const sumPerYear: Record<string, number> = {};
-
-  let donationsHaveYearsOnly: boolean = true;
-  let sum = 0;
-
-  donations.forEach((donation) => {
-    parties.add(donation[DonationField.Receiver]);
-
-    sum += donation[DonationField.Amount];
-    const year = donationYear(donation);
-    sumPerYear[year] ??= 0;
-    sumPerYear[year] += donation[DonationField.Amount];
-
-    if (!isYearOnlyDate(donation[DonationField.Date])) {
-      donationsHaveYearsOnly = false;
-    }
-  });
+  const { sum, byReceiver, byYear } = summarizeDonorDonations(donations);
+  const parties = new Set(Object.keys(byReceiver) as ReceiverId[]);
+  const donationsHaveYearsOnly = donations.every((donation) =>
+    isYearOnlyDate(donation[DonationField.Date]),
+  );
 
   return (
     <ArticleSectionWrapper id={"sec-donor-timeseries"}>
@@ -103,7 +93,7 @@ export const DonorDonationTimeline = ({
             />
           </div>
           <ul className="mx-2 py-2 text-sm *:py-1">
-            {Object.entries(sumPerYear).map(([year, yearSum]) => (
+            {Object.entries(byYear).map(([year, { sum: yearSum }]) => (
               <li key={year} className="">
                 <div className="flex w-full items-center justify-between text-sm font-semibold">
                   <span>{year}</span>

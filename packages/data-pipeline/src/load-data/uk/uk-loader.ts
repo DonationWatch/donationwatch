@@ -10,14 +10,15 @@ import {
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
+import { parseDmyDate } from "@donationwatch/core/utils/date";
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import assert from "assert";
 import { parse } from "csv-parse/sync";
 import fs from "fs/promises";
 import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { containsWords, RANDOM_COLOR_MARKER } from "../util";
 import {
@@ -30,24 +31,12 @@ import { donorMeta } from "./donor-meta";
 
 export { crnOverrides, normalizeUkCompanyNumber };
 
-const toGBPFloat = (valueString: string) => {
-  const ukFormat = valueString.substring(1).replaceAll(/,/g, "");
-
-  return parseFloat(ukFormat);
-};
+// Amounts look like "£1,234.56".
+const toGBPFloat = (valueString: string) =>
+  parseLocaleAmount(valueString.substring(1), { decimal: "." });
 
 const yearUrl = (year: string) =>
   `https://search.electoralcommission.org.uk/api/csv/Donations?start={start}&rows={pageSize}&query=&sort=AcceptedDate&order=desc&et=pp&date=Reported&from=&to=&rptPd=&prePoll=false&postPoll=true&quarters=${year}Q1234&register=gb&register=ni&register=none&period=3862&period=3865&period=3810&period=3765&period=3767&period=3718&period=3720&period=3714&period=3716&period=3710&period=3712&period=3706&period=3708&period=3702&period=3704&period=3698&period=3700&period=3676&period=3695&period=3604&period=3602&period=3600&period=3598&period=3594&period=3596&period=3578&period=3580&period=3574&period=3576&period=3570&period=3572&period=3559&period=3524&period=3567&period=3522&period=3520&period=3518&period=2513&period=2507&period=2509&period=2511&period=1485&period=1487&period=1480&period=1481&period=1477&period=1478&period=1476&period=1474&period=1471&period=1473&period=1466&period=463&period=1465&period=460&period=447&period=444&period=442&period=438&period=434&period=409&period=427&period=403&period=288&period=302&period=304&period=300&period=280&period=218&period=206&period=208&period=137&period=138&period=128&period=73&period=69&period=61&period=63&period=50&period=40&period=39&period=5&isIrishSourceYes=true&isIrishSourceNo=true&includeOutsideSection75=true`;
-
-const toIsoDate = (stringValue: string, idx: number) => {
-  const [dayPart, monthPart, yearPart] = stringValue.split("/");
-  assert(
-    dayPart && monthPart && yearPart,
-    `Has valid date parts: ${stringValue} ${idx}`,
-  );
-
-  return `${yearPart}-${monthPart}-${dayPart}`;
-};
 
 // Mapping of electoral commission donation types to our owns
 const ecDonationTypeToDonationType: Record<string, DonationType> = {
@@ -695,7 +684,7 @@ export class UkLoader extends DataLoader {
       return;
     }
 
-    const isoDate = toIsoDate(acceptedDate.trim(), idx);
+    const isoDate = parseDmyDate(acceptedDate, "/");
     const amount = toGBPFloat(value);
 
     const donorTypeMapping: Record<string, DonorType> = {

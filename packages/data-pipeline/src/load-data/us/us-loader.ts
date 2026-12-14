@@ -10,6 +10,7 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
+import { formatIsoDate } from "@donationwatch/core/utils/date";
 import fs, { createReadStream, createWriteStream } from "fs";
 import fsPromises from "fs/promises";
 import path from "path";
@@ -52,14 +53,11 @@ export function parseFecDate(dateStr: string): string | null {
   const m = dateStr.slice(0, 2);
   const d = dateStr.slice(2, 4);
   const y = dateStr.slice(4, 8);
-  if (
-    isNaN(parseInt(y, 10)) ||
-    isNaN(parseInt(m, 10)) ||
-    isNaN(parseInt(d, 10))
-  ) {
+  try {
+    return formatIsoDate(y, m, d);
+  } catch {
     return null;
   }
-  return `${y}-${m}-${d}`;
 }
 
 export interface FecParseContext {

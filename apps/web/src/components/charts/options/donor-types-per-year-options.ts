@@ -13,6 +13,7 @@ import {
   formatCompactCountryCurrency,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
+import { sumBy } from "@donationwatch/core/utils/math";
 
 import {
   buildCurrencyYAxis,
@@ -124,7 +125,7 @@ export function buildDonorTypesPerYearOption({
             }))
             .filter(({ sum }) => sum > 0)
             .toSorted((a, b) => b.sum - a.sum);
-          const yearSum = rows.reduce((acc, { sum }) => acc + sum, 0);
+          const yearSum = sumBy(rows, ({ sum }) => sum);
           const title = `${year}${year >= currentYear ? ` (${labels.incompleteYear})` : ""}`;
           return renderSeriesTableTooltip(
             title,

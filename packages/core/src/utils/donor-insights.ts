@@ -3,6 +3,7 @@ import type { Donation } from "../types/donation";
 import { DonationField, DonationType } from "../types/donation";
 import { donationYear } from "./date";
 import { isUnnamedDonor } from "./donor";
+import { sumBy } from "./math";
 
 export interface DonorConcentration {
   /** All disclosed donations except state funding. */
@@ -49,12 +50,9 @@ export function computeDonorConcentration(
   return { total, unnamedSum, donors };
 }
 
-const sumOf = (donors: { sum: number }[]) =>
-  donors.reduce((acc, d) => acc + d.sum, 0);
-
 /** Share of all disclosed non-state donations that the `n` biggest named donors gave. */
 export function topDonorShare(c: DonorConcentration, n: number): number {
-  return c.total ? sumOf(c.donors.slice(0, n)) / c.total : 0;
+  return c.total ? sumBy(c.donors.slice(0, n), (d) => d.sum) / c.total : 0;
 }
 
 /** Smallest number of named donors that together gave half of all disclosed non-state donations. */
@@ -226,8 +224,8 @@ export function summarizeDonorChurn(
   const complete = comparable.filter((r) => !r.isPartial);
   const last = complete.at(-1);
   const partial = comparable.find((r) => r.isPartial);
-  const totalNew = rows.reduce((acc, r) => acc + r.newCount, 0);
-  const totalCameBack = rows.reduce((acc, r) => acc + r.cameBackCount, 0);
+  const totalNew = sumBy(rows, (r) => r.newCount);
+  const totalCameBack = sumBy(rows, (r) => r.cameBackCount);
   const mostNewRow = comparable.toSorted((a, b) => b.newCount - a.newCount)[0];
   const mostLostRow = complete.toSorted((a, b) => b.lostCount - a.lostCount)[0];
 

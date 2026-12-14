@@ -13,7 +13,7 @@ import {
 } from "@donationwatch/core/types/donation";
 import { RelationKind } from "@donationwatch/core/types/donor";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { fillYears } from "@donationwatch/core/utils/date";
+import { currentYear, fillYears } from "@donationwatch/core/utils/date";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import type { ExtractedYearData, PartyConfig } from "../load-data/data-loader";
@@ -237,7 +237,7 @@ const generateFakeWikipediaArticles = async (
 };
 
 const main = async () => {
-  const currentYear = `${new Date().getFullYear()}`;
+  const thisYear = currentYear();
   for (const country of useCountries) {
     const countryConfig = COUNTRY_CONFIG[country];
     const originalDataLoader = await getLoader(countryConfig.id);
@@ -248,7 +248,7 @@ const main = async () => {
       originalDataLoader,
     );
 
-    await loader.run(fillYears(countryConfig.minYear, currentYear));
+    await loader.run(fillYears(countryConfig.minYear, thisYear));
     await generateFakeWikipediaArticles(countryConfig, loader.donorMeta);
   }
 };

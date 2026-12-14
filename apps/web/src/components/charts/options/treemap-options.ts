@@ -16,6 +16,7 @@ import {
   donorTypeColor,
 } from "@donationwatch/core/utils/color";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
+import { sumDonationAmounts } from "@donationwatch/core/utils/math";
 
 import {
   type DonationChartBaseInput,
@@ -160,10 +161,7 @@ export function buildDonationYearsTreemapOption({
 
     const children: TreemapSeriesNodeItemOption[] = [];
     for (const [receiver, receiverDonations] of groupedDonations) {
-      const sum = receiverDonations.reduce(
-        (acc, donation) => acc + donation[DonationField.Amount],
-        0,
-      );
+      const sum = sumDonationAmounts(receiverDonations);
       const party = partiesMap[receiver];
       const textBorderColor = `color-mix(in srgb, ${party[PartyField.Color]} 40%, black)`;
 
@@ -203,10 +201,7 @@ export function buildDonationYearsTreemapOption({
     treemapData.push({
       id: donor,
       name: donor,
-      value: donorList.reduce(
-        (acc, donation) => acc + donation[DonationField.Amount],
-        0,
-      ),
+      value: sumDonationAmounts(donorList),
       colorSaturation: [0.35, 0.5],
       upperLabel: UPPER_LABEL_CONFIG,
       itemStyle: {
@@ -286,8 +281,8 @@ export function buildDonationTypesTreemapOption({
   );
 
   const sortedTypeEntries = [...typeDonations].toSorted(([, a], [, b]) => {
-    const sumA = a.reduce((s, d) => s + d[DonationField.Amount], 0);
-    const sumB = b.reduce((s, d) => s + d[DonationField.Amount], 0);
+    const sumA = sumDonationAmounts(a);
+    const sumB = sumDonationAmounts(b);
     return sumB - sumA;
   });
 
@@ -305,10 +300,7 @@ export function buildDonationTypesTreemapOption({
     const children: TreemapSeriesNodeItemOption[] = [...donationByDonor].map(
       ([donor, donorDonations]) => {
         const donorDisplayName = formatDonorName(donor);
-        const donorSum = donorDonations.reduce(
-          (sum, donation) => sum + donation[DonationField.Amount],
-          0,
-        );
+        const donorSum = sumDonationAmounts(donorDonations);
 
         return {
           id: donor,
@@ -339,10 +331,7 @@ export function buildDonationTypesTreemapOption({
       },
     );
 
-    const typeTotal = donationsForType.reduce(
-      (sum, donation) => sum + donation[DonationField.Amount],
-      0,
-    );
+    const typeTotal = sumDonationAmounts(donationsForType);
 
     treemapData.push({
       id: `${type}`,
@@ -464,10 +453,7 @@ export function buildDonorTypesTreemapOption({
         children: [...donationByDonor].map(([donor, donorDonations]) => ({
           id: donor,
           name: donor,
-          value: donorDonations.reduce(
-            (sum, donation) => sum + donation[DonationField.Amount],
-            0,
-          ),
+          value: sumDonationAmounts(donorDonations),
           itemStyle: {
             color: typeColor,
           },
@@ -510,10 +496,7 @@ export function buildDonorTypesTreemapOption({
     treemapData.push({
       id: `${donorType}`,
       name: `${donorType}`,
-      value: donationsForType.reduce(
-        (sum, donation) => sum + donation[DonationField.Amount],
-        0,
-      ),
+      value: sumDonationAmounts(donationsForType),
       upperLabel: UPPER_LABEL_CONFIG,
       itemStyle: {
         borderRadius: 2,

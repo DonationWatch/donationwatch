@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
 import { getCountryName } from "@donationwatch/core/utils/countries";
-import { isYearInProgress } from "@donationwatch/core/utils/date";
+import { currentYear, isYearInProgress } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
@@ -193,7 +193,7 @@ export default async function DonorPage(
   // derived from don't go to the client.
   const donorTypeAnswer =
     stats && hasFeature(countryConfig, Features.DonorType)
-      ? selectPartyDonorTypeAnswer(stats, String(new Date().getFullYear()))
+      ? selectPartyDonorTypeAnswer(stats, currentYear())
       : null;
   const ssrStats = stats ? toClientPartyDonorStats(stats) : null;
   const donorInterests = hasFeature(countryConfig, Features.DonorInterests)

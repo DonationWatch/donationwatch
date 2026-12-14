@@ -1,3 +1,4 @@
+import { currentYear } from "@donationwatch/core/utils/date";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -33,7 +34,7 @@ const STAMP_FILE = path.join(WEB_PUBLIC_DATA_DIR, ".sources-hash");
 const hashSources = async (): Promise<string> => {
   const hash = createHash("sha256");
   // fake donations are generated up to the current year
-  hash.update(`${new Date().getFullYear()}`);
+  hash.update(currentYear());
 
   const visit = async (dir: string): Promise<void> => {
     const entries = await fs.readdir(dir, { withFileTypes: true });

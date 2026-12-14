@@ -9,6 +9,7 @@ import { POLICY_MACRO_DOMAIN_SLUGS } from "@donationwatch/core/types/interests";
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
+  formatAnd,
   formatCompactCountryCurrency,
   formatCountryCurrency,
   formatNumber,
@@ -106,10 +107,7 @@ export const PartyInterestsIntro = () => {
       ? t(`summary.top_${modeKey}_one`, { item: topFiveFormatted[0] })
       : topFiveFormatted.length > 1
         ? t(`summary.top_${modeKey}_many`, {
-            items: new Intl.ListFormat(routeLocale, {
-              style: "long",
-              type: "conjunction",
-            }).format(topFiveFormatted),
+            items: formatAnd(routeLocale, topFiveFormatted),
           })
         : null;
 

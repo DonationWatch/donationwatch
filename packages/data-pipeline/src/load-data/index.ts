@@ -1,7 +1,7 @@
 import type { TrackedCountry } from "@donationwatch/core/types/country";
 
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
-import { fillYears } from "@donationwatch/core/utils/date";
+import { currentYear, fillYears } from "@donationwatch/core/utils/date";
 
 import type { LoadWorkerInput } from "./worker";
 
@@ -29,7 +29,7 @@ const main = async () => {
     .map((c) => COUNTRY_CONFIG[c].minYear)
     .reduce((acc, minYear) => (acc < minYear ? acc : minYear), "9999");
 
-  const processYears = fillYears(minYear, String(new Date().getFullYear()));
+  const processYears = fillYears(minYear, currentYear());
 
   const loadYears = await promptYears(
     "What years to load data for?",

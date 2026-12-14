@@ -2,7 +2,6 @@ import fs from "fs";
 import path from "path";
 import readline from "readline";
 import unzipper from "unzipper";
-import { fileURLToPath } from "url";
 
 import { getCliFlag } from "../../utils";
 import {
@@ -12,8 +11,6 @@ import {
   PAC_AUDIT_THRESHOLD,
 } from "./pac-affiliations";
 import { getCycleForYear, getCycleShort } from "./us-loader";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export interface UnmappedCommitteeViolation {
   cycle: string;
@@ -182,7 +179,7 @@ async function analyzeCycle(
 }
 
 async function main() {
-  const cacheDir = path.join(__dirname, ".donations-cache");
+  const cacheDir = path.join(import.meta.dirname, ".donations-cache");
   const rawTarget = getCliFlag(["year", "years", "cycle"]);
   const rawThreshold = getCliFlag("threshold");
   const threshold = rawThreshold

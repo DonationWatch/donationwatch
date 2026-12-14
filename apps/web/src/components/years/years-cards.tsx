@@ -3,6 +3,7 @@ import type { ConstLocale } from "@donationwatch/core/utils/locales";
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
+import { sumBy } from "@donationwatch/core/utils/math";
 
 import { partyYearsSumsToStackedConfig } from "@/components/charts/stacked-party-line-config";
 import { YearCardList } from "@/components/years/year-card-list";
@@ -25,10 +26,7 @@ export const YearsCards = ({
 
           return (
             sum +
-            Object.values(yearSums).reduce(
-              (all, stats) => all + stats[PartyStatField.Sum],
-              0,
-            )
+            sumBy(Object.values(yearSums), (stats) => stats[PartyStatField.Sum])
           );
         },
         0,

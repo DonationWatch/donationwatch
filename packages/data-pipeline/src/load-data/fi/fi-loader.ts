@@ -11,13 +11,14 @@ import {
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { fillYears } from "@donationwatch/core/utils/date";
+import { currentYear, fillYears } from "@donationwatch/core/utils/date";
 import assert from "assert";
 import fs from "fs/promises";
 import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { isValidFinnishBusinessId } from "../registration-numbers";
 import { donorMeta } from "./donor-meta";
@@ -177,7 +178,7 @@ const organisationDonorType = (name: string): DonorType => {
 // "50000", "3683,33" and "1 000 000,00" all occur.
 const parseAmount = (raw: string): number =>
   /^[\d\s]+(,\d+)?$/.test(raw.trim())
-    ? Number(raw.replace(/\s/g, "").replace(",", "."))
+    ? parseLocaleAmount(raw, { decimal: "," })
     : NaN;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -361,10 +362,7 @@ export class FiLoader extends DataLoader {
   // A transfer can come from an organisation that reports in another year.
   private async partyOrganisationsOfAllYears(): Promise<PartyOrganisationIndex> {
     const lines: string[] = [];
-    for (const year of fillYears(
-      this.minimumProcessedYear,
-      String(new Date().getFullYear()),
-    )) {
+    for (const year of fillYears(this.minimumProcessedYear, currentYear())) {
       lines.push(...(await this.readYearLines(year)));
     }
     return FiLoader.collectPartyOrganisations(lines);

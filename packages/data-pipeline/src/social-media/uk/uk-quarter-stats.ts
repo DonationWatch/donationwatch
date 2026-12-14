@@ -12,6 +12,12 @@ import { ALL_POLICY_INTEREST_TAGS } from "@donationwatch/core/types/interests";
 import { PartyField } from "@donationwatch/core/types/party";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { donorIdFor } from "@donationwatch/core/utils/entity-id";
+import {
+  numbersSum,
+  sumBy,
+  sumDonationAmounts,
+} from "@donationwatch/core/utils/math";
+import { truncate } from "@donationwatch/core/utils/string";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getBuild } from "@donationwatch/data/loader/build";
 import {
@@ -22,6 +28,7 @@ import {
 } from "@donationwatch/data/queries/aggregate-interests";
 
 import { UK_DONOR_INTERESTS_BY_NAME } from "../../load-data/uk/donor-interests";
+import { resolvePartyColor } from "../../social-images/chart-helpers";
 
 const ukCountryConfig = COUNTRY_CONFIG[TrackedCountry.unitedkingdom];
 
@@ -416,13 +423,6 @@ export const isPublicFund = (donation: Donation): boolean => {
   );
 };
 
-export const resolvePartyColor = (partyColor?: string): string => {
-  if (partyColor && partyColor.toUpperCase() !== "#FF00FF") {
-    return partyColor;
-  }
-  return "#64748B";
-};
-
 const getPartyLookup = (): Map<string, Party> => {
   const map = new Map<string, Party>();
   for (const p of getPartiesSync(TrackedCountry.unitedkingdom)) {
@@ -593,18 +593,9 @@ export const buildUkQuarterReport = (
   const privateDonations = currentDonations.filter((d) => !isPublicFund(d));
   const publicDonations = currentDonations.filter((d) => isPublicFund(d));
 
-  const totalSum = currentDonations.reduce(
-    (acc, d) => acc + d[DonationField.Amount],
-    0,
-  );
-  const privateSum = privateDonations.reduce(
-    (acc, d) => acc + d[DonationField.Amount],
-    0,
-  );
-  const publicSum = publicDonations.reduce(
-    (acc, d) => acc + d[DonationField.Amount],
-    0,
-  );
+  const totalSum = sumDonationAmounts(currentDonations);
+  const privateSum = sumDonationAmounts(privateDonations);
+  const publicSum = sumDonationAmounts(publicDonations);
 
   const prevQuarterYear = quarter === 1 ? year - 1 : year;
   const prevQuarterNum = quarter === 1 ? 4 : quarter - 1;
@@ -619,13 +610,10 @@ export const buildUkQuarterReport = (
     prevQuarterYear,
     prevQuarterNum,
   );
-  const prevQuarterTotal = prevQuarterDonations.reduce(
-    (acc, d) => acc + d[DonationField.Amount],
-    0,
+  const prevQuarterTotal = sumDonationAmounts(prevQuarterDonations);
+  const prevQuarterPrivate = sumDonationAmounts(
+    prevQuarterDonations.filter((d) => !isPublicFund(d)),
   );
-  const prevQuarterPrivate = prevQuarterDonations
-    .filter((d) => !isPublicFund(d))
-    .reduce((acc, d) => acc + d[DonationField.Amount], 0);
 
   const prevYearQuarterRef: QuarterRef = {
     year: year - 1,
@@ -638,13 +626,10 @@ export const buildUkQuarterReport = (
     year - 1,
     quarter,
   );
-  const prevYearTotal = prevYearDonations.reduce(
-    (acc, d) => acc + d[DonationField.Amount],
-    0,
+  const prevYearTotal = sumDonationAmounts(prevYearDonations);
+  const prevYearPrivate = sumDonationAmounts(
+    prevYearDonations.filter((d) => !isPublicFund(d)),
   );
-  const prevYearPrivate = prevYearDonations
-    .filter((d) => !isPublicFund(d))
-    .reduce((acc, d) => acc + d[DonationField.Amount], 0);
 
   const qoqTotalDelta = totalSum - prevQuarterTotal;
   const qoqTotalPct =
@@ -740,24 +725,12 @@ export const buildUkQuarterReport = (
   const restParties = allPartyRows.slice(TOP_PARTIES_COUNT);
   let otherRow: LeaderboardRow | null = null;
   if (restParties.length > 0) {
-    const restPrevTotal = restParties.reduce(
-      (acc, r) => acc + r.prevQuarterTotal,
-      0,
-    );
-    const restTotalSum = restParties.reduce((acc, r) => acc + r.totalSum, 0);
-    const restPrivateSum = restParties.reduce(
-      (acc, r) => acc + r.privateSum,
-      0,
-    );
-    const restPublicSum = restParties.reduce((acc, r) => acc + r.publicSum, 0);
-    const restTotalCount = restParties.reduce(
-      (acc, r) => acc + r.totalCount,
-      0,
-    );
-    const restPrivateCount = restParties.reduce(
-      (acc, r) => acc + r.privateCount,
-      0,
-    );
+    const restPrevTotal = sumBy(restParties, (r) => r.prevQuarterTotal);
+    const restTotalSum = sumBy(restParties, (r) => r.totalSum);
+    const restPrivateSum = sumBy(restParties, (r) => r.privateSum);
+    const restPublicSum = sumBy(restParties, (r) => r.publicSum);
+    const restTotalCount = sumBy(restParties, (r) => r.totalCount);
+    const restPrivateCount = sumBy(restParties, (r) => r.privateCount);
     otherRow = {
       partyId: "OTHER",
       name: `Other ${restParties.length} parties`,
@@ -821,7 +794,7 @@ export const buildUkQuarterReport = (
   const cumulative8QList = Array.from(party8QMap.entries())
     .map(([pid, qMap]) => ({
       partyId: pid,
-      cumulative: Array.from(qMap.values()).reduce((a, b) => a + b, 0),
+      cumulative: numbersSum(Array.from(qMap.values())),
     }))
     .toSorted((a, b) => b.cumulative - a.cumulative);
 
@@ -845,7 +818,7 @@ export const buildUkQuarterReport = (
       const qoqDelta = latestPrivateSum - prevPrivateSum;
       const qoqPct =
         prevPrivateSum > 0 ? (qoqDelta / prevPrivateSum) * 100 : null;
-      const cumulative8Q = points.reduce((acc, p) => acc + p.privateSum, 0);
+      const cumulative8Q = sumBy(points, (p) => p.privateSum);
       return {
         partyId,
         name: meta.name,
@@ -981,7 +954,7 @@ export const buildUkQuarterReport = (
       };
     });
 
-  const top5DonorsSum = topDonors.reduce((acc, d) => acc + d.amount, 0);
+  const top5DonorsSum = sumBy(topDonors, (d) => d.amount);
   const top5ShareOfPrivate = privateSum > 0 ? top5DonorsSum / privateSum : 0;
 
   // Card 4: Single-donor concentration + policy sectors
@@ -1003,9 +976,7 @@ export const buildUkQuarterReport = (
         ([, a], [, b]) => b - a,
       );
       const [top1DonorName, top1Amount] = sortedDonors[0] ?? ["N/A", 0];
-      const top2To3Amount = sortedDonors
-        .slice(1, 3)
-        .reduce((acc, [, amt]) => acc + amt, 0);
+      const top2To3Amount = sumBy(sortedDonors.slice(1, 3), ([, amt]) => amt);
       const restAmount = Math.max(
         0,
         partyRow.privateSum - top1Amount - top2To3Amount,
@@ -1161,12 +1132,6 @@ export const buildUkQuarterReport = (
   };
 };
 
-export const truncateText = (text: string, maxLen: number): string => {
-  if (text.length <= maxLen) return text;
-  if (maxLen <= 3) return text.slice(0, Math.max(0, maxLen));
-  return `${text.slice(0, maxLen - 3).trimEnd()}...`;
-};
-
 const pickFirstWithinXLimit = (candidates: string[]): string => {
   for (const candidate of candidates) {
     if (countXChars(candidate) <= 280) {
@@ -1176,7 +1141,7 @@ const pickFirstWithinXLimit = (candidates: string[]): string => {
   const shortest = candidates.at(-1) ?? "";
   const excess = countXChars(shortest) - 280;
   if (excess <= 0) return shortest;
-  return truncateText(shortest, Math.max(20, shortest.length - excess));
+  return truncate(shortest, Math.max(20, shortest.length - excess));
 };
 
 export const buildEditorialThread = (
@@ -1214,9 +1179,7 @@ export const buildEditorialThread = (
   const formatRunnerUps = (count: number) =>
     privateLeaders
       .slice(1, 1 + count)
-      .map(
-        (p) => `${truncateText(p.abbr, 16)} ${formatCompactGBP(p.privateSum)}`,
-      );
+      .map((p) => `${truncate(p.abbr, 16)} ${formatCompactGBP(p.privateSum)}`);
 
   const makeLeaderLine = (leaderName: string, runnerUpCount: number) => {
     if (!topPrivate) return "";
@@ -1246,8 +1209,8 @@ export const buildEditorialThread = (
       .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
       .join("\n");
 
-  const fullLeaderName = topPrivate ? truncateText(topPrivate.name, 26) : "";
-  const shortLeaderName = topPrivate ? truncateText(topPrivate.abbr, 18) : "";
+  const fullLeaderName = topPrivate ? truncate(topPrivate.name, 26) : "";
+  const shortLeaderName = topPrivate ? truncate(topPrivate.abbr, 18) : "";
 
   const post1Text = pickFirstWithinXLimit([
     formatPost1(makeLeaderLine(fullLeaderName, 2), true, true),
@@ -1325,7 +1288,7 @@ export const buildEditorialThread = (
           : compP >= 15
             ? ` (+${compP}% companies)`
             : "";
-    return `${truncateText(row.abbr, 12)} ${indP}% individuals${secondary}`;
+    return `${truncate(row.abbr, 12)} ${indP}% individuals${secondary}`;
   };
 
   const mixParties = report.fundingMix.partyRows.slice(0, 3);
@@ -1349,11 +1312,11 @@ export const buildEditorialThread = (
 
   const buildDonorLine = (d: TopDonorRow, nameLimit: number): string => {
     const giftSuffix = d.donationCount > 1 ? ` (${d.donationCount})` : "";
-    const partyLabel = truncateText(
+    const partyLabel = truncate(
       d.isMultiParty ? d.partiesSummary : d.partyAbbr,
       18,
     );
-    return `- ${truncateText(d.donorName, nameLimit)}: ${formatCompactGBP(d.amount)} to ${partyLabel}${giftSuffix}`;
+    return `- ${truncate(d.donorName, nameLimit)}: ${formatCompactGBP(d.amount)} to ${partyLabel}${giftSuffix}`;
   };
 
   const post4Text = pickFirstWithinXLimit([
@@ -1390,14 +1353,14 @@ export const buildEditorialThread = (
 
   const buildConcSentence = (partyLen: number, donorLen: number) =>
     highestConc
-      ? `Single-donor reliance peaked at ${truncateText(highestConc.abbr, partyLen)}: ${truncateText(highestConc.top1DonorName, donorLen)} gave ${Math.round(highestConc.top1Share * 100)}% of private funds (${formatCompactGBP(highestConc.top1Amount)}).`
+      ? `Single-donor reliance peaked at ${truncate(highestConc.abbr, partyLen)}: ${truncate(highestConc.top1DonorName, donorLen)} gave ${Math.round(highestConc.top1Share * 100)}% of private funds (${formatCompactGBP(highestConc.top1Amount)}).`
       : "";
 
   const formatSectorList = (tags: TagExposureStats[], labelLen?: number) =>
     tags
       .map(
         (t) =>
-          `${labelLen ? truncateText(t.label, labelLen) : t.label} (${formatCompactGBP(t.totalExposureAmount)})`,
+          `${labelLen ? truncate(t.label, labelLen) : t.label} (${formatCompactGBP(t.totalExposureAmount)})`,
       )
       .join(", ");
 

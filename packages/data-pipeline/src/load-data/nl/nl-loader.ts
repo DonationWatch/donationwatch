@@ -9,6 +9,7 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import { formatIsoDate } from "@donationwatch/core/utils/date";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import assert from "assert";
 import { parse } from "csv-parse/sync";
@@ -18,6 +19,7 @@ import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { donorMeta } from "./donor-meta";
 
@@ -316,7 +318,7 @@ export class NlLoader extends DataLoader {
       return "2025-01-27";
     }
 
-    return this.normalizeIsoDate(`${year}-${month}-${day}`);
+    return formatIsoDate(year, month, day);
   }
 
   extractors: Record<
@@ -346,7 +348,7 @@ export class NlLoader extends DataLoader {
       const parseAmount = (amount: string | undefined): number => {
         if (typeof amount !== "string") return 0;
 
-        return parseFloat(amount.trim().replace(".", "").replace(",", "."));
+        return parseLocaleAmount(amount, { decimal: "," });
       };
 
       if (idx < rowOffset) return;
@@ -396,7 +398,7 @@ export class NlLoader extends DataLoader {
         if (typeof amount !== "string") return 0;
         if (!amount) return 0;
 
-        return parseFloat(amount.trim().replace(".", "").replace(",", "."));
+        return parseLocaleAmount(amount, { decimal: "," });
       };
 
       if (idx < 35) return;
@@ -466,7 +468,7 @@ export class NlLoader extends DataLoader {
       const parseAmount = (amount: string | undefined): number => {
         if (typeof amount !== "string") return 0;
 
-        return parseFloat(amount.trim().replace(".", "").replace(",", "."));
+        return parseLocaleAmount(amount, { decimal: "," });
       };
 
       const extractRow = (row: string[]) => {
@@ -509,7 +511,7 @@ export class NlLoader extends DataLoader {
       const parseAmount = (amount: string | undefined): number => {
         if (typeof amount !== "string") return 0;
 
-        return parseFloat(amount.trim().replace(",", ""));
+        return parseLocaleAmount(amount, { decimal: "." });
       };
 
       if (idx < 32) return;

@@ -8,6 +8,7 @@ import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
+import { sumBy } from "@donationwatch/core/utils/math";
 
 import type { OriginKey } from "./get-origin-donations";
 
@@ -81,4 +82,4 @@ export const computeOriginStats = (
 
 /** The total of the buckets. */
 export const sumOriginBuckets = (buckets: readonly OriginBucket[]) =>
-  buckets.reduce((acc, bucket) => acc + bucket.sum, 0);
+  sumBy(buckets, (bucket) => bucket.sum);

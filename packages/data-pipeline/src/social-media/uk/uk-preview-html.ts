@@ -1,3 +1,5 @@
+import { escapeHtml } from "@donationwatch/core/utils/string";
+
 import type {
   SocialPostDraft,
   UkQuarterReport,
@@ -9,15 +11,6 @@ import {
   formatCompactGBP,
   formatCount,
 } from "./uk-quarter-stats";
-
-const escapeHtml = (value: string): string => {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-};
 
 export const buildPreviewHtml = (
   report: UkQuarterReport,

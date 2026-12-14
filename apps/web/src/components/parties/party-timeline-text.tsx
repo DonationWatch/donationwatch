@@ -4,6 +4,7 @@ import {
   formatCountryCurrency,
   formatPercentFormat,
 } from "@donationwatch/core/utils/formatter";
+import { numbersSum } from "@donationwatch/core/utils/math";
 
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
 import { useBrowserBasedLocale } from "@/hooks/use-browser-based-locale";
@@ -16,7 +17,7 @@ export const PartyTimelineText = ({
 }) => {
   const country = useRequiredCountryConfig();
   const browserBasedLocale = useBrowserBasedLocale();
-  const sum = Object.values(yearSums).reduce((acc, value) => acc + value, 0);
+  const sum = numbersSum(Object.values(yearSums));
 
   return (
     <ul className="mx-2 py-2 text-sm *:py-1">

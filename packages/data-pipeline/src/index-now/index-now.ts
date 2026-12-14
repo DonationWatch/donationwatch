@@ -1,3 +1,4 @@
+import { DAY_MS } from "@donationwatch/core/utils/date";
 import { select } from "@inquirer/prompts";
 
 const INDEXNOW_KEY = "b505b06a6ef745df9fb702d2c8ab9fee";
@@ -14,7 +15,7 @@ const promptIndexAfter = async (): Promise<string> =>
       },
       {
         name: "Last 24 hours",
-        value: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+        value: new Date(Date.now() - DAY_MS).toISOString(),
       },
       {
         name: "All time",

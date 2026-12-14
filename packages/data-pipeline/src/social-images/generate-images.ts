@@ -10,7 +10,6 @@ import cp from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import type { TaskItemResult } from "./generate-images-worker";
 
@@ -190,9 +189,6 @@ export const generateOgImages = async (
   console.log(`Total OG image generation time: ${totalElapsedSec}s`);
 };
 
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   await generateOgImages();
 }

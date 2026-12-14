@@ -2,13 +2,14 @@
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { BMAC_URL } from "@donationwatch/core/utils/config";
+import { currentYear } from "@donationwatch/core/utils/date";
 import { Button } from "@donationwatch/ui/components/button";
 
 import { AppLink } from "@/components/app-link";
 import { SocialLinks } from "@/components/layout/social-links";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
 
-const currentYear = new Date().getFullYear();
+const copyrightYear = currentYear();
 
 export const PageFooter = ({ locale }: { locale: ConstLocale }) => {
   const t = useTranslations();
@@ -36,7 +37,7 @@ export const PageFooter = ({ locale }: { locale: ConstLocale }) => {
     <footer className="text-muted-foreground container mx-auto shrink-0 px-4">
       <div className="flex grid-cols-3 flex-col gap-2 py-4 text-sm sm:grid sm:flex-row">
         <div className="self-center text-center sm:text-left">
-          <span aria-label={t("copyright")}>&copy;</span> {currentYear}{" "}
+          <span aria-label={t("copyright")}>&copy;</span> {copyrightYear}{" "}
           DonationWatch
         </div>
 

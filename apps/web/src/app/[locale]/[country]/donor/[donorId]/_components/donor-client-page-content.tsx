@@ -5,8 +5,10 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
-import { donationYear } from "@donationwatch/core/utils/date";
-import { getDonorName } from "@donationwatch/core/utils/donor";
+import {
+  getDonorName,
+  summarizeDonorDonations,
+} from "@donationwatch/core/utils/donor";
 import {
   formatAnd,
   formatCountryCurrency,
@@ -56,30 +58,16 @@ export const DonorClientPageContent = ({
     donations.at(0)?.[DonationField.DonorName] ?? "",
     tCommon,
   );
-  const sums: Record<string, number> = {};
-  const donationParties: Record<ReceiverId, { sum: number; count: number }> =
-    {};
-  const donationYears: Record<string, { count: number; sum: number }> = {};
+  const {
+    sum,
+    byReceiver: donationParties,
+    byYear: donationYears,
+  } = summarizeDonorDonations(donations);
   let oldestDonation: Donation | undefined;
   let newestDonation: Donation | undefined;
   let biggestDonation: Donation | undefined;
-  let sum = 0;
 
   donations.forEach((donation) => {
-    sums[donation[DonationField.Receiver]] ??= 0;
-    sums[donation[DonationField.Receiver]] += donation[DonationField.Amount];
-    sum += donation[DonationField.Amount];
-
-    donationParties[donation[DonationField.Receiver]] ??= { sum: 0, count: 0 };
-    donationParties[donation[DonationField.Receiver]].sum +=
-      donation[DonationField.Amount];
-    donationParties[donation[DonationField.Receiver]].count++;
-
-    const year = donationYear(donation);
-    donationYears[year] ??= { count: 0, sum: 0 };
-    donationYears[year].count++;
-    donationYears[year].sum += donation[DonationField.Amount];
-
     if (
       !oldestDonation ||
       donation[DonationField.Date] < oldestDonation[DonationField.Date]
@@ -102,10 +90,12 @@ export const DonorClientPageContent = ({
 
   const avg = sum / donations.length;
 
-  const allPartyDonations = Object.entries(sums).map(([party, amount]) => ({
-    party: party as ReceiverId,
-    sum: amount,
-  }));
+  const allPartyDonations = Object.entries(donationParties).map(
+    ([party, totals]) => ({
+      party: party as ReceiverId,
+      sum: totals.sum,
+    }),
+  );
 
   const mostPartyDonations = Object.entries(donationParties)
     .map(([party, data]) => ({

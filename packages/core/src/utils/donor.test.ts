@@ -13,6 +13,8 @@ import {
   getDonorName,
   isDonorToPartyByYear,
   isRedactedDonor,
+  sortedReceiverSums,
+  summarizeDonorDonations,
 } from "./donor";
 
 const mockT = (
@@ -70,5 +72,50 @@ describe("getDonorName & getDonationDonorName", () => {
     expect(getDonationDonorName(donation, mockT)).toBe(
       "donorToPartyByYear:2024",
     );
+  });
+});
+
+describe("summarizeDonorDonations", () => {
+  const donation = (date: string, amount: number, receiver: string) =>
+    ({
+      [DonationField.Date]: date,
+      [DonationField.Amount]: amount,
+      [DonationField.Receiver]: receiver as ReceiverId,
+    }) as Donation;
+
+  test("totals donations overall, per receiver and per year", () => {
+    expect(
+      summarizeDonorDonations([
+        donation("2020-01-01", 100, "A"),
+        donation("2020-06-01", 50, "B"),
+        donation("2021", 25, "A"),
+      ]),
+    ).toEqual({
+      count: 3,
+      sum: 175,
+      byReceiver: { A: { count: 2, sum: 125 }, B: { count: 1, sum: 50 } },
+      byYear: { "2020": { count: 2, sum: 150 }, "2021": { count: 1, sum: 25 } },
+    });
+  });
+
+  test("returns zeros for no donations", () => {
+    expect(summarizeDonorDonations([])).toEqual({
+      count: 0,
+      sum: 0,
+      byReceiver: {},
+      byYear: {},
+    });
+  });
+
+  test("sortedReceiverSums returns receiver sums highest first", () => {
+    const { byReceiver } = summarizeDonorDonations([
+      donation("2020-01-01", 50, "B"),
+      donation("2020-06-01", 100, "A"),
+      donation("2021", 25, "A"),
+    ]);
+    expect(sortedReceiverSums(byReceiver)).toEqual([
+      ["A", 125],
+      ["B", 50],
+    ]);
   });
 });

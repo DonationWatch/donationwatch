@@ -1,6 +1,7 @@
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
+import { sumBy } from "@donationwatch/core/utils/math";
 
 export interface DonationStackedYearsData {
   years: string[];
@@ -16,9 +17,10 @@ export const donationStackedYearsPartySumsData = (
     years,
     yearSums: years.map((year) => ({
       year,
-      sum: Object.values(partyYearsSums[year])
-        .map((p) => p[PartyStatField.Sum])
-        .reduce((a, b) => a + b, 0),
+      sum: sumBy(
+        Object.values(partyYearsSums[year]),
+        (p) => p[PartyStatField.Sum],
+      ),
     })),
   };
 };

@@ -4,7 +4,7 @@ import type {
   TrackedCountry,
 } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
+import type { Donation } from "@donationwatch/core/types/donation";
 import type { DonorMeta } from "@donationwatch/core/types/donor";
 import type { DonorInterestAttribution } from "@donationwatch/core/types/interests";
 import type { DonorId } from "@donationwatch/core/utils/entity-id";
@@ -22,7 +22,12 @@ import {
 } from "@donationwatch/core/types/interests";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
-import { getDonorName, isRedactedDonor } from "@donationwatch/core/utils/donor";
+import {
+  getDonorName,
+  isRedactedDonor,
+  sortedReceiverSums,
+  summarizeDonorDonations,
+} from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatAnd,
@@ -536,8 +541,7 @@ const DonorPageHeadContent = ({
   const registrationDonorCountry =
     registrationDonation?.[DonationField.Address]?.[AddressField.Country];
 
-  let sum: number = 0;
-  const sums: Record<string, number> = {};
+  const { sum, byReceiver } = summarizeDonorDonations(activeDonations);
   const firstYear = donationYear(activeDonations[0] ?? donations[0]);
   const lastYear = donationYear(
     activeDonations[activeDonations.length - 1] ??
@@ -547,10 +551,6 @@ const DonorPageHeadContent = ({
   const ubos = new Set<string>();
 
   activeDonations.forEach((donation) => {
-    sums[donation[DonationField.Receiver]] ??= 0;
-    sums[donation[DonationField.Receiver]] += donation[DonationField.Amount];
-    sum += donation[DonationField.Amount];
-
     if (!lastDonation || donation[DonationField.Date] > lastDonation) {
       lastDonation = donation[DonationField.Date];
     }
@@ -560,9 +560,9 @@ const DonorPageHeadContent = ({
 
   const avg = activeDonations.length > 0 ? sum / activeDonations.length : 0;
 
-  const sortedSums = (Object.entries(sums) as [ReceiverId, number][])
-    .filter(([, data]) => data > 0)
-    .toSorted(([, dataA], [, dataB]) => dataB - dataA);
+  const sortedSums = sortedReceiverSums(byReceiver).filter(
+    ([, data]) => data > 0,
+  );
 
   const addresses: { country: AddressCountryCode; state?: string }[] =
     Object.entries(

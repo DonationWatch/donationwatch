@@ -3,13 +3,15 @@ import type { Donation } from "../types/donation";
 
 import { DonationField } from "../types/donation";
 
+/** Milliseconds in a day. */
+export const DAY_MS = 86_400_000;
+
 export const dateDiffInDays = (a: Date, b: Date): number => {
-  const _MS_PER_DAY = 1000 * 60 * 60 * 24;
   // Discard the time and time-zone information.
   const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
   const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
 
-  return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+  return Math.floor((utc2 - utc1) / DAY_MS);
 };
 
 export const donationYear = (
@@ -26,19 +28,58 @@ export const isYearOnlyDate = (date: string): boolean => date.length <= 4;
  */
 export const isYearInProgress = (
   years: string | readonly string[],
-  now = new Date(),
+  now: Date | number = new Date(),
 ): boolean => {
-  const currentYear = String(now.getFullYear());
+  const thisYear = currentYear(now);
   return (typeof years === "string" ? [years] : years).some(
-    (year) => year >= currentYear,
+    (year) => year >= thisYear,
   );
 };
+
+/**
+ * The calendar year (`"2025"`) of `now` in UTC, so it agrees with toIsoDate().
+ * Use it instead of getFullYear(), which uses the local time zone.
+ */
+export const currentYear = (now: Date | number = new Date()): string =>
+  String(new Date(now).getUTCFullYear());
 
 /** Format a Date or epoch timestamp as a UTC ISO calendar date (`YYYY-MM-DD`). */
 export const toIsoDate = (date: Date | number = new Date()): IsoDate =>
   (date instanceof Date ? date : new Date(date))
     .toISOString()
     .slice(0, 10) as IsoDate;
+
+/**
+ * Builds a calendar date from its parts and pads month and day to two digits.
+ * Throws for a year that is not four digits or for a date that does not exist.
+ */
+export const formatIsoDate = (
+  year: string | number,
+  month: string | number,
+  day: string | number,
+): IsoDate => {
+  const [y, m, d] = [year, month, day].map((part) => String(part).trim());
+  const isoDate = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+  if (
+    !/^\d{4}$/.test(y) ||
+    !/^\d{1,2}$/.test(m) ||
+    !/^\d{1,2}$/.test(d) ||
+    !(toIsoDate(Date.UTC(Number(y), Number(m) - 1, Number(d))) === isoDate)
+  ) {
+    throw new Error(`Invalid date: ${y}-${m}-${d}`);
+  }
+  return isoDate as IsoDate;
+};
+
+/** Parses a day-month-year date such as `"07.03.2024"` (`separator: "."`). */
+export const parseDmyDate = (value: string, separator: string): IsoDate => {
+  const parts = value.trim().split(separator);
+  if (parts.length !== 3) {
+    throw new Error(`Invalid date: ${value}`);
+  }
+  const [day, month, year] = parts;
+  return formatIsoDate(year, month, day);
+};
 
 export const adjustDays = (isoDate: IsoDate, deltaInDays: number): IsoDate => {
   const date = new Date(isoDate + "T00:00:00Z");

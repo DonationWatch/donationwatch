@@ -8,12 +8,10 @@ import { createTranslator } from "next-intl";
 import fs from "node:fs/promises";
 import path from "path";
 import satori from "satori";
-import { fileURLToPath } from "url";
 
 import { WEB_MESSAGES_DIR } from "../paths";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FONTS_DIR = path.join(__dirname, "./fonts");
+const FONTS_DIR = path.join(import.meta.dirname, "./fonts");
 
 export const THUMBNAIL_SIZE = {
   width: 800,

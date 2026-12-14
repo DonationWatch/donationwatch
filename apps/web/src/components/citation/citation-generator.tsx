@@ -3,7 +3,8 @@
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { SITE_NAME } from "@donationwatch/core/utils/config";
-import { toIsoDate } from "@donationwatch/core/utils/date";
+import { currentYear, toIsoDate } from "@donationwatch/core/utils/date";
+import { formatDonationDate } from "@donationwatch/core/utils/formatter";
 import { buttonVariants } from "@donationwatch/ui/components/button";
 import {
   DropdownMenu,
@@ -50,30 +51,27 @@ const generateCitation = (
   tCitation: StrictNamespacedTranslator<"citation">,
 ): string => {
   const now = new Date();
-  const currentYear = now.getFullYear();
+  const year = currentYear(now);
 
   if (style === "biblatex") {
     // BibLaTeX format requires standard ISO date (YYYY-MM-DD) for urldate
     const isoDate = toIsoDate(now);
-    return `@dataset{${SITE_NAME}${currentYear}Data,
+    return `@dataset{${SITE_NAME}${year}Data,
 \ttitle = {${title}},
 \tauthor = {{${SITE_NAME}}},
-\tdate = {${currentYear}},
+\tdate = {${year}},
 \turl = {${url}},
 \turldate = {${isoDate}}
 }`;
   }
 
   if (style === "apa") {
-    const formattedDate = new Intl.DateTimeFormat(locale, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }).format(now);
+    // In UTC, like year and isoDate, so all three name the same day.
+    const formattedDate = formatDonationDate(locale, toIsoDate(now), "long");
 
     // Standard APA 7th Edition Dataset Format
     return tCitation("apa", {
-      year: currentYear,
+      year,
       title,
       date: formattedDate,
       url,

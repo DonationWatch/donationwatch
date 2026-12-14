@@ -15,6 +15,7 @@ import {
   formatPercentFormat,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
+import { sumBy } from "@donationwatch/core/utils/math";
 import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
 import { Trophy } from "lucide-react";
@@ -233,10 +234,7 @@ function computeOverlappingDonors(
   return Object.entries(donorData)
     .filter(([, perParty]) => Object.keys(perParty).length >= 2)
     .map(([name, perParty]) => {
-      const totalSum = Object.values(perParty).reduce(
-        (acc, d) => acc + d.sum,
-        0,
-      );
+      const totalSum = sumBy(Object.values(perParty), (d) => d.sum);
       return {
         name,
         perParty,
@@ -965,9 +963,9 @@ const PartyComparisonResults = () => {
                                   {" · "}
                                   {nDonations(
                                     donor.totalSum > 0
-                                      ? Object.values(donor.perParty).reduce(
-                                          (acc, d) => acc + d.count,
-                                          0,
+                                      ? sumBy(
+                                          Object.values(donor.perParty),
+                                          (d) => d.count,
                                         )
                                       : 0,
                                   )}
@@ -1021,9 +1019,9 @@ const PartyComparisonResults = () => {
                             {" · "}
                             {nDonations(
                               donor.totalSum > 0
-                                ? Object.values(donor.perParty).reduce(
-                                    (acc, d) => acc + d.count,
-                                    0,
+                                ? sumBy(
+                                    Object.values(donor.perParty),
+                                    (d) => d.count,
                                   )
                                 : 0,
                             )}

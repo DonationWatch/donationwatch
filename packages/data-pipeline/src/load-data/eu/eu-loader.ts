@@ -16,6 +16,7 @@ import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { exists, trimRow } from "../util";
 import { donorMeta } from "./donor-meta";
@@ -89,14 +90,14 @@ const extractEur = (strVal: string | number): number => {
     throw new Error(`Unknown currency ${currency}`);
   }
 
-  return parseFloat(amount.join("").replace(",", "."));
+  return parseLocaleAmount(amount.join(""), { decimal: "," });
 };
 
 const normalizeParty = (party: string): string => {
   let normalized = party
     .replace("Ø  ", "")
     .replace("Ø  ", "")
-    .replace("’", "'");
+    .replaceAll("’", "'");
 
   if (normalized.startsWith("Coppieters")) {
     return "Coppieters Foundation";
@@ -769,8 +770,8 @@ export class EuLoader extends DataLoader {
         return donations.map(([donor, country, amount]) => ({
           idx: `${idx}`,
           [DonationField.Amount]: ["2018", "2019", "2020"].includes(year)
-            ? parseFloat(amount.replace(".", "").replace(",", "."))
-            : parseFloat(amount.replace(",", "")),
+            ? parseLocaleAmount(amount, { decimal: "," })
+            : parseLocaleAmount(amount, { decimal: "." }),
           [DonationField.DonorName]:
             // pdf donations mark their redacted donors as empty string
             donor || this.redactDonor(country),

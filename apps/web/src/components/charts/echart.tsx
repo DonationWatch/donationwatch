@@ -1,10 +1,15 @@
 "use client";
 
+import type { BrowserBasedLocale } from "@donationwatch/core/utils/locales";
 import type { EChartsOption, SetOptionOpts } from "echarts";
 import type { EChartsType } from "echarts/core";
 import type { EChartsExtensionInstaller } from "echarts/types/src/extension.js";
 import type { JSX, Ref } from "react";
 
+import {
+  formatMonthNames,
+  formatWeekdayNames,
+} from "@donationwatch/core/utils/formatter";
 import {
   GridComponent,
   LegendComponent,
@@ -142,29 +147,13 @@ export const preloadChartFeature = (feature: ChartFeature): Promise<void> => {
 };
 
 // Populate echart time translations based on the locale
-const registerLocale = (locale: string) => {
+const registerLocale = (locale: BrowserBasedLocale) => {
   if (registeredLocales.has(locale)) return;
 
-  const months = Array.from({ length: 12 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { month: "long" }).format(
-      new Date(2021, i, 1),
-    ),
-  );
-  const monthsAbbr = Array.from({ length: 12 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { month: "short" }).format(
-      new Date(2021, i, 1),
-    ),
-  );
-  const days = Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
-      new Date(2021, 5, 6 + i),
-    ),
-  );
-  const daysAbbr = Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { weekday: "short" }).format(
-      new Date(2021, 5, 6 + i),
-    ),
-  );
+  const months = formatMonthNames(locale, "long");
+  const monthsAbbr = formatMonthNames(locale, "short");
+  const days = formatWeekdayNames(locale, "long");
+  const daysAbbr = formatWeekdayNames(locale, "short");
 
   echarts.registerLocale(locale, {
     ...echartsEmptyLocale,
@@ -193,7 +182,7 @@ export const ReactECharts = ({
   onZrClick?: OnZrClickFn;
   onClick?: OnClickFn;
   onZoom?: () => void;
-  locale?: string;
+  locale?: BrowserBasedLocale;
   ref?: Ref<EChartsPublicApi | undefined>;
 }): JSX.Element => {
   const [loadedFeature, setLoadedFeature] = useState<ChartFeature | null>(() =>

@@ -8,6 +8,7 @@ import {
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import { parseDmyDate } from "@donationwatch/core/utils/date";
 import fs from "fs/promises";
 import path from "path";
 
@@ -662,7 +663,7 @@ export class GeLoader extends DataLoader {
         ))
           return;
 
-        const date = toIsoDate(item.date);
+        const date = parseGeDate(item.date);
         if (!date.startsWith(year)) return;
 
         const amount = parseFloat(item.amount);
@@ -684,11 +685,9 @@ export class GeLoader extends DataLoader {
 }
 
 // convert DD/MM/YYYY to YYYY-MM-DD
-const toIsoDate = (date: string): string => {
-  const parts = date.split("/");
-  if (parts.length === 3) {
-    const [day, month, year] = parts;
-    return `${year}-${month}-${day}`;
+const parseGeDate = (date: string): string => {
+  if (date.split("/").length === 3) {
+    return parseDmyDate(date, "/");
   }
   // Fallback for old format if it still exists
   const [datePart] = date.split(" ");

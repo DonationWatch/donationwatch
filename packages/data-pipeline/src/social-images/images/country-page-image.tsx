@@ -11,10 +11,12 @@ import {
   formatCompactCountryCurrency,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
+import { sumBy } from "@donationwatch/core/utils/math";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 
 import type { CreateTranslator } from "../utils";
 
+import { niceAxisTicks, resolvePartyColor } from "../chart-helpers";
 import { OgFrame, OgVerticalGridlines, OgXAxis } from "../components/og-frame";
 import {
   OG_INNER_WIDTH,
@@ -23,8 +25,6 @@ import {
   buildCountryHeaderStats,
   buildGradientSlices,
   buildLocalizedCountryFooter,
-  niceAxisTicks,
-  resolvePartyColor,
 } from "../components/og-helpers";
 
 const YEARS_TO_DISPLAY = 5;
@@ -84,9 +84,9 @@ export const CountryPageImage = async (
 
   const yearRows = yearsToDisplay.toReversed().map((year) => {
     const yearData = partyYearSums[year] ?? {};
-    const yearSum = Object.values(yearData).reduce(
-      (acc, stats) => acc + stats[PartyStatField.Sum],
-      0,
+    const yearSum = sumBy(
+      Object.values(yearData),
+      (stats) => stats[PartyStatField.Sum],
     );
 
     return { year, yearSum };

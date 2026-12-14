@@ -12,6 +12,7 @@ import {
 } from "@donationwatch/core/utils/countries";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { LOCALES } from "@donationwatch/core/utils/locales";
+import { sumBy } from "@donationwatch/core/utils/math";
 import {
   isValidCountry,
   isValidLocale,
@@ -197,9 +198,9 @@ export default async function YearsPage(
                   <span className="font-semibold">{previousYear}</span>
                   {
                     <FormattedCountryCurrency
-                      value={Object.values(partySums[previousYear]).reduce(
-                        (all, stats) => all + stats[PartyStatField.Sum],
-                        0,
+                      value={sumBy(
+                        Object.values(partySums[previousYear]),
+                        (stats) => stats[PartyStatField.Sum],
                       )}
                     />
                   }

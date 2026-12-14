@@ -16,9 +16,12 @@ export const getCompaniesHouseDumpUrls = (): string[] => {
   const urls: string[] = [];
   const now = new Date();
   for (let offset = 0; offset < 3; offset++) {
-    const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, "0");
+    // UTC, so the months agree with toIsoDate() in every time zone.
+    const d = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - offset, 1),
+    );
+    const year = d.getUTCFullYear();
+    const month = String(d.getUTCMonth() + 1).padStart(2, "0");
     urls.push(
       `https://download.companieshouse.gov.uk/BasicCompanyDataAsOneFile-${year}-${month}-01.zip`,
     );

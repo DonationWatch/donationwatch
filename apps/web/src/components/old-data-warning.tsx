@@ -2,6 +2,7 @@
 
 import { OLD_DATA_MONTHS_THRESHOLD } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { isYearOnlyDate } from "@donationwatch/core/utils/date";
 import { formatDonationDate } from "@donationwatch/core/utils/formatter";
 import { Snail } from "lucide-react";
 
@@ -16,7 +17,7 @@ export const checkOldData = (lastDonationDate?: string) => {
   }
 
   let lastDate: Date;
-  if (lastDonationDate.length === 4) {
+  if (isYearOnlyDate(lastDonationDate)) {
     lastDate = new Date(`${lastDonationDate}-12-31T00:00:00Z`);
   } else {
     lastDate = new Date(lastDonationDate);

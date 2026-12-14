@@ -9,6 +9,7 @@ import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
+import { parseDmyDate } from "@donationwatch/core/utils/date";
 import assert from "assert";
 import fs from "fs/promises";
 import path from "path";
@@ -535,9 +536,9 @@ export class LvLoader extends DataLoader {
         const donation: ExtractedYearData = {
           idx: `${year}-${mapping.knabTypeId}-${idx}`,
           [DonationField.Id]: id,
-          [DonationField.Date]: this.normalizeIsoDate(this.parseDate(date)),
+          [DonationField.Date]: parseDmyDate(date, "."),
           [DonationField.DonorName]: donor,
-          [DonationField.Amount]: this.parseAmount(amount),
+          [DonationField.Amount]: parseFloat(amount.replaceAll(",", ".")),
           [DonationField.Receiver]: receiver as ReceiverId,
           [DonationField.DonationType]: mapping.donationType,
           [DonationField.Address]: {
@@ -550,15 +551,6 @@ export class LvLoader extends DataLoader {
     }
 
     return donations;
-  }
-
-  private parseDate(date: string) {
-    const [day, month, year] = date.split(".");
-    return `${year}-${month}-${day}` as `${number}-${number}-${number}`;
-  }
-
-  private parseAmount(amount: string): number {
-    return parseFloat(amount.replace(",", "."));
   }
 
   protected override normalizeReceiver(receiver: string): string {

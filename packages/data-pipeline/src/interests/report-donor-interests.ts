@@ -14,6 +14,7 @@ import {
 } from "@donationwatch/core/types/interests";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { sumBy } from "@donationwatch/core/utils/math";
 import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
@@ -290,8 +291,8 @@ const reportCountry = async (
   const unmappedTopDonors = topDonors.filter(
     (d) => (interests[d.name]?.length ?? 0) === 0,
   );
-  const topTotalSum = topDonors.reduce((acc, d) => acc + d.sum, 0);
-  const mappedTopSum = mappedTopDonors.reduce((acc, d) => acc + d.sum, 0);
+  const topTotalSum = sumBy(topDonors, (d) => d.sum);
+  const mappedTopSum = sumBy(mappedTopDonors, (d) => d.sum);
   const mappedPct =
     topTotalSum > 0 ? ((mappedTopSum / topTotalSum) * 100).toFixed(1) : "0.0";
 

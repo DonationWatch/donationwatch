@@ -18,6 +18,7 @@ import path from "path";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
+import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { donorMeta } from "./donor-meta";
 
@@ -382,9 +383,7 @@ export class SeLoader extends DataLoader {
           return null;
         }
 
-        const amount = parseFloat(
-          (BeloppIKr || "0").replace(/\s/g, "").replace(",", "."),
-        );
+        const amount = parseLocaleAmount(BeloppIKr || "0", { decimal: "," });
         const party = Partitillhörighet;
         const partyId = PartitillhörighetPartiid || Organisationsnummer;
         const year = Räkenskapsår;

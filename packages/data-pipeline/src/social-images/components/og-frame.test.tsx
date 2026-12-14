@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import satori from "satori";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -10,8 +9,7 @@ import {
   OgRankingRow,
 } from "./og-frame";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FONTS_DIR = path.resolve(__dirname, "../fonts");
+const FONTS_DIR = path.resolve(import.meta.dirname, "../fonts");
 
 const CONTAINER_WIDTH = 730;
 const CONTAINER_HEIGHT = 208;

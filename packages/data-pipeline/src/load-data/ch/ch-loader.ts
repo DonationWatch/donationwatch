@@ -9,6 +9,7 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
+import { formatIsoDate } from "@donationwatch/core/utils/date";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import fs from "fs/promises";
 import { parse } from "node-xlsx";
@@ -240,9 +241,7 @@ export class ChLoader extends DataLoader {
           idx: `r${idx}`,
           [DonationField.Receiver]: parteizugehoerigkeit as ReceiverId,
           [DonationField.Amount]: parseFloat(wert),
-          [DonationField.Date]: this.normalizeIsoDate(
-            `${year}-${month}-${day}`,
-          ),
+          [DonationField.Date]: formatIsoDate(year, month, day),
           [DonationField.Address]: {
             [AddressField.Country]: "CH",
           } as DonationAddress,

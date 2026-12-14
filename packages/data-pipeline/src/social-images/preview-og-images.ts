@@ -8,12 +8,13 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { makeBrand } from "@donationwatch/core/utils/brand";
 import { PROD_URL } from "@donationwatch/core/utils/config";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
+import { currentYear } from "@donationwatch/core/utils/date";
+import { escapeHtml } from "@donationwatch/core/utils/string";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import fs from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import path from "path";
 
 import { getDonations } from "../load-donations";
@@ -24,19 +25,9 @@ import { PartyPageImage } from "./images/party-page-image";
 import { RootPageImage } from "./images/root-page-image";
 import { THUMBNAIL_SIZE, createLocaleTranslator, renderOgImage } from "./utils";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PIPELINE_ROOT = path.resolve(__dirname, "../..");
+const PIPELINE_ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT_DIR = path.join(PIPELINE_ROOT, "out", "og-preview");
 const PROD_THUMBNAIL_PREFIX = "https://thumb.donation.watch";
-
-const escapeHtml = (value: string): string => {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-};
 
 interface SampleItem {
   file: string;
@@ -61,11 +52,11 @@ const renderCountrySample = async (
       getParties(country),
     ]);
 
-  const currentYear = new Date().getFullYear();
+  const thisYear = currentYear();
   const latestYear =
-    countryConfig.years.filter((y) => Number(y) <= currentYear).at(-1) ??
+    countryConfig.years.filter((y) => y <= thisYear).at(-1) ??
     countryConfig.years.at(-1) ??
-    String(currentYear);
+    thisYear;
   const topParty = parties[0]!;
   const topDonor = biggestDonors[0]!;
 

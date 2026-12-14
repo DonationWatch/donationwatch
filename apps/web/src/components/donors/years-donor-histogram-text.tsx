@@ -13,6 +13,7 @@ import {
   formatPercentFormat,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
+import { sumBy } from "@donationwatch/core/utils/math";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useEffect, useRef } from "react";
 
@@ -129,7 +130,7 @@ const DonorHistogramTextText = ({
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
 
-  const donorsCount = buckets.reduce((acc, b) => acc + b.donors, 0);
+  const donorsCount = sumBy(buckets, (b) => b.donors);
   const maxBucket = buckets.at(-1);
   const maxParties = maxBucket?.parties ?? 0;
   const maxPartiesDonors = maxBucket?.donors ?? 0;
@@ -137,7 +138,7 @@ const DonorHistogramTextText = ({
 
   const mean =
     donorsCount > 0
-      ? buckets.reduce((acc, b) => acc + b.parties * b.donors, 0) / donorsCount
+      ? sumBy(buckets, (b) => b.parties * b.donors) / donorsCount
       : 0;
 
   let median = 0;

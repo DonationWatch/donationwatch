@@ -2,9 +2,8 @@ import type { CountryConfig } from "../types/country-config";
 import type { Donation } from "../types/donation";
 
 import { DonationField } from "../types/donation";
-import { isYearOnlyDate } from "./date";
+import { DAY_MS, isYearOnlyDate } from "./date";
 
-const DAY_MS = 86_400_000;
 /** Cycle length used when a country has only one election date. */
 const DEFAULT_CYCLE_DAYS = 1461;
 

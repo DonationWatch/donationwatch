@@ -1,7 +1,7 @@
-/**
- * @type {[{till: number, from: number, region: string}]}
- */
-export const zipMappings: { from: number; till: number; region: string }[] = [
+import type { ZipRange } from "../zip-ranges";
+
+/** Germany zip code to Land mappings. */
+export const zipMappings: ZipRange[] = [
   { from: 1001, till: 1936, region: "SN" },
   { from: 1001, till: 1936, region: "SN" },
   { from: 1941, till: 1998, region: "BB" },

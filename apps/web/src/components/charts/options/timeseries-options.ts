@@ -4,14 +4,18 @@ import type { EChartsOption, LineSeriesOption } from "echarts";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
-import { donationYear, toIsoDate } from "@donationwatch/core/utils/date";
+import {
+  DAY_MS,
+  currentYear,
+  donationYear,
+  toIsoDate,
+} from "@donationwatch/core/utils/date";
 import {
   formatCountryCurrency,
   formatDonationDate,
 } from "@donationwatch/core/utils/formatter";
 
 import {
-  DAY_MS,
   type DonationChartBaseInput,
   buildCurrencyYAxis,
   buildElectionMarkLineSeries,
@@ -189,7 +193,7 @@ export function buildDonationSumTimeseriesOption(
     ? donationYear(donations[0])
     : years.at(0)!;
   const rightmostYear = years.at(-1)!;
-  const isOngoing = parseInt(rightmostYear, 10) >= new Date(now).getFullYear();
+  const isOngoing = rightmostYear >= currentYear(now);
 
   const minX = new Date(leftmostYear).getTime();
   const maxX = new Date(`${parseInt(rightmostYear, 10) + 1}`).getTime();
@@ -289,7 +293,7 @@ export function buildDonationStackedTimeseriesOption(
     ? donationYear(donations[0])
     : years.at(0)!;
   const rightmostYear = years.at(-1)!;
-  const isOngoing = parseInt(rightmostYear, 10) >= new Date(now).getFullYear();
+  const isOngoing = rightmostYear >= currentYear(now);
 
   const minX = new Date(leftmostYear).getTime();
   const maxX = new Date(`${parseInt(rightmostYear, 10) + 1}`).getTime();

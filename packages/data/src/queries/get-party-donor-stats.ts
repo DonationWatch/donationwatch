@@ -12,7 +12,7 @@ import {
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
-import { donationYear } from "@donationwatch/core/utils/date";
+import { currentYear, donationYear } from "@donationwatch/core/utils/date";
 import {
   computeDonorChurn,
   computeDonorConcentration,
@@ -132,7 +132,7 @@ export const computePartyDonorStats = (
   donations: Donation[],
   {
     now = Date.now(),
-    currentYear = String(new Date(now).getFullYear()),
+    currentYear: thisYear = currentYear(now),
     country,
     donorInterests,
   }: PartyDonorStatsOptions = {},
@@ -233,7 +233,7 @@ export const computePartyDonorStats = (
     computeDonorConcentration(partyDonations),
   );
   const churn = summarizeDonorChurn(
-    computeDonorChurn(partyDonations, currentYear),
+    computeDonorChurn(partyDonations, thisYear),
   );
   const cycleSummary =
     country && hasFeature(country, Features.Date)

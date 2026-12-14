@@ -678,6 +678,7 @@ export class FrLoader extends DataLoader {
   }
 }
 
-const parseNumber = (str: string): number => {
-  return parseFloat(str.replace(/,/g, "."));
-};
+// Amounts use either "," or "." as the decimal separator, with no thousands
+// separator, so parseLocaleAmount does not fit.
+const parseNumber = (str: string): number =>
+  parseFloat(str.replaceAll(",", "."));

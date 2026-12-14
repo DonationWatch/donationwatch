@@ -1,7 +1,11 @@
 /* eslint-disable react/no-unknown-property */
 
+import { sumBy } from "@donationwatch/core/utils/math";
+import { truncate } from "@donationwatch/core/utils/string";
+
 import type { EntityMixBuckets, UkQuarterReport } from "./uk-quarter-stats";
 
+import { hexWithAlpha, niceAxisTicks } from "../../social-images/chart-helpers";
 import {
   CONTENT_INNER_WIDTH,
   ENTITY_COLORS,
@@ -12,9 +16,7 @@ import {
   SocialChartFrame,
   SocialRankBadge,
   THEME,
-  hexWithAlpha,
   lightColorBorderStyle,
-  niceAxisTicks,
 } from "./uk-chart-theme";
 import {
   UK_SOCIAL_CHART_FILES,
@@ -23,7 +25,6 @@ import {
   formatExactGBP,
   formatSignedDelta,
   formatSignedPct,
-  truncateText,
 } from "./uk-quarter-stats";
 
 const QoqDeltaText = ({ pct }: { pct: number | null }) => {
@@ -315,7 +316,7 @@ export const PartyLeaderboardCard = ({
                     >
                       {row.name.length > 22 && row.abbr !== row.name
                         ? row.abbr
-                        : truncateText(row.name, 24)}
+                        : truncate(row.name, 24)}
                     </div>
                   </div>
                   <div
@@ -892,7 +893,7 @@ export const QuarterlyTrajectoryCard = ({
                         color: THEME.textPrimary,
                       }}
                     >
-                      {truncateText(series.abbr, 11)}
+                      {truncate(series.abbr, 11)}
                     </div>
                   </div>
                   <div
@@ -1054,10 +1055,7 @@ export const TopDonorsFocusCard = ({ report }: { report: UkQuarterReport }) => {
     : `Top private UK political donors in Q${quarter} ${year}`;
 
   const top5Count = fundingMix.topDonors.length;
-  const top5GiftCount = fundingMix.topDonors.reduce(
-    (acc, d) => acc + d.donationCount,
-    0,
-  );
+  const top5GiftCount = sumBy(fundingMix.topDonors, (d) => d.donationCount);
   const allIndividuals =
     top5Count > 0 &&
     fundingMix.topDonors.every((d) => d.donorTypeLabel === "Individual");
@@ -1247,10 +1245,7 @@ export const TopDonorsFocusCard = ({ report }: { report: UkQuarterReport }) => {
                           color: THEME.textPrimary,
                         }}
                       >
-                        {truncateText(
-                          donor.donorName,
-                          donor.isFirstTime ? 19 : 24,
-                        )}
+                        {truncate(donor.donorName, donor.isFirstTime ? 19 : 24)}
                       </div>
                       {donor.isFirstTime ? (
                         <div
@@ -1290,8 +1285,8 @@ export const TopDonorsFocusCard = ({ report }: { report: UkQuarterReport }) => {
                       />
                       <div style={{ display: "flex" }}>
                         {donor.isMultiParty
-                          ? truncateText(donor.partiesSummary, 18)
-                          : truncateText(donor.partyName, 18)}{" "}
+                          ? truncate(donor.partiesSummary, 18)
+                          : truncate(donor.partyName, 18)}{" "}
                         · {giftLabel} · {donor.donorTypeLabel}
                       </div>
                     </div>
@@ -1764,7 +1759,7 @@ export const FundingMixFocusCard = ({
                   >
                     {row.name.length > 22 && row.abbr !== row.name
                       ? row.abbr
-                      : truncateText(row.name, 24)}
+                      : truncate(row.name, 24)}
                   </div>
                 </div>
 
@@ -2023,7 +2018,7 @@ export const ConcentrationAndSectorsCard = ({
                           color: THEME.textPrimary,
                         }}
                       >
-                        {truncateText(row.name, 22)}
+                        {truncate(row.name, 22)}
                       </div>
                       <div
                         style={{
@@ -2106,7 +2101,7 @@ export const ConcentrationAndSectorsCard = ({
                     }}
                   >
                     <div style={{ display: "flex" }}>
-                      Largest: {truncateText(row.top1DonorName, 34)} (
+                      Largest: {truncate(row.top1DonorName, 34)} (
                       {formatCompactGBP(row.top1Amount)})
                     </div>
                     <div style={{ display: "flex" }}>
@@ -2197,7 +2192,7 @@ export const ConcentrationAndSectorsCard = ({
                           color: THEME.textPrimary,
                         }}
                       >
-                        {truncateText(tag.label, 30)}
+                        {truncate(tag.label, 30)}
                       </div>
                       <div
                         style={{

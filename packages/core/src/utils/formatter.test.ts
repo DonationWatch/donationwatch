@@ -12,9 +12,11 @@ import {
   formatDate,
   formatDonationDate,
   formatMediumDate,
+  formatMonthNames,
   formatPercentFormat,
   formatRelativeDate,
   formatTwoDigitDate,
+  formatWeekdayNames,
   formatWholeCountryCurrency,
   formatYearsRange,
 } from "./formatter";
@@ -149,5 +151,27 @@ describe("formatMediumDate", () => {
   test("formats ISO dates as the given calendar date", () => {
     expect(formatMediumDate("en", "2026-10-26")).toBe("Oct 26, 2026");
     expect(formatMediumDate("de", "2026-01-01")).toBe("01.01.2026");
+  });
+});
+
+describe("formatMonthNames and formatWeekdayNames", () => {
+  test("list month names from January", () => {
+    const months = formatMonthNames("en", "long");
+    expect(months).toHaveLength(12);
+    expect([months[0], months[11]]).toEqual(["January", "December"]);
+    expect(formatMonthNames("de", "long")[2]).toBe("März");
+  });
+
+  test("list weekday names from Sunday", () => {
+    expect(formatWeekdayNames("en", "long")).toEqual([
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ]);
+    expect(formatWeekdayNames("en", "short")[1]).toBe("Mon");
   });
 });

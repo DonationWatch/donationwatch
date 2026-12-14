@@ -2,6 +2,7 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { sumDonationAmounts } from "@donationwatch/core/utils/math";
 
 const TOP_DONORS_TO_SHOW = 5;
 
@@ -57,11 +58,8 @@ export const summarizeYearsDonors = (
     (donation) => donation[DonationField.DonorName],
   );
 
-  const sumOf = (list: Donation[]) =>
-    list.reduce((sum, donation) => sum + donation[DonationField.Amount], 0);
-
   const topDonors = [...donorDonations]
-    .map(([donor, list]) => ({ donor, amount: sumOf(list) }))
+    .map(([donor, list]) => ({ donor, amount: sumDonationAmounts(list) }))
     .toSorted((a, b) => b.amount - a.amount)
     .slice(0, TOP_DONORS_TO_SHOW);
 
@@ -76,7 +74,7 @@ export const summarizeYearsDonors = (
       (donation) => donation[DonationField.Receiver],
     );
     const partyCount = byParty.size;
-    const donorSum = sumOf(list);
+    const donorSum = sumDonationAmounts(list);
     donorsByPartyCount.set(
       partyCount,
       (donorsByPartyCount.get(partyCount) ?? 0) + 1,
@@ -93,7 +91,7 @@ export const summarizeYearsDonors = (
     }
 
     for (const partyDonations of byParty.values()) {
-      const sum = sumOf(partyDonations);
+      const sum = sumDonationAmounts(partyDonations);
 
       if (biggestDonor.amount < sum) {
         biggestDonor.donor = donor;

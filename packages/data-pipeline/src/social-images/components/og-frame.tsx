@@ -7,12 +7,14 @@ import type { PropsWithChildren } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
+import { truncate } from "@donationwatch/core/utils/string";
 import { getParty } from "@donationwatch/data/config/parties";
 import {
   RANK_BADGE_COLORS,
   RANK_BADGE_FALLBACK_TEXT,
 } from "@donationwatch/ui/lib/rank-badge-styles";
 
+import { hexWithAlpha, resolvePartyColor } from "../chart-helpers";
 import { THUMBNAIL_SIZE } from "../utils";
 import {
   OG_THEME,
@@ -20,9 +22,6 @@ import {
   type OgGradientSlice,
   type OgHeaderStat,
   formatSharePct,
-  hexWithAlpha,
-  resolvePartyColor,
-  truncateText,
 } from "./og-helpers";
 
 // Clip-free Satori-safe SVG logo matching packages/ui/src/components/page-logo.tsx
@@ -217,7 +216,7 @@ export const OgPartyRankingList = ({
           key={partyId}
           rank={idx + 1}
           dotColor={partyColor}
-          label={truncateText(partyLabel, 30)}
+          label={truncate(partyLabel, 30)}
           amount={formatCompactCountryCurrency(locale, data.sum, countryConfig)}
           share={formatSharePct(data.sum, totalSum)}
           fontSize={19}
@@ -411,7 +410,7 @@ export const OgFrame = ({
                 color: OG_THEME.textSecondary,
               }}
             >
-              {truncateText(contextTitle, 52)}
+              {truncate(contextTitle, 52)}
             </div>
           </div>
         </div>
@@ -655,7 +654,7 @@ export const OgFrame = ({
                 color: OG_THEME.textSecondary,
               }}
             >
-              {truncateText(footerPrimary, 86)}
+              {truncate(footerPrimary, 86)}
             </div>
             <div
               style={{
@@ -666,7 +665,7 @@ export const OgFrame = ({
                 marginTop: "1px",
               }}
             >
-              {truncateText(footerSecondary, 92)}
+              {truncate(footerSecondary, 92)}
             </div>
           </div>
 

@@ -8,6 +8,7 @@ import type { BigDonor } from "@donationwatch/data/loader/biggest-donors";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { getDonorName } from "@donationwatch/core/utils/donor";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
+import { truncate } from "@donationwatch/core/utils/string";
 
 import type { PrecomputedDonorData } from "../donation-index";
 import type { CreateTranslator } from "../utils";
@@ -17,7 +18,6 @@ import {
   buildCountryHeaderStats,
   buildLocalizedCountryFooter,
   buildPartyGradientSlices,
-  truncateText,
 } from "../components/og-helpers";
 import { computeDonorData } from "../donation-index";
 
@@ -53,7 +53,7 @@ export const DonorImage = async (
     <OgFrame
       contextTitle={countryName}
       kicker={t("common.donor")}
-      headline={truncateText(donorDisplayName, 30)}
+      headline={truncate(donorDisplayName, 30)}
       subtitle={
         activePeriod
           ? `${countryName} · ${activePeriod}`

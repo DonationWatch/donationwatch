@@ -5,7 +5,7 @@ import type { PartyYearStatsByYear } from "../types/party-stats";
 
 import { PartyField } from "../types/party";
 import { PartyStatField } from "../types/party-stats";
-import { toIsoDate } from "./date";
+import { isYearOnlyDate, toIsoDate } from "./date";
 import { Features, hasFeature } from "./features";
 
 export const getLongName = (party: Party): string =>
@@ -128,7 +128,7 @@ export const lastPartyStatsDonation = (
     }
   }
 
-  if (lastDonation?.length === 4) {
+  if (lastDonation && isYearOnlyDate(lastDonation)) {
     // is just a year, pad it to the end of the year
     lastDonation += "-12-31";
   }

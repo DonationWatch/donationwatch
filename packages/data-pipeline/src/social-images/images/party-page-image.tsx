@@ -12,18 +12,18 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { getLongName } from "@donationwatch/core/utils/party";
+import { truncate } from "@donationwatch/core/utils/string";
 import { getParty } from "@donationwatch/data/config/parties";
 
 import type { PrecomputedPartyData } from "../donation-index";
 import type { CreateTranslator } from "../utils";
 
+import { resolvePartyColor } from "../chart-helpers";
 import { OgFrame, OgRankingList, OgRankingRow } from "../components/og-frame";
 import {
   buildCountryHeaderStats,
   buildLocalizedCountryFooter,
   formatSharePct,
-  resolvePartyColor,
-  truncateText,
 } from "../components/og-helpers";
 import { computePartyData } from "../donation-index";
 
@@ -57,16 +57,14 @@ export const PartyPageImage = async (
 
   const longName = getLongName(party);
   const subtitle =
-    longName !== party[PartyField.Short]
-      ? truncateText(longName, 48)
-      : countryName;
+    longName !== party[PartyField.Short] ? truncate(longName, 48) : countryName;
 
   return (
     <OgFrame
       contextTitle={countryName}
       kicker={formatYearsRange(party[PartyField.Years])}
       headlineDotColor={partyColor}
-      headline={truncateText(party[PartyField.Short], 26)}
+      headline={truncate(party[PartyField.Short], 26)}
       subtitle={subtitle}
       gradientColors={[{ color: partyColor, width: 100 }]}
       stats={buildCountryHeaderStats(
@@ -85,7 +83,7 @@ export const PartyPageImage = async (
             <OgRankingRow
               key={entry.name}
               rank={idx + 1}
-              label={truncateText(getDonorName(entry.name, tCommon), 34)}
+              label={truncate(getDonorName(entry.name, tCommon), 34)}
               amount={formatCompactCountryCurrency(
                 locale,
                 entry.sum,
