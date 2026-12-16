@@ -4,7 +4,7 @@ import "server-only";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
 import { DonationField } from "@donationwatch/core/types/donation";
-import { getDonorName } from "@donationwatch/core/utils/donor";
+import { getDonorName, isPooledDonor } from "@donationwatch/core/utils/donor";
 import { getLongName } from "@donationwatch/core/utils/party";
 import { getParty } from "@donationwatch/data/config/parties";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
@@ -18,6 +18,8 @@ import { buildDonationRecord, type DonationRecord } from "./donation-record";
 
 export interface LoadedDonation {
   record: DonationRecord;
+  /** The donor entry pools many donors, so it is no person or organization. */
+  isPooledDonor: boolean;
   countryConfig: CountryConfig;
 }
 
@@ -41,6 +43,7 @@ export const loadDonationRecord = cache(
     const party = getParty(found.country, receiverId);
 
     return {
+      isPooledDonor: isPooledDonor(found.donation[DonationField.DonorName]),
       countryConfig,
       record: buildDonationRecord({
         found,

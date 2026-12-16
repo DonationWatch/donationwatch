@@ -110,6 +110,19 @@ export const isValidDutchKvk = (kvk: string | undefined): boolean => {
   return /^\d{8}$/.test(kvk.trim());
 };
 
+// Taiwan (Unified Business Number / 統一編號). Since 2023 the checksum must
+// be divisible by 5 (was 10, a subset); a 7 in the seventh digit may also
+// count as 1 more.
+export const isValidTaiwanUbn = (ubn: string | undefined): boolean => {
+  if (!ubn || !/^\d{8}$/.test(ubn)) return false;
+  const weights = [1, 2, 1, 2, 1, 2, 4, 1];
+  const sum = sumBy(ubn.split("").map(Number), (digit, idx) => {
+    const product = digit * weights[idx];
+    return Math.floor(product / 10) + (product % 10);
+  });
+  return sum % 5 === 0 || (ubn[6] === "7" && (sum + 1) % 5 === 0);
+};
+
 // United Kingdom (Companies House CRN)
 export const normalizeUkCompanyNumber = (raw: string): string | undefined => {
   const cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");

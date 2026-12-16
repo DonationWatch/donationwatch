@@ -9,7 +9,11 @@ import {
 import { donationYear } from "./date";
 
 export type DonorTranslator = (
-  key: "anonymizedDonor" | "redactedDonor" | "donorToPartyByYear",
+  key:
+    | "anonymizedDonor"
+    | "redactedDonor"
+    | "donorToPartyByYear"
+    | "smallDonorsToPartyByYear",
   values?: { year?: string },
 ) => string;
 
@@ -25,9 +29,12 @@ export const getDonorName = (donor: string, t: DonorTranslator) => {
     return t("redactedDonor");
   } else if (isDonorToPartyByYear(donor)) {
     const [, year] = donor.split("_");
-    return t("donorToPartyByYear", {
-      year,
-    });
+    return t(
+      isSmallDonorsPool(donor)
+        ? "smallDonorsToPartyByYear"
+        : "donorToPartyByYear",
+      { year },
+    );
   }
   return donor;
 };
@@ -39,6 +46,26 @@ export const isRedactedDonor = (donor: string) => {
 export const isDonorToPartyByYear = (donor: string) => {
   return donor[0] === DONOR_TO_PARTY_BY_YEAR;
 };
+
+const SMALL_DONORS_SUFFIX = "_small";
+
+/**
+ * Donor name that pools a party's small and anonymous donations of one year,
+ * for countries that name their other donors.
+ */
+export const smallDonorsPool = (year: string, partyCode: string) =>
+  `${DONOR_TO_PARTY_BY_YEAR}_${year}_${partyCode}${SMALL_DONORS_SUFFIX}`;
+
+export const isSmallDonorsPool = (donor: string) =>
+  isDonorToPartyByYear(donor) && donor.endsWith(SMALL_DONORS_SUFFIX);
+
+/**
+ * Whether the name pools many donors next to named ones. Donor rankings leave
+ * it out, as its sum is not comparable to one donor's. Countries without any
+ * named donors (`donorToPartyByYear`) are not affected.
+ */
+export const isPooledDonor = (donor: string) =>
+  donor === ANONYMIZED_DONOR_KEYWORD || isSmallDonorsPool(donor);
 
 export const isUnnamedDonor = (donor: string) => {
   return (

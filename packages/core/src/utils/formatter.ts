@@ -32,6 +32,7 @@ const CURRENCY_FRACTION_DIGITS: Record<Currency, number> = {
   UAH: 2,
   USD: 2,
   ZAR: 2,
+  TWD: 2,
 };
 
 const currencyFormatter = createIntlCache(

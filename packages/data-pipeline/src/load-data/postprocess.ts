@@ -71,6 +71,7 @@ import {
   jsonAsTsModuleWithType,
   parseJsonTsModule,
 } from "../utils";
+import { buildBiggestDonors } from "./biggest-donors";
 import { runCountryWorkers, serveCountryWorker } from "./country-workers";
 import { buildLegacyDonorIdTable } from "./entity-ids";
 import {
@@ -271,54 +272,6 @@ const buildPartyDonorStats = (
   }
 
   return result;
-};
-
-const buildBiggestDonors = (country: CountryConfig, donations: Donation[]) => {
-  const amount = 30;
-
-  // First find the biggest donors, then build the per-party/year breakdown
-  // only for those instead of for every donor.
-  const donorSums = new Map<string, number>();
-  for (const donation of donations) {
-    const donorName = donation[DonationField.DonorName];
-    donorSums.set(
-      donorName,
-      (donorSums.get(donorName) ?? 0) + donation[DonationField.Amount],
-    );
-  }
-  const biggest = new Map(
-    [...donorSums]
-      .toSorted(([, a], [, b]) => b - a)
-      .slice(0, amount)
-      .map(([name, sum]) => [
-        name,
-        { sum, partyYearSums: {} as PartyYearStatsByYear },
-      ]),
-  );
-
-  for (const donation of donations) {
-    const donor = biggest.get(donation[DonationField.DonorName]);
-    if (!donor) continue;
-    const year = donationYear(donation);
-    const receiver = donation[DonationField.Receiver];
-
-    donor.partyYearSums[year] ??= {};
-    donor.partyYearSums[year][receiver] ??= {
-      [PartyStatField.Sum]: 0,
-      [PartyStatField.Count]: 0,
-      [PartyStatField.LastDonation]: donation[DonationField.Date],
-    };
-    donor.partyYearSums[year][receiver][PartyStatField.Sum] +=
-      donation[DonationField.Amount];
-    donor.partyYearSums[year][receiver][PartyStatField.Count]++;
-  }
-
-  return [...biggest].map(([name, { sum, partyYearSums }]) => ({
-    id: donorIdFor(country, name),
-    name,
-    sum,
-    partyYearSums,
-  }));
 };
 
 const buildWikiDonors = (

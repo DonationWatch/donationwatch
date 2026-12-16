@@ -107,19 +107,23 @@ export const PartyDonorPageFindings = ({
         ),
       }),
     },
-    {
-      question: t("party.qa.top_donors.q", { party: party[PartyField.Short] }),
-      answer: (
-        <Translation
-          t={t}
-          translationId={"party.qa.top_donors.a"}
-          variables={{
+    topDonors.length > 0
+      ? {
+          question: t("party.qa.top_donors.q", {
             party: party[PartyField.Short],
-            donors: <DonorSumList donors={topDonors} />,
-          }}
-        />
-      ),
-    },
+          }),
+          answer: (
+            <Translation
+              t={t}
+              translationId={"party.qa.top_donors.a"}
+              variables={{
+                party: party[PartyField.Short],
+                donors: <DonorSumList donors={topDonors} />,
+              }}
+            />
+          ),
+        }
+      : undefined,
     biggestSingularDonation
       ? {
           question: t("party.qa.largest_singular.q", {

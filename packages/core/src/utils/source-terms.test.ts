@@ -47,6 +47,17 @@ describe("dataAttributionFor", () => {
     ).not.toContain("2026-12-01");
   });
 
+  test("names agency, year and dataset as Taiwan's licence annex asks", () => {
+    const attribution = dataAttributionFor(TrackedCountry.taiwan, {
+      dataDate: "2026-12-01",
+    });
+    expect(attribution).toMatch(
+      /監察院 2018年 \(107年度\) 起各年度 政黨政治獻金會計報告書/,
+    );
+    expect(attribution).toContain("https://data.gov.tw/license");
+    expect(attribution).toMatch(/Data as of 2026-12-01\.$/);
+  });
+
   test("adds the official document of a single donation", () => {
     expect(
       dataAttributionFor(TrackedCountry.germany, {

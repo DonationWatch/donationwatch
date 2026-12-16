@@ -22,6 +22,10 @@ const externalRegistryUrls: Partial<
     `https://www.lbr.lu/mjrcs-web-front/consult-company/${registrationNumber}`,
   LV: (registrationNumber: string) =>
     `https://info.ur.gov.lv/?#/legal-entity/${registrationNumber}`,
+  // the search by number, as `/fts/company/<number>` is for companies only and
+  // donors are also small businesses
+  TW: (registrationNumber: string) =>
+    `https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do?banNo=${registrationNumber}`,
 };
 
 export const ExternalRegistryLink = ({

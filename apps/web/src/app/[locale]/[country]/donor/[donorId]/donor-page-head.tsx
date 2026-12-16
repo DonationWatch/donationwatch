@@ -25,6 +25,7 @@ import { donationYear } from "@donationwatch/core/utils/date";
 import {
   getDonorName,
   isRedactedDonor,
+  isSmallDonorsPool,
   sortedReceiverSums,
   summarizeDonorDonations,
 } from "@donationwatch/core/utils/donor";
@@ -527,7 +528,10 @@ const DonorPageHeadContent = ({
 
   const rawDonorName = donations.at(0)?.[DonationField.DonorName] ?? "";
   const donorName = getDonorName(rawDonorName, tCommon);
-  const donorType = donations.at(0)?.[DonationField.DonorType];
+  // a small donors pool holds donations of several donor types
+  const donorType = isSmallDonorsPool(rawDonorName)
+    ? undefined
+    : donations.at(0)?.[DonationField.DonorType];
   const registrationDonation = hasFeature(
     countryConfig,
     Features.DonorRegistrationNumber,

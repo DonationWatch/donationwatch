@@ -5,6 +5,7 @@ import type { Party } from "@donationwatch/core/types/party";
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import { serializeYears } from "@donationwatch/core/utils/serializers";
 
 import type { DonorSum } from "./get-party-donor-stats";
@@ -140,6 +141,7 @@ export const computePeriodDonorStats = (
     result[key] = {
       donorCount: donorSums.size,
       topDonors: [...donorSums]
+        .filter(([name]) => !isPooledDonor(name))
         .map(([name, sum]) => ({ name, sum }))
         .toSorted((a, b) => b.sum - a.sum)
         .slice(0, TOP_DONORS_PER_PERIOD),

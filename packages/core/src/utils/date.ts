@@ -81,6 +81,20 @@ export const parseDmyDate = (value: string, separator: string): IsoDate => {
   return formatIsoDate(year, month, day);
 };
 
+/**
+ * Parses a Minguo (ROC) calendar date written without separators, such as
+ * `"1130101"` (year 113 = 2024) or `"990315"`, as used by Taiwanese agencies.
+ */
+export const parseRocDate = (value: string): IsoDate => {
+  const match = value.trim().match(/^(\d{2,3})(\d{2})(\d{2})$/);
+  // the calendar starts with year 1 (1912)
+  if (!match || Number(match[1]) < 1) {
+    throw new Error(`Invalid date: ${value}`);
+  }
+  const [, rocYear, month, day] = match;
+  return formatIsoDate(Number(rocYear) + 1911, month, day);
+};
+
 export const adjustDays = (isoDate: IsoDate, deltaInDays: number): IsoDate => {
   const date = new Date(isoDate + "T00:00:00Z");
   date.setUTCDate(date.getUTCDate() + deltaInDays);

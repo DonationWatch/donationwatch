@@ -3,6 +3,7 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import {
   matchesSearch,
   normalizeSearch,
@@ -49,6 +50,8 @@ const DonorYearOverviewContent = ({
     const party = donation[DonationField.Receiver];
 
     const donor = donation[DonationField.DonorName];
+    sum += donation[DonationField.Amount];
+    if (isPooledDonor(donor)) return;
     // normalize so the registry has an empty array for each donator
     donorRegistry[donor] ??= {
       sum: 0,
@@ -56,7 +59,6 @@ const DonorYearOverviewContent = ({
       donations: [],
     };
     donorRegistry[donor].sum += donation[DonationField.Amount];
-    sum += donation[DonationField.Amount];
     donorRegistry[donor].donations.push({ party, donation });
   });
 

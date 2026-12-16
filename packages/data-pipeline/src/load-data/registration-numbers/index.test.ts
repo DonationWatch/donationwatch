@@ -10,6 +10,7 @@ import {
   isValidFrenchSiren,
   isValidLatvianRegistrationNumber,
   isValidLuxembourgRcs,
+  isValidTaiwanUbn,
   normalizeCzechIco,
   normalizeUkCompanyNumber,
 } from "./index";
@@ -95,6 +96,21 @@ describe("Shared registration-numbers validators & normalizers", () => {
       ["0245458-4", false],
     ])("isValidFinnishBusinessId(%s) -> %s", (input, expected) => {
       expect(isValidFinnishBusinessId(input)).toBe(expected);
+    });
+  });
+
+  describe("isValidTaiwanUbn", () => {
+    test.each([
+      ["04595257", true],
+      ["23592809", true],
+      // seventh digit 7: valid with the extra 1
+      ["10458574", true],
+      ["12345678", false],
+      ["2359280", false],
+      ["A1234567", false],
+      [undefined, false],
+    ])("isValidTaiwanUbn(%s) -> %s", (input, expected) => {
+      expect(isValidTaiwanUbn(input)).toBe(expected);
     });
   });
 

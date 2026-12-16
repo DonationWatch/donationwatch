@@ -24,6 +24,7 @@ import serbia from "@donationwatch/data/countries/serbia/parties";
 import southafrica from "@donationwatch/data/countries/southafrica/parties";
 import sweden from "@donationwatch/data/countries/sweden/parties";
 import switzerland from "@donationwatch/data/countries/switzerland/parties";
+import taiwan from "@donationwatch/data/countries/taiwan/parties";
 import ukraine from "@donationwatch/data/countries/ukraine/parties";
 import unitedkingdom from "@donationwatch/data/countries/unitedkingdom/parties";
 import unitedstates from "@donationwatch/data/countries/unitedstates/parties";
@@ -49,6 +50,7 @@ export const PARTIES: Record<TrackedCountry, Party[]> = {
   southafrica,
   sweden,
   switzerland,
+  taiwan,
   ukraine,
   unitedkingdom,
   unitedstates,

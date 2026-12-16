@@ -22,6 +22,7 @@ export const enum TrackedCountry {
   unitedstates = "unitedstates",
   brazil = "brazil",
   italy = "italy",
+  taiwan = "taiwan",
 }
 
 export type TrackedCountryCode =
@@ -47,7 +48,8 @@ export type TrackedCountryCode =
   | "ZA"
   | "US"
   | "BR"
-  | "IT";
+  | "IT"
+  | "TW";
 
 export type AddressCountryCode =
   | "??"
@@ -107,7 +109,8 @@ export type AddressCountryCode =
   | "GE"
   | "NZ"
   | "VE"
-  | "BR";
+  | "BR"
+  | "TW";
 
 export type Currency =
   | "EUR"
@@ -123,4 +126,5 @@ export type Currency =
   | "SEK"
   | "ZAR"
   | "USD"
-  | "BRL";
+  | "BRL"
+  | "TWD";

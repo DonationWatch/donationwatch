@@ -1,7 +1,7 @@
 import type { Currency } from "../types/country";
 
 // EUR per 1 unit of currency.
-// Sources: ECB reference rates 2026-09-14 (inverted); RSD/GEL/UAH mid-market 2026-09-15.
+// Sources: ECB reference rates 2026-09-14 (inverted); RSD/GEL/UAH/TWD mid-market 2026-09-15.
 // Captured 2026-09-15 — re-check before relying on these.
 export const CURRENCY_TO_EUR_RATES: Record<Currency, number> = {
   EUR: 1,
@@ -18,6 +18,7 @@ export const CURRENCY_TO_EUR_RATES: Record<Currency, number> = {
   ZAR: 0.053278, // EUR/ZAR 18.7695
   USD: 0.89238, // EUR/USD 1.1206
   BRL: 0.167887, // EUR/BRL 5.9564
+  TWD: 0.027397, // EUR/TWD ~36.5 (mid-market, not an ECB rate)
 };
 
 export const CURRENCY_RATES_DATE = "2026-09-15";

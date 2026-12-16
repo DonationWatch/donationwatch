@@ -8,6 +8,7 @@ import {
   formatIsoDate,
   isYearInProgress,
   parseDmyDate,
+  parseRocDate,
   preliminaryPeriod,
   toIsoDate,
 } from "./date";
@@ -108,6 +109,23 @@ describe("parseDmyDate", () => {
     "throws for %j",
     (value) => {
       expect(() => parseDmyDate(value, ".")).toThrow("Invalid date");
+    },
+  );
+});
+
+describe("parseRocDate", () => {
+  test.each([
+    ["1130101", "2024-01-01"],
+    ["1071231", "2018-12-31"],
+    ["990315", "2010-03-15"],
+  ])("parses %j", (value, expected) => {
+    expect(parseRocDate(value)).toBe(expected);
+  });
+
+  test.each([["000"], ["0001016"], ["1131301"], ["113-01-01"], [""]])(
+    "throws for %j",
+    (value) => {
+      expect(() => parseRocDate(value)).toThrow("Invalid date");
     },
   );
 });

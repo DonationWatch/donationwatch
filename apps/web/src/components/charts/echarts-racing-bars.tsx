@@ -5,6 +5,7 @@ import type { BarSeriesOption, EChartsOption } from "echarts";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import {
   formatCompactCurrency,
   formatPercentFormat,
@@ -127,6 +128,8 @@ export const EChartsRacingBars = ({
       const receiverId = donation[DonationField.Receiver];
       const date = donation[DonationField.Date];
       const amount = donation[DonationField.Amount];
+
+      if (isGroupByDonor && isPooledDonor(donorName)) return;
 
       partySet.add(receiverId);
 

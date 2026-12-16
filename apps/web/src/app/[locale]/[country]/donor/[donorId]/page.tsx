@@ -7,6 +7,7 @@ import { BASE_URL, THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import {
   getDonationDonorName,
+  isPooledDonor,
   sortedReceiverSums,
   summarizeDonorDonations,
 } from "@donationwatch/core/utils/donor";
@@ -241,7 +242,7 @@ export default async function DonorPageLayout(
         "party",
       ]}
     >
-      {donorType !== DonorType.AnonymizedDonor && (
+      {!isPooledDonor(donations[0][DonationField.DonorName]) && (
         <DonorSchema
           name={donorName}
           url={canonicalUrl}

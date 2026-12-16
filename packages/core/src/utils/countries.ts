@@ -26,6 +26,7 @@ export const COUNTRIES = new Set<TrackedCountry>([
   TrackedCountry.unitedstates,
   TrackedCountry.brazil,
   TrackedCountry.italy,
+  TrackedCountry.taiwan,
 ]);
 
 export const COUNTRY_CODES: Record<TrackedCountry, TrackedCountryCode> = {
@@ -52,6 +53,7 @@ export const COUNTRY_CODES: Record<TrackedCountry, TrackedCountryCode> = {
   [TrackedCountry.unitedstates]: "US",
   [TrackedCountry.brazil]: "BR",
   [TrackedCountry.italy]: "IT",
+  [TrackedCountry.taiwan]: "TW",
 };
 
 export const countryCodesToCountry: Record<string, TrackedCountry> =

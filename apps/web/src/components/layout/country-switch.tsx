@@ -594,7 +594,7 @@ function CountrySwitchRegions() {
 
   const hasEurope = byRegion.europe.length > 0;
   const hasOtherRegions =
-    byRegion.americas.length > 0 || byRegion.africa_oceania.length > 0;
+    byRegion.americas.length > 0 || byRegion.africa_asia_oceania.length > 0;
   const europeRows = Math.max(6, Math.ceil(byRegion.europe.length / 3));
 
   // Always mounted, so a screen reader announces the text when it appears.
@@ -648,7 +648,7 @@ function CountrySwitchRegions() {
             }`}
           >
             <CountrySwitchRegionSection region="americas" />
-            <CountrySwitchRegionSection region="africa_oceania" />
+            <CountrySwitchRegionSection region="africa_asia_oceania" />
           </div>
         )}
       </div>

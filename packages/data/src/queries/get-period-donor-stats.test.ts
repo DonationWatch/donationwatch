@@ -10,6 +10,7 @@ import {
   PolicyInterestTag,
 } from "@donationwatch/core/types/interests";
 import { PartyField } from "@donationwatch/core/types/party";
+import { smallDonorsPool } from "@donationwatch/core/utils/donor";
 import { describe, expect, test } from "vitest";
 
 import {
@@ -39,6 +40,18 @@ const scope = {
 };
 
 describe("computePeriodDonorStats", () => {
+  test("leaves pooled donors out of the top donors", () => {
+    const stats = computePeriodDonorStats(
+      [
+        donation("1", smallDonorsPool("2025", "CDU"), 900, "2025-01-05"),
+        donation("2", "A", 100, "2025-01-05"),
+      ],
+      scope,
+    );
+
+    expect(stats["2025"].topDonors).toEqual([{ name: "A", sum: 100 }]);
+  });
+
   test("counts the donors of a year and ranks its three biggest by total", () => {
     const stats = computePeriodDonorStats(
       [

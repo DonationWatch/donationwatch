@@ -121,7 +121,7 @@ export default async function DonationPage(
   const loaded = await loadDonationRecord(locale, parsed.canonical);
   if (!loaded) return notFound();
 
-  const { record, countryConfig } = loaded;
+  const { record, countryConfig, isPooledDonor } = loaded;
   const [t, tSourceTerms, tDonationType, tDonorType] = await Promise.all([
     getTranslations({ locale, namespace: "donation" }),
     getTranslations({ locale, namespace: "source_terms" }),
@@ -136,7 +136,6 @@ export default async function DonationPage(
     BRAND_COLOR;
   const date = formatDonationDate(locale, record.date);
   const retrieved = toIsoDate();
-  const isAnonymized = record.donor.type === DonorType.AnonymizedDonor;
 
   const jsonLd: WithContext<DonateAction> = {
     "@context": "https://schema.org",
@@ -148,9 +147,11 @@ export default async function DonationPage(
     startTime: record.date,
     agent: {
       "@type":
-        record.donor.type === DonorType.Individual ? "Person" : "Organization",
+        record.donor.type === DonorType.Individual && !isPooledDonor
+          ? "Person"
+          : "Organization",
       name: record.donor.name,
-      ...(isAnonymized
+      ...(isPooledDonor
         ? {}
         : { identifier: record.donor.id, url: record.donor.url }),
     },

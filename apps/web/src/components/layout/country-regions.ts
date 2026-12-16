@@ -9,21 +9,21 @@ import {
   getCountryName,
 } from "@donationwatch/core/utils/countries";
 
-export type CountryRegion = "europe" | "americas" | "africa_oceania";
+export type CountryRegion = "europe" | "americas" | "africa_asia_oceania";
 
 export const COUNTRY_REGION_ORDER: readonly CountryRegion[] = [
   "europe",
   "americas",
-  "africa_oceania",
+  "africa_asia_oceania",
 ] as const;
 
 export const COUNTRY_REGION_LABEL_KEY: Record<
   CountryRegion,
-  "region_europe" | "region_americas" | "region_africa_oceania"
+  "region_europe" | "region_americas" | "region_africa_asia_oceania"
 > = {
   europe: "region_europe",
   americas: "region_americas",
-  africa_oceania: "region_africa_oceania",
+  africa_asia_oceania: "region_africa_asia_oceania",
 };
 
 export const COUNTRY_REGIONS: Record<TrackedCountryCode, CountryRegion> = {
@@ -48,8 +48,9 @@ export const COUNTRY_REGIONS: Record<TrackedCountryCode, CountryRegion> = {
   BR: "americas",
   CA: "americas",
   US: "americas",
-  AU: "africa_oceania",
-  ZA: "africa_oceania",
+  AU: "africa_asia_oceania",
+  TW: "africa_asia_oceania",
+  ZA: "africa_asia_oceania",
 };
 
 export interface CountryListItem {
@@ -82,7 +83,7 @@ export function groupCountriesByRegion(
   const byRegion: Record<CountryRegion, CountryListItem[]> = {
     europe: [],
     americas: [],
-    africa_oceania: [],
+    africa_asia_oceania: [],
   };
   for (const country of countries) {
     byRegion[country.region].push(country);

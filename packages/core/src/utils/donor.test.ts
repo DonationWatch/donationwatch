@@ -12,13 +12,19 @@ import {
   getDonationDonorName,
   getDonorName,
   isDonorToPartyByYear,
+  isPooledDonor,
   isRedactedDonor,
+  smallDonorsPool,
   sortedReceiverSums,
   summarizeDonorDonations,
 } from "./donor";
 
 const mockT = (
-  key: "anonymizedDonor" | "redactedDonor" | "donorToPartyByYear",
+  key:
+    | "anonymizedDonor"
+    | "redactedDonor"
+    | "donorToPartyByYear"
+    | "smallDonorsToPartyByYear",
   values?: { year?: string },
 ) => (values?.year ? `${key}:${values.year}` : key);
 
@@ -33,6 +39,18 @@ describe("donor sentinel predicates", () => {
     expect(isDonorToPartyByYear(`${DONOR_TO_PARTY_BY_YEAR}_2024`)).toBe(true);
     expect(isDonorToPartyByYear("Jane Doe")).toBe(false);
     expect(isDonorToPartyByYear("")).toBe(false);
+  });
+});
+
+describe("isPooledDonor", () => {
+  test.each([
+    [ANONYMIZED_DONOR_KEYWORD, true],
+    [smallDonorsPool("2024", "DPP"), true],
+    [`${DONOR_TO_PARTY_BY_YEAR}_2024_60`, false],
+    [`${REDACTED_DONOR_KEYWORD}TW1`, false],
+    ["Acme_small", false],
+  ])("%j is %s", (donor, expected) => {
+    expect(isPooledDonor(donor)).toBe(expected);
   });
 });
 
@@ -52,6 +70,12 @@ describe("getDonorName & getDonationDonorName", () => {
   test("translates donor-to-party-by-year sentinel with extracted year", () => {
     expect(getDonorName(`${DONOR_TO_PARTY_BY_YEAR}_2023`, mockT)).toBe(
       "donorToPartyByYear:2023",
+    );
+  });
+
+  test("translates small donors pool with extracted year", () => {
+    expect(getDonorName(smallDonorsPool("2023", "DPP"), mockT)).toBe(
+      "smallDonorsToPartyByYear:2023",
     );
   });
 

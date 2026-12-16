@@ -151,13 +151,17 @@ describe("selectPartyDonorTypeAnswer", () => {
   });
 
   test("names no top donor for anonymized or unnamed donors", () => {
-    const answerFor = (donorType: DonorType, name: string) =>
+    const answerFor = (donorType: DonorType, name?: string) =>
       selectPartyDonorTypeAnswer(
         stats({
           donorTypes: { [donorType]: { sum: 1000, count: 10 } },
           donorTypesByYear: {
             "2025": {
-              [donorType]: { sum: 500, count: 5, topDonor: { name, sum: 300 } },
+              [donorType]: {
+                sum: 500,
+                count: 5,
+                ...(name !== undefined ? { topDonor: { name, sum: 300 } } : {}),
+              },
             },
           },
         }),
@@ -170,6 +174,9 @@ describe("selectPartyDonorTypeAnswer", () => {
 
     expect(
       answerFor(DonorType.Individual, "")?.latestFullYear?.topDonor,
+    ).toBeUndefined();
+    expect(
+      answerFor(DonorType.Individual)?.latestFullYear?.topDonor,
     ).toBeUndefined();
   });
 });

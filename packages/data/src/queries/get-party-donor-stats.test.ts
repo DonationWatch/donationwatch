@@ -6,6 +6,7 @@ import {
   DonationType,
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
+import { smallDonorsPool } from "@donationwatch/core/utils/donor";
 import { Features } from "@donationwatch/core/utils/features";
 import { describe, expect, test } from "vitest";
 
@@ -15,6 +16,42 @@ import {
 } from "./get-party-donor-stats";
 
 describe("computePartyDonorStats", () => {
+  test("counts pooled donors in the totals but not in the rankings", () => {
+    const dpp = "DPP" as ReceiverId;
+    const donation = (id: string, donor: string, amount: number): Donation => ({
+      [DonationField.Id]: id,
+      [DonationField.DonorName]: donor,
+      [DonationField.DonorType]: DonorType.Individual,
+      [DonationField.Amount]: amount,
+      [DonationField.Date]: "2024-01-01",
+      [DonationField.Receiver]: dpp,
+      [DonationField.Address]: { [AddressField.Country]: "TW" },
+    });
+    const pool = smallDonorsPool("2024", "DPP");
+    const stats = computePartyDonorStats(dpp, [
+      donation("1", pool, 900),
+      donation("2", pool, 900),
+      donation("3", "A", 100),
+    ])!;
+
+    expect(stats.sum).toBe(1_900);
+    expect(stats.topDonors).toEqual([{ name: "A", sum: 100 }]);
+    expect(stats.biggestDonor).toEqual({ name: "A", sum: 100 });
+    expect(stats.frequentDonor?.name).toBe("A");
+    expect(stats.latestYear?.topDonors).toEqual([{ name: "A", sum: 100 }]);
+    expect(stats.donorTypesByYear["2024"][DonorType.Individual]).toEqual({
+      sum: 1_900,
+      count: 3,
+      topDonor: { name: "A", sum: 100 },
+    });
+
+    const poolOnly = computePartyDonorStats(dpp, [donation("1", pool, 900)])!;
+    expect(poolOnly.donorTypesByYear["2024"][DonorType.Individual]).toEqual({
+      sum: 900,
+      count: 1,
+    });
+  });
+
   test("aggregates party donor statistics accurately", () => {
     const cdu = "CDU" as ReceiverId;
     const spd = "SPD" as ReceiverId;

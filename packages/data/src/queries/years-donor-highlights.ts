@@ -2,6 +2,7 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import { sumDonationAmounts } from "@donationwatch/core/utils/math";
 
 const TOP_DONORS_TO_SHOW = 5;
@@ -59,6 +60,7 @@ export const summarizeYearsDonors = (
   );
 
   const topDonors = [...donorDonations]
+    .filter(([donor]) => !isPooledDonor(donor))
     .map(([donor, list]) => ({ donor, amount: sumDonationAmounts(list) }))
     .toSorted((a, b) => b.amount - a.amount)
     .slice(0, TOP_DONORS_TO_SHOW);
@@ -79,6 +81,7 @@ export const summarizeYearsDonors = (
       partyCount,
       (donorsByPartyCount.get(partyCount) ?? 0) + 1,
     );
+    if (isPooledDonor(donor)) continue;
 
     if (
       mostUniqueParties.count < partyCount ||

@@ -214,6 +214,26 @@ export const SOURCE_TERMS: Record<TrackedCountry, SourceTerms> = {
     },
     attribution: "Fonte: Camera dei deputati, parlamento18.camera.it",
   },
+  // the licence's own compatibility clause (4.2) accepts CC BY 4.0 reuse;
+  // the credit line follows its "顯名聲明" annex (agency, year, dataset name),
+  // without which the licence counts as never granted (3.2).
+  // ardata.cy.gov.tw itself shows a notice against profit-making and credit
+  // investigation use, like the one applicants sign under Art. 3 of
+  // https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0020139. We rely on
+  // data.gov.tw, where the Control Yuan releases the same download URLs under
+  // this licence for every year we load: datasets 128917 (2018), 130206,
+  // 145322, 157117, 165384, 169914, 175227 and 178960 (2025). Check that a new
+  // year is listed there too
+  [TrackedCountry.taiwan]: {
+    reuse: "attribution",
+    terms: {
+      name: "Open Government Data License, version 1.0",
+      url: "https://data.gov.tw/license",
+    },
+    attribution:
+      "監察院 2018年 (107年度) 起各年度 政黨政治獻金會計報告書 (https://ardata.cy.gov.tw/). 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：https://data.gov.tw/license. Transformed by DonationWatch.",
+    attributionDate: "Data as of {date}.",
+  },
 };
 
 export interface DataLicense {

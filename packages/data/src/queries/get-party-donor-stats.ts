@@ -13,6 +13,7 @@ import {
 } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { currentYear, donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import {
   computeDonorChurn,
   computeDonorConcentration,
@@ -60,8 +61,8 @@ const rankDonorSums = (
 export interface DonorTypeYearStats {
   sum: number;
   count: number;
-  // Largest donor of this type in this year
-  topDonor: DonorSum;
+  // Largest named donor of this type in this year; omitted when only pooled donors gave
+  topDonor?: DonorSum;
 }
 
 // Donor type totals by calendar year ("2025" → type → totals)
@@ -172,8 +173,10 @@ export const computePartyDonorStats = (
     sum += amount;
     count += 1;
 
-    donorDonations[donor] = (donorDonations[donor] ?? 0) + amount;
-    donorDonationCounts[donor] = (donorDonationCounts[donor] ?? 0) + 1;
+    if (!isPooledDonor(donor)) {
+      donorDonations[donor] = (donorDonations[donor] ?? 0) + amount;
+      donorDonationCounts[donor] = (donorDonationCounts[donor] ?? 0) + 1;
+    }
 
     if (!biggestSingularDonation || biggestSingularDonation.amount < amount) {
       biggestSingularDonation = {
@@ -294,6 +297,7 @@ const computeLatestYearStats = (
     const donor = donation[DonationField.DonorName];
     sum += amount;
     count += 1;
+    if (isPooledDonor(donor)) continue;
     donorSums[donor] = (donorSums[donor] ?? 0) + amount;
   }
 
@@ -324,15 +328,15 @@ const computeDonorTypesByYear = (
     const typeStats = (result[year][donorType] ??= {
       sum: 0,
       count: 0,
-      topDonor: { name: donor, sum: 0 },
     });
     typeStats.sum += amount;
     typeStats.count += 1;
+    if (isPooledDonor(donor)) continue;
 
     donorSums[year] ??= {};
     const sums = (donorSums[year][donorType] ??= {});
     sums[donor] = (sums[donor] ?? 0) + amount;
-    if (sums[donor] > typeStats.topDonor.sum) {
+    if (sums[donor] > (typeStats.topDonor?.sum ?? 0)) {
       typeStats.topDonor = { name: donor, sum: sums[donor] };
     }
   }

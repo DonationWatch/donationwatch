@@ -7,6 +7,7 @@ import { DonationField } from "@donationwatch/core/types/donation";
 import { DonorType } from "@donationwatch/core/types/donor";
 import { PartyField, type Party } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
@@ -97,8 +98,10 @@ function computePartyStats(
     amounts.push(amount);
     uniqueDonors.add(donor);
 
-    donorSums[donor] = (donorSums[donor] ?? 0) + amount;
-    donorCounts[donor] = (donorCounts[donor] ?? 0) + 1;
+    if (!isPooledDonor(donor)) {
+      donorSums[donor] = (donorSums[donor] ?? 0) + amount;
+      donorCounts[donor] = (donorCounts[donor] ?? 0) + 1;
+    }
     yearSums[year] = (yearSums[year] ?? 0) + amount;
     yearCounts[year] = (yearCounts[year] ?? 0) + 1;
 
@@ -223,6 +226,7 @@ function computeOverlappingDonors(
   for (const stats of statsArray) {
     for (const donation of stats.donations) {
       const donor = donation[DonationField.DonorName];
+      if (isPooledDonor(donor)) continue;
       const amount = donation[DonationField.Amount];
       donorData[donor] ??= {};
       donorData[donor][stats.party[PartyField.Id]] ??= { sum: 0, count: 0 };

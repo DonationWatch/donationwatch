@@ -82,6 +82,11 @@ describe("ExternalRegistryLink", () => {
       "1897609-5",
       "https://tietopalvelu.ytj.fi/yritys/1897609-5",
     ],
+    [
+      "TW" as const,
+      "53555534",
+      "https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do?banNo=53555534",
+    ],
   ])("renders link for %s (%s)", (country, registrationNumber, expectedUrl) => {
     const html = renderToStaticMarkup(
       <ExternalRegistryLink

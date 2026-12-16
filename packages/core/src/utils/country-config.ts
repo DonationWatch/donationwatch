@@ -870,6 +870,40 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       count: -1,
     },
   },
+  [TrackedCountry.taiwan]: {
+    id: TrackedCountry.taiwan,
+    minYear: "2018",
+    preliminaryDataSince: "2026",
+    features:
+      Features.Date |
+      Features.Donors |
+      Features.DonorType |
+      Features.DonationType |
+      Features.DonorRegistrationNumber,
+    // Parties report every donation, also small ones.
+    minPublicDonationAmount: 1,
+    currency: "TWD",
+    updateCadence: "annual",
+    // About 60 parties file reports; the many micro-parties stay out until
+    // they pass this sum.
+    knownPartyRequirements: { count: -1, sum: 1_000_000 },
+    source: {
+      name: "監察院 (Control Yuan), 政治獻金公開查閱平臺",
+      url: "https://ardata.cy.gov.tw/",
+    },
+    legislativeYears: [
+      ["2016", "2017", "2018", "2019"],
+      ["2020", "2021", "2022", "2023"],
+      ["2024", "2025", "2026", "2027"],
+    ],
+    code: "TW",
+    wikiCountry: "en",
+    markers: {
+      label: "立法委員選舉",
+      dates: ["2020-01-11", "2024-01-13"],
+    },
+    states: [],
+  },
 };
 
 export const COUNTRY_CONFIG_BY_CODE = Object.fromEntries(

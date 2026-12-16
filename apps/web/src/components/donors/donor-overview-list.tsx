@@ -4,6 +4,7 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import { DonationField } from "@donationwatch/core/types/donation";
 import { type Party, PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 import {
   matchesSearch,
   normalizeSearch,
@@ -179,6 +180,7 @@ export const DonorOverviewList = ({
   // group donations by donor
   partyDonations.forEach((donation) => {
     const donor = donation[DonationField.DonorName];
+    if (isPooledDonor(donor)) return;
     // normalize so the registry has an empty array for each donator
     donorRegistry[donor] ??= {
       sum: 0,

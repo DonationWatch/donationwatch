@@ -70,15 +70,17 @@ const latestFullYearOf = (
   let yearSum = 0;
   for (const s of Object.values(yearTypes)) yearSum += s?.sum ?? 0;
 
-  const hasNamedTopDonor =
-    donorType !== DonorType.AnonymizedDonor && typeStats.topDonor.name !== "";
+  const topDonor =
+    donorType !== DonorType.AnonymizedDonor && typeStats.topDonor?.name
+      ? typeStats.topDonor
+      : undefined;
 
   return {
     latestFullYear: {
       year,
       sum: typeStats.sum,
       share: typeStats.sum / yearSum,
-      ...(hasNamedTopDonor ? { topDonor: typeStats.topDonor } : {}),
+      ...(topDonor ? { topDonor } : {}),
     },
   };
 };
