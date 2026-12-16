@@ -339,7 +339,7 @@ export const OgFrame = ({
         width: `${THUMBNAIL_SIZE.width}px`,
         height: `${THUMBNAIL_SIZE.height}px`,
         backgroundColor: OG_THEME.appCanvas,
-        fontFamily: "NotoSans, NotoSansGeorgian, NotoSansMath",
+        fontFamily: "NotoSans, NotoSansGeorgian, NotoSansMath, NotoSansTC",
         color: OG_THEME.textPrimary,
       }}
     >

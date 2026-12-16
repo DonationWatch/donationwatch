@@ -2,6 +2,7 @@ import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { isPooledDonor } from "@donationwatch/core/utils/donor";
 
 export interface PrecomputedDonorData {
   totalSum: number;
@@ -103,6 +104,8 @@ const addPartyDonation = (acc: PartyAccumulator, d: Donation): void => {
   const amount = d[DonationField.Amount];
   acc.partyDonationsSum += amount;
   acc.donationCount += 1;
+  // pools are part of the party's total, but not a donor to rank
+  if (isPooledDonor(donorName)) return;
 
   const prev = acc.donorAgg.get(donorName);
   if (prev) {

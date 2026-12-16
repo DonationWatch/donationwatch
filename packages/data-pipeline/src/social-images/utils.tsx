@@ -37,6 +37,13 @@ const FONT_SPECS = [
     file: "NotoSansMath-Regular.ttf",
     weight: 400 as const,
   },
+  // Traditional Chinese, for Taiwan's party and donor names. 7 MB per weight,
+  // so only the weight of the headline and the ranking rows is included
+  {
+    name: "NotoSansTC",
+    file: "NotoSansTC-SemiBold.ttf",
+    weight: 600 as const,
+  },
 ];
 
 let cachedFonts: SatoriOptions["fonts"] | null = null;
