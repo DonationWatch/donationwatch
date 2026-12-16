@@ -29,6 +29,8 @@ export interface GlobalBiggestDonor {
   currency: Currency;
   sumInEur: number;
   donationCount: number;
+  // the donor's sum per receiving party, in the source currency, biggest first
+  parties: { party: ReceiverId; sum: number }[];
 }
 
 export const getGlobalBiggestDonations = async (): Promise<

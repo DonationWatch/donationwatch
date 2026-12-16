@@ -1,6 +1,6 @@
 import type {
-  TrackedCountry,
   Currency,
+  TrackedCountry,
 } from "@donationwatch/core/types/country";
 import type { Metadata } from "next";
 
@@ -10,7 +10,7 @@ import {
   GITHUB_URL,
   THUMBNAIL_PREFIX,
 } from "@donationwatch/core/utils/config";
-import { COUNTRIES, getCountryName } from "@donationwatch/core/utils/countries";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { COUNTRY_CONFIG } from "@donationwatch/core/utils/country-config";
 import { LOCALES } from "@donationwatch/core/utils/locales";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
@@ -22,7 +22,6 @@ import {
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { Button } from "@donationwatch/ui/components/button";
-import { Card } from "@donationwatch/ui/components/card";
 import { Server } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -34,15 +33,21 @@ import {
   FormattedNumber,
 } from "@/components/browser-based-formatter";
 import { GlobalBiggestDonations } from "@/components/donations/global-biggest-donations";
+import { FlagBackdrop } from "@/components/flag-backdrop";
 import {
   ArticleSection,
-  ArticleSectionTwoColumns,
+  ArticleSectionSplitHeader,
+  ArticleSectionTitle,
   ArticleSectionWrapper,
-  WideArticle,
 } from "@/components/layout/article";
+import {
+  COUNTRY_REGION_LABEL_KEY,
+  COUNTRY_REGION_ORDER,
+  type CountryRegion,
+  getSortedCountries,
+} from "@/components/layout/country-regions";
 import { DetectedCountry } from "@/components/layout/detected-country";
 import { SiteShell } from "@/components/layout/site-shell";
-import { MetaCard } from "@/components/meta-card";
 import { ExternalTextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import { countryFlags } from "@/utils/country-flags";
@@ -51,6 +56,83 @@ import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 export const dynamicParams = false;
 export const dynamic = "error";
+
+const HAIRLINE = "border-zinc-200 dark:border-zinc-800";
+const TILE_RING = "ring-1 ring-inset ring-zinc-950/8 dark:ring-white/10";
+
+interface HomeCountry {
+  id: TrackedCountry;
+  name: string;
+  currency: Currency;
+  sum: number;
+  flag: string;
+  href: string;
+}
+
+interface HomeRegion {
+  region: CountryRegion;
+  label: string;
+  countries: HomeCountry[];
+}
+
+const CountryTile = ({ country }: { country: HomeCountry }) => (
+  <li>
+    <AppLink
+      href={country.href}
+      className="group focus-visible:ring-ring flex items-center gap-2.5 rounded-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:block"
+    >
+      <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-zinc-100 md:aspect-[3/2] md:size-auto dark:bg-zinc-800">
+        <FlagBackdrop
+          src={country.flag}
+          className="opacity-70 blur-md transition-transform duration-300 group-hover:scale-[2.6] motion-reduce:transition-none motion-reduce:group-hover:scale-[2.2] md:blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 rounded-sm ${TILE_RING}`}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          aria-hidden="true"
+          alt=""
+          src={country.flag}
+          className="relative h-4 rounded-xs shadow-lg ring-1 ring-black/10 md:h-10 dark:ring-white/15"
+        />
+      </div>
+      <div className="min-w-0">
+        <div className="group-hover:text-primary-700 dark:group-hover:text-primary-400 truncate text-sm font-medium md:mt-2">
+          {country.name}
+        </div>
+        <div className="text-xs tabular-nums">
+          <FormattedCompactCurrency
+            value={country.sum}
+            currency={country.currency}
+          />
+        </div>
+      </div>
+    </AppLink>
+  </li>
+);
+
+const RegionBlock = ({
+  region,
+  gridClassName,
+}: {
+  region: HomeRegion;
+  gridClassName: string;
+}) => (
+  <div className={`space-y-3 border-t py-4 md:space-y-4 md:py-6 ${HAIRLINE}`}>
+    <h3 id={`region-${region.region}`} className="text-base font-semibold">
+      {region.label}
+    </h3>
+    <ul
+      className={`grid list-none gap-x-3 gap-y-3 p-0 md:gap-y-5 ${gridClassName}`}
+    >
+      {region.countries.map((country) => (
+        <CountryTile key={country.id} country={country} />
+      ))}
+    </ul>
+  </div>
+);
 
 export async function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -93,10 +175,11 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
   setRequestLocale(params.locale);
 
   const { locale } = params;
-  const [t, tCountries, tRoot] = await Promise.all([
+  const [t, tCountries, tRoot, tSidebar] = await Promise.all([
     getTranslations({ locale }),
     getTranslations({ locale, namespace: "countries" }),
     getTranslations({ locale, namespace: "root" }),
+    getTranslations({ locale, namespace: "sidebar" }),
   ]);
   const countriesArray = [...COUNTRIES];
 
@@ -135,114 +218,113 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
     });
   });
 
+  const statItems = [
+    [tRoot("stats.countries"), trackedCountries],
+    [tRoot("stats.parties"), trackedParties],
+    [tRoot("stats.donations"), trackedDonations],
+    [tRoot("stats.currencies"), Object.keys(currencyTotals).length],
+  ] as const;
+
+  const sortedCountries = getSortedCountries(locale, tCountries).map(
+    ({ id, name, region }) => ({
+      id,
+      name,
+      region,
+      currency: COUNTRY_CONFIG[id].currency,
+      sum: sumPerCountry[id] ?? 0,
+      flag: countryFlags[id],
+      href: `/${locale}/${id}`,
+    }),
+  );
+
+  const regions: HomeRegion[] = COUNTRY_REGION_ORDER.map((region) => ({
+    region,
+    label: tSidebar(COUNTRY_REGION_LABEL_KEY[region]),
+    countries: sortedCountries.filter((c) => c.region === region),
+  })).filter((r) => r.countries.length > 0);
+
+  const largeRegions = regions.filter((r) => r.countries.length > 4);
+  const smallRegions = regions.filter((r) => r.countries.length <= 4);
+
   return (
     <SiteShell locale={locale}>
       <AbsoluteMultipleColorsGradient
         colors={[{ color: BRAND_COLOR, width: 100 }]}
       />
 
-      <header
-        aria-labelledby="hero-title"
-        className="relative flex flex-row items-center justify-center p-4 pt-16 pb-6 sm:min-h-64 sm:py-10 sm:pt-20"
-      >
-        <div className="z-1 container mx-auto lg:text-center">
-          <h1
-            className="mb-2 text-4xl font-semibold tracking-tight sm:text-5xl"
-            id="hero-title"
-          >
-            DonationWatch
-          </h1>
-          <p className="mb-4 text-xl sm:text-2xl">{tRoot("title")}</p>
-          <p className="mx-auto text-base sm:text-lg lg:max-w-2xl">
-            {tRoot("subtitle")}
-          </p>
-          <DetectedCountry />
-        </div>
-      </header>
+      <article className="relative z-1 container mx-auto mb-16 space-y-8 p-4">
+        <header
+          aria-labelledby="hero-title"
+          className="@container mb-6 pt-14 lg:pt-20 2xl:mb-10 2xl:pb-2"
+        >
+          <div className="grid items-end gap-6 @5xl:grid-cols-[1fr_24rem] @5xl:gap-16">
+            <div>
+              <div className="font-semibold">DonationWatch</div>
+              <h1
+                id="hero-title"
+                className="mt-3 max-w-2xl text-3xl font-semibold text-balance sm:text-4xl"
+              >
+                {tRoot("title")}
+              </h1>
+              <p className="mt-5 max-w-xl text-lg">{tRoot("subtitle")}</p>
+              <DetectedCountry />
+            </div>
 
-      <WideArticle>
-        <ArticleSectionWrapper id="stats">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <div className="text-center">
-              <MetaCard
-                title={tRoot("stats.countries")}
-                value={<FormattedNumber value={trackedCountries} />}
-              />
-            </div>
-            <div className="text-center">
-              <MetaCard
-                title={tRoot("stats.parties")}
-                value={<FormattedNumber value={trackedParties} />}
-              />
-            </div>
-            <div className="text-center">
-              <MetaCard
-                title={tRoot("stats.donations")}
-                value={<FormattedNumber value={trackedDonations} />}
-              />
-            </div>
-            <div className="text-center">
-              <MetaCard
-                title={tRoot("stats.currencies")}
-                value={Object.keys(currencyTotals).length}
-              />
-            </div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 @xl:grid-cols-4 @5xl:grid-cols-2">
+              {statItems.map(([label, value]) => (
+                <div key={label} className="flex flex-col-reverse gap-1">
+                  <dt className="text-muted-foreground text-sm">{label}</dt>
+                  <dd className="text-2xl font-medium tabular-nums sm:text-3xl">
+                    <FormattedNumber value={value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
+        </header>
+
+        <ArticleSectionWrapper
+          id="countries"
+          className="@container space-y-4 lg:mt-0"
+        >
+          <ArticleSectionSplitHeader>
+            <ArticleSectionTitle
+              id="countries"
+              title={tRoot("countries.title")}
+              className="mb-0 pt-0"
+            />
+            <p className="text-muted-foreground text-sm">
+              {tRoot("countries.subtitle")}
+            </p>
+          </ArticleSectionSplitHeader>
+
+          <nav aria-label={t("header.country_selection")}>
+            {largeRegions.map((region) => (
+              <RegionBlock
+                key={region.region}
+                region={region}
+                gridClassName="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+              />
+            ))}
+            {smallRegions.length > 0 ? (
+              <div className="grid lg:grid-cols-2 lg:gap-x-10">
+                {smallRegions.map((region) => (
+                  <RegionBlock
+                    key={region.region}
+                    region={region}
+                    gridClassName="grid-cols-2 sm:grid-cols-3"
+                  />
+                ))}
+              </div>
+            ) : null}
+          </nav>
         </ArticleSectionWrapper>
 
-        <ArticleSection title={tRoot("countries.title")} id="countries">
-          <p>{tRoot("countries.subtitle")}</p>
-          <nav
-            aria-label={t("header.country_selection")}
-            className="grid grid-cols-2 gap-2 lg:grid-cols-3 xl:gap-4 2xl:grid-cols-5"
-          >
-            {countriesArray
-              .toSorted((a, b) => {
-                const nameA = getCountryName(COUNTRY_CONFIG[a], tCountries);
-                const nameB = getCountryName(COUNTRY_CONFIG[b], tCountries);
-                return nameA.localeCompare(nameB, locale);
-              })
-              .map((countryId) => {
-                const config = COUNTRY_CONFIG[countryId];
-                const countryName = getCountryName(config, tCountries);
-
-                return (
-                  <Card
-                    variant="action"
-                    padding="none"
-                    key={countryId}
-                    className="flex gap-2 rounded-sm px-2 py-1 xl:p-2"
-                    render={<AppLink href={`/${locale}/${countryId}`} />}
-                  >
-                    <div className="flex w-8 shrink-0 items-center justify-center 2xl:w-16">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        aria-hidden="true"
-                        className="h-4.5 max-h-full rounded-xs"
-                        src={countryFlags[countryId]}
-                        alt=""
-                      />
-                    </div>
-                    <div className="grow overflow-hidden">
-                      <div className="truncate text-sm font-medium xl:text-base">
-                        {countryName}
-                      </div>
-                      <div className="text-muted-foreground text-xs xl:text-sm">
-                        <FormattedCompactCurrency
-                          value={sumPerCountry[countryId] ?? 0}
-                          currency={config.currency}
-                        />
-                      </div>
-                    </div>
-                  </Card>
-                );
-              })}
-          </nav>
-        </ArticleSection>
-
-        <ArticleSection title={tRoot("why.title")} id="why-transparency">
-          <p>{tRoot("why.p0")}</p>
-        </ArticleSection>
+        <div className="max-w-[54rem]">
+          <ArticleSection title={tRoot("why.title")} id="why-transparency">
+            <p>{tRoot("why.p0")}</p>
+          </ArticleSection>
+        </div>
 
         <GlobalBiggestDonations
           donations={globalBiggestDonations}
@@ -250,7 +332,9 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
           locale={locale}
         />
 
-        <ArticleSectionTwoColumns className="mb-0">
+        <div
+          className={`mt-4 grid gap-8 border-t pt-2 lg:grid-cols-2 xl:gap-12 ${HAIRLINE}`}
+        >
           <ArticleSection
             title={tRoot("enterprise.title")}
             id="enterprise-api-beta"
@@ -258,12 +342,12 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
             <p>{tRoot("enterprise.p0")}</p>
             <div>
               <Button
-                variant={"outline"}
+                variant="outline"
                 nativeButton={false}
                 render={
                   <AppLink href={`/${locale}/enterprise`}>
-                    <Server />
-                    Join the Waitlist
+                    <Server aria-hidden="true" />
+                    {tRoot("enterprise.cta")}
                   </AppLink>
                 }
               />
@@ -284,8 +368,8 @@ export default async function RootPage(props: PageProps<"/[locale]">) {
               />
             </p>
           </ArticleSection>
-        </ArticleSectionTwoColumns>
-      </WideArticle>
+        </div>
+      </article>
     </SiteShell>
   );
 }

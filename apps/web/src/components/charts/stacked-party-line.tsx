@@ -2,9 +2,9 @@
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
-import { cn } from "@donationwatch/ui/lib/utils";
 
 import { AbsoluteMultipleColorsGradient } from "@/components/absolute-multiple-colors-gradient";
+import { StackedColorSegments } from "@/components/charts/stacked-color-segments";
 import {
   usePartiesMap,
   useRequiredCountryConfig,
@@ -36,25 +36,15 @@ export const StackedPartyDonations = ({
     .join("\n");
 
   return (
-    <div
-      aria-hidden="true"
+    <StackedColorSegments
+      direction={direction}
       title={totalTitle}
-      className={cn(
-        "flex h-full w-full gap-0.5 *:h-full *:rounded-xs",
-        direction === "horizontal" ? "" : "flex-col",
-      )}
-    >
-      {sums.map(([party, amount]) => (
-        <div
-          key={party}
-          style={{
-            backgroundColor: partiesMap[party][PartyField.Color],
-            [direction === "horizontal" ? "width" : "height"]:
-              `${((amount / sum) * 100).toFixed(2)}%`,
-          }}
-        />
-      ))}
-    </div>
+      segments={sums.map(([party, amount]) => ({
+        id: party,
+        color: partiesMap[party][PartyField.Color],
+        value: amount,
+      }))}
+    />
   );
 };
 

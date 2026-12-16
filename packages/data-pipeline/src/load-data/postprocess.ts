@@ -3,7 +3,7 @@ import type {
   TrackedCountry,
 } from "@donationwatch/core/types/country";
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
-import type { Donation } from "@donationwatch/core/types/donation";
+import type { Donation, ReceiverId } from "@donationwatch/core/types/donation";
 import type {
   DonorMeta,
   DonorMetaSource,
@@ -415,7 +415,10 @@ const buildGlobalBiggestCandidates = (
   countryConfig: CountryConfig,
   donations: Donation[],
 ): GlobalBiggestCandidates => {
-  const donorSums = new Map<string, { sum: number; donationCount: number }>();
+  const donorSums = new Map<
+    string,
+    { sum: number; donationCount: number; partySums: Map<ReceiverId, number> }
+  >();
   const donorMaxDonations = new Map<string, Donation>();
 
   for (const donation of donations) {
@@ -441,12 +444,21 @@ const buildGlobalBiggestCandidates = (
       donorMaxDonations.set(donorName, donation);
     }
 
+    const party = donation[DonationField.Receiver];
     const existing = donorSums.get(donorName);
     if (existing) {
       existing.sum += amount;
       existing.donationCount += 1;
+      existing.partySums.set(
+        party,
+        (existing.partySums.get(party) ?? 0) + amount,
+      );
     } else {
-      donorSums.set(donorName, { sum: amount, donationCount: 1 });
+      donorSums.set(donorName, {
+        sum: amount,
+        donationCount: 1,
+        partySums: new Map([[party, amount]]),
+      });
     }
   }
 
@@ -478,15 +490,20 @@ const buildGlobalBiggestCandidates = (
     donors: [...donorSums]
       .toSorted(([, a], [, b]) => b.sum - a.sum)
       .slice(0, GLOBAL_BIGGEST_DONORS_COUNT)
-      .map(([donor, { sum, donationCount }]): GlobalBiggestDonor => ({
-        donor,
-        donorId: donorIdFor(countryConfig, donor),
-        country: countryConfig.id,
-        currency: countryConfig.currency,
-        sum,
-        sumInEur: convertToEur(sum, countryConfig.currency),
-        donationCount,
-      })),
+      .map(
+        ([donor, { sum, donationCount, partySums }]): GlobalBiggestDonor => ({
+          donor,
+          donorId: donorIdFor(countryConfig, donor),
+          country: countryConfig.id,
+          currency: countryConfig.currency,
+          sum,
+          sumInEur: convertToEur(sum, countryConfig.currency),
+          donationCount,
+          parties: [...partySums]
+            .toSorted(([, a], [, b]) => b - a)
+            .map(([party, partySum]) => ({ party, sum: partySum })),
+        }),
+      ),
   };
 };
 

@@ -198,20 +198,36 @@ export const ArticleSectionTitle = ({
   tocTitle,
   id,
   as = "h2",
+  className,
 }: {
   title: string;
   tocTitle?: string;
   id: string;
   as?: HeadingTag;
+  className?: string;
 }) => {
   const Tag = as;
   return (
     <Tag
       id={id}
       data-toc-title={tocTitle ?? title}
-      className="mb-4 scroll-mt-4 pt-6 text-2xl font-semibold tracking-tight"
+      className={cn(
+        "mb-4 scroll-mt-4 pt-6 text-2xl font-semibold tracking-tight",
+        className,
+      )}
     >
       <a href={`#${id}`}>{title}</a>
     </Tag>
   );
 };
+
+/**
+ * A section header with the title on the left and a short summary in a 24rem
+ * column on the right. Children are the `ArticleSectionTitle` (with
+ * `className="mb-0 pt-0"`) and the summary.
+ */
+export const ArticleSectionSplitHeader = ({ children }: PropsWithChildren) => (
+  <div className="grid items-end gap-3 pt-4 @5xl:grid-cols-[1fr_24rem] @5xl:gap-16">
+    {children}
+  </div>
+);

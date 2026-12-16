@@ -153,16 +153,16 @@ Two color systems share the word `primary`, so read the suffix:
 
 Choosing a color:
 
-| Need                                                      | Use                                                                                                                        |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Body text, lists, static labels                           | Default foreground (inherit; set no color class)                                                                           |
-| Secondary text: captions, hints, percentages, build notes | `text-muted-foreground`                                                                                                    |
-| Surfaces                                                  | `bg-background` (page panel), `Card` (white / `dark:bg-zinc-900`), `bg-muted` (open filter section, empty-state icon chip) |
-| Borders and dividers                                      | `border-zinc-200 dark:border-zinc-700`-range, or `border-border`                                                           |
-| Links and interactive hover                               | `text-primary-700 dark:text-primary-400` (prose links get it from `TextLink`)                                              |
-| A party                                                   | Its `PartyField.Color`, applied by `PartyDot`, chart series, or the hero gradient bar via inline `style`                   |
-| Non-party chart series (totals, map intensity)            | Brand ramp: `#4338ca` light / `#818cf8` dark for lines, `primary-100`→`primary-800` for sequential scales                  |
-| Status                                                    | `InfoAlert` blue, `SuccessAlert` green, `ErrorAlert` red, `WarnAlert` amber for stale, preliminary, or incomplete data     |
+| Need                                                      | Use                                                                                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Body text, lists, static labels                           | Default foreground (inherit; set no color class)                                                                                                       |
+| Secondary text: captions, hints, percentages, build notes | `text-muted-foreground`                                                                                                                                |
+| Surfaces                                                  | `bg-background` (page panel), `Card` (white / `dark:bg-zinc-900`), `bg-muted` (open filter section, empty-state icon chip)                             |
+| Borders and dividers                                      | `border-zinc-200 dark:border-zinc-700`-range, or `border-border`                                                                                       |
+| Links and interactive hover                               | `text-primary-700 dark:text-primary-400` (prose links get it from `TextLink`)                                                                          |
+| A party                                                   | Its `PartyField.Color`, applied by `PartyDot` (`PartyColorDot` outside a `CountryProvider`), chart series, or the hero gradient bar via inline `style` |
+| Non-party chart series (totals, map intensity)            | Brand ramp: `#4338ca` light / `#818cf8` dark for lines, `primary-100`→`primary-800` for sequential scales                                              |
+| Status                                                    | `InfoAlert` blue, `SuccessAlert` green, `ErrorAlert` red, `WarnAlert` amber for stale, preliminary, or incomplete data                                 |
 
 **Zinc is the only neutral family** (`baseColor: zinc` in `@packages/ui/components.json`); `gray-*`, `neutral-*`, `slate-*`, and `stone-*` are unused.
 
@@ -207,7 +207,7 @@ Pick the page skeleton by content type:
 - **Columns:** `ArticleSectionTwoColumns` puts explanatory text beside its chart or list from `lg`, and collapses to one column on small screens and inside TOC pages. Use `@container` queries (`@4xl:grid-cols-2`) when a block must adapt to its own width.
 - **Rhythm:** a 4px grid. `gap-2` / `space-y-2` within a group, `gap-4` / `space-y-4` between blocks in a section, `space-y-6` between sections' children, `gap-8` (`xl:gap-12`) between columns.
 - **Breakpoints:** Tailwind defaults plus `xs` (475px). Rows stay one line on phones by hiding secondary values (`hidden lg:block`, as `PercentageHint` does) instead of wrapping. Charts receive `isMobile` (≤550px) from `useChart()` to drop labels and legends.
-- **Headings and anchors:** `ArticleSection` supplies the `h2` and the anchor `id` that feed the page TOC; a card joins the TOC when its header gets a `titleId`. Heading, anchor, and control-placement rules are in [CODING_STANDARDS.md](CODING_STANDARDS.md).
+- **Headings and anchors:** `ArticleSection` supplies the `h2` and the anchor `id` that feed the page TOC; a card joins the TOC when its header gets a `titleId`. For a title with a summary beside it (the homepages), compose `ArticleSectionWrapper` → `ArticleSectionSplitHeader` (`ArticleSectionTitle` + summary) instead of writing the `h2` by hand. Heading, anchor, and control-placement rules are in [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Elevation & Depth
 
@@ -253,6 +253,7 @@ Reach for these before writing markup. Props live in the files; this table says 
 | Headline statistic                                               | `MetaCard`                                                                                                                                                          | `@apps/web/src/components/meta-card.tsx`                                 |
 | Party mention (dot + short name, linked)                         | `TextPartyLink` in text and rows; `PartyDot` unlinked; `PartyLink` for custom children                                                                              | `apps/web/src/components/parties/`                                       |
 | Donor mention                                                    | `DonorLink` (renders `DonorName`)                                                                                                                                   | `@apps/web/src/components/donors/donor-link.tsx`                         |
+| Ranked podium (#1 tile, #2–#3 tiles, then rows)                  | `Podium.Root` + `Podium.Entry`; the left bar is `Podium.PartySharesBar`. Server-safe, so it also works on the cross-country root page without a `CountryProvider`   | `apps/web/src/components/podium.tsx`                                     |
 | Title with actions on the right (copy ID, share, cite)           | `TitleRow` + `EntityActionsMenu`                                                                                                                                    | `@apps/web/src/components/layout/title-row.tsx`, `components/entity-id/` |
 | Subpage tabs                                                     | `NavigationTabs`                                                                                                                                                    | `@apps/web/src/components/tabs.tsx`                                      |
 | Filters                                                          | `DonationFilterSheet` with `FilterChecklistSection`; `FilterEmptyState` when nothing matches                                                                        | `apps/web/src/components/donations-filter/`, `components/filter/`        |

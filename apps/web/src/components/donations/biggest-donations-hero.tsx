@@ -34,7 +34,7 @@ export const BiggestDonationsHero = ({
   const biggestDonationYear = donationYear(biggestDonation);
 
   return (
-    <p className="mt-12 lg:w-10/12" data-testid="biggest-donations">
+    <p className="max-w-[54rem]" data-testid="biggest-donations">
       <Translation
         t={tBiggestDonations}
         translationId={"text"}
@@ -59,7 +59,7 @@ export const BiggestDonationsHero = ({
           others: (
             <FormatAnd
               locale={locale}
-              items={biggestDonations.slice(1).map((donation) => (
+              items={biggestDonations.slice(1, 4).map((donation) => (
                 <Translation
                   key={donation[DonationField.Id]}
                   t={tBiggestDonations}

@@ -54,6 +54,10 @@ import {
   KeyValueWideRow,
 } from "@/components/layout/key-value-card";
 import { SourceTerms } from "@/components/source-terms";
+import {
+  splitTextBlocks,
+  StructuredTextBlocks,
+} from "@/components/structured-text-blocks";
 import { ExternalTextLink, TextAnchor, TextLink } from "@/components/text-link";
 import { Translation } from "@/components/translation";
 import {
@@ -379,9 +383,9 @@ export default async function Page(
         <ArticleSection id="sec-source" title={tMethodology("sections.source")}>
           <div className="space-y-4">
             {countrySourceOverride ? (
-              countrySourceOverride
-                .split("\n\n")
-                .map((para, idx) => <p key={idx}>{para}</p>)
+              <StructuredTextBlocks
+                blocks={splitTextBlocks(countrySourceOverride)}
+              />
             ) : (
               <p>
                 {tMethodology("source.default", {
