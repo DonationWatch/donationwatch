@@ -24,7 +24,7 @@ import unzipper from "unzipper";
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { DataLoader } from "../data-loader";
-import { containsWords, Deferred } from "../util";
+import { containsWords, Deferred, RANDOM_COLOR_MARKER } from "../util";
 import { AUSTRALIAN_DONOR_INTERESTS_BY_NAME } from "./donor-interests";
 import { donorMeta } from "./donor-meta";
 
@@ -739,6 +739,106 @@ export class AuLoader extends DataLoader {
       color: "#16b7cd",
       wiki: 55689697,
     },
+    "Andrew Wilkie": {
+      name: "Andrew Wilkie",
+      short: "Andrew Wilkie",
+      code: "WILKIE",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 697484,
+    },
+    "Helen Haines": {
+      name: "Helen Haines",
+      short: "Helen Haines",
+      code: "HAINES",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 60823557,
+    },
+    "Dan Tehan": {
+      name: "Dan Tehan",
+      short: "Dan Tehan",
+      code: "TEHAN",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 28478004,
+    },
+    "Andrew Hastie": {
+      name: "Andrew Hastie",
+      short: "Andrew Hastie",
+      code: "HASTIE",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 47872251,
+    },
+    "David Coleman": {
+      name: "David Coleman",
+      short: "David Coleman",
+      code: "COLEMAN",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 40470199,
+    },
+    "Dean Smith": {
+      name: "Dean Smith",
+      short: "Dean Smith",
+      code: "SMITH",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 35693221,
+    },
+    "Tony Pasin": {
+      name: "Tony Pasin",
+      short: "Tony Pasin",
+      code: "PASIN",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 40685710,
+    },
+    "Jerome Laxale": {
+      name: "Jerome Laxale",
+      short: "Jerome Laxale",
+      code: "LAXALE",
+      color: "#df3440",
+      wiki: 70677286,
+    },
+    "Jane Hume": {
+      name: "Jane Hume",
+      short: "Jane Hume",
+      code: "HUME",
+      color: RANDOM_COLOR_MARKER,
+      wiki: 51241207,
+    },
+    "Farming Families and Communities WA Ltd": {
+      name: "Farming Families and Communities WA",
+      short: "Farming Families and Communities WA",
+      code: "FFCWA",
+      color: RANDOM_COLOR_MARKER,
+    },
+    "Cherish Life Queensland Inc": {
+      name: "Cherish Life Queensland",
+      short: "Cherish Life Queensland",
+      code: "CHERISHLIFE",
+      color: "#93459A",
+      wiki: 3383122,
+    },
+    "Voices of Fisher": {
+      name: "Voices of Fisher",
+      short: "Voices of Fisher",
+      code: "VOF",
+      color: "#218a9e",
+    },
+    "KP Independents Limited": {
+      name: "KP Independents",
+      short: "KP Independents",
+      code: "KPI",
+      color: "#e51e26",
+    },
+    "Peninsular Independent Ltd": {
+      name: "Peninsular Independent",
+      short: "Peninsular Independent",
+      code: "PENINSULAR",
+      color: "#06868f",
+    },
+    NEN: {
+      name: "NEN",
+      short: "NEN",
+      code: "NEN",
+      color: RANDOM_COLOR_MARKER,
+    },
   };
 
   donorMeta = donorMeta;
@@ -844,7 +944,11 @@ export class AuLoader extends DataLoader {
     ) {
       return "ACCI";
     }
-    if (receiver === "Legalise Cannabis Party") {
+    // The HEMP Party renamed itself to Legalise Cannabis Australia in 2021
+    if (
+      receiver === "Legalise Cannabis Party" ||
+      lowerReceiver.startsWith("help end marijuana prohibition")
+    ) {
       return "Legalise Cannabis Australia";
     }
 
@@ -1032,6 +1136,45 @@ export class AuLoader extends DataLoader {
 
     if (lowerReceiver.includes("zoe mckenzie")) {
       return "Zoe McKenzie";
+    }
+
+    if (lowerReceiver.includes("andrew wilkie")) {
+      return "Andrew Wilkie";
+    }
+
+    if (lowerReceiver.includes("helen haines")) {
+      return "Helen Haines";
+    }
+
+    if (
+      lowerReceiver.includes("daniel tehan") ||
+      lowerReceiver.includes("dan tehan")
+    ) {
+      return "Dan Tehan";
+    }
+
+    if (lowerReceiver.includes("andrew hastie")) {
+      return "Andrew Hastie";
+    }
+
+    if (lowerReceiver.includes("david coleman")) {
+      return "David Coleman";
+    }
+
+    if (lowerReceiver.includes("senator dean smith")) {
+      return "Dean Smith";
+    }
+
+    if (lowerReceiver.includes("antony pasin")) {
+      return "Tony Pasin";
+    }
+
+    if (lowerReceiver.includes("jerome laxale")) {
+      return "Jerome Laxale";
+    }
+
+    if (lowerReceiver.includes("jane hume")) {
+      return "Jane Hume";
     }
 
     if (

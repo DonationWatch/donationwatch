@@ -85,6 +85,28 @@ describe("AU loader normalizeReceiver", () => {
     // "ALPHA" must not trigger "ALP" short-match
     expect(loader.testNormalizeReceiver("ALPHA PARTY")).toBe("ALPHA PARTY");
   });
+
+  test("maps the former HEMP Party name to Legalise Cannabis Australia", () => {
+    const loader = new TestableAuLoader();
+
+    expect(
+      loader.testNormalizeReceiver(
+        "Help End Marijuana Prohibition (HEMP) Party",
+      ),
+    ).toBe("Legalise Cannabis Australia");
+  });
+
+  test.each([
+    ["Hon Daniel Tehan MP", "Dan Tehan"],
+    ["Antony Pasin MP", "Tony Pasin"],
+    ["Senator Dean Smith", "Dean Smith"],
+    ["Mr Jerome Laxale MP", "Jerome Laxale"],
+  ])("maps %s to the defined receiver %s", (published, receiver) => {
+    const loader = new TestableAuLoader();
+
+    expect(loader.testNormalizeReceiver(published)).toBe(receiver);
+    expect(loader.parties[receiver]).toBeDefined();
+  });
 });
 
 describe("AU loader classifyDonorType", () => {

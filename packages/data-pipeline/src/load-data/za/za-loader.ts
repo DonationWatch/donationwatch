@@ -125,7 +125,7 @@ export class ZaLoader extends DataLoader {
       abbr: "MK",
       code: "MK",
       color: "#53a546",
-      wiki: 185537,
+      wiki: 75626114,
     },
     GOOD: {
       name: "GOOD",

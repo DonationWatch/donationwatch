@@ -397,7 +397,7 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       "cormack foundation",
     ],
     knownPartyRequirements: {
-      sum: 50_000,
+      sum: 15_000,
       count: -1,
     },
   },
