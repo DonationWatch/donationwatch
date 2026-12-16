@@ -1,3 +1,7 @@
+import { BASE_URL } from "@donationwatch/core/utils/config";
+import { CONST_LOCALES } from "@donationwatch/core/utils/locales";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import sitemap from "@/app/sitemap";
@@ -86,6 +90,17 @@ describe("sitemap", () => {
       expect((entry.lastModified as Date).getTime()).toBeGreaterThanOrEqual(
         minTimestamp,
       );
+    }
+  });
+
+  it("lists every locale from CONST_LOCALES in public/sitemap_index.xml", () => {
+    const xml = readFileSync(
+      path.join(process.cwd(), "public/sitemap_index.xml"),
+      "utf8",
+    );
+
+    for (const locale of CONST_LOCALES) {
+      expect(xml).toContain(`<loc>${BASE_URL}/sitemap/${locale}.xml</loc>`);
     }
   });
 });

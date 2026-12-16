@@ -33,4 +33,10 @@
   <sitemap>
     <loc>https://donation.watch/sitemap/fr.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://donation.watch/sitemap/pt.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://donation.watch/sitemap/it.xml</loc>
+  </sitemap>
 </sitemapindex>

@@ -63,6 +63,7 @@ Update every hit, including:
 - `apps/web/src/components/layout/lang-switch.tsx` — add the language's autonym (e.g. `Português`, `Italiano`).
 - Inline locale maps such as `apps/web/src/app/[locale]/other-countries/page.tsx` and `apps/web/src/app/[locale]/fun/page.tsx`.
 - `packages/data-pipeline/src/social-media/generate-social-media-posts.ts` — add `messageTranslations.<locale>` and point any matching tracked country in `countryTranslations` to `<locale>`.
+- `apps/web/public/sitemap_index.xml` — add `<loc>https://donation.watch/sitemap/<locale>.xml</loc>`.
 - `apps/web/src/utils/meta.test.ts` — add `<locale>` to expected `generateAlternates` maps.
 
 Completion criterion: every locale-keyed record and test returned by the search includes `<locale>`.
