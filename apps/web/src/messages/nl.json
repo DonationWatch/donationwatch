@@ -40,7 +40,12 @@
     "tools": "Hulpmiddelen",
     "show_all": "Alles weergeven ({num})",
     "show_less": "Minder weergeven",
-    "more": "Meer"
+    "more": "Meer",
+    "filter_countries": "Landen filteren...",
+    "no_countries_found": "Geen overeenkomende landen",
+    "region_europe": "Europa",
+    "region_americas": "Amerika",
+    "region_africa_oceania": "Afrika & Oceanië"
   },
   "search": {
     "filter": "Zoeken...",

@@ -40,7 +40,12 @@
     "tools": "Alati",
     "show_all": "Prikaži sve ({num})",
     "show_less": "Prikaži manje",
-    "more": "Više"
+    "more": "Više",
+    "filter_countries": "Filtriraj države...",
+    "no_countries_found": "Nema podudarajućih država",
+    "region_europe": "Europa",
+    "region_americas": "Amerike",
+    "region_africa_oceania": "Afrika i Oceanija"
   },
   "search": {
     "filter": "Pretraživanje...",

@@ -40,7 +40,12 @@
     "tools": "Tööriistad",
     "show_all": "Kuva kõik ({num})",
     "show_less": "Kuva vähem",
-    "more": "Rohkem"
+    "more": "Rohkem",
+    "filter_countries": "Filtreeri riike...",
+    "no_countries_found": "Sobivaid riike ei leitud",
+    "region_europe": "Euroopa",
+    "region_americas": "Ameerika",
+    "region_africa_oceania": "Aafrika ja Okeaania"
   },
   "search": {
     "filter": "Otsi...",

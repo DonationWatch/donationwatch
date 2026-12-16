@@ -40,7 +40,12 @@
     "tools": "Nástroje",
     "show_all": "Zobrazit vše ({num})",
     "show_less": "Zobrazit méně",
-    "more": "Více"
+    "more": "Více",
+    "filter_countries": "Filtrovat země...",
+    "no_countries_found": "Žádné odpovídající země",
+    "region_europe": "Evropa",
+    "region_americas": "Amerika",
+    "region_africa_oceania": "Afrika a Oceánie"
   },
   "search": {
     "filter": "Vyhledávání...",

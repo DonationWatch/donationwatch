@@ -7,11 +7,6 @@ import {
   SIDENAV_PARTIES_VISIBLE,
   SIDENAV_YEARS_VISIBLE,
 } from "@donationwatch/core/utils/config";
-import {
-  COUNTRIES,
-  COUNTRY_CODES,
-  getCountryName,
-} from "@donationwatch/core/utils/countries";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   Collapsible,
@@ -34,7 +29,7 @@ import {
 } from "@donationwatch/ui/components/sidebar";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import { AppLink } from "@/components/app-link";
 import { Github } from "@/components/icons/Github";
@@ -46,10 +41,14 @@ import {
 } from "@/components/providers/country-provider";
 import { GlobalSearch } from "@/components/search/global-search";
 import { useClientTranslations as useTranslations } from "@/hooks/use-client-translations";
-import { countryFlags } from "@/utils/country-flags";
 import { partyPath } from "@/utils/entity-routes";
 
-import { CountrySwitch } from "./country-switch";
+import {
+  COUNTRY_REGION_LABEL_KEY,
+  COUNTRY_REGION_ORDER,
+  getSortedCountries,
+} from "./country-regions";
+import { CountryFlag, CountrySwitch } from "./country-switch";
 
 const CalendarDays = createLucideSpriteIcon("calendar-days");
 const ChartBarStacked = createLucideSpriteIcon("chart-bar-stacked");
@@ -294,10 +293,108 @@ function CountryConfigSidebarContent({
   );
 }
 
+function RootCountryDirectory() {
+  const tCountries = useTranslations("countries");
+  const tSidebar = useTranslations("sidebar");
+  const locale = useLocale();
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const groupedCountries = useMemo(() => {
+    const sorted = getSortedCountries(locale, tCountries);
+    return COUNTRY_REGION_ORDER.map((region) => ({
+      region,
+      label: tSidebar(COUNTRY_REGION_LABEL_KEY[region]),
+      countries: sorted.filter((c) => c.region === region),
+    })).filter((g) => g.countries.length > 0);
+  }, [locale, tCountries, tSidebar]);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    if (
+      event.key !== "ArrowDown" &&
+      event.key !== "ArrowUp" &&
+      event.key !== "Home" &&
+      event.key !== "End"
+    ) {
+      return;
+    }
+
+    const items = [
+      ...(listRef.current?.querySelectorAll<HTMLElement>(
+        "[data-sidebar-country-item]",
+      ) ?? []),
+    ];
+    const origin = event.nativeEvent.composedPath()[0];
+    if (!(origin instanceof HTMLElement)) return;
+    const currentIndex = items.indexOf(origin);
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowDown") {
+      nextIndex = currentIndex + 1;
+    } else if (event.key === "ArrowUp") {
+      nextIndex = currentIndex - 1;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = items.length - 1;
+    }
+
+    const nextItem = items[nextIndex];
+    if (!nextItem || nextIndex === currentIndex) return;
+
+    event.preventDefault();
+    nextItem.focus();
+    nextItem.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+
+  return (
+    <SidebarGroup className="min-h-40 flex-1 overflow-hidden pb-0">
+      <SidebarGroupContent className="relative min-h-0 flex-1 overflow-hidden">
+        <div
+          ref={listRef}
+          onKeyDown={handleKeyDown}
+          className="h-full space-y-2 overflow-y-auto px-1 pb-6"
+        >
+          {groupedCountries.map((group) => (
+            <div key={group.region}>
+              <div className="bg-sidebar/95 text-sidebar-foreground/70 sticky top-0 z-10 px-2 py-1 text-xs font-medium backdrop-blur-xs">
+                {group.label}
+              </div>
+              <SidebarMenu className="gap-0.5">
+                {group.countries.map((country) => (
+                  <SidebarMenuItem key={country.id}>
+                    <SidebarActiveMenuButton
+                      data-sidebar-country-item=""
+                      activeHref={`/${locale}/${country.id}`}
+                      href={`/${locale}/${country.id}`}
+                      className="flex items-center gap-2"
+                    >
+                      <CountryFlag country={country.id} />
+                      <span className="truncate">{country.name}</span>
+                    </SidebarActiveMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </div>
+          ))}
+        </div>
+        <div className="from-sidebar pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t to-transparent" />
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
+}
+
 export function AppSidebar() {
   const countryConfig = useOptionalCountryConfig();
   const t = useTranslations();
-  const tCountries = useTranslations("countries");
   const tSidebar = useTranslations("sidebar");
   const locale = useLocale();
 
@@ -319,45 +416,11 @@ export function AppSidebar() {
         {countryConfig ? (
           <CountryConfigSidebarContent countryConfig={countryConfig} />
         ) : (
-          <SidebarGroup>
-            <SidebarGroupLabel>{tSidebar("all_countries")}</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {[...COUNTRIES]
-                  .map((countryId) => ({
-                    countryId,
-                    name: getCountryName(
-                      { code: COUNTRY_CODES[countryId] },
-                      tCountries,
-                    ),
-                  }))
-                  .toSorted((a, b) => a.name.localeCompare(b.name, locale))
-                  .map(({ countryId, name }) => (
-                    <SidebarMenuItem key={countryId}>
-                      <SidebarActiveMenuButton
-                        activeHref={`/${locale}/${countryId}`}
-                        href={`/${locale}/${countryId}`}
-                        className="flex items-center gap-2"
-                      >
-                        <div className="grow truncate">{name}</div>
-                        <div className="flex w-8 shrink-0 justify-center">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            className="h-4 max-w-full rounded-xs"
-                            src={countryFlags[countryId]}
-                            alt=""
-                          />
-                        </div>
-                      </SidebarActiveMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
+          <RootCountryDirectory />
         )}
         <NavSecondary
           label={tSidebar("more")}
-          className="mt-auto"
+          className="mt-auto shrink-0"
           items={[
             {
               href: `/${locale}/other-countries`,

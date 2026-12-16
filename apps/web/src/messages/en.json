@@ -40,7 +40,12 @@
     "tools": "Tools",
     "show_all": "Show all ({num})",
     "show_less": "Show less",
-    "more": "More"
+    "more": "More",
+    "filter_countries": "Filter countries...",
+    "no_countries_found": "No matching countries",
+    "region_europe": "Europe",
+    "region_americas": "Americas",
+    "region_africa_oceania": "Africa & Oceania"
   },
   "search": {
     "filter": "Search...",

@@ -2,11 +2,11 @@ import { expect } from "@playwright/test";
 
 import { LocatorObject } from "../util/locator";
 import { PageObject } from "../util/page";
-import { DropdownMenu } from "./components/dropdown";
+import { CountrySwitch } from "./components/country-switch";
 
 class Sidebar extends LocatorObject {
-  public readonly countrySwitch = new DropdownMenu(
-    this.locator.locator("button[aria-haspopup='menu']"),
+  public readonly countrySwitch = new CountrySwitch(
+    this.locator.getByTitle(this.translations("header.country_selection")),
     this.props,
   );
   public readonly searchButton = this.locator.getByText(

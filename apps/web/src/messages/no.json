@@ -40,7 +40,12 @@
     "tools": "Verktøy",
     "show_all": "Vis alle ({num})",
     "show_less": "Vis færre",
-    "more": "Mer"
+    "more": "Mer",
+    "filter_countries": "Filtrer land...",
+    "no_countries_found": "Ingen samsvarende land",
+    "region_europe": "Europa",
+    "region_americas": "Amerika",
+    "region_africa_oceania": "Afrika og Oseania"
   },
   "search": {
     "filter": "Søk...",

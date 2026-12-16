@@ -40,7 +40,12 @@
     "tools": "Rīki",
     "show_all": "Rādīt visu ({num})",
     "show_less": "Rādīt mazāk",
-    "more": "Vairāk"
+    "more": "Vairāk",
+    "filter_countries": "Filtrēt valstis...",
+    "no_countries_found": "Nav atbilstošu valstu",
+    "region_europe": "Eiropa",
+    "region_americas": "Amerika",
+    "region_africa_oceania": "Āfrika un Okeānija"
   },
   "search": {
     "filter": "Meklēt...",

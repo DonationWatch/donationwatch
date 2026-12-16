@@ -40,7 +40,12 @@
     "tools": "Інструменти",
     "show_all": "Показати всі ({num})",
     "show_less": "Показати менше",
-    "more": "Більше"
+    "more": "Більше",
+    "filter_countries": "Фільтрувати країни...",
+    "no_countries_found": "Відповідних країн не знайдено",
+    "region_europe": "Європа",
+    "region_americas": "Америка",
+    "region_africa_oceania": "Африка та Океанія"
   },
   "search": {
     "filter": "Пошук...",
