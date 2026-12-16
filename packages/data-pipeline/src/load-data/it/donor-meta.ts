@@ -32,10 +32,6 @@ export const donorMeta: DonorMetaSource = {
     "LIBRANDI GIANFRANCO": {
       wiki: 83951387,
     },
-    // Gianfranco Librandi
-    "GIANFRANCO LIBRANDI": {
-      wiki: 83951387,
-    },
     // Luigi Brugnaro
     "BRUGNARO LUIGI": {
       wiki: 47667026,
@@ -596,10 +592,6 @@ export const donorMeta: DonorMetaSource = {
     "ORLANDO ANDREA": {
       wiki: 40523305,
     },
-    // Alberto Gusmeroli
-    "GUSMEROLI ALBERTO": {
-      wiki: 82897545,
-    },
     // Federico Fornaro
     "FORNARO FEDERICO": {
       wiki: 80934700,
@@ -728,10 +720,6 @@ export const donorMeta: DonorMetaSource = {
     "NASTRI GAETANO": {
       wiki: 75102591,
     },
-    // Elisa Scutellà
-    "SCUTELLA ELISA": {
-      wiki: 82142948,
-    },
     // Marco Sarracino
     "SARRACINO MARCO": {
       wiki: 77635779,
@@ -838,10 +826,6 @@ export const donorMeta: DonorMetaSource = {
     },
     // Arno Kompatscher
     "KOMPATSCHER ARNO": {
-      wiki: 40914013,
-    },
-    // Arno Kompatscher
-    "ARNO KOMPATSCHER": {
       wiki: 40914013,
     },
     // Paolo Zangrillo
@@ -1028,10 +1012,6 @@ export const donorMeta: DonorMetaSource = {
     "UNTERBERGER JULIA": {
       wiki: 64788331,
     },
-    // Julia Unterberger
-    "JULIA UNTERBERGER": {
-      wiki: 64788331,
-    },
     // Sergio Chiamparino
     "CHIAMPARINO SERGIO": {
       wiki: 4050940,
@@ -1059,6 +1039,1170 @@ export const donorMeta: DonorMetaSource = {
     // Roberto Gualtieri
     "GUALTIERI ROBERTO": {
       wiki: 42709577,
+    },
+    // Alberto Stefani
+    "STEFANI ALBERTO": {
+      wiki: 77640654,
+    },
+    // Gian Antonio Girelli
+    "GIRELLI GIAN ANTONIO": {
+      wiki: 83052706,
+    },
+    // Andrea Rossi
+    "ROSSI ANDREA": {
+      wiki: 80741327,
+    },
+    // Dimitri Coin
+    "COIN DIMITRI": {
+      wiki: 81805316,
+    },
+    // Sara Ferrari
+    "FERRARI SARA": {
+      wiki: 77614008,
+    },
+    // Elisa Montemagni
+    "MONTEMAGNI ELISA": {
+      wiki: 80789653,
+    },
+    // Antonio Maria Rinaldi
+    "RINALDI ANTONIO MARIA": {
+      wiki: 61010728,
+    },
+    // Antonella Forattini
+    "FORATTINI ANTONELLA": {
+      wiki: 83387467,
+    },
+    // Andrea Barabotti
+    "BARABOTTI ANDREA": {
+      wiki: 80901360,
+    },
+    // Raffaele Bruno
+    "BRUNO RAFFAELE": {
+      wiki: 82494458,
+    },
+    // Andrea Paganella
+    "PAGANELLA ANDREA": {
+      wiki: 82502807,
+    },
+    // Massimo Sertori
+    "SERTORI MASSIMO": {
+      wiki: 84190294,
+    },
+    // Claudia Terzi
+    "TERZI CLAUDIA MARIA": {
+      wiki: 75086409,
+    },
+    // Alessandro Manuel Benvenuto
+    "BENVENUTO ALESSANDRO MANUEL": {
+      wiki: 80800192,
+    },
+    // Gianangelo Bof
+    "BOF GIANANGELO": {
+      wiki: 82413382,
+    },
+    // Elisa Scutellà
+    "SCUTELLÀ ELISA": {
+      wiki: 82142948,
+    },
+    // Nicoletta Spelgatti
+    "SPELGATTI NICOLETTA": {
+      wiki: 81858855,
+    },
+    // Augusto Curti
+    "CURTI AUGUSTO": {
+      wiki: 82359806,
+    },
+    // Ilenia Malavasi
+    "MALAVASI ILENIA": {
+      wiki: 82566519,
+    },
+    // Silvio Lai
+    "LAI BACHISIO SILVIO": {
+      wiki: 82687807,
+    },
+    // Stefano Graziano
+    "GRAZIANO STEFANO": {
+      wiki: 81751750,
+    },
+    // Lorenzo Basso
+    "BASSO LORENZO": {
+      wiki: 80942835,
+    },
+    // Philipp Achammer
+    "ACHAMMER PHILIPP": {
+      wiki: 71809394,
+    },
+    // Concetta Damante
+    "DAMANTE CONCETTA": {
+      wiki: 81891302,
+    },
+    // Ida Carmina
+    "CARMINA IDA": {
+      wiki: 84912160,
+    },
+    // Marco Simiani
+    "SIMIANI MARCO": {
+      wiki: 72707375,
+    },
+    // Silvio Franceschelli
+    "FRANCESCHELLI SILVIO": {
+      wiki: 78024757,
+    },
+    // Alfonso Colucci
+    "COLUCCI ALFONSO": {
+      wiki: 82905256,
+    },
+    // Susanna Camusso
+    "CAMUSSO SUSANNA": {
+      wiki: 39367290,
+    },
+    // Dolores Bevilacqua
+    "BEVILACQUA DOLORES": {
+      wiki: 82073864,
+    },
+    // Pasqualino Penza
+    "PENZA PASQUALINO": {
+      wiki: 81967765,
+    },
+    // Riccardo Tucci
+    "TUCCI RICCARDO": {
+      wiki: 81958786,
+    },
+    // Enrica Alifano
+    "ALIFANO ENRICA": {
+      wiki: 75742040,
+    },
+    // Gaetano Amato
+    "AMATO GAETANO": {
+      wiki: 73599232,
+    },
+    // Meinhard Durnwalder
+    "DURNWALDER MEINHARD": {
+      wiki: 81910596,
+    },
+    // Orfeo Mazzella
+    "MAZZELLA ORFEO": {
+      wiki: 83455472,
+    },
+    // Daniela Morfino
+    "MORFINO DANIELA": {
+      wiki: 83007520,
+    },
+    // Marianna Ricciardi
+    "RICCIARDI MARIANNA": {
+      wiki: 81138425,
+    },
+    // Antonino Iaria
+    "IARIA ANTONINO": {
+      wiki: 83310548,
+    },
+    // Carmela Auriemma
+    "AURIEMMA CARMELA": {
+      wiki: 78848900,
+    },
+    // Guido Guidesi
+    "GUIDESI GUIDO": {
+      wiki: 83068391,
+    },
+    // Susanna Cherchi
+    "CHERCHI SUSANNA": {
+      wiki: 83721551,
+    },
+    // Bruno Marton
+    "MARTON BRUNO": {
+      wiki: 82277873,
+    },
+    // Antonio Caso
+    "CASO ANTONIO": {
+      wiki: 81991619,
+    },
+    // Ada Lopreiato
+    "LOPREIATO ADA": {
+      wiki: 81903059,
+    },
+    // Patrizio La Pietra
+    "LA PIETRA PATRIZIO": {
+      wiki: 80834905,
+    },
+    // Devis Dori
+    "DORI DEVIS": {
+      wiki: 82188479,
+    },
+    // Enrico Cappelletti
+    "CAPPELLETTI ENRICO": {
+      wiki: 82651485,
+    },
+    // Rachele Scarpa
+    "SCARPA RACHELE": {
+      wiki: 77542956,
+    },
+    // Michela Di Biase
+    "DI BIASE MICHELA": {
+      wiki: 82026479,
+    },
+    // Dario Carotenuto
+    "CAROTENUTO DARIO": {
+      wiki: 82376737,
+    },
+    // Patrizia Marrocco
+    "MARROCCO PATRIZIA": {
+      wiki: 82404945,
+    },
+    // Marco Zecchinato
+    "ZECCHINATO MARCO": {
+      wiki: 81849387,
+    },
+    // Arnaldo Lomuti
+    "LOMUTI ARNALDO": {
+      wiki: 82244428,
+    },
+    // Luigi Nave
+    "NAVE LUIGI": {
+      wiki: 82782109,
+    },
+    // Camilla Laureti
+    "LAURETI CAMILLA": {
+      wiki: 70775524,
+    },
+    // Vincenza Aloisio
+    "ALOISIO VINCENZA": {
+      wiki: 80197018,
+    },
+    // Giulio Centenaro
+    "CENTENARO GIULIO": {
+      wiki: 84838233,
+    },
+    // Marco Zanni
+    "ZANNI MARCO": {
+      wiki: 57085554,
+    },
+    // Maria Stefania Marino
+    "MARINO MARIA STEFANIA": {
+      wiki: 83346613,
+    },
+    // Paolo Marcheschi
+    "MARCHESCHI PAOLO": {
+      wiki: 82889720,
+    },
+    // Giovanna Miele
+    "MIELE GIOVANNA": {
+      wiki: 81020533,
+    },
+    // Elena Leonardi
+    "LEONARDI ELENA": {
+      wiki: 81883786,
+    },
+    // Felicia Gaudiano
+    "GAUDIANO FELICIA": {
+      wiki: 83424062,
+    },
+    // Roberto Fico
+    "FICO ROBERTO": {
+      wiki: 51309369,
+    },
+    // Cristina Almici
+    "ALMICI CRISTINA": {
+      wiki: 75741991,
+    },
+    // Ubaldo Pagano
+    "PAGANO UBALDO": {
+      wiki: 77620707,
+    },
+    // Ciro Maschio
+    "MASCHIO CIRO": {
+      wiki: 77585746,
+    },
+    // Alessandro Battilocchio
+    "BATTILOCCHIO ALESSANDRO": {
+      wiki: 1797604,
+    },
+    // Stefano Benigni
+    "BENIGNI STEFANO": {
+      wiki: 75742003,
+    },
+    // Francesco Michelotti
+    "MICHELOTTI FRANCESCO": {
+      wiki: 80810054,
+    },
+    // Anthony Barbagallo
+    "BARBAGALLO ANTHONY EMANUELE": {
+      wiki: 80834792,
+    },
+    // Marco Tronchetti Provera
+    "TRONCHETTI PROVERA MARCO": {
+      wiki: 13048943,
+    },
+    // Francesco Emilio Borrelli
+    "BORRELLI FRANCESCO EMILIO": {
+      wiki: 82528369,
+    },
+    // Anna Ascani
+    "ASCANI ANNA": {
+      wiki: 60255860,
+    },
+    // Alfredo Messina
+    "MESSINA ALFREDO": {
+      wiki: 80792950,
+    },
+    // Luigi Spagnolli
+    "SPAGNOLLI LUIGI": {
+      wiki: 61083434,
+    },
+    // Gaetana Russo
+    "RUSSO GAETANA": {
+      wiki: 81155498,
+    },
+    // Monica Ciaburro
+    "CIABURRO MONICA": {
+      wiki: 80799985,
+    },
+    // Simona Petrucci
+    "PETRUCCI SIMONA": {
+      wiki: 72052419,
+    },
+    // Lucia Albano
+    "ALBANO LUCIA": {
+      wiki: 69061719,
+    },
+    // Francesco Calzavara
+    "CALZAVARA FRANCESCO": {
+      wiki: 75902911,
+    },
+    // Paolo Truzzu
+    "TRUZZU PAOLO": {
+      wiki: 61063237,
+    },
+    // Massimo Ruspandini
+    "RUSPANDINI MASSIMO": {
+      wiki: 77646458,
+    },
+    // Manuela Lanzarin
+    "LANZARIN MANUELA": {
+      wiki: 47577576,
+    },
+    // Fabrizio Rossi
+    "ROSSI FABRIZIO": {
+      wiki: 72707308,
+    },
+    // Paolo Trancassini
+    "TRANCASSINI PAOLO": {
+      wiki: 74858014,
+    },
+    // Rosmarie Pamer
+    "PAMER ROSMARIE": {
+      wiki: 75986497,
+    },
+    // Giuditta Pini
+    "PINI GIUDITTA": {
+      wiki: 80991463,
+    },
+    // Rosanna Conte
+    "CONTE ROSANNA": {
+      wiki: 61003563,
+    },
+    // Galeazzo Bignami
+    "BIGNAMI GALEAZZO": {
+      wiki: 77606893,
+    },
+    // Rachele Silvestri
+    "SILVESTRI RACHELE": {
+      wiki: 80742617,
+    },
+    // Antonio Nicita
+    "NICITA ANTONIO": {
+      wiki: 80999291,
+    },
+    // Augusta Montaruli
+    "MONTARULI AUGUSTA": {
+      wiki: 65910511,
+    },
+    // Lucrezia Mantovani
+    "MANTOVANI LUCREZIA": {
+      wiki: 77558754,
+    },
+    // Isabella Rauti
+    "RAUTI ISABELLA": {
+      wiki: 60217390,
+    },
+    // Simona Bonafé
+    "BONAFÈ SIMONA": {
+      wiki: 46396239,
+    },
+    // Antonella Zedda
+    "ZEDDA ANTONELLA": {
+      wiki: 80790810,
+    },
+    // Gianluca Vinci
+    "VINCI GIANLUCA": {
+      wiki: 80761404,
+    },
+    // Nicola Calandrini
+    "CALANDRINI NICOLA": {
+      wiki: 77632304,
+    },
+    // Salvatore Caiata
+    "CAIATA SALVATORE": {
+      wiki: 80790858,
+    },
+    // Claudio Borghi
+    "BORGHI CLAUDIO": {
+      wiki: 61002997,
+    },
+    // Carmela Bucalo
+    "BUCALO CARMELA": {
+      wiki: 65937466,
+    },
+    // Maria Cristina Caretta
+    "CARETTA MARIA CRISTINA": {
+      wiki: 82874270,
+    },
+    // Giovanna Petrenga
+    "PETRENGA GIOVANNA": {
+      wiki: 69966939,
+    },
+    // Luca De Carlo
+    "DE CARLO LUCA": {
+      wiki: 65880562,
+    },
+    // Alberto Gusmeroli
+    "GUSMEROLI ALBERTO LUIGI": {
+      wiki: 82897545,
+    },
+    // Pierantonio Zanettin
+    "ZANETTIN PIERANTONIO": {
+      wiki: 80761043,
+    },
+    // Barbara Guidolin
+    "GUIDOLIN BARBARA": {
+      wiki: 82351572,
+    },
+    // Luciano Cantone
+    "CANTONE LUCIANO": {
+      wiki: 81946375,
+    },
+    // Giulia Cosenza
+    "COSENZA GIULIA": {
+      wiki: 80771744,
+    },
+    // Nicola Zingaretti
+    "ZINGARETTI NICOLA": {
+      wiki: 1769084,
+    },
+    // Lia Quartapelle
+    "QUARTAPELLE PROCOPIO LIA": {
+      wiki: 44235744,
+    },
+    // Mario Perantoni
+    "PERANTONI MARIO": {
+      wiki: 83204936,
+    },
+    // Roberto Rosso
+    "ROSSO ROBERTO": {
+      wiki: 82741119,
+    },
+    // Wanda Ferro
+    "FERRO WANDA": {
+      wiki: 77604309,
+    },
+    // Giovanna Iacono
+    "IACONO GIOVANNA": {
+      wiki: 80790519,
+    },
+    // Leonardo Marras
+    "MARRAS LEONARDO": {
+      wiki: 61355598,
+    },
+    // Gianni Lampis
+    "LAMPIS GIANNI": {
+      wiki: 80731078,
+    },
+    // Angelo Ciocca
+    "CIOCCA ANGELO": {
+      wiki: 52761246,
+    },
+    // Alberto Balboni
+    "BALBONI ALBERTO": {
+      wiki: 77598513,
+    },
+    // Andrea Tremaglia
+    "TREMAGLIA ANDREA": {
+      wiki: 74849784,
+    },
+    // Francesco Castiello
+    "CASTIELLO FRANCESCO": {
+      wiki: 78815452,
+    },
+    // Roberto Ciambetti
+    "CIAMBETTI ROBERTO": {
+      wiki: 28578088,
+    },
+    // Pietro Luigi Ponti
+    "PONTI PIETRO LUIGI": {
+      wiki: 84325345,
+    },
+    // Simone Bezzini
+    "BEZZINI SIMONE": {
+      wiki: 78024700,
+    },
+    // Federico Gianassi
+    "GIANASSI FEDERICO": {
+      wiki: 80789426,
+    },
+    // Carolina Varchi
+    "VARCHI MARIA CAROLINA": {
+      wiki: 77550212,
+    },
+    // Guido Castelli
+    "CASTELLI GUIDO": {
+      wiki: 60213088,
+    },
+    // Lorenzo Malagola
+    "MALAGOLA LORENZO": {
+      wiki: 80801618,
+    },
+    // Federica Fratoni
+    "FRATONI FEDERICA": {
+      wiki: 83341291,
+    },
+    // Cristiano Corazzari
+    "CORAZZARI CRISTIANO": {
+      wiki: 47576910,
+    },
+    // Alessandro Amorese
+    "AMORESE ALESSANDRO": {
+      wiki: 80800473,
+    },
+    // Federico Basile
+    "BASILE FEDERICO": {
+      wiki: 71060932,
+    },
+    // Nicola Irto
+    "IRTO NICOLA": {
+      wiki: 80763868,
+    },
+    // Patrizia Prestipino
+    "PRESTIPINO PATRIZIA": {
+      wiki: 83231495,
+    },
+    // Letizia Giorgianni
+    "GIORGIANNI CARMEN LETIZIA": {
+      wiki: 75752872,
+    },
+    // Antonio Iannone
+    "IANNONE ANTONIO": {
+      wiki: 79609527,
+    },
+    // Emanuele Prisco
+    "PRISCO EMANUELE": {
+      wiki: 77617479,
+    },
+    // Vasco Errani
+    "ERRANI VASCO": {
+      wiki: 34983863,
+    },
+    // Francesco Gallo
+    "GALLO FRANCESCO": {
+      wiki: 83379014,
+    },
+    // Roberto Cosolini
+    "COSOLINI ROBERTO": {
+      wiki: 58689067,
+    },
+    // Francesco Zaffini
+    "ZAFFINI FRANCESCO": {
+      wiki: 77639317,
+    },
+    // Claudio Mancini
+    "MANCINI CLAUDIO": {
+      wiki: 82428137,
+    },
+    // Giovanni Satta
+    "SATTA GIOVANNI": {
+      wiki: 83511764,
+    },
+    // Barbara Polo
+    "POLO BARBARA": {
+      wiki: 82833235,
+    },
+    // Angelo Bonelli
+    "BONELLI ANGELO": {
+      wiki: 54361582,
+    },
+    // Salvatore Micillo
+    "MICILLO SALVATORE": {
+      wiki: 82970101,
+    },
+    // Raoul Russo
+    "RUSSO RAOUL": {
+      wiki: 80835060,
+    },
+    // Guerino Testa
+    "TESTA GUERINO": {
+      wiki: 80751042,
+    },
+    // Andrea Gnassi
+    "GNASSI ANDREA": {
+      wiki: 58433640,
+    },
+    // Daniela Dondi
+    "DONDI DANIELA": {
+      wiki: 83964728,
+    },
+    // Cristian Invernizzi
+    "INVERNIZZI CRISTIAN": {
+      wiki: 78603882,
+    },
+    // Nicole Matteoni
+    "MATTEONI NICOLE": {
+      wiki: 80731373,
+    },
+    // Mariangela Matera
+    "MATERA MARIANGELA": {
+      wiki: 83370468,
+    },
+    // Dario Iaia
+    "IAIA DARIO": {
+      wiki: 80826444,
+    },
+    // Emanuele Loperfido
+    "LOPERFIDO EMANUELE": {
+      wiki: 77822376,
+    },
+    // Marco Lisei
+    "LISEI MARCO": {
+      wiki: 79210819,
+    },
+    // Isabella Tovaglieri
+    "TOVAGLIERI ISABELLA": {
+      wiki: 61003045,
+    },
+    // Alessandro Panza
+    "PANZA ALESSANDRO": {
+      wiki: 61010893,
+    },
+    // Guido Quintino Liris
+    "LIRIS GUIDO QUINTINO": {
+      wiki: 80778531,
+    },
+    // Francesco Mura
+    "MURA FRANCESCO": {
+      wiki: 80770636,
+    },
+    // Luana Zanella
+    "ZANELLA LUANA": {
+      wiki: 71622854,
+    },
+    // Cristina Tajani
+    "TAJANI CRISTINA": {
+      wiki: 80779649,
+    },
+    // Daniele Pesco
+    "PESCO DANIELE": {
+      wiki: 83245311,
+    },
+    // Raffaele Topo
+    "TOPO RAFFAELE": {
+      wiki: 77513384,
+    },
+    // Marco Campomenosi
+    "CAMPOMENOSI MARCO": {
+      wiki: 61010877,
+    },
+    // Roberto Rampi
+    "RAMPI ROBERTO": {
+      wiki: 82756578,
+    },
+    // Marco Silvestroni
+    "SILVESTRONI MARCO": {
+      wiki: 77631581,
+    },
+    // Michele Barcaiuolo
+    "BARCAIUOLO MICHELE": {
+      wiki: 77597844,
+    },
+    // Giangiacomo Calovini
+    "CALOVINI GIANGIACOMO": {
+      wiki: 75742027,
+    },
+    // Roberto Menia
+    "MENIA ROBERTO": {
+      wiki: 53342785,
+    },
+    // Nunzia Catalfo
+    "CATALFO NUNZIA": {
+      wiki: 61787384,
+    },
+    // Matilde Siracusano
+    "SIRACUSANO MATILDE": {
+      wiki: 80755819,
+    },
+    // Andrea De Priamo
+    "DE PRIAMO ANDREA": {
+      wiki: 77638671,
+    },
+    // Elisa De Berti
+    "DE BERTI ELISA": {
+      wiki: 47577661,
+    },
+    // Marco Osnato
+    "OSNATO MARCO": {
+      wiki: 77626630,
+    },
+    // Maddalena Morgante
+    "MORGANTE MADDALENA": {
+      wiki: 77617895,
+    },
+    // Filippo Melchiorre
+    "MELCHIORRE FILIPPO": {
+      wiki: 80834990,
+    },
+    // Eleonora Evi
+    "EVI ELEONORA": {
+      wiki: 61003423,
+    },
+    // Alessandro Urzì
+    "URZÌ ALESSANDRO": {
+      wiki: 80826999,
+    },
+    // Enzo Amich
+    "AMICH VINCENZO": {
+      wiki: 77593487,
+    },
+    // Chiara Colosimo
+    "COLOSIMO CHIARA": {
+      wiki: 77607324,
+    },
+    // Fausto Orsomarso
+    "ORSOMARSO FAUSTO": {
+      wiki: 77600224,
+    },
+    // Massimo Casanova
+    "CASANOVA MASSIMO": {
+      wiki: 61010915,
+    },
+    // Anna Maria Fallucchi
+    "FALLUCCHI ANNA MARIA": {
+      wiki: 82801939,
+    },
+    // Antonio Baldelli
+    "BALDELLI ANTONIO": {
+      wiki: 82597820,
+    },
+    // Marco Scurria
+    "SCURRIA MARCO": {
+      wiki: 77597042,
+    },
+    // Andrea Pellicini
+    "PELLICINI ANDREA": {
+      wiki: 82605011,
+    },
+    // Giulia Zanotelli
+    "ZANOTELLI GIULIA": {
+      wiki: 82723559,
+    },
+    // Giuseppe Pan
+    "PAN GIUSEPPE": {
+      wiki: 47577351,
+    },
+    // Andrea Mascaretti
+    "MASCARETTI ANDREA": {
+      wiki: 83475844,
+    },
+    // Antonio Mazzeo
+    "MAZZEO ANTONIO": {
+      wiki: 78461323,
+    },
+    // Angelo Rossi
+    "ROSSI ANGELO": {
+      wiki: 80770473,
+    },
+    // Alessandro Palombi
+    "PALOMBI ALESSANDRO": {
+      wiki: 80799112,
+    },
+    // Gianni Rosa
+    "ROSA GIANNI": {
+      wiki: 80835933,
+    },
+    // Benedetta Scuderi
+    "SCUDERI BENEDETTA": {
+      wiki: 77333353,
+    },
+    // Andrea Volpi
+    "VOLPI ANDREA": {
+      wiki: 77582963,
+    },
+    // Fabio Raimondo
+    "RAIMONDO CARMINE FABIO": {
+      wiki: 80780873,
+    },
+    // Tullio Ferrante
+    "FERRANTE TULLIO": {
+      wiki: 80753589,
+    },
+    // Carlo Maccari
+    "MACCARI CARLO": {
+      wiki: 80826906,
+    },
+    // Iacopo Melio
+    "MELIO IACOPO": {
+      wiki: 68596638,
+    },
+    // Gianmarco Mazzi
+    "MAZZI GIANMARCO": {
+      wiki: 82862543,
+    },
+    // Andrea Marcucci
+    "MARCUCCI ANDREA": {
+      wiki: 58373311,
+    },
+    // Fabio Pietrella
+    "PIETRELLA FABIO": {
+      wiki: 80801884,
+    },
+    // Giulia Sarti
+    "SARTI GIULIA": {
+      wiki: 83121048,
+    },
+    // Paola Mancini
+    "MANCINI PAOLA": {
+      wiki: 82773868,
+    },
+    // Alice Buonguerrieri
+    "BUONGUERRIERI ALICE": {
+      wiki: 80782190,
+    },
+    // Guglielmo Golinelli
+    "GOLINELLI GUGLIELMO": {
+      wiki: 82985260,
+    },
+    // Grazia Di Maggio
+    "DI MAGGIO GRAZIA": {
+      wiki: 77947302,
+    },
+    // Sergio Rastrelli
+    "RASTRELLI SERGIO": {
+      wiki: 77635814,
+    },
+    // Etelwardo Sigismondi
+    "SIGISMONDI ETELWARDO": {
+      wiki: 80828617,
+    },
+    // Silvio Giovine
+    "GIOVINE SILVIO": {
+      wiki: 80751687,
+    },
+    // Fabio Roscani
+    "ROSCANI FABIO": {
+      wiki: 77542724,
+    },
+    // Sandro Sisler
+    "SISLER SANDRO": {
+      wiki: 80763814,
+    },
+    // Maria Nocco
+    "NOCCO VITA MARIA": {
+      wiki: 81918299,
+    },
+    // Luca Squeri
+    "SQUERI LUCA": {
+      wiki: 83044278,
+    },
+    // Francesca Tubetti
+    "TUBETTI FRANCESCA": {
+      wiki: 80779382,
+    },
+    // Eliana Longi
+    "LONGI ELIANA": {
+      wiki: 80850856,
+    },
+    // Paola Chiesa
+    "CHIESA PAOLA MARIA": {
+      wiki: 77623067,
+    },
+    // Vinicio Peluffo
+    "PELUFFO VINICIO GIUSEPPE": {
+      wiki: 77647275,
+    },
+    // Antonella Faggi
+    "FAGGI ANTONELLA": {
+      wiki: 66561975,
+    },
+    // Roberto Marcato
+    "MARCATO ROBERTO": {
+      wiki: 47577153,
+    },
+    // Marta Schifone
+    "SCHIFONE MARTA": {
+      wiki: 77630546,
+    },
+    // Marcello Coppo
+    "COPPO MARCELLO": {
+      wiki: 80797630,
+    },
+    // Giovanni Luca Cannata
+    "CANNATA GIOVANNI LUCA": {
+      wiki: 80789217,
+    },
+    // Matteo Rosso
+    "ROSSO MATTEO": {
+      wiki: 80801533,
+    },
+    // Paolo Pulciani
+    "PULCIANI PAOLO": {
+      wiki: 82858965,
+    },
+    // Marco Cerreto
+    "CERRETO MARCO": {
+      wiki: 77599261,
+    },
+    // Giulio Tremonti
+    "TREMONTI GIULIO": {
+      wiki: 2769032,
+    },
+    // Domenico Matera
+    "MATERA DOMENICO": {
+      wiki: 83485869,
+    },
+    // Paola Ambrogio
+    "AMBROGIO PAOLA": {
+      wiki: 80835842,
+    },
+    // Giandonato La Salandra
+    "LA SALANDRA GIANDONATO": {
+      wiki: 80799385,
+    },
+    // Elisabetta Gardini
+    "GARDINI ELISABETTA": {
+      wiki: 32272466,
+    },
+    // Beatriz Colombo
+    "COLOMBO BEATRIZ": {
+      wiki: 80913434,
+    },
+    // Ernesto Rapani
+    "RAPANI ERNESTO": {
+      wiki: 80753380,
+    },
+    // Ester Mieli
+    "MIELI ESTER": {
+      wiki: 78117520,
+    },
+    // Costanzo Della Porta
+    "DELLA PORTA COSTANZO": {
+      wiki: 80830164,
+    },
+    // Domenica Spinelli
+    "SPINELLI DOMENICA": {
+      wiki: 82792744,
+    },
+    // Stefano Maullu
+    "MAULLU STEFANO GIOVANNI": {
+      wiki: 77597447,
+    },
+    // Elisabetta Lancellotta
+    "LANCELLOTTA ELISABETTA CHRISTIANA": {
+      wiki: 80850744,
+    },
+    // Luigi Gallo
+    "GALLO LUIGI": {
+      wiki: 83168873,
+    },
+    // Bruno Astorre
+    "ASTORRE BRUNO": {
+      wiki: 73196387,
+    },
+    // Paola Taverna
+    "TAVERNA PAOLA": {
+      wiki: 62782588,
+    },
+    // Antonio Giordano
+    "GIORDANO ANTONIO": {
+      wiki: 81155677,
+    },
+    // Antonio Guidi
+    "GUIDI ANTONIO": {
+      wiki: 69740614,
+    },
+    // Giuseppe Brescia
+    "BRESCIA GIUSEPPE": {
+      wiki: 83096855,
+    },
+    // Gerolamo Cangiano
+    "CANGIANO GEROLAMO": {
+      wiki: 80779956,
+    },
+    // Giorgio Tonini
+    "TONINI GIORGIO": {
+      wiki: 64186047,
+    },
+    // Fabiana Dadone
+    "DADONE FABIANA": {
+      wiki: 61701984,
+    },
+    // Dario Galli
+    "GALLI DARIO": {
+      wiki: 84202981,
+    },
+    // Urania Papatheu
+    "PAPATHEU URANIA GIULIA ROSINA": {
+      wiki: 69130989,
+    },
+    // Saverio Congedo
+    "CONGEDO SAVERIO": {
+      wiki: 80799218,
+    },
+    // Immacolata Zurzolo
+    "ZURZOLO IMMACOLATA": {
+      wiki: 82816290,
+    },
+    // Diego Zardini
+    "ZARDINI DIEGO": {
+      wiki: 83191555,
+    },
+    // Federico Freni
+    "FRENI FEDERICO": {
+      wiki: 80811561,
+    },
+    // Gloria Saccani Jotti
+    "SACCANI JOTTI GLORIA": {
+      wiki: 65577884,
+    },
+    // Fabrizio Comba
+    "COMBA FABRIZIO": {
+      wiki: 81072436,
+    },
+    // Lavinia Mennuni
+    "MENNUNI LAVINIA": {
+      wiki: 80791624,
+    },
+    // Sergio Berlato
+    "BERLATO SERGIO ANTONIO": {
+      wiki: 1764791,
+    },
+    // Antonio Ferrara
+    "FERRARA ANTONIO": {
+      wiki: 83336988,
+    },
+    // Francesco Paolo Sisto
+    "SISTO FRANCESCO PAOLO": {
+      wiki: 83294533,
+    },
+    // Salvatore Marcello Di Mattina
+    "DI MATTINA SALVATORE MARCELLO": {
+      wiki: 83317995,
+    },
+    // Alberto Barachini
+    "BARACHINI ALBERTO": {
+      wiki: 77604868,
+    },
+    // Nadia Romeo
+    "ROMEO NADIA": {
+      wiki: 83302758,
+    },
+    // Arturo Scotto
+    "SCOTTO ARTURO": {
+      wiki: 58662265,
+    },
+    // Andrea Caroppo
+    "CAROPPO ANDREA": {
+      wiki: 61010898,
+    },
+    // Andrea Zanoni
+    "ZANONI ANDREA": {
+      wiki: 47577957,
+    },
+    // Vito Crimi
+    "CRIMI VITO CLAUDIO": {
+      wiki: 61746856,
+    },
+    // Emanuele Fiano
+    "FIANO EMANUELE": {
+      wiki: 18901782,
+    },
+    // Davide Baruffi
+    "BARUFFI DAVIDE": {
+      wiki: 82928889,
+    },
+    // Alan Ferrari
+    "FERRARI ALAN": {
+      wiki: 83596016,
+    },
+    // Piero Fassino
+    "FASSINO PIERO FRANCO RODOLFO": {
+      wiki: 1224837,
+    },
+    // Gianluca Castaldi
+    "CASTALDI GIANLUCA": {
+      wiki: 83518185,
+    },
+    // Gianantonio Da Re
+    "DA RE GIANANTONIO": {
+      wiki: 61010743,
+    },
+    // Mauro D'Attis
+    "D'ATTIS MAURO": {
+      wiki: 74520640,
+    },
+    // Fabrizio Cesetti
+    "CESETTI FABRIZIO": {
+      wiki: 84308047,
+    },
+    // Pasquale Pepe
+    "PEPE PASQUALE": {
+      wiki: 82913794,
+    },
+    // Cinzia Pellegrino
+    "PELLEGRINO CINZIA": {
+      wiki: 80835252,
+    },
+    // Alessandro Cattaneo
+    "CATTANEO ALESSANDRO": {
+      wiki: 62062953,
+    },
+    // Francesco Silvestro
+    "SILVESTRO FRANCESCO": {
+      wiki: 82462645,
+    },
+    // Valentina Corneli
+    "CORNELI VALENTINA": {
+      wiki: 65551223,
+    },
+    // Francesco Ciancitto
+    "CIANCITTO FRANCESCO MARIA SALVATORE": {
+      wiki: 80778371,
+    },
+    // Claudio Cominardi
+    "COMINARDI CLAUDIO": {
+      wiki: 78031438,
+    },
+    // Maria Tripodi
+    "TRIPODI MARIA": {
+      wiki: 77846426,
+    },
+    // Miriam Cominelli
+    "COMINELLI MIRIAM": {
+      wiki: 82711248,
+    },
+    // Stefania Pezzopane
+    "PEZZOPANE STEFANIA": {
+      wiki: 84383828,
+    },
+    // Barbara Pollastrini
+    "POLLASTRINI BARBARA": {
+      wiki: 23308749,
+    },
+    // Francesco Battistoni
+    "BATTISTONI FRANCESCO": {
+      wiki: 80811424,
+    },
+    // Ettore Rosato
+    "ROSATO ETTORE": {
+      wiki: 55632696,
+    },
+    // Donatella Spadi
+    "SPADI DONATELLA": {
+      wiki: 78430163,
     },
   },
   relations: [

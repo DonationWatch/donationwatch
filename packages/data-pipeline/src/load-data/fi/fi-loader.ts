@@ -92,6 +92,54 @@ const affiliatedEntityPattern = /säätiö|stiftelse|fonden|kannatusyhdistys/i;
 const stripFoundationSuffix = (raw: string): string =>
   organisationName(raw).replace(/\s+sr$/i, "");
 
+// Canonical donor names keyed by lowercased spelling/formatting variants.
+const DONOR_ALIASES: Record<string, string> = {
+  // Individuals (middle names, Last First swaps, typos, disclosure notes)
+  "emma karoliina kari": "Emma Kari",
+  "heikki juhani salmela": "Heikki Salmela",
+  "heikkii salmela": "Heikki Salmela",
+  "holopainen mari": "Mari Holopainen",
+  "satu maijastiina hassi": "Satu Hassi",
+  "paavo väyrynen (ks lisätietoja)": "Paavo Väyrynen",
+  "topi oras kalevi tynkkynen": "Oras Tynkkynen",
+  "oras topi kalevi tynkkynen": "Oras Tynkkynen",
+  "heli maria järvinen": "Heli Järvinen",
+  "olli-pekka juhani kallasvuo": "Olli-Pekka Kallasvuo",
+  "aarnio-wihuri antti ilmari": "Antti Aarnio-Wihuri",
+  "hanna riikka holopainen": "Hanna Holopainen",
+  "jenni helinä pitko": "Jenni Pitko",
+  "iiris elsa anneli suomela": "Iiris Suomela",
+  "tom packalen": "Tom Packalén",
+  "packalen tom": "Tom Packalén",
+  "wahlroos björn": "Björn Wahlroos",
+  "päivi maria räsänen": "Päivi Räsänen",
+  "jyrki jouko kasvi": "Jyrki Kasvi",
+  "georg johan ehrnrooth": "Georg Ehrnrooth",
+  "georg johan casimir ehrnrooth": "Georg Ehrnrooth",
+  "halla-aho jussi": "Jussi Halla-Aho",
+  "jouko tapani jääskeläinen": "Jouko Jääskeläinen",
+  "sari miriam essayah": "Sari Essayah",
+  // Organisations (bilingual tails, legal-form or spacing variants)
+  "svenska litteratursällskapet i finland rf":
+    "Svenska litteratursällskapet i Finland",
+  "svenska litteratursällskapet i finland r.f./svenska kulturfonden":
+    "Svenska litteratursällskapet i Finland r.f./Svenska kulturfonden rf",
+  "pohjolan voima oy": "Pohjolan Voima Oyj",
+  "palvelualojen ammattiliitto pam ry, servicefacket pam rf":
+    "Palvelualojen ammattiliitto PAM ry",
+  "palvelualojen ammattiliitto pam ry": "Palvelualojen ammattiliitto PAM ry",
+  "palvelualojen ammattiliitto pam": "Palvelualojen ammattiliitto PAM ry",
+  "palvelualojen ammattiliitto pam ry/a": "Palvelualojen ammattiliitto PAM ry",
+  "energiateollisuus ry, finsk energiindustri rf": "Energiateollisuus ry",
+  "team-liitto":
+    "TEAM Teollisuusalojen ammattiliitto ry, TEAM Industribranschernas fackförbund rf",
+  "suomen elintarviketyöläisten liitto sel ry, finlands livsmedelsarbetareförbund flf rf":
+    "Suomen Elintarviketyöläisten Liitto SEL ry",
+  "tradeka-palvelut": "Tradeka-palvelut oy",
+  "tradeka -yhtymä": "Osuuskunta Tradeka-yhtymä",
+  "hok-elanto": "Helsingin Osuuskauppa Elanto",
+};
+
 // One spelling for the same organisation as reporter and as donor.
 const organisationKey = (raw: string): string =>
   stripFoundationSuffix(raw).replace(/\s+/g, " ").toLowerCase();
@@ -319,7 +367,11 @@ export class FiLoader extends DataLoader {
     donor: string,
     address: ExtractedDonationAddress,
   ): string {
-    return super.normalizeDonor(stripFoundationSuffix(donor), address);
+    const normalized = super.normalizeDonor(
+      stripFoundationSuffix(donor),
+      address,
+    );
+    return DONOR_ALIASES[normalized.toLowerCase()] ?? normalized;
   }
 
   /** Maps a reporting organisation to the key of its party in `parties`. */

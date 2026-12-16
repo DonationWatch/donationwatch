@@ -1,4 +1,7 @@
-import type { ReceiverId } from "@donationwatch/core/types/donation";
+import type {
+  ExtractedDonationAddress,
+  ReceiverId,
+} from "@donationwatch/core/types/donation";
 import type { ReadableStream as NodeReadableStream } from "stream/web";
 
 import { TrackedCountry } from "@donationwatch/core/types/country";
@@ -102,6 +105,106 @@ const classifyDonationType = (
   }
 
   return DonationType.Money;
+};
+
+// Canonical donor names keyed by accent-stripped, uppercased spelling variants.
+// TSE publishes names as typed by each campaign, so the same individual often
+// appears with missing accents, typos, or abbreviated middle names.
+const DONOR_ALIASES: Record<string, string> = {
+  // Rubens Ometto Silveira Mello
+  "RUBENS OMETTO SILVEIRA MELLO": "Rubens Ometto Silveira Mello",
+  "RUBENS OMETTO SILVEIRA": "Rubens Ometto Silveira Mello",
+  "RUBENS OMETTO": "Rubens Ometto Silveira Mello",
+  "RUBENS OMETTO SILVEIRA MELO": "Rubens Ometto Silveira Mello",
+  "RUBENS OMETTO S MELLO": "Rubens Ometto Silveira Mello",
+  // Beatriz Sawaya Botelho Bracher
+  "BEATRIZ SAWAYA BOTELHO BRACHER": "BEATRIZ SAWAYA BOTELHO BRACHER",
+  "BEATRIZ SAWAIA BOTELHO BRACHER": "BEATRIZ SAWAYA BOTELHO BRACHER",
+  // Cândido Botelho Bracher
+  "CANDIDO BOTELHO BRACHER": "Cândido Botelho Bracher",
+  // Jayme Brasil Garfinkel
+  "JAYME BRASIL GARFINKEL": "JAYME BRASIL GARFINKEL",
+  "JAIME BRASIL GARFINKEL": "JAYME BRASIL GARFINKEL",
+  "JAYME GARFINKEL": "JAYME BRASIL GARFINKEL",
+  // Otaviano Olavo Pivetta
+  "OTAVIANO OLAVO PIVETTA": "OTAVIANO OLAVO PIVETTA",
+  "OTAVIANO OLAVO PIVETA": "OTAVIANO OLAVO PIVETTA",
+  // Luís Eduardo Grangeiro Girão
+  "LUIS EDUARDO GRANGEIRO GIRAO": "LUIS EDUARDO GRANGEIRO GIRAO",
+  "LUIS EDUARDO GRANJEIRO GIRAO": "LUIS EDUARDO GRANGEIRO GIRAO",
+  // Armínio Fraga Neto
+  "ARMINIO FRAGA NETO": "Armínio Fraga Neto",
+  // Carlos Alberto da Veiga Sicupira
+  "CARLOS ALBERTO DA VEIGA SICUPIRA": "CARLOS ALBERTO DA VEIGA SICUPIRA",
+  "CARLOS ALBERTO VEIGA SICUPIRA": "CARLOS ALBERTO DA VEIGA SICUPIRA",
+  "CARLOS ALBERTO DA VEIGA SICUPIR": "CARLOS ALBERTO DA VEIGA SICUPIRA",
+  "CARLOS ALBERTO V. SICUPIRA": "CARLOS ALBERTO DA VEIGA SICUPIRA",
+  // Flávio Gurgel Rocha
+  "FLAVIO GURGEL ROCHA": "Flávio Gurgel Rocha",
+  // Ibaneis Rocha Barros Junior
+  "IBANEIS ROCHA BARROS JUNIOR": "IBANEIS ROCHA BARROS JUNIOR",
+  "IBANEIS ROCHA": "IBANEIS ROCHA BARROS JUNIOR",
+  // Rodrigo Otávio Soares Pacheco
+  "RODRIGO OTAVIO SOARES PACHECO": "Rodrigo Otávio Soares Pacheco",
+  // Gerdau Johannpeter family
+  "FREDERICO CARLOS GERDAU JOHANNPETER": "FREDERICO CARLOS GERDAU JOHANNPETER",
+  "FREDERICO C. G. JOHANNPETER": "FREDERICO CARLOS GERDAU JOHANNPETER",
+  "ARTHUR CHAGAS GERDAU JOHANNPETER": "ARTHUR CHAGAS GERDAU JOHANNPETER",
+  "ARTHUR CHAGAS GERDAU": "ARTHUR CHAGAS GERDAU JOHANNPETER",
+  // Pedro Grendene Bartelle
+  "PEDRO GRENDENE BARTELLE": "PEDRO GRENDENE BARTELLE",
+  "PEDRO GRENDENE BARTELLI": "PEDRO GRENDENE BARTELLE",
+  // Pinheiro Koren de Lima family
+  "CANDIDO PINHEIRO KOREN DE LIMA": "CÂNDIDO PINHEIRO KOREN DE LIMA",
+  "CANDIDO PINHEIRO KOREN DE LIMA JUNIOR":
+    "CÂNDIDO PINHEIRO KOREN DE LIMA JÚNIOR",
+  "CANDIDO PINHEIRO KOREN LIMA JUNIOR": "CÂNDIDO PINHEIRO KOREN DE LIMA JÚNIOR",
+  "JORGE FONTOURA PINHEIRO KOREN DE LIMA":
+    "JORGE FONTOURA PINHEIRO KOREN DE LIMA",
+  "JORGE FONTURA PINHEIRO KOREN DE LIMA":
+    "JORGE FONTOURA PINHEIRO KOREN DE LIMA",
+  "JORGE FONTOURA PINHEIRO KOREN": "JORGE FONTOURA PINHEIRO KOREN DE LIMA",
+  "JORGE FONTOURA PINHO KOREN DE LIMA": "JORGE FONTOURA PINHEIRO KOREN DE LIMA",
+  "ANA CHRISTINA FONTOURA KOREN DE LIMA":
+    "Ana Christina Fontoura Koren de Lima",
+  "ANA CHRISTINA FONTOURA KOREN": "Ana Christina Fontoura Koren de Lima",
+  "ANA CHIRISTINA FONTOURA DE KOREN LIMA":
+    "Ana Christina Fontoura Koren de Lima",
+  // Rafael Nazareth Menin Teixeira De Souza
+  "RAFAEL NAZARETH MENIN TEIXEIRA DE SOUZA":
+    "Rafael Nazareth Menin Teixeira De Souza",
+  "RAFAEL NAZARETH MENIN TEIXEIRA": "Rafael Nazareth Menin Teixeira De Souza",
+  "RAFAEL NAZARET MENIN TEIXEIRA DE SOUZA":
+    "Rafael Nazareth Menin Teixeira De Souza",
+  // Valadares Gontijo family
+  "ANA LUCIA RIBEIRO VALADARES GONTIJO": "ANA LÚCIA RIBEIRO VALADARES GONTIJO",
+  "ANA LUCIA R. VALADARES GONTIJO": "ANA LÚCIA RIBEIRO VALADARES GONTIJO",
+  "RICARDO RIBEIRO VALADARES GONTIJO": "Ricardo Ribeiro Valadares Gontijo",
+  "RICARDO RIBEIRO V GONTIJO": "Ricardo Ribeiro Valadares Gontijo",
+  // Etlin brothers
+  "PATRICE PHILIPPE NOGUEIRA BAPTISTA ETLIN":
+    "PATRICE PHILIPPE NOGUEIRA BAPTISTA ETLIN",
+  "PATRICE ETLIN": "PATRICE PHILIPPE NOGUEIRA BAPTISTA ETLIN",
+  "PATRICE PHILLIPPE N. B. ETLIN": "PATRICE PHILIPPE NOGUEIRA BAPTISTA ETLIN",
+  "PATRICE PHILLIPPE NOGUEIRA BAPTISTA ETLIN":
+    "PATRICE PHILIPPE NOGUEIRA BAPTISTA ETLIN",
+  "PATRICE PHIL NOG BAPT ETLIN": "PATRICE PHILIPPE NOGUEIRA BAPTISTA ETLIN",
+  "JEAN MARC ROBERT NOGUEIRA BAPTISTA ETLIN":
+    "JEAN MARC ROBERT NOGUEIRA BAPTISTA ETLIN",
+  "JEAN MARC ROBERT NOGUEIRA BAPT ETLIN":
+    "JEAN MARC ROBERT NOGUEIRA BAPTISTA ETLIN",
+  "JEAN MARC ROBERT N. B. ETLIN": "JEAN MARC ROBERT NOGUEIRA BAPTISTA ETLIN",
+  "JEAN-MARC ETLIN": "JEAN MARC ROBERT NOGUEIRA BAPTISTA ETLIN",
+  // Guilherme Maggi Schmidt
+  "GUILHERME MAGGI SCHMIDT": "Guilherme Maggi Schmidt",
+  "GUILHERME MAGGI SCHMID": "Guilherme Maggi Schmidt",
+  // Elizeu Zulmar Maggi Scheffer
+  "ELIZEU ZULMAR MAGGI SCHEFFER": "ELIZEU ZULMAR MAGGI SCHEFFER",
+  "ELIZEU ZULMAN MAGGI SCHEFFER": "ELIZEU ZULMAR MAGGI SCHEFFER",
+  "ELIZEU ZULMAR M SCHEFFER": "ELIZEU ZULMAR MAGGI SCHEFFER",
+  // Lael Vieira Varella Filho
+  "LAEL VIEIRA VARELLA FILHO": "LAEL VIEIRA VARELLA FILHO",
+  "LAEL VIEIRA VARELA FILHO": "LAEL VIEIRA VARELLA FILHO",
 };
 
 export class BrLoader extends DataLoader {
@@ -352,6 +455,15 @@ export class BrLoader extends DataLoader {
       ).pipe(fileStream),
     );
     await fs.rename(partPath, zipPath);
+  }
+
+  protected override normalizeDonor(
+    donor: string,
+    address: ExtractedDonationAddress,
+  ): string {
+    const normalized = super.normalizeDonor(donor, address);
+    const key = stripAccents(normalized).toUpperCase();
+    return DONOR_ALIASES[key] ?? normalized;
   }
 
   override normalizeReceiver(receiver: string): string {

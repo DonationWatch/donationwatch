@@ -794,6 +794,14 @@ export class ItLoader extends DataLoader {
       s = "BENIFEI BRANDO MARIA";
     } else if (s === "UNTERBERGER JULIANE") {
       s = "UNTERBERGER JULIA";
+    } else if (s === "GUSMEROLI ALBERTO") {
+      s = "GUSMEROLI ALBERTO LUIGI";
+    } else if (s === "SCUTELLA ELISA") {
+      s = "SCUTELLÀ ELISA";
+    } else if (s === "FASSINO PIERO FRANCO") {
+      s = "FASSINO PIERO FRANCO RODOLFO";
+    } else if (s === "QUARTAPELLE LIA") {
+      s = "QUARTAPELLE PROCOPIO LIA";
     }
 
     return s;
