@@ -367,6 +367,26 @@ export default async function YearsPage(
         </StructuredSourceSection>
 
         <HomeSection
+          id="home-parties-list"
+          title={tHome("parties.title")}
+          summary={tHome("parties.summary")}
+          className="space-y-4"
+        >
+          <p className="max-w-[54rem]">
+            <Translation
+              t={tHome}
+              translationId="parties.context"
+              variables={{
+                count: trackedPartyCount,
+                formattedCount: <FormattedNumber value={trackedPartyCount} />,
+                country: referencingCountryName,
+              }}
+            />
+          </p>
+          <PartiesHero country={countryConfig} locale={locale} />
+        </HomeSection>
+
+        <HomeSection
           id="year-donations-list"
           title={tHome("years.title")}
           summary={tHome("years.summary")}
@@ -405,26 +425,6 @@ export default async function YearsPage(
               </div>
             </div>
           </div>
-        </HomeSection>
-
-        <HomeSection
-          id="home-parties-list"
-          title={tHome("parties.title")}
-          summary={tHome("parties.summary")}
-          className="space-y-4"
-        >
-          <p className="max-w-[54rem]">
-            <Translation
-              t={tHome}
-              translationId="parties.context"
-              variables={{
-                count: trackedPartyCount,
-                formattedCount: <FormattedNumber value={trackedPartyCount} />,
-                country: referencingCountryName,
-              }}
-            />
-          </p>
-          <PartiesHero country={countryConfig} locale={locale} />
         </HomeSection>
 
         {hasDonors &&
