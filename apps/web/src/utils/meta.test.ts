@@ -20,6 +20,8 @@ test("generateAlternates", () => {
       no: "https://donation.watch/no",
       uk: "https://donation.watch/uk",
       fr: "https://donation.watch/fr",
+      pt: "https://donation.watch/pt",
+      it: "https://donation.watch/it",
       "x-default": "https://donation.watch/en",
     },
   });
@@ -37,6 +39,8 @@ test("generateAlternates", () => {
       no: "https://donation.watch/no/foo",
       uk: "https://donation.watch/uk/foo",
       fr: "https://donation.watch/fr/foo",
+      pt: "https://donation.watch/pt/foo",
+      it: "https://donation.watch/it/foo",
       "x-default": "https://donation.watch/en/foo",
     },
   });
@@ -54,6 +58,8 @@ test("generateAlternates", () => {
       no: "https://donation.watch/no/foo/bar/baz",
       uk: "https://donation.watch/uk/foo/bar/baz",
       fr: "https://donation.watch/fr/foo/bar/baz",
+      pt: "https://donation.watch/pt/foo/bar/baz",
+      it: "https://donation.watch/it/foo/bar/baz",
       "x-default": "https://donation.watch/en/foo/bar/baz",
     },
   });

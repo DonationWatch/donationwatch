@@ -231,6 +231,46 @@ Selon notre analyse initiale, la Slovénie et la Bosnie-Herzégovine pourraient 
       source: "Source",
     },
   },
+  pt: {
+    p0: `Nosso objetivo é integrar dados de doações de todos os países em que esses dados estejam disponíveis em formato legível por máquina.
+A maioria dos formatos funciona para nós, incluindo JSON, CSV, tabelas HTML e XML.
+O principal obstáculo é o PDF, que frequentemente contém imagens digitalizadas em vez de texto extraível.
+Converter esses PDFs em dados estruturados geralmente exige um esforço manual considerável.`,
+    h1: `Países que atualmente não acompanhamos`,
+    p1: `Atualmente não acompanhamos alguns países porque seus dados publicados não podem ser processados de forma confiável devido a limitações de formato.
+Com base na nossa análise inicial, a Eslovênia e a Bósnia e Herzegovina podem ser mais fáceis de integrar, pois seus PDFs parecem relativamente bem estruturados.`,
+    p2: `Estamos expandindo continuamente nossa cobertura. Se você conhece outros países que publicam dados de doações políticas em qualquer formato, entre em contato conosco e compartilhe um link ou uma fonte. Uma lista atualizada de países (mesmo quando os dados estão disponíveis apenas em PDF ou em páginas web) ajuda tanto a priorizar futuras integrações quanto qualquer pessoa interessada em encontrar e comparar essas informações entre países:`,
+    notes: {
+      [CountryNote.PDF_ONLY]: "Apenas arquivos PDF",
+      [CountryNote.GERMANY]:
+        "Doações entre 10 mil e 35 mil são publicadas como PDFs digitalizados",
+    },
+    table: {
+      country: "País",
+      notes: "Observações",
+      source: "Fonte",
+    },
+  },
+  it: {
+    p0: `Il nostro obiettivo è integrare i dati sulle donazioni di tutti i paesi in cui tali dati sono disponibili in un formato leggibile da macchina.
+La maggior parte dei formati funziona per noi, inclusi JSON, CSV, tabelle HTML e XML.
+L'ostacolo principale è il PDF, che spesso contiene immagini scansionate anziché testo estraibile.
+Convertire questi PDF in dati strutturati richiede in genere un notevole lavoro manuale.`,
+    h1: `Paesi che attualmente non monitoriamo`,
+    p1: `Attualmente non monitoriamo alcuni paesi perché i loro dati pubblicati non possono essere elaborati in modo affidabile a causa dei limiti di formato.
+In base alla nostra valutazione iniziale, Slovenia e Bosnia ed Erzegovina potrebbero essere più facili da integrare, poiché i loro PDF appaiono relativamente ben strutturati.`,
+    p2: `Espandiamo continuamente la nostra copertura. Se conosci altri paesi che pubblicano dati sulle donazioni politiche in qualsiasi forma, contattaci e condividi un link o una fonte. Un elenco informato di paesi (anche quando i dati sono disponibili solo in PDF o su pagine web) è utile sia a noi per stabilire le priorità delle future integrazioni sia a chiunque sia interessato a trovare e confrontare queste informazioni tra paesi:`,
+    notes: {
+      [CountryNote.PDF_ONLY]: "Solo file PDF",
+      [CountryNote.GERMANY]:
+        "Le donazioni tra 10.000 e 35.000 € sono pubblicate come scansioni PDF",
+    },
+    table: {
+      country: "Paese",
+      notes: "Note",
+      source: "Fonte",
+    },
+  },
 } as const;
 
 const sources: {

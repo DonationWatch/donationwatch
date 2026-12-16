@@ -11,6 +11,8 @@ export const LOCALES = [
   "no",
   "uk",
   "fr",
+  "pt",
+  "it",
 ];
 export const CONST_LOCALES = [
   "en",
@@ -23,6 +25,8 @@ export const CONST_LOCALES = [
   "no",
   "uk",
   "fr",
+  "pt",
+  "it",
 ] as const;
 export const DEFAULT_LOCALE = "en";
 export const LOCALES_SET = new Set(CONST_LOCALES);

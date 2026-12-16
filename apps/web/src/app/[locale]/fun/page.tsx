@@ -141,6 +141,8 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
             no: "Italia: 286 stablede partioverskrifter per PDF-side",
             uk: "Італія: 286 накладених заголовків партій на одній сторінці PDF",
             fr: "Italie : 286 en-têtes de partis superposés par page PDF",
+            pt: "Itália: 286 cabeçalhos de partidos empilhados por página PDF",
+            it: "Italia: 286 intestazioni di partito sovrapposte per pagina PDF",
           }}
           text={{
             en: "The Italian Chamber of Deputies publishes donation reports as PDFs generated with iText 5.5.9. Whenever a new party section starts, a new page-header listener is registered without removing the previous ones. On every subsequent page, all prior party headers and page numbers are drawn at the exact same coordinates, covered with a white rectangle, and painted over with the next one. By the end of the 674-page 2026 report, 286 party headers are stacked on top of each other on a single page, making up ~86% of the 1,029,524 text elements in the file.",
@@ -153,6 +155,8 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
             no: "Det italienske deputertkammeret publiserer donasjonsrapporter som PDF-er generert med iText 5.5.9. Hver gang en ny partiseksjon starter, registreres en ny topptekst-lytter uten at de forrige fjernes. På hver påfølgende side tegnes alle tidligere partioverskrifter og sidetall på samme koordinater, dekkes med et hvitt rektangel og males over med den neste. Innen slutten av den 674 sider lange 2026-rapporten er 286 partioverskrifter stablet oppå hverandre på én side, noe som utgjør ~86 % av de 1 029 524 tekstelementene i filen.",
             uk: "Палата депутатів Італії публікує звіти про пожертви у вигляді PDF-файлів, згенерованих за допомогою iText 5.5.9. Щоразу, коли починається розділ нової партії, реєструється новий слухач заголовка сторінки без видалення попередніх. На кожній наступній сторінці всі попередні заголовки партій і номери сторінок малюються за тими самими координатами, перекриваються білим прямокутником і замальовуються наступним. До кінця 674-сторінкового звіту за 2026 рік на одній сторінці накладається 286 заголовків партій, що становить ~86% з 1 029 524 текстових елементів у файлі.",
             fr: "La Chambre des députés italienne publie les rapports de dons sous forme de fichiers PDF générés avec iText 5.5.9. Chaque fois qu'une nouvelle section de parti commence, un nouvel écouteur d'en-tête de page est enregistré sans supprimer les précédents. Sur chaque page suivante, tous les en-têtes de partis et numéros de page précédents sont dessinés aux mêmes coordonnées, recouverts d'un rectangle blanc et remplacés par le suivant. À la fin du rapport 2026 de 674 pages, 286 en-têtes de partis sont empilés les uns sur les autres sur une seule page, soit ~86 % des 1 029 524 éléments de texte du fichier.",
+            pt: "A Câmara dos Deputados da Itália publica relatórios de doações em PDFs gerados com iText 5.5.9. Sempre que uma nova seção de partido começa, um novo listener de cabeçalho de página é registrado sem remover os anteriores. Em cada página seguinte, todos os cabeçalhos de partidos e números de página anteriores são desenhados exatamente nas mesmas coordenadas, cobertos por um retângulo branco e sobrescritos pelo próximo. Ao final do relatório de 2026 com 674 páginas, 286 cabeçalhos de partidos ficam empilhados uns sobre os outros em uma única página, representando cerca de 86% dos 1.029.524 elementos de texto do arquivo.",
+            it: "La Camera dei deputati italiana pubblica i rapporti sulle donazioni come PDF generati con iText 5.5.9. Ogni volta che inizia una nuova sezione di partito, viene registrato un nuovo listener di intestazione di pagina senza rimuovere i precedenti. In ogni pagina successiva, tutte le intestazioni di partito e i numeri di pagina precedenti vengono disegnati esattamente alle stesse coordinate, coperti da un rettangolo bianco e sovrascritti dal successivo. Alla fine del rapporto 2026 di 674 pagine, 286 intestazioni di partito sono impilate una sull'altra in una singola pagina, rappresentando circa l'86% dei 1.029.524 elementi di testo del file.",
           }}
         >
           {`# pdftohtml -xml (page 20 of 2026 report, 7 headers stacked at top="51" left="41"):
@@ -189,6 +193,8 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
             no: "Tsjekkia: Tastefeil i organisasjonsnumre (IČO)",
             uk: "Чехія: Помилки в ідентифікаційних кодах компаній (IČO)",
             fr: "République tchèque : Fautes de frappe dans les numéros d'entreprise (IČO)",
+            pt: "República Tcheca: erros de digitação nos números de registro de empresas (IČO)",
+            it: "Repubblica Ceca: errori di battitura nei numeri di registrazione aziendale (IČO)",
           }}
           text={{
             en: "While integrating links to the Czech company register (ARES) for corporate donors in the ÚDHPSH dataset, several company IDs failed the official modulo-11 checksum. Comparing company names against ARES revealed typical typos like mistyped digits, missing digits, or transposed characters.",
@@ -201,6 +207,8 @@ export default async function Page(props: PageProps<"/[locale]/fun">) {
             no: "Ved kobling av selskapsdonasjoner fra ÚDHPSH-datasettet til det tsjekkiske foretaksregisteret (ARES) besto flere organisasjonsnumre (IČO) ikke den offisielle modulo-11-kontrollsummen. En sammenligning av selskapsnavn mot ARES avdekket klassiske tastefeil som ombyttede, gale eller manglende sifre.",
             uk: "Під час зіставлення корпоративних пожертв із набору даних ÚDHPSH із чеським реєстром компаній (ARES) кілька кодів компаній (IČO) не пройшли офіційну перевірку контрольної суми за модулем 11. Зіставлення назв компаній з ARES виявило типові одруківки: переставлені, пропущені або помилково введені цифри.",
             fr: "Lors de l'intégration des liens vers le registre tchèque des entreprises (ARES) pour les dons de sociétés dans le jeu de données de l'ÚDHPSH, plusieurs numéros d'immatriculation (IČO) ont échoué à la somme de contrôle modulo-11. La comparaison des noms avec ARES a révélé des fautes de frappe classiques comme des chiffres inversés, manquants ou erronés.",
+            pt: "Ao integrar links para o registro comercial tcheco (ARES) para doadores corporativos no conjunto de dados da ÚDHPSH, vários números de registro (IČO) falharam na verificação oficial de dígito módulo 11. A comparação dos nomes das empresas com o ARES revelou erros típicos de digitação, como dígitos trocados, ausentes ou invertidos.",
+            it: "Durante l'integrazione dei collegamenti al registro delle imprese ceco (ARES) per i donatori aziendali nel dataset dell'ÚDHPSH, diversi numeri identificativi (IČO) non hanno superato la verifica ufficiale modulo 11. Il confronto dei nomi delle aziende con ARES ha rivelato tipici errori di battitura come cifre errate, mancanti o invertite.",
           }}
         >
           {`Reported:  26009228  ->  Cravt koupelny s.r.o.
@@ -239,6 +247,8 @@ Actual:    25427989  ->  ALOX spol. s r.o.`}
             no: "Storbritannia-donasjoner: Tastefeil i registreringsnumre",
             uk: "Пожертви у Великій Британії: Помилки в реєстраційних номерах",
             fr: "Dons au Royaume-Uni : Fautes de frappe dans les numéros d'enregistrement",
+            pt: "Doações no Reino Unido: erros de digitação em números de registro",
+            it: "Donazioni nel Regno Unito: errori di battitura nei numeri di registrazione",
           }}
           text={{
             en: "While linking corporate donations in the UK Electoral Commission data to Companies House, a few company registration numbers returned a 404. Looking closer, most of these were simple typos like transposed digits or incorrect leading zeros.",
@@ -251,6 +261,8 @@ Actual:    25427989  ->  ALOX spol. s r.o.`}
             no: "Ved kobling av selskapsdonasjoner fra britiske valgdata til Companies House ga enkelte registreringsnumre en 404-feil. Ved nærmere undersøkelse viste det seg å være enkle tastefeil som ombyttede sifre eller feil antall innledende nuller.",
             uk: "Під час зіставлення корпоративних пожертв із даних британської виборчої комісії з Companies House кілька реєстраційних номерів видавали помилку 404. Як з'ясувалося, здебільшого це були прості одруківки: переставлені місцями цифри або неправильні початкові нулі.",
             fr: "En reliant les dons d'entreprises des données électorales britanniques à Companies House, quelques numéros d'immatriculation renvoyaient une erreur 404. En y regardant de plus près, il s'agissait surtout de simples fautes de frappe comme des chiffres inversés ou de mauvais zéros au début.",
+            pt: "Ao vincular doações corporativas dos dados da Comissão Eleitoral do Reino Unido à Companies House, alguns números de registro retornaram erro 404. Olhando mais de perto, a maioria era simples erro de digitação, como dígitos invertidos ou zeros à esquerda incorretos.",
+            it: "Collegando le donazioni aziendali dei dati della Commissione elettorale britannica a Companies House, alcuni numeri di registrazione restituivano un errore 404. A un esame più attento, si trattava per lo più di semplici errori di battitura, come cifre invertite o zeri iniziali errati.",
           }}
         >
           {`Reported:  00129450  ->  Liskeard Liberal Club Company Ltd
@@ -283,6 +295,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Valgsikkerhet: 'Vest-Storbritannia'-anomalien",
             uk: "Безпека виборів: Аномалія 'Західної Британії'",
             fr: "Sécurité électorale : L'anomalie de la 'Bretagne occidentale'",
+            pt: "Segurança eleitoral: a anomalia da 'Grã-Bretanha Ocidental'",
+            it: "Sicurezza elettorale: l'anomalia della 'Gran Bretagna occidentale'",
           }}
           text={{
             en: 'With the 2026 Senedd elections just days away, we detected a suspicious domain (reform-uk-wales[.]com) presenting itself as a regional branch of Reform UK. The site contained Russian metadata describing Wales as "Western Britain." In a display of active evasion, the operators scrubbed the code live while we were investigating. Following our reports, major browsers blacklisted the site as a dangerous phishing threat.\n\nShortly after being flagged, the site operators pivoted, replacing deceptive newsletter forms with a bare CMS login portal—a tactic often used to bypass automated security scanners once a domain is "burned" by public exposure.\n\nAs of April 23, the domain is completely offline. Technical audits confirm that the hosting provider has issued a global REFUSED status for all DNS queries, indicating that the provider administratively terminated the zone, rendering the site unreachable worldwide.',
@@ -295,6 +309,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Med bare dager igjen til Senedd-valget i 2026, oppdaget vi et mistenkelig domene (reform-uk-wales[.]com) som utga seg for å være en regional avdeling av Reform UK. Nettstedet inneholdt russiske metadata som beskrev Wales som «Vest-Britannia». I et forsøk på aktiv unndragelse slettet operatørene koden direkte mens vi etterforsket. Etter våre rapporter har store nettlesere svartelistet nettstedet som en farlig phishing-trussel.\n\nKort tid etter å ha blitt flagget, endret operatørene taktikk og erstattet villedende nyhetsbrev-skjemaer med en enkel CMS-innloggingsportal – en taktikk som ofte brukes for å omgå automatiserte sikkerhetsskannere når et domene er blitt «avslørt».\n\nPer 23. april er domenet helt nede. Tekniske revisjoner bekrefter at hostingleverandøren har utstedt en global REFUSED-status for alle DNS-forespørsler, noe som indikerer at leverandøren administrativt har avsluttet sonen.",
             uk: "За лічені дні до виборів до Сенедду 2026 року ми виявили підозрілий домен (reform-uk-wales[.]com), який видавав себе за регіональне відділення партії Reform UK. Сайт містив російські метадані, що описували Уельс як «Західну Британію». Проявляючи активне ухилення, оператори видалили код у прямому ефірі, поки ми проводили розслідування. Після наших звітів основні браузери внесли сайт до чорного списку як небезпечну фішингову загрозу.\n\nНевдовзі після того, як сайт було позначено, оператори змінили тактику, замінивши оманливі форми простим порталом входу в CMS — ця тактика часто використовується для обходу автоматизованих сканерів безпеки, коли домен стає «скомпрометованим».\n\nСтаном на 23 квітня домен повністю не працює. Технічний аудит підтверджує, що хостинг-провайдер видав глобальний статус REFUSED для всіх DNS-запитів, що свідчить про адміністративне закриття зони провайдером.",
             fr: "À quelques jours des élections du Senedd de 2026, nous avons détecté un domaine suspect (reform-uk-wales[.]com) se présentant comme une branche régionale de Reform UK. Le site contenait des métadonnées russes décrivant le Pays de Galles comme la « Bretagne occidentale ». Dans une tentative d'évasion active, les opérateurs ont effacé le code en direct pendant que nous enquêtions. Suite à nos rapports, les principaux navigateurs ont mis le site sur liste noire en tant que menace de phishing dangereuse.\n\nPeu de temps après avoir été signalé, les opérateurs du site ont changé de stratégie, remplaçant les formulaires trompeurs par un simple portail de connexion CMS — une tactique souvent utilisée pour contourner les scanners de sécurité automatisés une fois qu'un domaine est « grillé ».\n\nDepuis le 23 avril, le domaine est complètement hors ligne. Des audits techniques confirment que l'hébergeur a émis un statut REFUSED mondial pour toutes les requêtes DNS, indiquant que le fournisseur a mis fin administrativement à la zone.",
+            pt: 'A poucos dias das eleições do Senedd de 2026, detectamos um domínio suspeito (reform-uk-wales[.]com) que se apresentava como um braço regional do Reform UK. O site continha metadados em russo descrevendo o País de Gales como "Grã-Bretanha Ocidental". Em uma tentativa de evasão ativa, os operadores apagaram o código ao vivo enquanto investigávamos. Após nossos relatos, os principais navegadores colocaram o site em lista de bloqueio como uma ameaça perigosa de phishing.\n\nLogo após ser sinalizado, os operadores mudaram de tática, substituindo os formulários enganosos de newsletter por um portal simples de login de CMS — uma tática frequentemente usada para contornar scanners automáticos de segurança quando um domínio fica "queimado" pela exposição pública.\n\nDesde 23 de abril, o domínio está completamente fora do ar. Auditorias técnicas confirmam que o provedor de hospedagem emitiu um status REFUSED global para todas as consultas DNS, indicando que o provedor encerrou administrativamente a zona, tornando o site inacessível no mundo todo.',
+            it: 'A pochi giorni dalle elezioni del Senedd del 2026, abbiamo rilevato un dominio sospetto (reform-uk-wales[.]com) che si presentava come una sezione regionale di Reform UK. Il sito conteneva metadati in russo che descrivevano il Galles come "Gran Bretagna occidentale". In un tentativo di elusione attiva, gli operatori hanno cancellato il codice in tempo reale mentre stavamo indagando. In seguito alle nostre segnalazioni, i principali browser hanno inserito il sito nella lista nera come pericolosa minaccia di phishing.\n\nPoco dopo la segnalazione, gli operatori hanno cambiato tattica, sostituendo i moduli ingannevoli con un semplice portale di accesso CMS — una tecnica spesso usata per aggirare gli scanner di sicurezza automatici quando un dominio è ormai "bruciato" dall\'esposizione pubblica.\n\nDal 23 aprile il dominio è completamente offline. Verifiche tecniche confermano che il provider di hosting ha emesso uno stato REFUSED globale per tutte le query DNS, indicando la chiusura amministrativa della zona.',
           }}
         >
           {`<meta property="og:description" content="Сделано только для аудитории в западной части Британии.">`}
@@ -320,6 +336,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "EU-donasjonsdokumenter blandet sammen",
             uk: "Плутанина з документами про пожертвування ЄС",
             fr: "Confusion autour des documents de dons de l'UE",
+            pt: "Troca de documentos de doações da UE",
+            it: "Scambio nei documenti sulle donazioni dell'UE",
           }}
           text={{
             en: "The 2025 donations page for European political parties mistakenly links party donations to an older version of the foundations report.",
@@ -332,6 +350,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Siden for donasjoner i 2025 for europeiske politiske partier lenker ved en feil til en eldre versjon av stiftelsesrapporten.",
             uk: "Сторінка пожертвувань для європейських політичних партій за 2025 рік помилково містить посилання на старішу версію звіту про фонди.",
             fr: "La page des dons de 2025 pour les partis politiques européens contient par erreur un lien vers une version plus ancienne du rapport sur les fondations.",
+            pt: "A página de doações de 2025 para partidos políticos europeus vincula por engano as doações partidárias a uma versão mais antiga do relatório das fundações.",
+            it: "La pagina delle donazioni 2025 per i partiti politici europei collega per errore le donazioni ai partiti a una versione precedente del rapporto sulle fondazioni.",
           }}
           date={"2025-11-03"}
         >
@@ -358,6 +378,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Tsjekkiske testdonasjoner",
             uk: "Чеські тестові пожертвування",
             fr: "Dons de test tchèques",
+            pt: "Doações de teste tchecas",
+            it: "Donazioni di prova ceche",
           }}
           text={{
             en: 'The Czech ÚDHPSH seems to prepare their annual donation dataset with test data. ("Česká zkušební strana" can be translated to "Czech Testing Party").',
@@ -370,6 +392,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: 'Tsjekkias ÚDHPSH ser ut til å forberede sitt årlige donasjonsdatasett med testdata. ("Česká zkušební strana" kan oversettes til "Tsjekkiske testparti").',
             uk: "Чеський ÚDHPSH, схоже, готує свій щорічний набір даних про пожертвування з тестовими даними. («Česká zkušební strana» можна перекласти як «Чеська тестова партія»).",
             fr: 'Il semble que l\'ÚDHPSH tchèque prépare son ensemble de données de dons annuel avec des données de test. ("Česká zkušební strana" peut être traduit par "Parti de test tchèque").',
+            pt: 'A ÚDHPSH tcheca parece preparar seu conjunto anual de dados de doações com dados de teste ("Česká zkušební strana" pode ser traduzido como "Partido de Teste Tcheco").',
+            it: 'L\'ÚDHPSH ceca sembra preparare il proprio dataset annuale sulle donazioni con dati di prova ("Česká zkušební strana" può essere tradotto come "Partito di prova ceco").',
           }}
           date={"2025-10-24"}
         >
@@ -409,6 +433,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Typo-utfordring i AEC-datasettet",
             uk: "Виклик друкарських помилок у наборі даних AEC",
             fr: "Défi de fautes de frappe dans le jeu de données AEC",
+            pt: "Desafio de erros de digitação no conjunto de dados da AEC",
+            it: "Sfida degli errori di battitura nel dataset dell'AEC",
           }}
           text={{
             en: 'While working with the Australian Electoral Commission’s “Detailed Receipts” dataset, we noticed creative spelling in the "received from" field. For example, WESTPAC BAKING CORPORATION appears as if someone traded banking for cakes! We’ve also come across at least eight inventive spelling attempts for the word "association.".',
@@ -421,6 +447,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Mens vi jobbet med Australian Electoral Commissions 'Detailed Receipts'-datasett, la vi merke til kreativ staving i feltet 'received from'. For eksempel ser WESTPAC BAKING CORPORATION ut som om noen har byttet bankvirksomhet mot kaker! Vi har også kommet over minst åtte oppfinnsomme staveforsøk for ordet 'association'.",
             uk: "Працюючи з набором даних «Детальні квитанції» Австралійської виборчої комісії, ми помітили творче написання в полі «отримано від». Наприклад, WESTPAC BAKING CORPORATION виглядає так, ніби хтось проміняв банківську справу на випічку! Ми також натрапили щонайменше на вісім винахідливих спроб написання слова «association».",
             fr: 'En travaillant avec le jeu de données "Detailed Receipts" de la Commission électorale australienne, nous avons remarqué une orthographe créative dans le champ "received from". Par exemple, WESTPAC BAKING CORPORATION semble indiquer que quelqu\'un a échangé les services bancaires contre des gâteaux ! Nous avons également rencontré au moins huit tentatives d\'orthographe inventives pour le mot "association".',
+            pt: 'Ao trabalhar com o conjunto de dados "Detailed Receipts" da Comissão Eleitoral Australiana, notamos uma ortografia criativa no campo "received from". Por exemplo, WESTPAC BAKING CORPORATION parece sugerir que alguém trocou serviços bancários por bolos! Também encontramos pelo menos oito grafias criativas para a palavra "association".',
+            it: 'Lavorando con il dataset "Detailed Receipts" della Commissione elettorale australiana, abbiamo notato una grafia creativa nel campo "received from". Per esempio, WESTPAC BAKING CORPORATION sembra suggerire che qualcuno abbia scambiato i servizi bancari con la pasticceria! Abbiamo anche incontrato almeno otto grafie fantasiose per la parola "association".',
           }}
           date={"2025-08-08"}
         >
@@ -457,6 +485,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "UK Electoral Commission søkeside nede etter utløp av SSL-sertifikat",
             uk: "Пошуковий сайт Виборчої комісії Великої Британії не працює після закінчення терміну дії SSL-сертифіката",
             fr: "Le site de recherche de la Commission électorale britannique est en panne après l'expiration du certificat SSL",
+            pt: "Site de busca da Comissão Eleitoral do Reino Unido fora do ar após expiração do certificado SSL",
+            it: "Sito di ricerca della Commissione elettorale britannica irraggiungibile dopo la scadenza del certificato SSL",
           }}
           text={{
             en: "The search portal for the UK Electoral Commission became unavailable due to an expired SSL certificate, blocking secure access for users.",
@@ -469,6 +499,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Søkeportalen for UK Electoral Commission ble utilgjengelig på grunn av et utløpt SSL-sertifikat, noe som blokkerte sikker tilgang for brukere.",
             uk: "Пошуковий портал Виборчої комісії Великої Британії став недоступним через прострочений SSL-сертифікат, що заблокувало безпечний доступ для користувачів.",
             fr: "Le portail de recherche de la Commission électorale britannique est devenu indisponible en raison d'un certificat SSL expiré, bloquant l'accès sécurisé pour les utilisateurs.",
+            pt: "O portal de busca da Comissão Eleitoral do Reino Unido ficou indisponível devido a um certificado SSL expirado, bloqueando o acesso seguro para os usuários.",
+            it: "Il portale di ricerca della Commissione elettorale britannica è diventato non disponibile a causa di un certificato SSL scaduto, bloccando l'accesso sicuro per gli utenti.",
           }}
           status={{
             type: "fixed",
@@ -506,6 +538,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Manglende dokumenter i den kroatiske databasen",
             uk: "Відсутні документи в хорватській базі даних",
             fr: "Documents manquants dans la base de données croate",
+            pt: "Documentos ausentes na base de dados croata",
+            it: "Documenti mancanti nella banca dati croata",
           }}
           text={{
             en: 'The State Electoral Commission of the Republic of Croatia\'s database is missing certain party documents from 2019 and 2020, including lists of donations. These documents were previously linked but now return a "404 Not Found" error.',
@@ -518,6 +552,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Databasen til Statens valgkommisjon i Republikken Kroatia mangler visse partidokumenter fra 2019 og 2020, inkludert lister over donasjoner. Disse dokumentene var tidligere",
             uk: "У базі даних Державної виборчої комісії Республіки Хорватія відсутні певні партійні документи за 2019 і 2020 роки, включаючи списки пожертвувань. Раніше на ці документи були посилання, але зараз вони повертають помилку «404 Не знайдено».",
             fr: "La base de données de la Commission électorale de l'État de la République de Croatie manque certains documents de parti de 2019 et 2020, y compris les listes de dons. Ces documents étaient précédemment liés mais renvoient maintenant une erreur « 404 Not Found ».",
+            pt: 'A base de dados da Comissão Eleitoral Estadual da República da Croácia está sem alguns documentos partidários de 2019 e 2020, incluindo listas de doações. Esses documentos tinham links anteriormente, mas agora retornam o erro "404 Not Found".',
+            it: 'Nella banca dati della Commissione elettorale statale della Repubblica di Croazia mancano alcuni documenti di partito del 2019 e 2020, inclusi gli elenchi delle donazioni. Questi documenti erano precedentemente collegati, ma ora restituiscono un errore "404 Not Found".',
           }}
           status={{
             type: "fixed",
@@ -549,6 +585,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "EU-stiftelses donasjonslandskode bruker greske unicode-tegn",
             uk: "Код країни пожертвування фонду ЄС використовує грецькі символи Юнікоду",
             fr: "Le code pays de don de la fondation de l'UE utilise des caractères Unicode grecs",
+            pt: "Código de país em doação de fundação da UE usa caracteres Unicode gregos",
+            it: "Il codice paese di una donazione di fondazione UE usa caratteri Unicode greci",
           }}
           text={{
             en:
@@ -563,6 +601,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Det var en donasjon i 2021 EU-stiftelsesdokumentet som tilfeldig brukte greske unicode-tegn for å representere ISO-landskoden for Belgia (GREEK CAPITAL LETTER BETA and GREEK CAPITAL LETTER EPSILON). Overalt ellers bruker de i stedet korrekt ASCII-tegn.",
             uk: "У документі про заснування ЄС у 2021 році було одне пожертвування, у якому випадковим чином використовувалися грецькі символи Юнікоду для позначення ISO-коду країни Бельгії (GREEK CAPITAL LETTER BETA та GREEK CAPITAL LETTER EPSILON). В усіх інших випадках вони правильно використовують символи ASCII.",
             fr: "Il y avait un don dans le document de fondation de l'UE de 2021 qui utilisait aléatoirement des caractères Unicode grecs pour représenter le code pays ISO pour la Belgique (GREEK CAPITAL LETTER BETA et GREEK CAPITAL LETTER EPSILON). Partout ailleurs, ils utilisent correctement les caractères ASCII à la place.",
+            pt: "Havia uma doação no documento de fundações da UE de 2021 que usava aleatoriamente caracteres Unicode gregos para representar o código ISO da Bélgica (GREEK CAPITAL LETTER BETA e GREEK CAPITAL LETTER EPSILON). Em todos os outros registros, são usados corretamente caracteres ASCII.",
+            it: "Nel documento 2021 delle fondazioni UE c'era una donazione che usava casualmente caratteri Unicode greci per rappresentare il codice paese ISO del Belgio (GREEK CAPITAL LETTER BETA e GREEK CAPITAL LETTER EPSILON). Ovunque altrove vengono usati correttamente i caratteri ASCII.",
           }}
           date={"2024-12-10"}
           status={{
@@ -590,6 +630,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Australia hadde noen donasjoner datert til 2106",
             uk: "Деякі пожертвування в Австралії датовані 2106 роком",
             fr: "L'Australie avait des dons datés de 2106",
+            pt: "A Austrália tinha doações datadas de 2106",
+            it: "L'Australia aveva alcune donazioni datate al 2106",
           }}
           text={{
             en: "There seemed to be a typo for in the dataset of the Australian Electoral Commission for some donations in the year 2016 that were dated to 2106.",
@@ -602,6 +644,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Det ser ut til å være en skrivefeil i datasettet til Australian Electoral Commission for noen donasjoner i året 2016 som var datert til 2106.",
             uk: "Здавалося, у наборі даних Австралійської виборчої комісії сталася друкарська помилка для деяких пожертвувань у 2016 році, які були помилково датовані 2106 роком.",
             fr: "Il semble y avoir une faute de frappe dans le jeu de données de la Commission électorale australienne pour certaines donations de l'année 2016 qui étaient datées de 2106.",
+            pt: "Parece haver um erro de digitação no conjunto de dados da Comissão Eleitoral Australiana em algumas doações de 2016 que foram datadas para 2106.",
+            it: "Sembra esserci un errore di battitura nel dataset della Commissione elettorale australiana per alcune donazioni del 2016 che risultavano datate al 2106.",
           }}
           status={{
             type: "wontfix",
@@ -630,6 +674,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Østerrike endret valutaformatet for nye rader",
             uk: "Австрія змінила формат валюти для нових рядків",
             fr: "L'Autriche a changé son format de devise pour les nouvelles lignes",
+            pt: "A Áustria mudou o formato de moeda nas novas linhas",
+            it: "L'Austria ha cambiato il formato della valuta per le nuove righe",
           }}
           text={{
             en: 'For some reason the 2024 donation document from Austria changed it\'s currency format for new rows from "EUR" to "Euro".',
@@ -642,6 +688,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: 'Av en eller annen grunn endret Østerrikes donasjonsdokument for 2024 valutaformatet for nye rader fra "EUR" til "Euro".',
             uk: "З якоїсь причини австрійський документ про пожертвування за 2024 рік змінив формат валюти для нових рядків з «EUR» на «Euro».",
             fr: 'Pour une raison quelconque, le document de don de l\'Autriche pour 2024 a changé son format de devise pour les nouvelles lignes de "EUR" à "Euro".',
+            pt: 'Por algum motivo, o documento de doações da Áustria de 2024 mudou o formato de moeda nas novas linhas de "EUR" para "Euro".',
+            it: 'Per qualche motivo, il documento delle donazioni austriaco del 2024 ha cambiato il formato della valuta per le nuove righe da "EUR" a "Euro".',
           }}
           status={{ type: "fixed", owner: "Rechnungshof" }}
           date={"2024-11-08"}
@@ -667,6 +715,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Feil lenke på donasjonssiden til Romania",
             uk: "Неправильне посилання на сторінці пожертвувань Румунії",
             fr: "Lien incorrect sur la page de dons de la Roumanie",
+            pt: "Link incorreto na página de doações da Romênia",
+            it: "Link errato sulla pagina delle donazioni della Romania",
           }}
           text={{
             en: 'Romania links to the donation data of "PDR PARTIDUL DISPORA ROMANA" which points to a 404 page.',
@@ -679,6 +729,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: 'Romania lenker til donasjonsdataene til "PDR PARTIDUL DISPORA ROMANA" som peker til en 404-side.',
             uk: "Румунія посилається на дані про пожертвування «PDR PARTIDUL DISPORA ROMANA», які вказують на сторінку 404.",
             fr: 'La Roumanie renvoie aux données de dons de "PDR PARTIDUL DISPORA ROMANA" qui pointent vers une page 404.',
+            pt: 'A Romênia aponta para os dados de doações de "PDR PARTIDUL DISPORA ROMANA" com um link que leva a uma página 404.',
+            it: 'La Romania collega ai dati sulle donazioni di "PDR PARTIDUL DISPORA ROMANA", ma il link porta a una pagina 404.',
           }}
           status={{
             type: "reported",
@@ -701,6 +753,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Endret datoformat for nye donasjoner i Tyskland",
             uk: "Змінений формат дати для нових пожертвувань у Німеччині",
             fr: "Format de date modifié pour les nouvelles donations en Allemagne",
+            pt: "Formato de data alterado para novas doações na Alemanha",
+            it: "Formato della data modificato per le nuove donazioni in Germania",
           }}
           text={{
             en: "The Bundestag has changed the date format for new donations. The month was written out for the newly added donations. This change was later corrected.",
@@ -713,6 +767,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Bundestag har endret datoformatet for nye donasjoner. Måneden ble skrevet ut for de nylig tilføyde donasjonene. Denne endringen ble senere korrigert.",
             uk: "Бундестаг змінив формат дати для нових пожертвувань. Для нещодавно доданих пожертвувань розписано місяць. Пізніше ця зміна була виправлена.",
             fr: "Le Bundestag a changé le format de date pour les nouvelles donations. Le mois était écrit pour les nouvelles donations ajoutées. Ce changement a été corrigé plus tard.",
+            pt: "O Bundestag alterou o formato de data para novas doações. O mês passou a ser escrito por extenso nas novas doações adicionadas. Essa mudança foi corrigida posteriormente.",
+            it: "Il Bundestag ha modificato il formato della data per le nuove donazioni, scrivendo il mese per esteso nelle righe appena aggiunte. La modifica è stata poi corretta.",
           }}
           date={"2024-04-04"}
         >
@@ -735,6 +791,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Tyskland hadde en skrivefeil i en av postnumrene sine for Frankfurt",
             uk: "У Німеччині була друкарська помилка в одному з поштових індексів Франкфурта",
             fr: "L'Allemagne avait une faute de frappe dans l'un de ses codes postaux pour Francfort",
+            pt: "A Alemanha teve um erro de digitação em um código postal de Frankfurt",
+            it: "La Germania aveva un errore di battitura in un codice postale di Francoforte",
           }}
           text={{
             en: `One donation in 2021 had "0329" as its zip for Frankfurt, which is incorrect as it should be "60329".`,
@@ -747,6 +805,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: 'En donasjon i 2021 hadde "0329" som postnummer for Frankfurt, noe som er feil da det skulle vært "60329".',
             uk: "Одне пожертвування в 2021 році мало «0329» у якості поштового індексу Франкфурта, що є неправильним, оскільки має бути «60329».",
             fr: 'Une donation en 2021 avait "0329" comme code postal pour Francfort, ce qui est incorrect car il devrait être "60329".',
+            pt: 'Uma doação em 2021 tinha "0329" como código postal de Frankfurt, o que está incorreto, pois deveria ser "60329".',
+            it: 'Una donazione del 2021 aveva "0329" come codice postale di Francoforte, un valore errato poiché dovrebbe essere "60329".',
           }}
           status={{
             type: "fixed",
@@ -776,6 +836,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Det østerrikske partiets donasjonsdokument for 2022 bruker tilfeldig macintosh-fil-koding",
             uk: "Австрійський документ про пожертвування партій за 2022 рік випадково використовує кодування файлів Macintosh",
             fr: "Le document de don de parti autrichien pour 2022 utilise aléatoirement l'encodage de fichier macintosh",
+            pt: "O documento de doações partidárias da Áustria de 2022 usa aleatoriamente a codificação Macintosh",
+            it: "Il documento austriaco sulle donazioni ai partiti del 2022 usa casualmente la codifica Macintosh",
           }}
           text={{
             en: `All csv files from Austria use utf8 encoding except the one from 2022 which uses Apple Macintosh encoding.`,
@@ -788,6 +850,8 @@ Actual:    03277942  ->  MIDLAND COMPUTER SERVICES LIMITED`}
             no: "Alle csv-filer fra Østerrike bruker utf8-koding bortsett fra den fra 2022 som bruker Apple Macintosh-koding.",
             uk: "Усі csv-файли з Австрії використовують кодування utf8, за винятком файлу 2022 року, який використовує кодування Apple Macintosh.",
             fr: "Tous les fichiers csv d'Autriche utilisent l'encodage utf8, sauf celui de 2022 qui utilise l'encodage Apple Macintosh.",
+            pt: "Todos os arquivos CSV da Áustria usam codificação UTF-8, exceto o de 2022, que usa codificação Apple Macintosh.",
+            it: "Tutti i file CSV dell'Austria usano la codifica UTF-8, tranne quello del 2022 che utilizza la codifica Apple Macintosh.",
           }}
           date={"2024-02-06"}
         >

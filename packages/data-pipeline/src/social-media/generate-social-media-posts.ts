@@ -58,8 +58,8 @@ const countryTranslations: Record<TrackedCountry, ConstLocale> = {
   [TrackedCountry.finland]: "en",
   [TrackedCountry.southafrica]: "en",
   [TrackedCountry.unitedstates]: "en",
-  [TrackedCountry.brazil]: "en",
-  [TrackedCountry.italy]: "en",
+  [TrackedCountry.brazil]: "pt",
+  [TrackedCountry.italy]: "it",
 };
 
 const countryFlags: Record<TrackedCountry, string> = {
@@ -150,6 +150,18 @@ const messageTranslations = {
     line: "{receiver} {delta} ({count} dons)",
     hashtags: "#{country} #financementpolitique #transparence",
     more: "et {otherParties} autres partis {otherDelta} ({otherCount} dons)",
+  },
+  pt: {
+    title: "Os dados de doações de {country} foram atualizados:",
+    line: "{receiver} {delta} ({count} doações)",
+    hashtags: "#{country} #doacoes #transparencia",
+    more: "e mais {otherParties} partidos {otherDelta} ({otherCount} doações)",
+  },
+  it: {
+    title: "I dati sulle donazioni per {country} sono stati aggiornati:",
+    line: "{receiver} {delta} ({count} donazioni)",
+    hashtags: "#{country} #donazioni #trasparenza",
+    more: "e altri {otherParties} partiti {otherDelta} ({otherCount} donazioni)",
   },
 } satisfies Record<ConstLocale, unknown>;
 

@@ -1,5 +1,8 @@
 "use client";
-import { CONST_LOCALES } from "@donationwatch/core/utils/locales";
+import {
+  CONST_LOCALES,
+  DEFAULT_LOCALE,
+} from "@donationwatch/core/utils/locales";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,7 +28,18 @@ const languagesInTheirLanguage: Record<(typeof CONST_LOCALES)[number], string> =
     no: "Norsk",
     uk: "Українська",
     fr: "Français",
+    pt: "Português",
+    it: "Italiano",
   };
+
+const sortedLocales = CONST_LOCALES.toSorted((a, b) => {
+  if (a === DEFAULT_LOCALE) return -1;
+  if (b === DEFAULT_LOCALE) return 1;
+  return languagesInTheirLanguage[a].localeCompare(
+    languagesInTheirLanguage[b],
+    "en",
+  );
+});
 
 export const LangSwitch = () => {
   const t = useTranslations();
@@ -51,7 +65,7 @@ export const LangSwitch = () => {
           <DropdownMenuLabel>
             {t("header.language_selection")}
           </DropdownMenuLabel>
-          {CONST_LOCALES.map((lang) => (
+          {sortedLocales.map((lang) => (
             <DropdownMenuItem
               key={lang}
               render={

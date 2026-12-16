@@ -1,0 +1,1494 @@
+{
+  "copyright": "Direitos autorais",
+  "description": "O DonationWatch oferece informações claras sobre doadores e partidos políticos, facilitando a compreensão do financiamento político ao explicar dados complexos de forma simples",
+  "title": "Doações partidárias — {country}",
+  "sum": "Soma",
+  "donation_count": "Número de doações",
+  "average": "Média",
+  "donations_by_party": "Doações por partido",
+  "donations_per_year": "Doações por ano",
+  "party_donations": "Doações partidárias",
+  "more": "Mais",
+  "data_since": "Desde {year}",
+  "view_party": "Ver a página do partido {party}",
+  "faq": "Perguntas frequentes",
+  "navigation": {
+    "fun": "Curiosidades",
+    "about": "Sobre",
+    "other_countries": "Outros países",
+    "imprint": "Aviso legal",
+    "privacy": "Política de privacidade",
+    "transparency": "Transparência",
+    "methodology": "Metodologia",
+    "sources": "Fontes",
+    "export": "Exportação de dados",
+    "bar_chart_race": "Corrida de barras",
+    "compare_parties": "Comparar partidos",
+    "support_us": "☕ Apoie os custos do servidor",
+    "enterprise": "API Enterprise",
+    "on_this_page": "Nesta página"
+  },
+  "data": {
+    "loading": "Carregando conteúdo...",
+    "error": "Erro ao carregar os dados"
+  },
+  "sidebar": {
+    "sidebar": "Barra lateral",
+    "toggle": "Alternar barra lateral",
+    "donations": "Doações",
+    "all_countries": "Todos os países",
+    "tools": "Ferramentas",
+    "show_all": "Mostrar tudo ({num})",
+    "show_less": "Mostrar menos",
+    "more": "Mais"
+  },
+  "search": {
+    "filter": "Pesquisar...",
+    "filter_description": "Pesquise por partidos, anos ou doadores",
+    "parties": "Partidos",
+    "years": "Anos",
+    "legislative_years": "Legislaturas",
+    "empty": "Nenhum resultado encontrado",
+    "donors": "Doadores"
+  },
+  "page_title": {
+    "years": {
+      "description": "{partial, select, true {Até o momento em {year}, {parties, plural, one {{formattedParties} partido em {country} recebeu} other {{formattedParties} partidos em {country} receberam}} {sum} de {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} acima de {minAmount}.} other {Em {year}, em {country}, {parties, plural, one {{formattedParties} partido recebeu} other {{formattedParties} partidos receberam}} um total de {sum} de {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} acima de {minAmount}.}}",
+      "largest_donation": "Maior doação: {amount} de {donor} para {party}.",
+      "top_parties": "Principais destinatários: {parties}.",
+      "overview": "Doações a partidos políticos em {country} ({year}) – Panorama anual e financiamento",
+      "changes": "Alterações recentes nas doações a partidos políticos em {country} em {year}",
+      "donors": "Lista de doadores de partidos políticos e maiores contribuintes em {country} ({year})",
+      "donors_description": "{partial, select, true {Até o momento em {year}, partidos políticos em {country} receberam {sum} de {donorCount, plural, one {{formattedDonorCount} doador} other {{formattedDonorCount} doadores}}.} other {Em {year}, partidos políticos em {country} receberam {sum} de {donorCount, plural, one {{formattedDonorCount} doador} other {{formattedDonorCount} doadores}}.}}",
+      "top_donors": "Maiores doadores: {donors}.",
+      "timeline": "Linha do tempo das doações a partidos políticos em {country} em {year}",
+      "origin": "Panorama geográfico das doações partidárias em {country} em {year}"
+    },
+    "party": {
+      "donors": "Lista de doadores e financiamento de {party} – {sum} ({country})",
+      "changes": "Alterações recentes nas doações para {party} ({country})",
+      "timeline": "Linha do tempo de financiamento e histórico de doações de {party} ({country})",
+      "origin": "Panorama geográfico das doações para {party} ({country})",
+      "description": "{party} ({country}): {sum} de {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} acima de {minimumAmount} desde {year}.",
+      "description_latest": "{partial, select, true {{party} ({country}) recebeu {yearSum} em doações até o momento em {year} e {sum} desde {firstYear}.} other {{party} ({country}) recebeu {yearSum} em doações em {year} e {sum} desde {firstYear}.}}",
+      "top_donors": "Maiores doadores: {donors}.",
+      "top_donors_year": "Maiores doadores em {year}: {donors}.",
+      "timeline_description": "Acompanhe as doações políticas declaradas e o histórico de financiamento de {party} em {country}. Explore marcos de receita acumulada, tendências ao longo do tempo e totais anuais.",
+      "changes_description": "Últimas doações políticas declaradas e atualizações de financiamento de {party} em {country}. Feed cronológico de contribuições recém-declaradas, datas de transação e valores divulgados.",
+      "origin_description": "Origem geográfica das doações políticas para {party} em {country}. Detalhamento transparente de contribuições regionais, estaduais e estrangeiras."
+    },
+    "donor": {
+      "overview": "{donor} – {sum} em doações políticas ({country})",
+      "description": "Veja para onde foram as doações políticas de {donor}. {sum} doados em {count, plural, one {{formattedCount} contribuição} other {{formattedCount} contribuições}} para {parties, plural, one {{formattedParties} partido} other {{formattedParties} partidos}} em {country} desde {minYear}."
+    }
+  },
+  "chart": {
+    "save_as_image": "Salvar como imagem",
+    "toggle_fullscreen": "Alternar tela cheia",
+    "reset_zoom": "Redefinir zoom",
+    "filtered": "Conjunto de dados filtrado"
+  },
+  "over_min_public_amount": "Doações acima de {amount}",
+  "over_threshold": "{type, select, count {Apenas partidos com ≥ {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}}} sum {Apenas partidos com ≥ {sum}} other {Apenas partidos com ≥ {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} ou ≥ {sum}}}",
+  "prelim_data": "{period} preliminar",
+  "common": {
+    "date": "Data",
+    "party": "Partido",
+    "donor": "Doador",
+    "amount": "Valor",
+    "anonymizedDonor": "Doador anonimizado",
+    "redactedDonor": "Doador omitido",
+    "donorToPartyByYear": "Doadores em {year}",
+    "country": "País",
+    "state": "Estado",
+    "summary": "Resumo",
+    "download_format": "Baixar {format}",
+    "view_source": "Ver fonte",
+    "donation_type": "Tipo de doação",
+    "donated_to": "Doado para {recipient}",
+    "entity_actions": {
+      "actions": "Ações da página",
+      "copy_link": "Copiar link",
+      "link_copied": "Link copiado",
+      "copy_id": "{kind, select, pty {Copiar ID do partido} dnr {Copiar ID do doador} other {Copiar ID da doação}}",
+      "id_copied": "{kind, select, pty {ID do partido copiado} dnr {ID do doador copiado} other {ID da doação copiado}}",
+      "copy_failed": "Falha ao copiar",
+      "how_it_works": "Como funcionam os IDs"
+    },
+    "open_donation": "Abrir página da doação"
+  },
+  "sort": {
+    "asc": "Ordenar em ordem crescente",
+    "desc": "Ordenar em ordem decrescente",
+    "clear": "Limpar ordenação"
+  },
+  "old_data_warning": {
+    "description": "Última doação: {date}.\nRegistros posteriores aguardam divulgação oficial."
+  },
+  "footer": {
+    "sources": "Fontes",
+    "build": "Atualizado em {date}",
+    "build_since": "Atualizado em {date}, desde {year}",
+    "published_by": "Conforme publicado por {source}",
+    "charts_license": "Gráficos licenciados sob <licenseLink>{license}</licenseLink> com <attribution>atribuição</attribution>"
+  },
+  "header": {
+    "home": "Página inicial",
+    "language_selection": "Seleção de idioma",
+    "country_selection": "Seleção de país"
+  },
+  "actions": {
+    "close": "Fechar",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "restart": "Reiniciar"
+  },
+  "donor_dialog": {
+    "title": "Informações do doador"
+  },
+  "root": {
+    "title": "Monitor de código aberto de doações a partidos políticos",
+    "subtitle": "Acompanhe e explore doações políticas em vários países. Entenda quem financia os partidos políticos e como o dinheiro circula pelo mundo.",
+    "enterprise": {
+      "title": "Enterprise API (Beta)",
+      "p0": "Precisa de acesso programático a mapeamentos de entidades entre diferentes registros? Estamos desenvolvendo uma REST API de alta disponibilidade com especificações OpenAPI, projetada para equipes institucionais de compliance e análise de risco."
+    },
+    "stats": {
+      "countries": "Países cobertos",
+      "parties": "Partidos políticos",
+      "donations": "Doações individuais",
+      "currencies": "Moedas monitoradas"
+    },
+    "countries": {
+      "title": "Explore doações políticas por país",
+      "subtitle": "Selecione um país para acessar registros detalhados de doações, dados de financiamento partidário e informações sobre doadores."
+    },
+    "biggest_donations": {
+      "title": "Maiores doações políticas e maiores doadores",
+      "text": "Explore as maiores contribuições políticas individuais e os maiores doadores acumulados registrados nos cadastros nacionais acompanhados pelo DonationWatch, com todos os valores convertidos para EUR. Financiamento público e subsídios estatais são excluídos para focar em contribuições privadas e corporativas.",
+      "single_donations_title": "Maiores doações individuais",
+      "single_donations_footer": "Classificado por transação individual",
+      "top_donors_title": "Maiores doadores acumulados",
+      "top_donors_footer": "Agregado em todos os registros",
+      "converted_to_eur": "Convertido para EUR",
+      "rates_as_of": "Taxas de câmbio (em {date}):"
+    },
+    "why": {
+      "title": "Por que a transparência nas doações políticas importa",
+      "p0": "A democracia depende de cidadãos bem informados. Ao tornar os dados de doações políticas acessíveis e fáceis de explorar, ajudamos as pessoas a entender as relações financeiras que moldam o cenário político. A transparência no financiamento político fortalece a confiança, amplia a prestação de contas e ajuda eleitores a tomar decisões informadas."
+    },
+    "open_source": {
+      "title": "Código aberto",
+      "p0": "O DonationWatch é de código aberto. Você pode explorar o código, relatar problemas ou contribuir no {github}."
+    }
+  },
+  "biggest_donations": {
+    "text": "Desde {minYear}, a maior doação individual divulgada em {country} chegou a {amount}, de {donor} para {party} em {year}. Em seguida vêm {others}.",
+    "list": "{amount} de {donor} para {receiver}"
+  },
+  "home": {
+    "most_recent": "Doações mais recentes",
+    "hero": {
+      "subtitle": "Monitor de doações a partidos políticos em {country}",
+      "subtitle_no_country": "Monitor de doações a partidos políticos",
+      "lead": "Desde {firstYear}, partidos políticos em {country} receberam {sum} em {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}} acima de {minimumAmount}."
+    },
+    "last_period": "Ano mais recente:",
+    "previous_period": "Doações do ano anterior.",
+    "what": {
+      "title": "O que é isto?",
+      "summary": "As doações partidárias são uma parte importante da política e um indicador relevante de apoio político.\n\nNosso objetivo é apresentar esses dados de forma clara e compreensível.",
+      "threshold": "Devido ao grande número de pequenos partidos políticos, acompanhamos apenas as doações para partidos que atingem um limite mínimo. O limite atual é de {type, select, count {{count, plural, one {{formattedCount} doação} other {{formattedCount} doações}}} sum {um total de {sum}} other {{count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} ou um total de {sum}}} em contribuições para o partido, independentemente do valor de cada doação individual.",
+      "no_donors": "Devido à legislação nacional, {country} não publica a identidade dos doadores políticos individuais. Por isso, exibimos os valores totais agregados auditados por partido em vez de registros individuais de transações. Recursos como \"Maiores doadores\" ou \"Busca de doadores\" estão desativados para esta região.",
+      "source": {
+        "austria": "Os dados utilizados aqui vêm do Tribunal de Contas da Áustria (Rechnungshof) e incluem todas as doações partidárias documentadas desde 2012.\n\nObservação: antes de 8 de julho de 2019, os partidos políticos precisavam declarar ao órgão doações individuais acima de 51.000 euros (até 2018, acima de 50.000 euros). Desde julho de 2019, o limite de divulgação passou a ser de 2.500 euros.\n\nOs dados dos partidos são normalmente atualizados a cada trimestre.",
+        "germany": "Os dados utilizados aqui vêm do Parlamento Federal Alemão (Bundestag) e incluem todas as doações partidárias acima de € 50.000 documentadas desde 2010 e acima de € 35.000 desde 5 de março de 2024.",
+        "switzerland": "Os dados utilizados aqui vêm do Controle Federal de Finanças da Suíça e incluem todas as doações políticas documentadas desde 2023.",
+        "netherlands": "As informações apresentadas aqui vêm do Governo dos Países Baixos e incluem todas as doações políticas registradas desde 2022 que superam € 1.000, conforme divulgado no relatório anual “Overzicht van giften aan politieke partijen en hun neveninstellingen”.\n\nPara o ano corrente, são incluídas apenas as doações superiores a € 10.000, com base no conjunto de dados “Overzicht substantiële giften aan politieke partijen”.\n\nObservação: algumas doações não possuem informação de data específica e, por isso, não aparecem em séries temporais ou outras visualizações baseadas em datas.\n\nAs doações declaradas para o SP e o GL podem parecer relativamente altas porque ambos os partidos exigem que seus parlamentares e dirigentes contribuam com uma parcela substancial de seus salários para o partido.",
+        "europeanunion": "Os dados apresentados aqui vêm da Autoridade para os Partidos Políticos Europeus e as Fundações Políticas Europeias (APPF) e abrangem todas as doações documentadas a partidos e fundações desde 2018. Devido à importância das fundações políticas europeias, acompanhamos e exibimos suas doações da mesma forma que as dos partidos políticos europeus.\n\nComo os dados oficiais não informam as datas exatas das transações, não há séries temporais ou visualizações semelhantes baseadas em datas.\n\nObserve que, no período anterior às eleições europeias de 2024 (de 6 de dezembro de 2023 a 10 de junho de 2024), vigoraram regras especiais de declaração de doações, com relatórios semanais e publicação rápida pela autoridade.\nDesde 10 de junho de 2024, apenas doações acima de 12.000 euros precisam ser declaradas imediatamente. As demais doações só ficam disponíveis após a entrega das demonstrações financeiras anuais.\n\nQuando divulgados pela APPF nos registros de doadores corporativos, os números de registro empresarial (como KBO belga, SIREN francês, IČO tcheco, KVK holandês, etc.) são extraídos, validados por dígito verificador e vinculados diretamente ao respectivo cadastro empresarial nacional oficial.",
+        "estonia": "Os dados utilizados aqui vêm do Comitê de Monitoramento de Financiamento Partidário da Estônia e incluem todas as doações políticas documentadas desde 2014 acima de 1 euro.\n\nOs partidos políticos na Estônia são obrigados a declarar suas receitas, incluindo as doações recebidas, trimestralmente.\nOs dados no site do comitê são atualizados nessa mesma periodicidade trimestral.",
+        "czechrepublic": "Os dados utilizados aqui vêm do Escritório de Controle da Administração de Partidos Políticos e Movimentos Políticos e incluem todas as doações políticas documentadas desde 2018 que superam 25 CZK.\n\nEsse escopo também abrange todas as contribuições para partidos ou movimentos políticos que tenham recebido mais de 100 doações individuais ou ultrapassado 1 milhão de CZK em doações totais, independentemente do valor de cada contribuição individual. Os dados são atualizados anualmente.\nA identificação do tipo de doador classifica o doador como Pessoa Física quando os campos firstName e lastName estão ambos preenchidos.",
+        "latvia": "Os dados utilizados aqui vêm do Escritório de Prevenção e Combate à Corrupção (KNAB) e incluem todas as contribuições políticas documentadas desde 2015 acima de € 1. Esse conjunto de dados abrange doações monetárias, doações em bens ou serviços, bem como taxas de filiação e mensalidades partidárias.",
+        "australia": "Os dados utilizados aqui vêm da Comissão Eleitoral Australiana (AEC), especificamente do conjunto de dados \"Donations Made Details\" publicado pelo órgão. Incluem todas as doações políticas documentadas desde 2014 acima de AUD 1.\n\nVale ressaltar que o conjunto de dados da AEC pode conter erros de digitação, o que pode fazer com que certas doações não sejam contabilizadas ou atribuídas corretamente a um partido específico devido a inconsistências no preenchimento. Além disso, as divulgações anuais da AEC são publicadas em 1º de fevereiro de cada ano, mas os dados não oferecem um retrato completo de todas as contribuições em razão do limite de divulgação de $ 15.000.\n\nOs tipos de doadores são classificados pela correspondência dos nomes dos doadores. Todos os principais sindicatos são mapeados manualmente para o tipo Sindicato. Empresas são identificadas pela presença de designações societárias específicas no nome do doador: 'Pty' (Proprietary), 'Ltd' no final do nome, 'Corporation' ou 'Corp'.",
+        "unitedkingdom": "Os dados utilizados aqui vêm da Comissão Eleitoral (Electoral Commission) e incluem todas as doações políticas documentadas desde 2010 acima de £ 1.000.\n\nO registro oficial da Comissão Eleitoral mapeia retroativamente todas as transações históricas para o nome oficial atual de cada partido. Como resultado, doações históricas feitas a partidos antes de uma mudança oficial de nome ou marca (como doações ao The Brexit Party antes de 2021) são exibidas sob o nome atual registrado da legenda (Reform UK).\n\nOs dados de doações são atualizados trimestralmente.",
+        "serbia": "Os dados utilizados aqui não vêm diretamente do governo, mas da organização sem fins lucrativos “Center for Investigative Journalism of Serbia” (“Centar za istraživačko novinarstvo Srbije” - CINS), que reuniu os dados de doações da Agência Anticorrupção da Sérvia.\n\nEsses dados incluem todas as doações políticas documentadas desde 2015.\n\nComo o conjunto de dados não fornece informações de data específica para cada doação individual, infelizmente não é possível exibir linhas do tempo ou outras visualizações baseadas em datas.",
+        "croatia": "Os dados utilizados aqui vêm da Comissão Eleitoral Estadual da República da Croácia (DIP) e incluem todas as doações políticas com valor monetário superior a € 1, documentadas desde 2019.\nO conjunto de dados utiliza apenas o último documento de doações publicado para cada ano de referência (conforme divulgado pelo portal izbori) para evitar duplicidades com versões anteriores do relatório do mesmo ano.\nTodas as doações são exibidas em euro, embora o conjunto de dados original utilize a kuna até 2024. As doações originalmente feitas em kuna são convertidas para euro usando taxas de câmbio aproximadas para cada semestre de 2019 a 2024: 1º semestre (0,1340; 0,1335; 0,1332; 0,1329; 0,1326) e 2º semestre (0,1341; 0,1338; 0,1334; 0,1327; 0,1328).",
+        "canada": "Os dados utilizados aqui vêm da Elections Canada e baseiam-se no conjunto de dados \"contributions as submitted\". Incluem todas as doações políticas com valor monetário superior a CAD 500, documentadas desde 2015. São incluídos todos os registros pertencentes ao relatório \"Statement of Contributions Received\" do evento eleitoral \"Annual\" destinados a \"Registered parties\".",
+        "georgia": "As informações apresentadas aqui vêm do Escritório Anticorrupção (ანტიკორუფციული ბიურო﻿) da Geórgia e incluem todas as doações políticas registradas desde 2011 acima de 1 GEL. O conjunto de dados abrange apenas contribuições classificadas como tipo #10 (doações monetárias) ou tipo #16 (doações monetárias feitas por pessoas jurídicas).",
+        "norway": "Os dados utilizados aqui vêm das publicações oficiais de financiamento partidário do Statistics Norway (SSB) e do portal Partifinansiering.no. Os totais exibidos agregam múltiplas entidades receptoras declaradas (como unidades centrais, regionais, locais e de juventude) em um único total por partido, mantendo o mapeamento original das receptoras disponível para transparência.\n\nO conjunto de dados da Noruega é atualizado anualmente, acompanhando a periodicidade das divulgações oficiais.",
+        "ukraine": "Os dados utilizados aqui vêm da Agência Nacional de Prevenção à Corrupção (NAZK), por meio do portal PolitData. Incluem todos os registros identificados como \"contribuições monetárias\" nos relatórios oficiais.\n\nNota sobre o escopo dos dados: esse total reflete apenas transferências financeiras diretas. Não inclui financiamento público destinado a partidos parlamentares nem contribuições não monetárias (doações em bens ou serviços).\n\nDevido à invasão russa em larga escala, a prestação de contas obrigatória dos partidos políticos foi suspensa do início de 2022 até o final de 2023 por motivos de segurança e logística. Após a adoção da Lei 3337-IX, os partidos passaram a enviar seus relatórios retroativos. Os dados de 2022–2025 continuam sendo atualizados à medida que a NAZK processa esses envios.",
+        "france": "Os dados utilizados aqui vêm da Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP) e incluem todas as doações políticas (em euros) registradas no campo \"Dons_de_personne_physique\".\n\nDiferentemente de outras regiões, os dados franceses são publicados como um total anual agregado por partido, e a identidade dos doadores individuais é protegida por leis de privacidade.",
+        "sweden": "Os dados utilizados aqui vêm do Kammarkollegiet, o registro oficial do governo sueco para financiamento partidário. Para oferecer um retrato fiel do apoio estritamente privado e de base (em SEK), esse agregado inclui contribuições diretas documentadas na Categoria 4 (\"Insamling av kontanter\") e na Categoria 5 (\"Bidrag\"). Transferências intrapartidárias, subsídios estatais e receitas de loterias foram excluídos especificamente para evitar dupla contagem e isolar com precisão as doações externas. Todos os dados são agrupados por filiação partidária (\"Partitillhörighet\").",
+        "finland": "Os dados utilizados aqui vêm do Escritório Nacional de Auditoria da Finlândia (Valtiontalouden tarkastusvirasto, VTV) e incluem as divulgações atualizadas de contribuições publicadas desde 2011. Um partido, uma associação partidária ou uma entidade vinculada deve declarar uma contribuição quando um mesmo doador doa ao menos € 1.500 em um ano civil (€ 2.000 desde julho de 2025). Contribuições menores não constam nos dados. Uma linha pode corresponder a uma parcela, portanto valores individuais podem ficar abaixo desse limite.\n\nO registro lista cada organização declarante separadamente: o partido, suas associações distritais e locais, suas organizações de juventude, mulheres e estudantes, e fundações ligadas ao partido. Cada organização é associada ao seu partido, e a doação indica a organização que a recebeu.\n\nPara evitar dupla contagem, transferências entre um partido e suas próprias associações são excluídas, assim como nas estatísticas do registro. O apoio de fundações e fundos ligados a um partido é incluído, pois o registro o contabiliza como contribuição. Recursos públicos, como repasses do Parlamento finlandês, de grupos parlamentares e da União Europeia, permanecem nos dados com o tipo de doador \"fundo público\", permitindo que os filtros os removam.\n\nO registro publica o mês da contribuição, mas não o dia. Todas as doações são, portanto, datadas no primeiro dia do respectivo mês. Nomes de organizações com mais de cerca de 60 caracteres são truncados na fonte. O tipo de doador é detectado pela forma jurídica no nome do doador (por exemplo, Oy, Ab, ry, rf, sr). Identificadores empresariais (Y-tunnus) são exibidos quando o registro publica um código válido. O arquivo do ano corrente é atualizado continuamente, e divulgações anteriores podem ser corrigidas posteriormente.",
+        "southafrica": "Os dados utilizados aqui vêm da Comissão Eleitoral da África do Sul (IEC) e incluem todas as declarações públicas de financiamento de partidos políticos (Seção 9(1)) desde 2021, incluindo envios válidos fora do prazo. Contribuições indiretas ao Multi-Party Democracy Fund e declarações duplicadas feitas pelo lado do doador (Seção 9(2)) são excluídas.\n\nNota sobre os limites: os partidos políticos eram obrigados a declarar doações superiores a ZAR 100.000 por doador ao ano até 1º de abril de 2024, quando o limite de divulgação legal foi elevado para ZAR 200.000.",
+        "unitedstates": "Os dados apresentados aqui vêm das exportações em massa da Federal Election Commission (FEC) e abrangem contribuições políticas documentadas desde 2016.\n\nDiferentemente de sistemas parlamentaristas, nos quais as doações seguem diretamente para as sedes nacionais dos partidos, o financiamento eleitoral federal dos EUA é descentralizado entre campanhas de candidatos, comitês partidários e comitês de gastos independentes. Para oferecer um retrato fiel das coalizões financeiras por trás de cada movimento, o DonationWatch consolida os principais veículos de financiamento em totais unificados por partido (\"Democratas\", \"Republicanos\" e \"Super PACs Bipartidários e Apartidários\"). Isso inclui:\n• Comitês partidários oficiais: comitês nacionais, de campanha no Congresso e estaduais (ex.: DNC, RNC, DSCC, NRSC, DCCC, NRCC)\n• Comitês autorizados de campanha de candidatos federais\n• Super PACs, Hybrid PACs e Joint Fundraising Committees (JFCs) politicamente alinhados (ex.: Senate Majority PAC, Future Forward, MAGA Inc., Senate Leadership Fund, Harris Victory Fund, Trump 47 Committee)\n• Super PACs apartidários e setoriais que apoiam candidatos de ambos os grandes partidos (ex.: Fairshake, United Democracy Project)\n\nPor que alguns PACs não são associados a um partido:\nComitês partidários oficiais e de candidatos informam uma filiação partidária declarada nos registros da FEC e são mapeados automaticamente. Super PACs e Hybrid PACs operam como entidades independentes, sem declaração formal de partido; o DonationWatch audita e mapeia continuamente todos os comitês relevantes que atingem US$ 5 milhões ou mais em receitas acumuladas. Grupos menores de pauta única, PACs corporativos e comitês abaixo desse patamar sem alinhamento claro permanecem sem mapeamento para evitar atribuições especulativas, e suas receitas ficam fora dos totais partidários.\n\nNormalização e escopo dos dados:\n• Valor mínimo: apenas contribuições de US$ 10.000 ou mais são acompanhadas. Como a lei federal limita doações diretas a candidatos (US$ 3.300 por eleição) e a contas tradicionais de PACs (US$ 5.000 por ano), esse corte isola as receitas de alto valor destinadas a comitês partidários, Joint Fundraising Committees (JFCs), Super PACs e contas ilimitadas de Hybrid PACs.\n• Organizações sem fins lucrativos 501(c)(4) (\"Dark Money\"): contribuições de organizações de bem-estar social 501(c)(4) (ex.: Future Forward USA Action, One Nation) para Super PACs são registradas como receitas organizacionais (ORG), pois essas entidades não divulgam seus doadores originais à FEC.\n• Remoção de duplicidades: contribuições a JFCs são registradas no recebimento inicial, enquanto distribuições internas e registros de atribuição são descartados. Repasses por plataformas intermediárias (WinRed, ActBlue) e transferências entre comitês monitorados são excluídos para que os recursos sejam contados apenas uma vez.\n• Exclusões: reembolsos são deduzidos dos totais dos doadores. Autofinanciamento de candidatos (empréstimos e contribuições pessoais) e receitas operacionais (juros, dividendos, venda de ativos) são excluídos.",
+        "brazil": "Os dados utilizados aqui vêm do Portal de Dados Abertos do Tribunal Superior Eleitoral (TSE) e abrangem as prestações de contas anuais dos partidos políticos (Prestação de Contas Partidárias) desde 2017. Embora o TSE publique contribuições privadas de qualquer valor, o DonationWatch exibe doações e contribuições individuais de pelo menos R$ 5.000 por transação nos diretórios partidários nacionais, estaduais e municipais.\n\nDoações de empresas a partidos políticos são proibidas no Brasil desde 2015; assim, o financiamento privado consiste em contribuições de pessoas físicas (incluindo doações monetárias, doações em bens ou serviços, financiamento coletivo e contribuições de filiados ou parlamentares). Recursos públicos (Fundo Partidário e Fundo Especial de Financiamento de Campanha), transferências intrapartidárias, receitas que não são doações (como rendimentos bancários ou estornos) e erros de preenchimento em que o CPF de 11 dígitos do doador foi lançado no campo de valor são excluídos. Nomes históricos de partidos resultantes de renomeações e fusões são mapeados para as legendas sucessoras. As prestações de contas dos anos mais recentes permanecem como dados preliminares enquanto as auditorias e atualizações do TSE ainda estão em andamento.",
+        "italy": "Os dados utilizados aqui vêm da Câmara dos Deputados da Itália (Camera dei deputati) e incluem todas as contribuições políticas documentadas desde 2021, nos termos do Artigo 5 do Decreto-Lei 149/2013 e da Lei 3/2019, que superam € 500 por doador ao ano. O conjunto de dados abrange tanto doações monetárias quanto doações em bens ou serviços a partidos políticos registrados, fundações políticas e associações, transmitidas por representantes legais ao Parlamento.\n\nMetodologia e ressalvas dos dados: os representantes legais enviam as declarações mensalmente à Câmara dos Deputados, e os registros em PDF publicados são atualizados periodicamente ao longo do ano. Como alguns tesoureiros partidários reenviam meses anteriores ao transmitir um novo lote, registros datados com o mesmo doador, partido, data e valor em datas de envio diferentes passam por remoção de duplicidades, enquanto lançamentos marcados como cancelados (\"annullata\"), reembolsados (\"restituita\") ou enviados por engano (\"invio errato\") nas anotações oficiais são excluídos. Federações partidárias regionais, provinciais e locais são consolidadas em seu partido nacional, e apenas entidades receptoras com pelo menos € 100.000 em contribuições acumuladas são acompanhadas. Os totais por partido são, portanto, maiores do que números que consideram apenas a organização partidária nacional. Transferências entre um partido e suas próprias federações ou comitês, assim como repasses estatais da destinação fiscal 2x1000, são excluídos. Quando uma declaração informa apenas o ano da contribuição sem uma data exata no calendário, o registro é incluído nos totais anuais. Os tipos de doadores (Empresa vs. Pessoa Física) são inferidos a partir de sufixos societários e organizacionais (como S.p.A., S.r.l., S.a.s., S.n.c., cooperativas, fundações e associações)."
+      },
+      "source_link": "Fonte oficial"
+    },
+    "list": {
+      "subtitle": "Legislaturas",
+      "title": "Legislaturas anteriores",
+      "summary": "Nosso panorama de legislaturas reúne todas as doações ao longo de toda uma legislatura. Clique em um cartão para acessar a legislatura correspondente."
+    },
+    "years": {
+      "title": "Panorama anual de doações partidárias",
+      "subtitle": "Valores agregados ao longo dos anos",
+      "more": "Ver todos os anos restantes",
+      "summary": "Explore nosso panorama anual de doações partidárias, que resume todas as contribuições de cada ano. Clique em um cartão para ver o detalhamento anual."
+    },
+    "parties": {
+      "title": "Doações partidárias",
+      "subtitle": "Detalhes por partido",
+      "more": "Ver todos os partidos restantes",
+      "summary": "Explore nosso panorama de doações partidárias, que agrega todas as contribuições para cada partido. Clique em um cartão para acessar os detalhes das doações."
+    },
+    "donors": {
+      "title": "Doações por doador",
+      "subtitle": "Detalhes por doador",
+      "summary": "Explore nosso panorama de doadores, destacando os maiores contribuidores financeiros desde {minYear}. Clique em um doador para ver os detalhes de suas contribuições."
+    }
+  },
+  "stacked_years": {
+    "title": "Valor das doações por ano",
+    "subtitle": "Soma agregada das contribuições publicadas em {country}, por ano, de {years}.",
+    "preliminary": "Barras tracejadas indicam dados preliminares sujeitos a novas atualizações de divulgação."
+  },
+  "years": {
+    "title": "Doações partidárias",
+    "subtitle": "Soma acumulada das doações publicadas para cada partido em {country}, {years}.",
+    "goto_year": "Ir para o ano {year}",
+    "no_date_omitted": "Exclui {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} ({sum}) em que a fonte informou apenas o ano.",
+    "no_data": {
+      "title": "Nenhum dado disponível",
+      "summary": "Ainda não temos dados de doações para {year}.",
+      "last_year": "Como alternativa, confira os dados de {year}."
+    }
+  },
+  "overview": {
+    "title": "Visão geral",
+    "detail": {
+      "title": "Doações a partidos políticos em {country}, {years}",
+      "lead": "{partial, select, true {Até o momento em {years}, em {country}, {partyCount, plural, one {{formattedPartyCount} partido recebeu} other {{formattedPartyCount} partidos receberam}} {sum} de {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}} acima de {minimumAmount}.} other {Em {years}, em {country}, {partyCount, plural, one {{formattedPartyCount} partido recebeu} other {{formattedPartyCount} partidos receberam}} {sum} de {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}} acima de {minimumAmount}.}}",
+      "biggest": "{count, plural, one {A maior doação individual foi {donations}.} other {As maiores doações individuais foram {donations}.}}",
+      "donation_item": "{amount} de {donor} para {party} ({date})",
+      "most_donations": "{party} recebeu o maior número de doações, com um total de {count, plural, one {{formattedCount} contribuição} other {{formattedCount} contribuições}}, somando {sum}.",
+      "highest_sum": "Os 5 partidos com o maior total de doações são {parties}.",
+      "toc_title": "Principais partidos"
+    },
+    "scatter": {
+      "title": "Distribuição das doações",
+      "subtitle": "Doações individuais para cada partido por valor e frequência em {country}, de {years}. Traçado em escala logarítmica para mostrar a distribuição entre diferentes ordens de magnitude.",
+      "summary": "A visão geral da distribuição das doações partidárias oferece uma análise sucinta de como as doações se distribuem entre os partidos políticos. No gráfico de dispersão, cada ponto representa um partido: o eixo x indica os valores das doações e o tamanho do ponto reflete a frequência.",
+      "span": "O partido {biggestSpanParty} registrou a maior amplitude de doações, com uma diferença de {biggestSpanAmount} entre a menor e a maior doação."
+    },
+    "pie": {
+      "title": "Distribuição das doações partidárias",
+      "subtitle": "Total de doações publicadas para cada partido, {country}, {years}."
+    }
+  },
+  "changes": {
+    "title": "Alterações",
+    "description": "Explore uma tabela detalhada das doações a partidos políticos em {country} em {year}, com apenas contribuições acima de {minAmount}, ordenadas por data da transação, com informações de doador e valor.",
+    "detail": {
+      "title": "Doações partidárias por data da transação",
+      "summary": "Esta página exibe uma lista de doações partidárias ordenadas pela data da transação, com as mais recentes no topo. Apresenta o valor recebido por cada partido e os respectivos doadores.",
+      "toc_title": "Por data da transação"
+    }
+  },
+  "donors": {
+    "title": "Doadores",
+    "description": "Veja a lista completa de doadores de {year} para partidos políticos em {country}. Descubra quem mais doou e quanto cada um contribuiu.",
+    "detail": {
+      "title": "Contribuições de doadores para partidos políticos",
+      "heading": "Doadores para partidos políticos em {country}, {years}",
+      "lead": "{partial, select, true {Até o momento em {years}, partidos políticos em {country} receberam {sum} em {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}} acima de {minimumAmount}.} other {Em {years}, partidos políticos em {country} receberam {sum} em {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}} acima de {minimumAmount}.}}",
+      "lead_donors": "{donorCount, plural, one {Os recursos vieram de {formattedDonorCount} doador.} other {Os recursos vieram de {formattedDonorCount} doadores.}}",
+      "lead_top_donors": "{count, plural, one {O maior doador foi {donors}.} other {Os maiores doadores foram {donors}.}}",
+      "subtitle": "Total de contribuições publicadas por doadores individuais para cada partido político em {country}, {years}.",
+      "summary": "O Treemap visualiza as doações partidárias de forma estruturada. O nível superior mostra os doadores individuais, representados por retângulos de tamanho proporcional ao valor total doado.",
+      "summary2": "Dentro de cada doador há retângulos menores representando os respectivos partidos destinatários. Essa disposição hierárquica oferece uma visão rápida da distribuição das doações e mostra de imediato quantos partidos cada doador apoiou.",
+      "unique_donors": "O número de doadores distintos em {years} é de {count, plural, one {{formattedCount} doador} other {{formattedCount} doadores}}.",
+      "biggest_donor": "O maior valor total doado, de {amount}, veio de {donor}.",
+      "most_donations": "Com {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} (valor total: {sum}), {donor} lidera a lista de doadores individuais mais frequentes.",
+      "most_unique_parties": "{donor} fez doações para um total de {count, plural, one {{formattedCount} partido} other {{formattedCount} partidos diferentes}} (valor total: {sum}), apresentando a maior diversidade de destinatários.",
+      "top_3": "Em {years}, {count, plural, one {o maior doador é {donors}} other {os {formattedCount} maiores doadores são {donors}}}.",
+      "toc_title": "Visão geral dos doadores"
+    },
+    "list": {
+      "title": "Principais doadores individuais por total de contribuições",
+      "p0": "Esta seção apresenta um ranking de todos os doadores individuais nos anos selecionados, ordenado pela soma acumulada de suas doações publicadas, destacando quem mais contribuiu.",
+      "toc_title": "Principais doadores"
+    },
+    "sankey": {
+      "title": "Diagrama de Sankey"
+    },
+    "histogram": {
+      "title": "Distribuição de doadores por número de destinatários únicos",
+      "subtitle": "Número de partidos políticos distintos que receberam contribuições publicadas de doadores individuais em {country}, {years}.",
+      "p0": "Este gráfico mostra como os doadores individuais distribuem suas contribuições entre os partidos políticos, indicando se costumam concentrar o apoio em um único partido ou dividi-lo entre vários ao longo do tempo.",
+      "p1": "Em {years}, o maior número de partidos diferentes apoiados por um único doador foi {formattedMax}. {donors, plural, one {Apenas {formattedDonors} doador contribuiu} other {Apenas {formattedDonors} doadores contribuíram}} para {max, plural, one {{formattedMax} partido} other {{formattedMax} partidos}}. Em média, cada doador apoiou {mean, plural, one {{formattedMean} partido} other {{formattedMean} partidos}} (mediana: {median}).",
+      "p2": "Com {formattedSinglePartyDonors} de um total de {totalDonors, plural, one {{formattedTotalDonors} doador} other {{formattedTotalDonors} doadores}}, {percentage} dos doadores contribuíram para apenas um partido.",
+      "tooltip": "{donors, plural, one {{formattedDonors} doador} other {{formattedDonors} doadores}} • {parties, plural, one {{formattedParties} partido único} other {{formattedParties} partidos únicos}}",
+      "item": "{donors, plural, one {{formattedDonors} doador doou} other {{formattedDonors} doadores doaram}} para {parties, plural, one {{formattedParties} partido} other {{formattedParties} partidos}}",
+      "toc_title": "Destinatários por doador"
+    }
+  },
+  "timeline": {
+    "title": "Linha do tempo",
+    "description": "Veja a linha do tempo de todas as doações a partidos políticos em {country} em {years}, com totais mensais e tendências ao longo dos anos.",
+    "year_resolution_note": "Esta visualização é padronizada em resolução anual porque alguns registros nesse período informam apenas o ano da contribuição. Para garantir uma comparação completa e precisa sem usar datas estimadas, todos os dados são agregados por ano.",
+    "detail": {
+      "title": "Linha do tempo das doações a partidos políticos",
+      "summary": "Use o gráfico de linhas interativo abaixo para acompanhar o histórico de doações de cada partido político ao longo do tempo. O eixo x representa as datas e o eixo y mostra o valor doado. Cada partido político é representado por uma linha distinta que cresce a cada doação.",
+      "toc_title": "Linha do tempo"
+    },
+    "days": "Em {country}, ao longo de {years}, foram registradas doações em {count, plural, one {{formattedCount} dia distinto} other {{formattedCount} dias distintos}}."
+  },
+  "per_year_party": {
+    "title": "Doações para {party} por ano",
+    "subtitle": "Soma anual das doações publicadas para {party} em {country}, {years}."
+  },
+  "per_month": {
+    "title": "Doações por mês",
+    "subtitle": "Soma mensal das doações publicadas para cada partido em {country}, {years}.",
+    "description": "Este gráfico de barras empilhadas mostra os dados mensais de doações para diversos partidos políticos. O eixo x apresenta os meses, o eixo y representa a soma das doações e cada barra é segmentada por cor para exibir as contribuições de cada partido, facilitando a comparação dentro de cada mês e entre meses.",
+    "highest_sum": "{month} registrou o maior total de doações, com {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} somando {sum}.",
+    "most_months": "{party} recebeu doações em {count, plural, one {{formattedCount} mês} other {{formattedCount} meses}}, o maior número de meses com contribuições entre todos os partidos.",
+    "month_most_donations": "O mês com o maior número de doações foi {month}, que recebeu um total de {count, plural, one {{formattedCount} doação individual} other {{formattedCount} doações individuais}}."
+  },
+  "per_year": {
+    "title": "Doações por ano",
+    "subtitle": "Soma anual das doações publicadas para cada partido em {country}, {years}.",
+    "description": "Este gráfico de barras empilhadas mostra os dados anuais de doações para diversos partidos políticos. O eixo x apresenta os anos, o eixo y representa a soma das doações e cada barra é segmentada por cor para exibir as contribuições de cada partido, facilitando a comparação dentro de cada ano e entre anos."
+  },
+  "party": {
+    "donors": {
+      "title": "Doadores de {party}",
+      "subtitle": "Total de contribuições publicadas por doadores individuais para {party} em {country}.",
+      "summary": "Esta página apresenta todas as doações divulgadas oficialmente acima de {minSum} para {party} desde {minYear}, agrupadas por doador para mostrar o total de contribuições ao longo do tempo. Todos os valores baseiam-se em divulgações oficiais publicadas por {source}, exibidos em um treemap para comparação visual e em uma lista expansível com as transações correspondentes.",
+      "latest_year": "{partial, select, true {Até agora em {year}, {party} recebeu {sum} em {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}}.} other {Em {year}, {party} recebeu {sum} em {count, plural, one {{formattedCount} doação divulgada} other {{formattedCount} doações divulgadas}}.}}",
+      "latest_year_total": "{partial, select, true {Até agora em {year}, {party} recebeu {sum} em doações divulgadas.} other {Em {year}, {party} recebeu {sum} em doações divulgadas.}}",
+      "latest_year_donors": "{partial, select, true {{count, plural, one {Seu maior doador em {year} é {donors}.} other {Seus maiores doadores em {year} são {donors}.}}} other {{count, plural, one {Seu maior doador em {year} foi {donors}.} other {Seus maiores doadores em {year} foram {donors}.}}}}",
+      "all_time_total": "Desde {firstYear}, {party} recebeu {sum} no total."
+    },
+    "donor_list": {
+      "title": "Maiores doadores de {party} por total de contribuições",
+      "p0": "Explore as entidades e pessoas que contribuíram para {party}. Esta lista é ordenada pelo valor acumulado doado, mostrando tanto a soma total quanto o percentual do financiamento geral do partido. Você pode expandir qualquer item para ver o histórico cronológico completo das doações individuais desse doador.",
+      "toc_title": "Maiores doadores"
+    },
+    "donor_types": {
+      "title": "Tipos de doadores",
+      "treemap": {
+        "title": "Tipos de doadores de {party}",
+        "description": "Total de contribuições publicadas para {party} em {country} por tipo de doador."
+      },
+      "p0": "Estes gráficos agrupam as doações políticas declaradas por tipo de doador (por exemplo, pessoas físicas, empresas e recursos públicos). A visão anual mostra quanto cada tipo de doador contribuiu por ano. O treemap dimensiona cada bloco pelo total no período selecionado e destaca os maiores contribuintes em cada categoria.",
+      "p1": "As doações para {party} nesta visualização vêm de {count, plural, one {{formattedCount} tipo de doador} other {{formattedCount} tipos distintos de doadores}}.",
+      "p2": "Abaixo dos gráficos, os tipos de doadores são classificados pelo total de contribuições, do maior para o menor:",
+      "answer": {
+        "type": "{type, select, 1 {pessoas físicas} 2 {empresas} 3 {sindicatos} 4 {recursos públicos} 5 {associações sem personalidade jurídica} 6 {partidos políticos registrados} 7 {fundos fiduciários} 8 {sociedades beneficentes} 9 {sociedades de responsabilidade limitada} 10 {cooperativas de crédito imobiliário} 11 {entidades sem fins lucrativos} 12 {doadores anonimizados} other {outros doadores}}",
+        "all_time": "Desde {firstYear}, {party} recebeu {sum} de {type} ({share} das doações declaradas).",
+        "with_year": "Desde {firstYear}, {party} recebeu {sum} de {type} ({share} das doações declaradas), incluindo {yearSum} ({yearShare}) em {year}.",
+        "top_donor": "O maior desses doadores em {year} foi {donor} ({sum})."
+      },
+      "per_year": {
+        "title": "Doações para {party} por tipo de doador por ano",
+        "description": "Contribuições publicadas para {party} em {country} por ano, divididas por tipo de doador.",
+        "incomplete_year": "ano incompleto",
+        "total": "Total: {sum}"
+      },
+      "tabs": {
+        "per_year": "Por ano",
+        "treemap": "Treemap"
+      }
+    },
+    "donation_types": {
+      "title": "Tipos de doação",
+      "treemap": {
+        "title": "Tipos de doação de {party}",
+        "description": "Total de contribuições publicadas para {party} em {country} por tipo de doação."
+      },
+      "p0": "As contribuições políticas para {party} são categorizadas por tipo de doação para dar transparência à forma como o partido é financiado.",
+      "all_single": "Todas as contribuições registradas para {party} foram recebidas como {type}, somando {amount} ({percentage}) em {count, plural, one {{formattedCount} registro documentado} other {{formattedCount} registros documentados}}.",
+      "largest_share": "A maior parcela do financiamento foi recebida como {type}, representando {amount} ({percentage} de todas as contribuições).",
+      "remaining_share": "As demais contribuições foram recebidas como {types}.",
+      "summary_item": "{amount} ({percentage}) como {type}",
+      "treemap_guide": "O treemap interativo destaca o peso relativo de cada canal de doação, com retângulos internos representando os maiores doadores individuais de cada categoria. Abaixo está o ranking completo por valor total:"
+    },
+    "qa": {
+      "sum": {
+        "q": "Quanto {party} recebeu em doações?",
+        "a": "{party} recebeu {sum} no total em {count, plural, one {{formattedCount} doação documentada} other {{formattedCount} doações documentadas}}."
+      },
+      "top_donors": {
+        "q": "Quem financia {party} e quem são seus maiores doadores?",
+        "a": "Os maiores doadores de {party} são: {donors}."
+      },
+      "largest_singular": {
+        "q": "Qual foi a maior doação individual para {party}?",
+        "a": "A maior doação individual foi de {amount}, feita por {donor} em {date}."
+      },
+      "biggest_overall": {
+        "q": "Quem é o maior doador geral de {party}?",
+        "a": "O maior doador geral de {party} é {donor}, com doações totais de {sum}."
+      },
+      "frequent_donor": {
+        "q": "Quem fez mais doações para {party}?",
+        "a": "{donor} fez o maior número de doações para {party}, com {count, plural, one {{formattedCount} doação} other {{formattedCount} doações distintas}} somando {sum}."
+      }
+    },
+    "overview": {
+      "title": "Visão geral das doações de {party}"
+    },
+    "changes": {
+      "detail": {
+        "title": "Doações de {party} por data da transação",
+        "summary": "Esta página exibe a lista de doações para {party} ordenadas pela data da transação, com as contribuições mais recentes no topo. Traz detalhes sobre o valor recebido por {party} e os respectivos doadores.",
+        "toc_title": "Por data da transação"
+      }
+    },
+    "timeline": {
+      "chart_title": "Doações para {party}",
+      "subtitle": "Soma acumulada das doações publicadas para {party} em {country}.",
+      "detail": {
+        "title": "Linha do tempo das doações de {party}",
+        "summary": "Linha do tempo interativa que acompanha doações e contribuições declaráveis para {party} ao longo dos anos. Compare marcos históricos de arrecadação, tendências anuais e o crescimento acumulado do financiamento.",
+        "per_year": "O valor total de doações recebidas por {party} varia a cada ano. Abaixo está o histórico anual dos valores declarados pelo partido, somando todas as contribuições declaráveis e apoios financeiros de cada ano:"
+      }
+    },
+    "committees": {
+      "title": "Comitês contribuintes e PACs",
+      "treemap": {
+        "title": "Comitês que financiam {party}",
+        "subtitle": "Distribuição das contribuições por comitê recebedor"
+      },
+      "p0": "Os recursos de {party} estão distribuídos por {count, plural, one {{formattedCount} comitê registrado} other {{formattedCount} comitês registrados}}, incluindo comitês partidários, fundos conjuntos de campanha e Super PACs independentes. No total, {amount} foram recebidos por meio desses comitês.",
+      "top_intro": "Abaixo estão os maiores comitês contribuintes:"
+    },
+    "interests": {
+      "title": "Setores e grupos de lobby",
+      "intro": "Muitos doadores políticos em {country} atuam em mais de um setor. Este detalhamento agrupa as doações para {party} por área temática e setor, diferenciando empresas individuais de grupos multissetoriais.",
+      "explainer": {
+        "summary": "Como ler este gráfico: empresas diretas vs. grupos multissetoriais",
+        "direct_label": "Empresas diretas:",
+        "direct_text": "Empresas cuja atividade principal está naquele setor (por exemplo, uma mineradora, um banco ou uma operadora de jogos). Exibidas como blocos sólidos no gráfico e isoladas quando \"Apenas empresas diretas\" está ativado.",
+        "multisector_label": "Grupos multissetoriais e associações setoriais:",
+        "multisector_text": "Associações de classe ou conglomerados que representam vários setores ao mesmo tempo (por exemplo, associações hoteleiras atuantes em hotelaria, jogos e bebidas alcoólicas). Exibidos com padrão listrado no gráfico e incluídos junto às empresas diretas quando \"Apenas empresas diretas\" está desativado.",
+        "domains_label": "Áreas temáticas amplas vs. setores específicos:",
+        "domains_text": "Com \"Agrupar por domínio\" ativado, os 24 setores específicos são reunidos em 6 áreas temáticas amplas. Clique em qualquer área abaixo para expandir seus setores, ou clique em uma área no gráfico para aproximar."
+      },
+      "switches": {
+        "direct_only": "Apenas empresas diretas",
+        "group_by_domain": "Agrupar por domínio"
+      },
+      "summary": {
+        "exposure": "Do total de {total} em doações para {party}, {tracked} ({percent}) vêm de doadores ligados a pelo menos um setor ou grupo de interesse monitorado.",
+        "core": "Do total de {total} em doações para {party}, {tracked} ({percent}) vêm de empresas diretas cuja atividade principal pertence a um setor monitorado.",
+        "top_exposure_one": "O maior setor vinculado é {item}.",
+        "top_exposure_many": "Os maiores setores vinculados são {items}.",
+        "top_core_one": "Considerando apenas empresas diretas, o maior setor é {item}.",
+        "top_core_many": "Considerando apenas empresas diretas, os maiores setores são {items}.",
+        "exposure_years": "Do total de {total} em doações em {years}, {tracked} ({percent}) vêm de doadores ligados a pelo menos um setor ou grupo de interesse monitorado.",
+        "core_years": "Do total de {total} em doações em {years}, {tracked} ({percent}) vêm de empresas diretas cuja atividade principal pertence a um setor monitorado."
+      },
+      "show_top": "Mostrar os 10 principais setores",
+      "show_all": "Mostrar todos os {count, plural, one {{formattedCount} setor ativo} other {{formattedCount} setores ativos}}",
+      "note": {
+        "prefix": "Nota: As marcações de setor são uma camada adicional aplicada sobre as divulgações oficiais.",
+        "exposure": "Doadores multissetoriais aparecem em cada setor que representam, portanto os valores por setor se sobrepõem e não devem ser somados; os totais por área temática contam cada doador uma única vez.",
+        "core": "Empresas com atividade principal em mais de um setor podem aparecer em vários setores; os totais por área temática contam cada doador uma única vez.",
+        "share": "Os percentuais mostram a participação de cada grupo no total de doações para {party}.",
+        "methodology_link": "Ver todas as categorias na metodologia",
+        "share_years": "Os percentuais mostram a participação de cada grupo no total de doações em {years}."
+      },
+      "chart": {
+        "title": "{party}: Setores e grupos de lobby",
+        "subtitle_grouped_exposure": "Doações agrupadas por área temática, setor e doador, em comparação com doações não categorizadas",
+        "subtitle_grouped_core": "Empresas diretas por área temática e setor, em comparação com todas as demais doações",
+        "subtitle_flat_exposure": "Doações agrupadas por setor e doador, em comparação com doações não categorizadas",
+        "subtitle_flat_core": "Empresas diretas por setor, em comparação com todas as demais doações",
+        "footer_note": "Categorização assistida por IA",
+        "legend_solid_label": "Preenchimento sólido:",
+        "legend_solid_text": "Empresa direta",
+        "legend_striped_label": "Padrão listrado:",
+        "legend_striped_text": "Grupo multissetorial / associação",
+        "uncategorized": "Outros / doadores não categorizados",
+        "uncategorized_donor": "Outro / doador não categorizado",
+        "uncategorized_hint": "Ainda não vinculado a nenhum setor ou grupo de interesse monitorado.",
+        "uncategorized_desc": "Doações de pessoas físicas, empresas locais e grupos não vinculados a um setor monitorado.",
+        "tooltip_direct_business": "Empresa direta",
+        "tooltip_multisector": "Grupo multissetorial / associação",
+        "tooltip_share_of": "Participação em {category}:",
+        "tooltip_share_uncategorized": "Participação em não categorizados:",
+        "tooltip_share_party": "Participação nas doações do partido:",
+        "tooltip_share_total_pct": "{amount} ({percent}% do total de doações do partido)",
+        "tooltip_donations": "Doações:",
+        "tooltip_donors": "Doadores:",
+        "tooltip_direct_businesses": "Empresas diretas:",
+        "tooltip_multisector_bodies": "Grupos multissetoriais / associações:",
+        "tooltip_solid_hint": "Preenchimento sólido: atividade principal neste setor.",
+        "tooltip_striped_hint": "Padrão listrado: grupo multissetorial ou associação atuante em várias áreas.",
+        "title_years": "{country} ({years}): Setores e grupos de lobby",
+        "tooltip_share_total": "Participação no total de doações:"
+      },
+      "intro_years": "Muitos doadores políticos em {country} atuam em mais de um setor. Este detalhamento agrupa as doações em {years} por área temática e setor, diferenciando empresas individuais de grupos multissetoriais."
+    },
+    "donor_concentration": {
+      "title": "Quão dependente {party} é de poucos grandes doadores?",
+      "chart_title": "{count, plural, one {Maior doador ({formattedCount})} other {{formattedCount} maiores doadores}} de {party}",
+      "chart_subtitle": "Doadores identificados ordenados por valor total, com sua participação acumulada no total de doações divulgadas.",
+      "intro": "Um partido que depende de poucos grandes doadores pode ficar mais vulnerável à influência deles. Este gráfico classifica {count, plural, one {o maior doador identificado ({formattedCount})} other {os {formattedCount} maiores doadores identificados}} de {party} e mostra sua participação acumulada no total de doações divulgadas.",
+      "top_donor": "O maior doador identificado de {party}, {donor}, contribuiu com {amount} ({share} de todas as doações divulgadas).",
+      "top_groups_5_and_10": "Os 5 maiores doadores responderam por {top5Share}, e os 10 maiores por {top10Share}.",
+      "top_groups_5": "Os 5 maiores doadores responderam por {top5Share}.",
+      "half_reached": "{half, plural, one {{formattedHalf} de {total, plural, one {{formattedTotal} doador identificado} other {{formattedTotal} doadores identificados}} respondeu por metade de todas as doações divulgadas.} other {{formattedHalf} de {total, plural, one {{formattedTotal} doador identificado} other {{formattedTotal} doadores identificados}} responderam juntos por metade de todas as doações divulgadas.}}",
+      "half_not_reached": "Nenhum grupo de doadores identificados somou metade de todas as doações divulgadas.",
+      "chart": {
+        "amount": "Valor por doador",
+        "share": "Participação acumulada das doações divulgadas",
+        "donor_rank": "Posição do doador",
+        "other_donors": "{count, plural, one {{formattedCount} outro doador identificado} other {{formattedCount} outros doadores identificados}}",
+        "unnamed": "Doações anônimas e pequenas doações agrupadas",
+        "share_up_to_here": "Participação acumulada incluindo doadores maiores: {share}"
+      },
+      "chart_subtitle_without_public_funds": "Doadores identificados ordenados por valor total, com sua participação acumulada no total de doações divulgadas (excluindo recursos públicos).",
+      "intro_without_public_funds": "Um partido que depende de poucos grandes doadores pode ficar mais vulnerável à influência deles. Este gráfico classifica {count, plural, one {o maior doador identificado ({formattedCount})} other {os {formattedCount} maiores doadores identificados}} de {party} e mostra sua participação acumulada no total de doações divulgadas (excluindo recursos públicos).",
+      "toc_title": "Concentração de doadores"
+    },
+    "donor_churn": {
+      "title": "{party} retém seus doadores ou depende de novos?",
+      "chart_title": "Doadores novos, recorrentes e perdidos de {party} por ano",
+      "chart_subtitle": "Doadores identificados por ano, excluindo doações anônimas e pequenas doações agrupadas. Uma barra hachurada indica um ano incompleto.",
+      "intro": "{party} atrai novos doadores a cada ano ou depende dos mesmos apoiadores? Este gráfico divide os doadores identificados por ano. Acima da linha, de baixo para cima: doadores que também doaram no ano anterior, doadores que retornaram após uma pausa e doadores estreantes. Abaixo da linha: doadores do ano anterior que não voltaram a doar.",
+      "needs_two_years": "Comparar doadores novos e recorrentes exige doações divulgadas para {party} em pelo menos dois anos.",
+      "since_first_year": "{count, plural, one {Desde {year}, {formattedCount} doador identificado fez uma doação divulgada para {party} pela primeira vez.} other {Desde {year}, {formattedCount} doadores identificados fizeram uma doação divulgada para {party} pela primeira vez.}}",
+      "avg_retention": "Em média, {share} dos doadores de um ano voltaram a doar no ano seguinte.",
+      "came_back_total": "{count, plural, =1 {Uma vez, um doador retornou após uma pausa de um ano ou mais.} one {{formattedCount} vez, um doador retornou após uma pausa de um ano ou mais.} other {{formattedCount} vezes, um doador retornou após uma pausa de um ano ou mais.}}",
+      "last_year_new": "{count, plural, one {Em {year}, {formattedCount} doador contribuiu para {party} pela primeira vez, somando {amount} ({share} do financiamento de doadores identificados naquele ano).} other {Em {year}, {formattedCount} doadores contribuíram para {party} pela primeira vez, somando {amount} ({share} do financiamento de doadores identificados naquele ano).}}",
+      "last_year_stayed": "{count, plural, one {{formattedCount} doador também doou em {prevYear}, contribuindo com {amount}.} other {{formattedCount} doadores também doaram em {prevYear}, contribuindo com {amount}.}}",
+      "last_year_came_back": "{count, plural, one {{formattedCount} doador retornou após uma pausa, contribuindo com {amount}.} other {{formattedCount} doadores retornaram após uma pausa, contribuindo com {amount}.}}",
+      "last_year_lost": "{count, plural, one {{formattedCount} doador de {prevYear} não voltou a doar.} other {{formattedCount} doadores de {prevYear} não voltaram a doar.}}",
+      "last_year_biggest_new": "O maior doador estreante foi {donor}, com {amount}.",
+      "most_new": "{count, plural, one {O maior número de novos doadores ocorreu em {year} ({formattedCount} doador).} other {O maior número de novos doadores ocorreu em {year} ({formattedCount} doadores).}}",
+      "most_lost": "{count, plural, one {O maior número de saídas ocorreu em {year}, quando {formattedCount} doador de {prevYear} não voltou a doar.} other {O maior número de saídas ocorreu em {year}, quando {formattedCount} doadores de {prevYear} não voltaram a doar.}}",
+      "most_lost_with_biggest": "{count, plural, one {O maior número de saídas ocorreu em {year}, quando {formattedCount} doador de {prevYear} não voltou a doar, incluindo {donor}.} other {O maior número de saídas ocorreu em {year}, quando {formattedCount} doadores de {prevYear} não voltaram a doar, incluindo {donor}.}}",
+      "partial_year": "{year} ainda está em andamento. A barra hachurada mostra doadores de {prevYear} que ainda não doaram em {year}; parte deles pode contribuir mais tarde no ano.",
+      "chart": {
+        "new": "Novos",
+        "stayed": "Mantidos",
+        "came_back": "Retornaram",
+        "lost": "Perdidos",
+        "incomplete_year": "ano incompleto",
+        "net_change": "Variação líquida: {net, plural, one {{formattedNet} doador} other {{formattedNet} doadores}}",
+        "lost_sum": "{sum} no ano anterior"
+      },
+      "chart_subtitle_without_public_funds": "Doadores identificados por ano, excluindo doações anônimas, pequenas doações agrupadas e recursos públicos. Uma barra hachurada indica um ano incompleto.",
+      "toc_title": "Retenção de doadores"
+    },
+    "election_cycles": {
+      "title": "Doações para {party} antes de cada eleição",
+      "toc_title": "Ciclos eleitorais",
+      "intro": "Cada linha acompanha o acumulado de doações divulgadas para {party} entre eleições, alinhado pelo dia da eleição.",
+      "intro_final": "{count, plural, one {No último {formattedCount} dia antes da eleição de {year}, {party} recebeu {sum} em doações divulgadas acima de {minSum}.} other {Nos últimos {formattedCount} dias antes da eleição de {year}, {party} recebeu {sum} em doações divulgadas acima de {minSum}.}}",
+      "summary_cycle": "{party} recebeu {sum} em doações divulgadas acima de {minSum} na preparação para a eleição de {year}.",
+      "summary_cycle_record": "{party} recebeu {sum} em doações divulgadas acima de {minSum} na preparação para a eleição de {year}, mais do que em qualquer ciclo anterior.",
+      "chart_title": "Doações divulgadas para {party} por ciclo eleitoral",
+      "chart_subtitle": "Doações divulgadas acumuladas pelo tempo restante até cada eleição",
+      "estimated_election": "O ciclo atual pressupõe a próxima eleição em {year}",
+      "full_dates_only": "Apenas doações com data completa são contabilizadas",
+      "chart": {
+        "cycle": "Eleição de {year}",
+        "current": "Ciclo atual até agora",
+        "election_day": "Dia da eleição",
+        "years_before": "{count, plural, one {{formattedCount} ano antes} other {{formattedCount} anos antes}}",
+        "days_before": "{count, plural, one {{formattedCount} dia antes do dia da eleição} other {{formattedCount} dias antes do dia da eleição}}",
+        "final_stretch": "{count, plural, one {Último {formattedCount} dia:\n{sum} em {year}} other {Últimos {formattedCount} dias:\n{sum} em {year}}}",
+        "final_stretch_column": "{count, plural, one {Último {formattedCount} dia} other {Últimos {formattedCount} dias}}",
+        "by_then": "Até então",
+        "whole_cycle": "Ciclo completo"
+      }
+    }
+  },
+  "origin": {
+    "title": "Origem",
+    "description": "Veja de onde vêm as doações partidárias em {country} em {years} — detalhamento por estado e contribuições internacionais.",
+    "detail": {
+      "title": "Origem das doações em resumo",
+      "description": "Veja a origem transparente das doações políticas para {party} em {country}: detalhamento por estado e fontes estrangeiras.",
+      "summary": "Explore uma visão clara da origem geográfica das doações. Descubra quais estados ou países fora de {country} mais contribuem. Acompanhe a distribuição geográfica para entender o panorama das contribuições.",
+      "country": {
+        "austria": "Na Áustria, a origem das doações só é registrada a partir de 2023. Por isso, as doações anteriores não podem ser atribuídas a estados federados específicos."
+      },
+      "sum": "Em {years}, as doações partidárias em {country} totalizaram {sumCountry} de origem nacional. As contribuições de origem estrangeira somaram {sumOthers}."
+    },
+    "type": {
+      "map": "Mapa"
+    },
+    "party": {
+      "subtitle": "Total de doações publicadas para {party} por estado de origem em {country}."
+    },
+    "country": {
+      "title": "Doações de {country}",
+      "subtitle": "Total de doações publicadas por estado de origem em {country}, {years}.",
+      "summary": "Entre os anos de {from} e {until}, foram registradas doações de {stateCount, plural, one {{formattedStateCount} estado} other {{formattedStateCount} estados diferentes}}. O estado com o maior valor doado é {highestState}, com {highestSum}. A maioria das doações, especificamente {largesDonationCountNum}, veio de {largesDonationCountState}."
+    },
+    "elsewhere": {
+      "title": "Doações de fora de {country}",
+      "summary": "Entre os anos de {from} e {until}, foram registradas doações de {countryCount, plural, one {{formattedCountryCount} país} other {{formattedCountryCount} países diferentes}}. O país com o maior valor doado é {highestCountry}, com {highestSum}. A maioria das doações, especificamente {largesDonationCountNum}, veio de {largesDonationCountState}.",
+      "toc_title": "Fora de {country}"
+    }
+  },
+  "donor": {
+    "title": "Doações do doador",
+    "subtitle": "Total de contribuições e destinatários",
+    "active_period": "Período de atividade",
+    "type": "Tipo de doador",
+    "registration_number": "Registro empresarial",
+    "summary": "{donor} fez um total de {sum} por meio de {count, plural, one {{formattedCount} doação individual} other {{formattedCount} doações individuais}}. O valor médio por doação é de {avg}. As doações foram distribuídas para {parties, plural, one {{formattedParties} partido} other {{formattedParties} partidos diferentes}}.",
+    "oldest": "A primeira doação após {minYear} foi feita em {date}, no valor de {amount}, para {party}.",
+    "newest": "A doação mais recente foi feita em {date}, com {amount} destinados a {party}.",
+    "most_donations": "As doações mais frequentes foram destinadas a {list}.",
+    "most_donations_item": "{party} ({count})",
+    "highest_most_donation": "O ano de {biggestYear} concentrou o maior valor total doado ({biggestSum}), enquanto o maior número de doações individuais ({mostCount}) ocorreu em {mostYear}.",
+    "biggest": "A maior doação única, de {amount}, foi para {party} em {date}.",
+    "tree_map": "Doações de {name}",
+    "tree_map_subtitle": "Total de doações publicadas para cada partido em {country}.",
+    "biggest_amounts": "As doações foram direcionadas principalmente a um grupo específico de partidos. Abaixo está o detalhamento dos destinatários por valor e percentual do total doado:",
+    "table": "Esta seção apresenta uma visão abrangente de todas as doações individuais feitas por {donor}. Você pode ordenar a tabela por data, partido ou valor para explorar como as doações foram distribuídas ao longo do tempo e entre os destinatários. Esse detalhamento permite acompanhar cada contribuição de forma transparente e analisar o padrão de doações do doador.",
+    "timeline": {
+      "title": "Acúmulo de doações ao longo do tempo",
+      "p0": "Esta seção mostra como as doações de {donor} para diferentes partidos políticos evoluíram desde {year}. O gráfico apresenta o valor total doado com a parcela de cada partido destacada, facilitando visualizar quando e para onde o apoio foi direcionado.",
+      "p1": "Acompanhe as linhas para observar padrões, picos ou mudanças nas contribuições. Essa visão oferece um panorama transparente de como as doações de um único doador se distribuem no cenário político.",
+      "years": "As doações variaram ao longo dos anos. A seguir estão os valores totais doados por ano, junto com o percentual que cada ano representa no total de doações desse doador.",
+      "chart_subtitle": "Doações acumuladas de {donor} para partidos políticos em {country}, exibidas por valor e data desde {minYear}.",
+      "toc_title": "Linha do tempo"
+    },
+    "party_weight": {
+      "title": "Quanto das doações de cada partido veio de {donor}?",
+      "toc_title": "Participação nas doações do partido",
+      "intro": "Cada quadrado mostra a parcela das doações divulgadas de um partido em um ano que veio de {donor}. Quadrados mais escuros indicam maior dependência do partido em relação a esse doador.",
+      "chart_title": "Participação de {donor} nas doações dos partidos por ano",
+      "chart_subtitle": "Parcela anual das doações divulgadas de cada partido",
+      "legend": "Participação nas doações divulgadas do partido",
+      "total_given": "Total doado",
+      "cell_title": "{sum} de {total}",
+      "peak": "<b>Pico:</b> em {year}, {donor} respondeu por {share} ({sum} de {total}) das doações divulgadas de <party></party>.",
+      "footnote": "As parcelas referem-se às doações divulgadas, não à receita total"
+    },
+    "anonymized": {
+      "title": "Registro anonimizado",
+      "description": "A identidade pessoal associada a esta doação foi removida em cumprimento a uma solicitação válida com base no GDPR. O valor da doação permanece incluído nos cálculos totais de financiamento para manter a transparência financeira."
+    },
+    "redacted": {
+      "title": "Registro ocultado",
+      "description": "A identidade do doador foi ocultada pela autoridade publicadora antes da divulgação destes dados. O valor da doação permanece incluído nos cálculos totais de financiamento para manter a transparência financeira."
+    },
+    "ubo": "Beneficiários finais (UBOs)",
+    "ubo_description": "Um Beneficiário Final (UBO, na sigla em inglês) é a pessoa física que efetivamente detém ou controla a entidade doadora, geralmente por possuir 25% ou mais das ações ou direitos de voto. Quando nenhuma pessoa atinge esse limite, dirigentes da alta administração (como diretores) podem ser listados como \"pseudo-UBOs\" para garantir a responsabilização.",
+    "donation_type": {
+      "title": "Tipos de doação",
+      "subtitle": "O gráfico e a lista a seguir detalham quais tipos de doação {donor} realizou e quanto cada partido recebeu em cada categoria.",
+      "summary": "Do total de {total}",
+      "summary_item": "{amount} foram doados como {type}",
+      "graph": {
+        "subtitle": "Como as contribuições de {donor} fluem para cada partido por tipo"
+      }
+    },
+    "via": {
+      "title": "Canais intermediários e distribuição de doações repassadas",
+      "overview": "As declarações públicas de transparência de campanha indicam que {viaSum} do total de doações políticas de {donor} ({pct} dos {donorSum} rastreados) foram repassados por meio de comitês intermediários.",
+      "direct_donations": "As doações diretas somaram {amount}.",
+      "downstream_title": "Alinhamento político dos destinatários finais",
+      "downstream_overview": "Analisando os beneficiários finais das contribuições repassadas, a totalidade dos recursos canalizados foi distribuída entre {count, plural, one {{formattedCount} movimento político} other {{formattedCount} movimentos políticos}}.",
+      "downstream_primary": "O principal destinatário foi {party}, respondendo por {amount} ({pct}) de todos os recursos repassados.",
+      "downstream_followed_by": "Seguido por {list}.",
+      "downstream_item": "{party} com {amount} ({pct})",
+      "table_intro": "A tabela abaixo lista os comitês intermediários, canais de repasse e comitês conjuntos de arrecadação por meio dos quais essas doações foram canalizadas{years}:",
+      "table_intro_years": " entre {earliestYear} e {latestYear}",
+      "intermediate_entity": "Entidade intermediária",
+      "transactions": "Transações",
+      "checks": "{count, plural, one {{formattedCount} repasse} other {{formattedCount} repasses}}",
+      "toc_title": "Canais e repasses"
+    },
+    "toc_title": "Visão geral"
+  },
+  "countries": {
+    "??": "Não especificado",
+    "DE": "Alemanha",
+    "DK": "Dinamarca",
+    "CH": "Suíça",
+    "TH": "Tailândia",
+    "AT": "Áustria",
+    "UK": "Reino Unido",
+    "NL": "Países Baixos",
+    "EU": "União Europeia",
+    "LV": "Letônia",
+    "ES": "Espanha",
+    "FI": "Finlândia",
+    "HR": "Croácia",
+    "BE": "Bélgica",
+    "LU": "Luxemburgo",
+    "SI": "Eslovênia",
+    "EE": "Estônia",
+    "FR": "França",
+    "IE": "Irlanda",
+    "IT": "Itália",
+    "PL": "Polônia",
+    "RO": "Romênia",
+    "CY": "Chipre",
+    "MT": "Malta",
+    "PT": "Portugal",
+    "LT": "Lituânia",
+    "HU": "Hungria",
+    "CZ": "República Tcheca",
+    "SG": "Singapura",
+    "MC": "Mônaco",
+    "SE": "Suécia",
+    "AD": "Andorra",
+    "IM": "Ilha de Man",
+    "NO": "Noruega",
+    "LI": "Liechtenstein",
+    "MK": "Macedônia",
+    "AL": "Albânia",
+    "MD": "Moldávia",
+    "SM": "San Marino",
+    "FO": "Ilhas Faroé",
+    "BA": "Bósnia e Herzegovina",
+    "ME": "Montenegro",
+    "BG": "Bulgária",
+    "BY": "Belarus",
+    "GR": "Grécia",
+    "IS": "Islândia",
+    "SK": "Eslováquia",
+    "UA": "Ucrânia",
+    "GB": "Reino Unido",
+    "RS": "Sérvia",
+    "AU": "Austrália",
+    "ZA": "África do Sul",
+    "US": "Estados Unidos",
+    "CA": "Canadá",
+    "GE": "Geórgia",
+    "NZ": "Nova Zelândia",
+    "VE": "Venezuela",
+    "BR": "Brasil"
+  },
+  "ref_countries": {
+    "DE": "Alemanha",
+    "DK": "Dinamarca",
+    "CH": "Suíça",
+    "TH": "Tailândia",
+    "AT": "Áustria",
+    "UK": "Reino Unido",
+    "NL": "Países Baixos",
+    "EU": "União Europeia",
+    "LV": "Letônia",
+    "ES": "Espanha",
+    "FI": "Finlândia",
+    "HR": "Croácia",
+    "BE": "Bélgica",
+    "LU": "Luxemburgo",
+    "SI": "Eslovênia",
+    "EE": "Estônia",
+    "FR": "França",
+    "IE": "Irlanda",
+    "IT": "Itália",
+    "PL": "Polônia",
+    "RO": "Romênia",
+    "CY": "Chipre",
+    "CZ": "República Tcheca",
+    "AU": "Austrália",
+    "RS": "Sérvia",
+    "CA": "Canadá",
+    "GE": "Geórgia",
+    "NO": "Noruega",
+    "UA": "Ucrânia",
+    "SE": "Suécia",
+    "ZA": "África do Sul",
+    "US": "Estados Unidos",
+    "BR": "Brasil"
+  },
+  "state": {
+    "germany": {
+      "BW": "Baden-Württemberg",
+      "BY": "Baviera",
+      "BE": "Berlim",
+      "BB": "Brandemburgo",
+      "HB": "Bremen",
+      "HH": "Hamburgo",
+      "HE": "Hesse",
+      "MV": "Mecklemburgo-Pomerânia Ocidental",
+      "NI": "Baixa Saxônia",
+      "NW": "Renânia do Norte-Vestfália",
+      "RP": "Renânia-Palatinado",
+      "SL": "Sarre",
+      "SN": "Saxônia",
+      "ST": "Saxônia-Anhalt",
+      "SH": "Schleswig-Holstein",
+      "TH": "Turíngia"
+    },
+    "austria": {
+      "1": "Burgenland",
+      "2": "Caríntia",
+      "3": "Baixa Áustria",
+      "4": "Alta Áustria",
+      "5": "Salzburgo",
+      "6": "Estíria",
+      "7": "Tirol",
+      "8": "Vorarlberg",
+      "9": "Viena"
+    },
+    "canada": {
+      "ON": "Ontário",
+      "QC": "Quebec",
+      "NS": "Nova Escócia",
+      "NB": "Nova Brunswick",
+      "MB": "Manitoba",
+      "BC": "Colúmbia Britânica",
+      "PE": "Ilha do Príncipe Eduardo",
+      "SK": "Saskatchewan",
+      "AB": "Alberta",
+      "NL": "Terra Nova e Labrador",
+      "NT": "Territórios do Noroeste",
+      "YT": "Yukon",
+      "NU": "Nunavut"
+    },
+    "unitedstates": {
+      "AL": "Alabama",
+      "AK": "Alasca",
+      "AZ": "Arizona",
+      "AR": "Arkansas",
+      "CA": "Califórnia",
+      "CO": "Colorado",
+      "CT": "Connecticut",
+      "DE": "Delaware",
+      "FL": "Flórida",
+      "GA": "Geórgia",
+      "HI": "Havaí",
+      "ID": "Idaho",
+      "IL": "Illinois",
+      "IN": "Indiana",
+      "IA": "Iowa",
+      "KS": "Kansas",
+      "KY": "Kentucky",
+      "LA": "Luisiana",
+      "ME": "Maine",
+      "MD": "Maryland",
+      "MA": "Massachusetts",
+      "MI": "Michigan",
+      "MN": "Minnesota",
+      "MS": "Mississippi",
+      "MO": "Missouri",
+      "MT": "Montana",
+      "NE": "Nebraska",
+      "NV": "Nevada",
+      "NH": "Nova Hampshire",
+      "NJ": "Nova Jersey",
+      "NM": "Novo México",
+      "NY": "Nova York",
+      "NC": "Carolina do Norte",
+      "ND": "Dakota do Norte",
+      "OH": "Ohio",
+      "OK": "Oklahoma",
+      "OR": "Oregon",
+      "PA": "Pensilvânia",
+      "RI": "Rhode Island",
+      "SC": "Carolina do Sul",
+      "SD": "Dakota do Sul",
+      "TN": "Tennessee",
+      "TX": "Texas",
+      "UT": "Utah",
+      "VT": "Vermont",
+      "VA": "Virgínia",
+      "WA": "Washington",
+      "WV": "Virgínia Ocidental",
+      "WI": "Wisconsin",
+      "WY": "Wyoming",
+      "DC": "Distrito de Colúmbia",
+      "AS": "Samoa Americana",
+      "GU": "Guam",
+      "MP": "Ilhas Marianas do Norte",
+      "PR": "Porto Rico",
+      "UM": "Ilhas Menores Distantes dos Estados Unidos",
+      "VI": "Ilhas Virgens Americanas"
+    }
+  },
+  "about": {
+    "title": "Sobre",
+    "description": {
+      "p0": "O DonationWatch surgiu da frustração com a falta de dados facilmente legíveis no site oficial do Bundestag alemão.",
+      "p1": "Nosso objetivo é melhorar esse acesso utilizando dados públicos disponíveis e apresentando-os de forma mais clara.",
+      "p2": "Percebemos que países como Áustria, Suíça e Países Baixos publicam suas doações políticas em diferentes formatos estruturados. Para criar uma interface unificada que simplifique o acesso a essas informações, incluímos esses países no projeto. Novos países são adicionados à medida que encontramos e processamos os dados relevantes.",
+      "p3": "Se você tiver sugestões ou comentários, sinta-se à vontade para",
+      "mail": "entrar em contato conosco"
+    },
+    "source": "Todas as informações exibidas provêm exclusivamente de fontes governamentais públicas, sem incorporar dados inéditos ou registros privados. A transparência é a nossa base",
+    "sections": {
+      "mission": "Contexto e fontes",
+      "contact": "Contato"
+    },
+    "citations": {
+      "title": "Citações selecionadas",
+      "intro": "Dados e visualizações do DonationWatch já foram citados em reportagens jornalísticas, registros parlamentares e pesquisas acadêmicas. A menção a uma publicação não implica endosso ou parceria.",
+      "groups": {
+        "institutions": "Órgãos públicos e academia",
+        "media": "Mídia e veículos selecionados"
+      }
+    }
+  },
+  "imprint": {
+    "title": "Aviso legal"
+  },
+  "privacy": {
+    "title": "Política de Privacidade",
+    "last_updated": "Última atualização: {date}",
+    "effective_date": "Data de vigência: {date}",
+    "controller": {
+      "title": "Controlador de Dados",
+      "p": "A entidade responsável pelo tratamento de dados neste site é:"
+    },
+    "data": {
+      "title": "Coleta Geral de Dados",
+      "p": "Levamos a proteção dos seus dados muito a sério. Não coletamos dados pessoais de visitantes para fins de rastreamento ou marketing. Especificamente, isso significa:",
+      "li0": "Sem formulários de cadastro ou contas de usuário",
+      "li1": "Sem inscrição em newsletters",
+      "li2": "Sem cookies usados para fins de rastreamento"
+    },
+    "cf": {
+      "title": "Serviços da Cloudflare",
+      "link": "Ver Política de Privacidade da Cloudflare",
+      "p": "Utilizamos serviços fornecidos pela Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, EUA) para garantir que nosso site seja rápido, seguro e confiável.",
+      "p2": "Ao usar a Cloudflare, seu endereço IP é processado para conectá-lo ao servidor mais próximo. Os dados podem ser transferidos para os EUA. A Cloudflare é certificada pelo EU-US Data Privacy Framework (DPF), garantindo conformidade com os padrões europeus de proteção de dados para transferências aos EUA.",
+      "p3": "Nosso interesse legítimo (Artigo 6(1)(f) do GDPR) consiste em oferecer um site seguro e de alto desempenho. Mais detalhes podem ser encontrados na Política de Privacidade da Cloudflare.",
+      "workers": {
+        "summary": "Cloudflare Workers: uma plataforma serverless para entrega rápida do conteúdo do nosso site."
+      },
+      "analytics": {
+        "summary": "Cloudflare Web Analytics: uma ferramenta de análise focada em privacidade que não usa cookies, não rastreia usuários individuais entre sites e coleta apenas métricas agregadas (por exemplo, número total de visitantes)."
+      }
+    },
+    "logs": {
+      "title": "Registros Automáticos do Servidor",
+      "p": "Quando você visita nosso site, nosso provedor de hospedagem coleta e armazena automaticamente informações nos chamados arquivos de log do servidor. Eles incluem:",
+      "li0": "Endereços IP (anonimizados)",
+      "li1": "Data e hora da solicitação",
+      "li2": "Tipo de navegador e informações do dispositivo",
+      "li3": "URL de origem (referrer)",
+      "retention": "O tratamento desses dados baseia-se em nosso interesse legítimo (Artigo 6(1)(f) do GDPR) de garantir a estabilidade técnica, a segurança e o funcionamento adequado do site. Esses dados não são combinados com outras fontes e são excluídos automaticamente em até 7 dias."
+    },
+    "user_rights": {
+      "title": "Seus Direitos como Usuário",
+      "p": "De acordo com o GDPR, você tem o direito de receber informações gratuitas a qualquer momento sobre a origem, o destinatário e a finalidade dos seus dados pessoais armazenados. Você também tem o direito de solicitar a correção, o bloqueio ou a exclusão desses dados. No entanto, como tratamos apenas dados mínimos e anonimizados, em geral não conseguimos identificá-lo pessoalmente a partir dos nossos logs. Você também tem o direito de apresentar uma reclamação à autoridade competente de proteção de dados. Se tiver dúvidas sobre proteção de dados, entre em contato conosco a qualquer momento.",
+      "erasure": "Direito ao Apagamento (Artigo 17 do GDPR): nos termos do Artigo 17 do GDPR, os titulares dos dados têm o direito de obter o apagamento de dados pessoais que lhes digam respeito quando houver fundamento legal. Se você acredita que seus dados pessoais publicados em registros de transparência devem ser apagados com base no Artigo 17, você pode enviar uma solicitação de exclusão diretamente a nós.",
+      "discretionary": "Anonimização Discricionária: distintamente dos pedidos legais de apagamento do Artigo 17, o DonationWatch analisa solicitações de anonimização discricionária caso a caso. Quando atendidas, as identidades dos doadores são anonimizadas, preservando os valores agregados e os totais dos partidos destinatários para manter a transparência eleitoral."
+    }
+  },
+  "fun": {
+    "link": "Curiosidades",
+    "title": "Curiosidades sobre dados públicos",
+    "p0": "Esta página reúne achados interessantes do nosso trabalho com dados governamentais divulgados publicamente. Essas observações não são críticas, mas pequenas peculiaridades que podem ocorrer em qualquer grande conjunto de dados.",
+    "p1": "Embora reportemos problemas às fontes oficiais quando apropriado, não os consideramos questões urgentes para os órgãos públicos. Em nossa experiência, essas instituições têm sido receptivas e abertas a contribuições.",
+    "reported_fixed": "Isso foi reportado a {owner} e corrigido pela instituição.",
+    "reported_wontfix": "Isso foi reportado a {owner}, que não pode alterá-lo.",
+    "reported": "Isso foi reportado a {owner}."
+  },
+  "transparency": {
+    "title": "Transparência",
+    "p0": "Buscamos fornecer informações claras e consistentes sobre os doadores de partidos políticos. Para isso, normalizamos automaticamente determinados nomes de doadores a fim de garantir uniformidade em nossa base de dados. Essa abordagem mantém a precisão ao lidar com variações na forma como os nomes são registrados.",
+    "p1": "Em nome da transparência, compilamos uma lista de nomes normalizados junto com as variações encontradas em nossos registros de doações. Abaixo, você encontra cada nome normalizado seguido de suas variações. Essa lista explica por que alguns nomes de doadores podem não aparecer exatamente da mesma forma nos documentos da fonte oficial.",
+    "section": {
+      "filtered_donors": "Doadores filtrados",
+      "filtered_receivers": "Destinatários filtrados",
+      "aggregated": "Doadores agregados",
+      "categorized": "Doadores por setor e grupo de interesse"
+    },
+    "categorized": {
+      "title": "Doadores por setor e grupo de interesse",
+      "p0": "Para facilitar a visualização de quais setores financiam partidos políticos, agrupamos os principais doadores em 24 categorias de setores e interesses (como Mineração, Bancos, Jogos de Azar ou Sindicatos). Também indicamos se o doador é uma empresa direta (atuação principal naquele setor) ou uma entidade representativa (associação setorial ou conglomerado com atuação em várias áreas). Essas categorias são atribuídas com auxílio de IA. Se encontrar algum erro ou omissão, entre em contato conosco ou abra uma issue no GitHub.",
+      "p1": "Abaixo está a lista de doadores categorizados e os setores vinculados a cada um."
+    },
+    "filtered_donors": {
+      "p0": "Para representar com precisão a origem real das doações políticas, filtramos determinadas transações que na verdade são repasses governamentais, e não doações genuínas. Como os conjuntos de dados originais não rotulam esses casos explicitamente, utilizamos um conjunto de regras de filtragem por expressões regulares (regexp) para identificar e remover esses registros automaticamente. Você pode consultar abaixo a lista completa de regras regexp aplicadas.",
+      "p1": "Abaixo está a lista de doadores cujas contribuições foram filtradas de acordo com nossos critérios e regras de filtragem."
+    },
+    "filtered_receivers": {
+      "p0": "Para apresentar apenas dados relevantes de destinatários, também filtramos determinados destinatários ou partidos considerados irrelevantes ou inativos para o acompanhamento de doadores. Como os conjuntos de dados nem sempre rotulam esses destinatários explicitamente, aplicamos regras baseadas em regexp para excluí-los automaticamente. Você pode consultar abaixo a lista completa de regras regexp aplicadas.",
+      "p1": "Abaixo está a lista de destinatários cujos registros foram filtrados de acordo com nossos critérios e regras de filtragem."
+    },
+    "receivers": {
+      "title": "Destinatários agregados",
+      "p0": "Em {country}, as doações podem ser declaradas para diferentes unidades organizacionais dentro de um partido. Para manter a consistência, consolidamos entidades destinatárias relacionadas em um único total por partido. A lista abaixo documenta quais entidades destinatárias são agregadas em cada partido."
+    }
+  },
+  "related": {
+    "donors": "Doadores semelhantes"
+  },
+  "detect_country": {
+    "title": "Parece que você está em {country}.",
+    "description": "Toque para explorar as doações políticas em {country}.",
+    "action": "Ver doações de {country}"
+  },
+  "donor_type": {
+    "0": "Outro",
+    "1": "Pessoa física",
+    "2": "Empresa",
+    "3": "Sindicato",
+    "4": "Fundo público",
+    "5": "Associação sem personalidade jurídica",
+    "6": "Partido político registrado",
+    "7": "Fundo fiduciário (Trust)",
+    "8": "Sociedade de auxílio mútuo",
+    "9": "Sociedade de responsabilidade limitada (LLP)",
+    "10": "Sociedade de crédito imobiliário",
+    "11": "Entidade sem fins lucrativos",
+    "12": "Doador anonimizado"
+  },
+  "donation_type": {
+    "0": "doação monetária",
+    "1": "contribuição de filiado",
+    "2": "taxa de filiação",
+    "3": "doação não monetária",
+    "4": "financiamento público"
+  },
+  "other_countries": {
+    "title": "Outros países"
+  },
+  "thanks": "Agradecemos às pessoas e organizações como {external} por fornecerem informações valiosas sobre os mecanismos de doação política.",
+  "export": {
+    "title": "Exportação de dados",
+    "p0": "Obtenha o conjunto completo de dados de doações políticas de {country} usado neste site. A exportação inclui nomes de doadores normalizados, valores, datas e partidos destinatários.",
+    "p1": "Importante: estes não são os dados brutos de {source}. Este conjunto contém apenas doações normalizadas e filtradas pela nossa equipe. Consulte nossa seção de {methodology}.",
+    "community": {
+      "title": "Usando este conjunto de dados?",
+      "share": "Seja uma reportagem, artigo acadêmico, tese ou visualização: se você criar ou publicar algo com estes dados, envie uma breve mensagem para {email}.",
+      "support": "O DonationWatch é um projeto open-source independente e sem anúncios. Se estes conjuntos de dados economizam seu tempo, você pode ajudar a cobrir os custos contínuos de hospedagem e manutenção.",
+      "email_cta": "Compartilhe seu projeto",
+      "enterprise": "Precisa de acesso automatizado para vários países? Conheça nossa {link}."
+    },
+    "sections": {
+      "download": "Download e citação"
+    }
+  },
+  "bar_chart_race": {
+    "title": "Corrida de barras",
+    "description": "Visualize o acúmulo de doações ao longo do tempo. Selecione um intervalo de anos para acompanhar dinamicamente a evolução do financiamento partidário.",
+    "from": "De",
+    "to": "Até",
+    "download_video": "Baixar vídeo",
+    "rendering": "Renderizando... {percentage}",
+    "no_data": "Nenhum dado disponível para o intervalo selecionado.",
+    "note": "Observação: esta animação é renderizada localmente no seu navegador e pode exigir bastante desempenho em alguns dispositivos. Ao baixar o vídeo, a animação completa será reproduzida automaticamente.",
+    "individual_years": "Anos individuais",
+    "animation_duration": "Duração da animação",
+    "duration_s": "{seconds}s",
+    "custom_range": "Avançado: intervalo de anos personalizado",
+    "group_by": {
+      "label": "Agrupar por",
+      "receiver": "Partido",
+      "donor": "Doador"
+    },
+    "chart_title": "Distribuição das doações partidárias",
+    "chart_subtitle": "Total de doações publicadas para cada partido, {country}, {years}."
+  },
+  "compare_parties_page": {
+    "title": "Comparar partidos",
+    "description": "Selecione entre dois e quatro partidos abaixo para comparar lado a lado suas estatísticas de doações. O limite de 4 partidos garante boa leitura em todas as telas."
+  },
+  "compare_parties": {
+    "parties": "Partidos",
+    "min_select": "Selecione pelo menos dois partidos acima para ver uma comparação.",
+    "comparing": "Comparando",
+    "years": "Anos",
+    "top_3_donors": "3 maiores doadores",
+    "n_donations": "{count, plural, one {{formattedCount} doação} other {{formattedCount} doações}}",
+    "donor_type": "Tipo de doador",
+    "donor": "Doador",
+    "overview": {
+      "title": "Visão geral",
+      "description": "Estatísticas gerais, incluindo a soma total e o número de doações recebidas por cada partido no período selecionado."
+    },
+    "timeline": {
+      "title": "Linha do tempo",
+      "description": "Detalhamento cronológico que mostra quando os partidos receberam sua primeira e última doação, além dos períodos de maior atividade financeira."
+    },
+    "top_donations": {
+      "title": "Maiores doações",
+      "description": "Destaca a maior transação individual recebida e os maiores doadores individuais de cada partido selecionado."
+    },
+    "donor_types": {
+      "title": "Tipos de doadores",
+      "description": "Análise do apoio financeiro categorizado por tipo de entidade, como empresas, pessoas físicas ou sindicatos.",
+      "biggest_donor_type": "Maior tipo de doador"
+    },
+    "donors": {
+      "title": "Doadores",
+      "description": "Análise detalhada das pessoas e organizações únicas que financiam cada partido, incluindo frequência e contribuições em comum."
+    },
+    "overlapping": {
+      "title": "Doadores em comum ({count})",
+      "description": "Doadores que contribuíram para mais de um dos partidos selecionados.",
+      "more": "... e mais {count}"
+    },
+    "stats": {
+      "sum": "Total de doações",
+      "count": "Número de doações",
+      "avg": "Doação média",
+      "median": "Doação mediana",
+      "first_year": "Ano da primeira doação",
+      "last_year": "Ano da última doação",
+      "active_year_sum": "Ano mais ativo (por valor)",
+      "active_year_count": "Ano com mais doações",
+      "unique_donors": "Doadores únicos",
+      "top_donor": "Maior doador",
+      "frequent_donor": "Doador mais frequente",
+      "biggest_donation": "Maior doação individual"
+    }
+  },
+  "citation": {
+    "action": "Citar",
+    "success": "Citação no formato {style} copiada para a área de transferência.",
+    "data": "DonationWatch - Dados de doações políticas de {country}",
+    "apa": "DonationWatch. ({year}). {title} [Conjunto de dados]. Acesso em {date}, disponível em {url}"
+  },
+  "enterprise": {
+    "title": "Enterprise",
+    "heading": "Dados de financiamento político em nível corporativo.",
+    "p0": "Acompanhe doações políticas entre países. APIs de financiamento limpas e estruturadas, construídas sobre registros normalizados de comissões eleitorais globais.",
+    "draft_schema": "* Nota: esquema preliminar v1. A estrutura de resposta está sujeita a alterações com base no feedback da fase beta.",
+    "engine_specs": {
+      "title": "Especificações e diferenciais da plataforma",
+      "s0": {
+        "title": "1. Registros de transações padronizados",
+        "description": "Deixe de lidar com arquivos CSV despadronizados e formatos governamentais que mudam com frequência. Acesse registros de doações mapeados de forma limpa e normalizados entre múltiplos registros internacionais."
+      },
+      "s1": {
+        "title": "2. REST APIs estruturadas e especificações OpenAPI",
+        "description": "Abandone scrapers frágeis. Acesse endpoints JSON confiáveis com filtragem avançada por doador, partido, data e valor."
+      },
+      "s2": {
+        "title": "3. Confiabilidade com SLA",
+        "description": "Projetado para fluxos institucionais. Chaves de API dedicadas, limites de requisição para alto volume e meta de disponibilidade de 99,9%."
+      }
+    },
+    "monitoring": {
+      "title": "Monitorado por:",
+      "financial": "Instituições financeiras",
+      "government": "Autoridades fiscais governamentais",
+      "universities": "Universidades de ponta",
+      "newsrooms": "Redações investigativas",
+      "citations_link": "Ver citações selecionadas"
+    },
+    "register": {
+      "title": "Cadastro no Beta Privado",
+      "p0": "O motor de dados está em transição para uma REST API de alta disponibilidade para uso comercial. Envie abaixo seus requisitos de consulta para entrar na lista de espera e obter acesso prioritário à versão v1."
+    },
+    "form": {
+      "successTitle": "Solicitação de acesso registrada",
+      "successMessageTemplate": "Obrigado por enviar suas especificações de consulta. Vamos analisar as necessidades de dados da sua organização e entrar em contato sobre o acesso prioritário aos endpoints comerciais da v1.",
+      "submitAnotherButton": "< Enviar outra solicitação",
+      "formTitle": "Inscrição para Acesso Beta",
+      "labelFullName": "Nome completo",
+      "labelWorkEmail": "E-mail corporativo",
+      "labelOrganization": "Organização",
+      "labelQueryRequest": "Endpoint desejado / Solicitação de consulta",
+      "consentText": "Concordo com a política de privacidade e autorizo o contato sobre a Enterprise API.",
+      "buttonProcessing": "Processando solicitação...",
+      "buttonSubmit": "Enviar solicitação",
+      "errorFailedSubmit": "Não foi possível enviar o cadastro na lista de espera.",
+      "errorUnexpected": "Ocorreu um erro inesperado. Tente novamente.",
+      "turnstileLabel": "Confirme que você é humano"
+    }
+  },
+  "errors": {
+    "required": "Este campo é obrigatório.",
+    "empty": "Este campo não pode ficar vazio.",
+    "email": "Informe um endereço de e-mail válido."
+  },
+  "filter": {
+    "title": "Filtros",
+    "description": "Refine os dados de doações por anos, partidos e tipo.",
+    "select_all": "Selecionar tudo",
+    "select_none": "Desmarcar tudo",
+    "reset": "Redefinir",
+    "parties": "Partidos",
+    "donation_types": "Tipos de doação",
+    "donor_types": "Tipos de doador",
+    "years": {
+      "title": "Intervalo de anos",
+      "from": "De",
+      "to": "Até"
+    },
+    "empty": {
+      "title": "Nenhuma doação encontrada",
+      "p0": "Não há doações que correspondam aos filtros atuais. Tente ajustar os filtros ou redefini-los.",
+      "reset": "Redefinir filtros"
+    }
+  },
+  "methodology": {
+    "title": "Metodologia",
+    "intro": "O DonationWatch processa, normaliza e contextualiza conjuntos de dados oficiais publicados por autoridades eleitorais nacionais e órgãos de fiscalização. Esta página documenta nossas fontes de dados, regras de ingestão, critérios de normalização e limitações de divulgação para {country}.",
+    "sections": {
+      "profile": "Perfil do conjunto de dados",
+      "source": "Fonte de dados e escopo",
+      "coverage": "Cobertura e limites",
+      "cadence": "Frequência de atualização",
+      "processing": "Processamento e normalização",
+      "anonymisation": "Anonimização e ocultações",
+      "licence": "Licença e procedência",
+      "version": "Versão dos dados e datas de atualização",
+      "disclaimer": "Aviso legal",
+      "identifiers": "Identificadores estáveis"
+    },
+    "profile": {
+      "source": "Fonte oficial",
+      "coverage": "Período coberto",
+      "coverage_preliminary": "{range} (dados preliminares desde {preliminarySince})",
+      "latest_transaction": "Última transação registrada",
+      "last_processed": "Último processamento do conjunto de dados",
+      "cadence": "Frequência de atualização",
+      "cadence_value": "{cadence, select, annual {Anual} quarterly {Trimestral} other {Periódica}}",
+      "volume": "Volume compilado do conjunto de dados",
+      "volume_value": "{count, plural, one {{formattedCount} registro} other {{formattedCount} registros}} ({sum}) em {parties, plural, one {{formattedParties} partido} other {{formattedParties} partidos}}",
+      "donation_threshold": "Limite por doação",
+      "donation_threshold_all": "Todas as contribuições publicadas (sem filtro mínimo)",
+      "party_threshold": "Limite de inclusão de partidos",
+      "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}}} sum {≥ {sum} acumulados} other {≥ {count, plural, one {{formattedCount} doação} other {{formattedCount} doações}} ou ≥ {sum} acumulados}}",
+      "party_threshold_all": "Todos os partidos informados incluídos",
+      "granularity": "Granularidade dos dados",
+      "granularity_individual": "Registros individuais de transações e doadores",
+      "granularity_aggregate": "Agregados anuais por partido (sem identidades individuais de doadores)",
+      "temporal_resolution": "Resolução temporal",
+      "resolution_date": "Data exata da transação (YYYY-MM-DD)",
+      "resolution_year": "Apenas ano de declaração (YYYY)",
+      "origin_coverage": "Origem geográfica",
+      "origin_yes": "Estado/região subnacional e país de origem",
+      "origin_no": "Apenas nível nacional",
+      "donation_types": "Tipos de contribuição incluídos",
+      "donor_types": "Categorias de doadores classificadas",
+      "external_ids": "Identificadores de registros externos",
+      "external_ids_both": "IDs de transação da fonte e números de registro empresarial",
+      "external_ids_transaction": "IDs do registro oficial por transação",
+      "external_ids_company": "Números de registro empresarial / de entidade",
+      "external_ids_none": "Nenhum publicado no registro oficial",
+      "access": "Acesso aos dados e pipeline",
+      "export_link": "Baixar conjunto de dados em massa (CSV / JSON)",
+      "pipeline_link": "Inspecionar código-fonte do carregador do país (GitHub)"
+    },
+    "source": {
+      "default": "Os dados de {country} são obtidos diretamente de {source}.",
+      "link": "Acessar o registro da fonte oficial"
+    },
+    "coverage": {
+      "default": "O conjunto de dados abrange doações políticas publicadas a partir de {minYear}.",
+      "preliminary": "Os registros desde {preliminarySince} são dados preliminares e estão sujeitos a novas declarações ou atualizações retroativas pela autoridade responsável."
+    },
+    "threshold": {
+      "default": "O DonationWatch aplica um limite mínimo de inclusão de {amount} por transação neste conjunto de dados.",
+      "note": "Esse limite é definido por nós para evitar um volume excessivo de pequenas doações e pode ser superior ao valor mínimo exportado pelo registro oficial. Contribuições com valor absoluto abaixo desse patamar são filtradas.",
+      "all": "Este conjunto de dados inclui todas as contribuições publicadas, sem filtro de valor mínimo.",
+      "party": "Limite de inclusão de partidos: para focar em entidades políticas ativas, apenas partidos com {type, select, count {pelo menos {count, plural, one {{formattedCount} doação documentada} other {{formattedCount} doações documentadas}}} sum {pelo menos {sum} em doações acumuladas} other {pelo menos {count, plural, one {{formattedCount} doação documentada} other {{formattedCount} doações documentadas}} ou {sum} em doações acumuladas}} são incluídos no conjunto de dados compilado.",
+      "party_all": "Inclusão de partidos: todos os partidos políticos com contribuições válidas informadas acima do limite por transação são incluídos.",
+      "net_positive": "Devoluções e filtro de saldo líquido positivo: alguns registros lançam contribuições devolvidas ou reembolsadas como valores negativos. Doadores ou partidos destinatários cujo saldo líquido acumulado no conjunto de dados seja zero ou negativo são excluídos."
+    },
+    "cadence": {
+      "default": "Os conjuntos de dados são sincronizados periodicamente com o registro oficial publicado.",
+      "annual": "O conjunto de dados da fonte é atualizado em ciclo anual de publicação.",
+      "quarterly": "O conjunto de dados da fonte é atualizado em ciclo trimestral de prestação de contas."
+    },
+    "processing": {
+      "summary": "As declarações brutas passam por normalização determinística baseada em regras durante a ingestão para padronizar nomes de entidades, consolidar diretórios regionais e excluir registros não elegíveis:",
+      "step_cleaning": "Limpeza básica de texto: todos os nomes de entidades passam por normalização Unicode NFKC, remoção de aspas externas e vírgulas finais e redução de espaços duplicados.",
+      "step_clustering": "Agrupamento de chaves de doadores e regras por país: uma chave canônica de busca (que remove caracteres não alfanuméricos e converte o texto para maiúsculas) agrupa variações de maiúsculas/minúsculas, espaçamento e pontuação sob um único nome canônico de doador. Quando configurado no carregador do país, regras adicionais padronizam sufixos societários locais, removem títulos pessoais ou mapeiam nomes alternativos conhecidos — com cada variante unificada listada na seção Doadores Agregados abaixo.",
+      "step_receivers": "Mapeamento e consolidação de destinatários: os nomes dos destinatários informados são mapeados para entidades canônicas de partidos políticos. Quando os registros informam separadamente contribuições a diretórios regionais, locais ou alas jovens, elas são consolidadas em um único total partidário (listado em Destinatários Agregados abaixo, quando aplicável).",
+      "donor_identity": "Limitação importante sobre a identidade de doadores (homônimos vs. variantes não unificadas): registros oficiais de financiamento partidário raramente publicam identificadores pessoais únicos (como número de documento nacional, identificação fiscal ou data de nascimento) para doadores individuais. Os totais de contribuições nas páginas de perfil de doadores são agregados estritamente pelo nome normalizado do doador. Por isso, um único perfil pode combinar contribuições de pessoas distintas com o mesmo nome (excesso de agregação), enquanto variações com nomes do meio ou abreviações não mapeadas podem permanecer em perfis separados (subagregação)."
+    },
+    "anonymisation": {
+      "summary": "Diferenciamos ocultações feitas na origem pela autoridade publicadora de anonimizações discricionárias realizadas mediante solicitação.",
+      "upstream": "Ocultados na origem: {count, plural, one {{formattedCount} registro de doador foi ocultado} other {{formattedCount} registros de doadores foram ocultados}} pela autoridade antes da publicação.",
+      "by_request": "Anonimizados mediante solicitação: {count, plural, one {{formattedCount} nome de doador foi removido} other {{formattedCount} nomes de doadores foram removidos}} a pedido, preservando os valores das transações e os totais dos partidos."
+    },
+    "licence": {
+      "export_prompt": "Para pesquisadores, jornalistas e cientistas de dados, o conjunto de dados normalizado completo de {country} pode ser baixado via {exportLink}, e as regras exatas de ingestão e normalização podem ser auditadas em nosso {pipelineLink}."
+    },
+    "version": {
+      "last_updated": "Último processamento do conjunto de dados: {date}.",
+      "latest_donation": "Última transação registrada no conjunto de dados: {date}.",
+      "explanation": "A data de processamento indica quando nosso pipeline sincronizou e compilou os dados do registro oficial pela última vez, enquanto a data da última transação reflete a contribuição mais recente presente nos registros publicados."
+    },
+    "disclaimer": {
+      "text": "Compilado, não oficial: o DonationWatch é um projeto cívico independente e não tem vínculo com nenhuma autoridade eleitoral, órgão governamental ou partido político. Como os registros passam por normalização, deduplicação de entidades e filtragem, este conjunto de dados compilado não deve ser citado como registro oficial do governo."
+    },
+    "policy_domains": {
+      "title": "Áreas de atuação e categorias setoriais",
+      "intro": "Os doadores em {country} são mapeados em 24 categorias setoriais específicas agrupadas em 6 grandes áreas de atuação:",
+      "disclaimer": "Essas categorias representam uma camada de classificação auxiliar, assistida por IA, obtida a partir de descrições públicas de empresas, registros setoriais e filiações a associações, e não classificações oficiais de prestação de contas. Empresas diretas são diferenciadas de entidades de classe multissetoriais, e doadores sem classificação permanecem agrupados separadamente. Se encontrar um doador classificado incorretamente ou um vínculo ausente, <github>abra uma issue no GitHub</github> ou escreva para <emailLink>{email}</emailLink>.",
+      "toc_title": "Áreas de atuação"
+    },
+    "identifiers": {
+      "summary": "Cada partido, doador e doação possui um ID curto e permanente que é o mesmo neste site, nos arquivos de dados estáticos, nas exportações e na API: {example}.",
+      "computed": "O ID é calculado a partir do próprio registro (país, nome normalizado do doador, destinatário, data, valor e um contador para linhas idênticas). Assim, reprocessar dados inalterados gera sempre o mesmo ID, e adicionar ou remover outras doações nunca o altera.",
+      "changes": "Se a fonte oficial corrigir um campo identificador de uma doação (nome do doador, destinatário, data ou valor), essa doação recebe um novo ID. A página do ID anterior passa a informar que o registro foi alterado ou retirado na origem.",
+      "source_ref": "Quando o registro oficial publica sua própria referência (por exemplo, a Comissão Eleitoral do Reino Unido), ela é exibida ao lado do nosso ID."
+    }
+  },
+  "interests": {
+    "domains": {
+      "energy-resources": {
+        "label": "Energia e recursos naturais",
+        "description": "Combustíveis fósseis, mineração, energias renováveis, agricultura e silvicultura"
+      },
+      "built-environment": {
+        "label": "Infraestrutura e imóveis",
+        "description": "Incorporação imobiliária, construção civil, infraestrutura e transportes"
+      },
+      "finance-advisory": {
+        "label": "Finanças e consultoria",
+        "description": "Bancos, fundos de pensão, seguros, consultoria, advocacia e fintechs"
+      },
+      "regulated-consumer": {
+        "label": "Consumo regulado",
+        "description": "Apostas e jogos, bebidas alcoólicas, tabaco, supermercados e hotelaria"
+      },
+      "health-tech-industry": {
+        "label": "Saúde, tecnologia e indústria",
+        "description": "Farmacêutica, saúde privada, tecnologia, mídia, defesa e manufatura"
+      },
+      "labor-advocacy": {
+        "label": "Trabalho e defesa de causas",
+        "description": "Sindicatos, fundos de arrecadação política e organizações de defesa de causas"
+      }
+    },
+    "tags": {
+      "fossil-fuels": {
+        "label": "Combustíveis fósseis e energia térmica",
+        "description": "Extração de carvão, petróleo e gás e geração termelétrica"
+      },
+      "mining-metals": {
+        "label": "Mineração e metais",
+        "description": "Extração de minério de ferro, ouro, lítio e minerais críticos"
+      },
+      "renewables-cleantech": {
+        "label": "Energias renováveis e tecnologia limpa",
+        "description": "Energia solar, eólica, armazenamento em baterias e hidrogênio verde"
+      },
+      "agriculture-forestry": {
+        "label": "Agricultura e silvicultura",
+        "description": "Agronegócio, pecuária, produção florestal, madeira e recursos hídricos"
+      },
+      "property-development": {
+        "label": "Mercado imobiliário",
+        "description": "Incorporação comercial e residencial e fundos imobiliários (REITs)"
+      },
+      "construction-infrastructure": {
+        "label": "Construção civil e infraestrutura",
+        "description": "Engenharia civil, construtoras rodoviárias/ferroviárias e materiais de construção"
+      },
+      "aviation-transport": {
+        "label": "Aviação, transporte marítimo e logística",
+        "description": "Companhias aéreas, aeroportos, portos, navegação e logística de cargas"
+      },
+      "banking-lending": {
+        "label": "Bancos e crédito",
+        "description": "Bancos comerciais, cooperativas de crédito e financeiras não bancárias"
+      },
+      "wealth-super-insurance": {
+        "label": "Gestão de patrimônio, previdência e seguros",
+        "description": "Fundos de pensão, private equity, gestoras de ativos e seguradoras"
+      },
+      "consulting-accounting-legal": {
+        "label": "Consultoria, contabilidade e advocacia",
+        "description": "Firmas de auditoria e consultoria (Big 4), escritórios de advocacia empresarial e relações governamentais/lobby"
+      },
+      "crypto-fintech": {
+        "label": "Criptoativos e fintechs",
+        "description": "Corretoras de ativos digitais, blockchain e meios de pagamento alternativos"
+      },
+      "gambling-wagering": {
+        "label": "Jogos e apostas",
+        "description": "Cassinos, apostas on-line, loterias e casas de jogos"
+      },
+      "alcohol-beverages": {
+        "label": "Bebidas alcoólicas",
+        "description": "Cervejarias, destilarias, vinícolas e redes varejistas de bebidas"
+      },
+      "tobacco-nicotine": {
+        "label": "Tabaco e nicotina",
+        "description": "Fabricantes e distribuidores de tabaco e produtos de vaporização"
+      },
+      "food-supermarkets": {
+        "label": "Supermercados e varejo alimentar",
+        "description": "Grandes redes de supermercados, fast food e indústria de alimentos embalados"
+      },
+      "hospitality-tourism": {
+        "label": "Hotelaria, clubes e turismo",
+        "description": "Hotéis, clubes recreativos, restaurantes e operadoras de turismo"
+      },
+      "pharma-biotech": {
+        "label": "Farmacêutica e biotecnologia",
+        "description": "Fabricantes de medicamentos, vacinas e pesquisa médica"
+      },
+      "private-healthcare": {
+        "label": "Saúde privada e cuidados para idosos",
+        "description": "Hospitais privados, laboratórios de patologia e serviços de cuidado a idosos"
+      },
+      "tech-telecom-platforms": {
+        "label": "Tecnologia, telecomunicações e plataformas",
+        "description": "Software, nuvem, plataformas sociais e operadoras de telecomunicações"
+      },
+      "media-broadcasting": {
+        "label": "Mídia e radiodifusão",
+        "description": "Televisão comercial, rádio, editoras e redes de notícias"
+      },
+      "defense-aerospace": {
+        "label": "Defesa e setor aeroespacial",
+        "description": "Fornecedores de defesa, equipamentos militares e sistemas de segurança"
+      },
+      "manufacturing-automotive": {
+        "label": "Manufatura e setor automotivo",
+        "description": "Indústria de transformação, papel e embalagens e distribuição de veículos"
+      },
+      "trade-unions": {
+        "label": "Sindicatos",
+        "description": "Sindicatos de trabalhadores dos setores público e privado"
+      },
+      "ideological-issue-advocacy": {
+        "label": "Advocacy ideológico e temático",
+        "description": "Fundos de arrecadação política, think tanks e campanhas temáticas"
+      }
+    }
+  },
+  "donation": {
+    "title": "Doação {id}",
+    "heading": "Doação",
+    "lead": "{amount} de {donor} para {party} em {date}.",
+    "meta_description": "Doação de {amount} de {donor} para {party} em {date}, registrada por {source}.",
+    "details": "Detalhes",
+    "amount": "Valor",
+    "date": "Data",
+    "donation_type": "Tipo de doação",
+    "recipient": "Destinatário",
+    "original_receiver": "Destinatário original",
+    "donor": "Doador",
+    "donor_type": "Tipo de doador",
+    "state": "Estado",
+    "citation": "Citar esta doação",
+    "citation_hint": "Use esta página como URL de referência, junto com a data de acesso.",
+    "reference_url": "URL de referência",
+    "retrieved": "Acesso em",
+    "quickstatements": "Referência Wikidata (QuickStatements)",
+    "source": "Fonte",
+    "source_ref": "Referência oficial",
+    "methodology": "Como estes IDs são gerados",
+    "json": "Legível por máquina (JSON)"
+  },
+  "source_terms": {
+    "title": "Licença",
+    "own": "Nossos registros normalizados, IDs e visualizações são disponibilizados sob {license}.",
+    "terms": "Os registros originais são publicados por {source} sob os seguintes termos: {terms}.",
+    "share_alike": "Esses termos exigem que dados adaptados mantenham o mesmo tipo de licença; por isso, os registros deste país usam {license}.",
+    "restricted": "A fonte restringe como seus registros podem ser reutilizados, por exemplo para fins comerciais. Nossa licença cobre apenas o que o DonationWatch acrescenta. Os termos da fonte se aplicam a qualquer reutilização dos registros.",
+    "unverified": "A fonte não publica uma licença para seus registros. Nossa licença cobre apenas o que o DonationWatch acrescenta. Consulte a fonte antes de reutilizar os registros.",
+    "credit": "Se você reutilizar os dados, inclua esta linha de crédito:"
+  }
+}
