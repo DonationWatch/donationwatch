@@ -253,6 +253,18 @@ export const PAC_AFFILIATIONS: Record<string, PacAffiliationConfig> = {
     party: "DEM",
     expectedNames: ["NEW DEAL FOR ALL, INC."],
   },
+  C00630665: {
+    party: "DEM",
+    expectedNames: ["JUSTICE DEMOCRATS"],
+  },
+  C00900993: {
+    party: "DEM",
+    expectedNames: ["NEW LEADERSHIP NOW"],
+  },
+  C00568444: {
+    party: "DEM",
+    expectedNames: ["CENTER FORWARD COMMITTEE"],
+  },
 
   // Democratic Joint Fundraising Committees (Type J)
   C00744946: {
@@ -314,6 +326,18 @@ export const PAC_AFFILIATIONS: Record<string, PacAffiliationConfig> = {
   C00958066: {
     party: "DEM",
     expectedNames: ["ABDUL FOR MICHIGAN VICTORY FUND"],
+  },
+  C00916429: {
+    party: "DEM",
+    expectedNames: ["JEFFRIES BATTLEGROUND PROTECTION FUND"],
+  },
+  C00916296: {
+    party: "DEM",
+    expectedNames: ["OHIO GRASSROOTS VICTORY FUND"],
+  },
+  C00754598: {
+    party: "DEM",
+    expectedNames: ["TORRES VICTORY FUND"],
   },
 
   // Republican Aligned Super PACs
@@ -774,6 +798,22 @@ export const PAC_AFFILIATIONS: Record<string, PacAffiliationConfig> = {
   C00937797: {
     party: "REP",
     expectedNames: ["HUSTED VICTORY"],
+  },
+  C00896928: {
+    party: "REP",
+    expectedNames: ["TEAM HUSTED"],
+  },
+  C00920389: {
+    party: "REP",
+    expectedNames: ["SUSAN COLLINS FOR MAINE"],
+  },
+  C00832949: {
+    party: "REP",
+    expectedNames: ["PETE RICKETTS VICTORY FUND"],
+  },
+  C00774703: {
+    party: "REP",
+    expectedNames: ["COTTON MAJORITY COMMITTEE"],
   },
 
   // Bipartisan, Nonpartisan & Independent Super PACs
