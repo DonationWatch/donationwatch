@@ -83,7 +83,7 @@ const HighscoreHeaderInlineTitle = ({
   years: string[];
 }) => {
   return (
-    <h3 className="mb-4 text-3xl sm:text-4xl">
+    <h3 className="text-3xl sm:text-4xl">
       {title} {formatYearsRange(years)}
     </h3>
   );

@@ -121,7 +121,8 @@
       "copy_failed": "Kopiëren mislukt",
       "how_it_works": "Zo werken ID’s"
     },
-    "open_donation": "Donatiepagina openen"
+    "open_donation": "Donatiepagina openen",
+    "latest_donation": "Laatste donatie: {date}"
   },
   "sort": {
     "asc": "Sorteer oplopend",

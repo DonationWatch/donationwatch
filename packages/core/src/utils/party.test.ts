@@ -2,14 +2,18 @@ import { describe, expect, it } from "vitest";
 
 import type { ReceiverId } from "../types/donation";
 import type { Party } from "../types/party";
+import type { PartyYearStatsByYear } from "../types/party-stats";
 
 import { PartyField } from "../types/party";
+import { PartyStatField } from "../types/party-stats";
 import { Features } from "./features";
 import {
   getLongName,
   getPartyAlternateNames,
   getPartyFullAndShortName,
   getPrimaryPartySubPage,
+  lastPartyStatsDonation,
+  latestPartyStatsDonation,
 } from "./party";
 
 describe("getPartyFullAndShortName", () => {
@@ -216,5 +220,37 @@ describe("getPartyAlternateNames", () => {
     };
 
     expect(getPartyAlternateNames(sameAsLong)).toEqual([]);
+  });
+});
+
+describe("latestPartyStatsDonation", () => {
+  const sums = {
+    "2023": {
+      cdu: { [PartyStatField.LastDonation]: "2023-08-14" },
+      fr_party: { [PartyStatField.LastDonation]: "2023" },
+    },
+    "2024": {
+      cdu: { [PartyStatField.LastDonation]: "2024-11-05" },
+      fr_party: { [PartyStatField.LastDonation]: "2024" },
+    },
+  } as unknown as PartyYearStatsByYear;
+
+  it("keeps year-only dates unpadded while lastPartyStatsDonation pads them", () => {
+    const buildTs = new Date("2026-12-12T00:00:00Z").getTime();
+
+    expect(
+      latestPartyStatsDonation(sums, { partyId: "fr_party" as ReceiverId }),
+    ).toBe("2024");
+    expect(
+      lastPartyStatsDonation(buildTs, sums, {
+        partyId: "fr_party" as ReceiverId,
+      }),
+    ).toBe("2024-12-31");
+  });
+
+  it("returns the latest ISO donation date for a party", () => {
+    expect(
+      latestPartyStatsDonation(sums, { partyId: "cdu" as ReceiverId }),
+    ).toBe("2024-11-05");
   });
 });

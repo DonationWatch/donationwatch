@@ -36,6 +36,7 @@ import {
 } from "@/components/browser-based-formatter";
 import { DonationStackedYears } from "@/components/charts/donation-stacked-years";
 import { DynamicStackedPartyDonations } from "@/components/charts/dynamic-stacked-party-line";
+import { DataDate } from "@/components/data-date";
 import { BiggestDonationsHero } from "@/components/donations/biggest-donations-hero";
 import { ExternalThanks } from "@/components/external-thanks";
 import { HistoryComponent } from "@/components/history-component";
@@ -51,11 +52,13 @@ import {
 import { DetectedCountry } from "@/components/layout/detected-country";
 import { OldDataWarning } from "@/components/old-data-warning";
 import { PartiesHero } from "@/components/parties/parties-hero";
+import { LastModifiedSchema } from "@/components/schema";
 import { Translation } from "@/components/translation";
 import { CountryTotalsLead } from "@/components/years/country-totals-lead";
 import { YearsCards } from "@/components/years/years-cards";
 import { UnfilteredYearsHeader } from "@/components/years/years-header";
 import { countryFlags } from "@/utils/country-flags";
+import { dataDateFor } from "@/utils/data-date";
 import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -235,6 +238,7 @@ export default async function YearsPage(
       locale={locale}
       namespaces={["home", "biggest_donations", "stacked_years", "chart"]}
     >
+      <LastModifiedSchema dateModified={dataDateFor(country)} />
       <AbsoluteMultipleColorsGradient
         colors={[{ color: BRAND_COLOR, width: 100 }]}
       />
@@ -246,7 +250,7 @@ export default async function YearsPage(
         >
           <div className="grid items-center gap-6 @5xl:grid-cols-[1fr_24rem] @5xl:gap-16">
             <div className="space-y-4">
-              <div className="flex items-center gap-2 font-semibold">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   aria-hidden="true"
@@ -255,6 +259,17 @@ export default async function YearsPage(
                   className="h-4 w-5.5 rounded-xs object-cover ring-1 ring-black/10 dark:ring-white/15"
                 />
                 <span>DonationWatch · {countryName}</span>
+                <span
+                  aria-hidden="true"
+                  className="text-muted-foreground font-normal"
+                >
+                  ·
+                </span>
+                <DataDate
+                  locale={locale}
+                  country={country}
+                  className="text-muted-foreground text-sm font-normal"
+                />
               </div>
               <h1
                 id="hero-label"

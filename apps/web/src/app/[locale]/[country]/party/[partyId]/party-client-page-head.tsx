@@ -2,6 +2,7 @@
 
 import type { Party } from "@donationwatch/core/types/party";
 import type { PartyYearStats } from "@donationwatch/core/types/party-stats";
+import type { ReactNode } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { PartyStatField } from "@donationwatch/core/types/party-stats";
@@ -27,9 +28,11 @@ import { partyPath } from "@/utils/entity-routes";
 export const PartyClientPageHead = ({
   party,
   partyYearsSums,
+  subtitle,
 }: {
   party: Party;
   partyYearsSums: Record<string, PartyYearStats>;
+  subtitle?: ReactNode;
 }) => {
   const countryConfig = useRequiredCountryConfig();
   const locale = useLocale();
@@ -121,6 +124,7 @@ export const PartyClientPageHead = ({
           {party[PartyField.Short] !== getLongName(party) ? (
             <p className="mt-1 text-lg">{getLongName(party)}</p>
           ) : null}
+          {subtitle}
         </div>
         <EntityActionsMenu
           id={partyIdFor(countryConfig, party[PartyField.Id])}

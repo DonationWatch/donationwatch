@@ -121,7 +121,8 @@
       "copy_failed": "Kopeerimine ebaõnnestus",
       "how_it_works": "Kuidas ID-d toimivad"
     },
-    "open_donation": "Ava annetuse leht"
+    "open_donation": "Ava annetuse leht",
+    "latest_donation": "Viimane annetus: {date}"
   },
   "sort": {
     "asc": "Sorteerimine ülespoole",

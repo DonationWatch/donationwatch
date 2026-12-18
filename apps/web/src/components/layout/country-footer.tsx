@@ -1,14 +1,13 @@
 import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
-import { formatDate } from "@donationwatch/core/utils/formatter";
 import { dataLicenseFor } from "@donationwatch/core/utils/source-terms";
-import { getBuild } from "@donationwatch/data/loader/build";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { PageLogo } from "@donationwatch/ui/components/page-logo";
 import { getTranslations } from "next-intl/server";
 
 import { AppLink } from "@/components/app-link";
+import { DataDate } from "@/components/data-date";
 import { methodologyLicensePath } from "@/utils/entity-routes";
 
 export interface CountryFooterProps {
@@ -41,10 +40,8 @@ export const CountryFooter = async ({
         </div>
 
         <div className="px-2 text-sm sm:p-2 sm:text-center">
-          <div suppressHydrationWarning>
-            {t("footer.build", {
-              date: formatDate(locale, new Date(getBuild(country).t)),
-            })}
+          <div>
+            <DataDate locale={locale} country={country} />
           </div>
           {/* per country: a share-alike source changes the licence */}
           <div className="mt-1 text-xs">

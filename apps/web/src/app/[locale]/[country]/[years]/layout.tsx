@@ -12,7 +12,6 @@ import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import {
   canShowYearsTimeline,
   hasYearSums,
-  lastPartyStatsDonation,
 } from "@donationwatch/core/utils/party";
 import {
   deserializeYears,
@@ -23,7 +22,6 @@ import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getBuild } from "@donationwatch/data/loader/build";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { ChartLine, Earth, History, List, UserRound } from "lucide-react";
@@ -33,6 +31,7 @@ import { notFound, redirect } from "next/navigation";
 import type { TabItem } from "@/components/tabs";
 
 import { DynamicAbsoluteMultiplePartySumsGradient } from "@/components/charts/dynamic-stacked-party-line";
+import { DataDate } from "@/components/data-date";
 import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import { PageWithToc } from "@/components/layout/article";
 import { PageHeader } from "@/components/layout/page-header";
@@ -41,6 +40,7 @@ import { NavigationTabs } from "@/components/tabs";
 import { FilteredYearsHeroHeader } from "@/components/years/filtered-years-header";
 import { YearsFilterSync } from "@/components/years/years-filter-sync";
 import { YearsFooterNav } from "@/components/years/years-footer-nav";
+import { includesLatestYear, yearsLastModified } from "@/utils/data-date";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
@@ -188,13 +188,7 @@ export default async function YearsLayout(
       : undefined,
   ].filter(isNotNullandNotUndefined);
 
-  const lastDonation = lastPartyStatsDonation(
-    getBuild(countryConfig.id).t,
-    partySums,
-    {
-      year: years.at(-1)!,
-    },
-  );
+  const lastModified = yearsLastModified(countryConfig, partySums, years);
 
   return (
     <CountryScopedIntl
@@ -215,7 +209,7 @@ export default async function YearsLayout(
       ]}
     >
       <YearsFilterSync yearsParam={params.years} />
-      {lastDonation ? <LastModifiedSchema dateModified={lastDonation} /> : null}
+      {lastModified ? <LastModifiedSchema dateModified={lastModified} /> : null}
       <DynamicAbsoluteMultiplePartySumsGradient
         partyYearsSums={partySums}
         years={years}
@@ -227,7 +221,14 @@ export default async function YearsLayout(
             title={t("years.title")}
             years={years}
             partySums={partySums}
-          />
+          >
+            {/* past years carry no date: it would contradict their last donation */}
+            {includesLatestYear(countryConfig, years) ? (
+              <p className="text-muted-foreground text-sm">
+                <DataDate locale={locale} country={country} />
+              </p>
+            ) : null}
+          </FilteredYearsHeroHeader>
         </PageHeader>
 
         {hasYearSums(partySums, years) ? (

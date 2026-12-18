@@ -6,6 +6,7 @@ import { describe, expect, test } from "vitest";
 
 import {
   BreadcrumbSchema,
+  DatasetSchema,
   PartySchema,
   PartyStructuredData,
 } from "@/components/schema";
@@ -23,6 +24,42 @@ const extractAllJsonLd = (html: string) => {
     html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
   ).map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 };
+
+describe("DatasetSchema", () => {
+  test("includes dateModified when provided and omits it when absent", () => {
+    const withDate = renderToStaticMarkup(
+      <DatasetSchema
+        name="Data Export - Germany"
+        description="Political donations in Germany"
+        url="https://donation.watch/en/germany/tools/data"
+        temporalCoverage="2000/2026"
+        spatialCoverage="Germany"
+        sourceUrl="https://www.bundestag.de/"
+        license="https://creativecommons.org/licenses/by/4.0/"
+        dateModified="2026-12-12"
+      />,
+    );
+
+    expect(extractJsonLd(withDate)).toMatchObject({
+      "@type": "Dataset",
+      dateModified: "2026-12-12",
+    });
+
+    const withoutDate = renderToStaticMarkup(
+      <DatasetSchema
+        name="Data Export - Germany"
+        description="Political donations in Germany"
+        url="https://donation.watch/en/germany/tools/data"
+        temporalCoverage="2000/2026"
+        spatialCoverage="Germany"
+        sourceUrl="https://www.bundestag.de/"
+        license="https://creativecommons.org/licenses/by/4.0/"
+      />,
+    );
+
+    expect(extractJsonLd(withoutDate)).not.toHaveProperty("dateModified");
+  });
+});
 
 describe("PartySchema", () => {
   test("serializes PoliticalParty JSON-LD with alternateName and sameAs", () => {

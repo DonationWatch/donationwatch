@@ -33,6 +33,7 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatAnd,
   formatCountryCurrency,
+  formatDonationDate,
   formatNumber,
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
@@ -516,6 +517,7 @@ const DonorPageHeadContent = ({
 }) => {
   const countryConfig = useRequiredCountryConfig();
   const routeLocale = useLocale();
+  const formatLocale = useBrowserBasedLocale();
   const t = useTranslations();
   const tCommon = useTranslations("common");
   const {
@@ -620,21 +622,34 @@ const DonorPageHeadContent = ({
           data-toc-header-subtitle={formatYearsRange([firstYear, lastYear])}
         >
           <TitleRow className="mb-4">
-            <h1>
-              <div className="text-muted-foreground mb-2 leading-none">
-                {t("donor.title")}
-              </div>
-              <div
-                className="flex items-center text-3xl sm:text-4xl"
-                id="hero-label"
-              >
-                {donorName}
-                {donorType ? <DonorTypeTooltip donorType={donorType} /> : null}
-                {isRedactedDonor(rawDonorName) ? (
-                  <RedactedDonorTooltip />
-                ) : null}
-              </div>
-            </h1>
+            <div className="min-w-0">
+              <h1>
+                <div className="text-muted-foreground mb-2 leading-none">
+                  {t("donor.title")}
+                </div>
+                <div
+                  className="flex items-center text-3xl sm:text-4xl"
+                  id="hero-label"
+                >
+                  {donorName}
+                  {donorType ? (
+                    <DonorTypeTooltip donorType={donorType} />
+                  ) : null}
+                  {isRedactedDonor(rawDonorName) ? (
+                    <RedactedDonorTooltip />
+                  ) : null}
+                </div>
+              </h1>
+              {lastDonation ? (
+                <p className="text-muted-foreground mt-1 text-sm">
+                  <time dateTime={lastDonation} suppressHydrationWarning>
+                    {tCommon("latest_donation", {
+                      date: formatDonationDate(formatLocale, lastDonation),
+                    })}
+                  </time>
+                </p>
+              ) : null}
+            </div>
             <EntityActionsMenu
               id={donorId}
               href={donorPath(routeLocale, countryConfig.id, donorId)}

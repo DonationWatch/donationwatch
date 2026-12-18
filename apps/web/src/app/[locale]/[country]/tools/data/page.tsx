@@ -22,6 +22,7 @@ import { Mail } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { DataDate } from "@/components/data-date";
 import { DataExport } from "@/components/data-export";
 import { CountryScopedIntl } from "@/components/i18n/scoped-intl";
 import {
@@ -121,6 +122,7 @@ export default async function Page(
         spatialCoverage={localizedCountryName}
         sourceUrl={countryConfig.source.url}
         license={dataLicense.url}
+        dateModified={dataDateFor(country)}
       />
       <ArticleWithToc
         tocHeader={{
@@ -132,6 +134,9 @@ export default async function Page(
       >
         <ArticleHeader>
           <ArticleTitle>{tExport("title")}</ArticleTitle>
+          <p className="text-muted-foreground text-sm">
+            <DataDate locale={locale} country={country} />
+          </p>
           <ArticleLead>
             <p>
               <Translation

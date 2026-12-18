@@ -21,6 +21,7 @@ import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-s
 import { getWikiDonors } from "@donationwatch/data/loader/wiki-donors";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 
+import { yearsLastModified } from "@/utils/data-date";
 import { donorPath, partyPath } from "@/utils/entity-routes";
 
 const yearSubPages = ["overview", "donors", "origin/overview"];
@@ -29,7 +30,7 @@ const yearSubPages = ["overview", "donors", "origin/overview"];
 const manualMinLastModified: number = new Date(
   "2026-11-22T00:00:00.000Z",
 ).getTime();
-const lastModified = new Date();
+const staticLastModified = new Date(manualMinLastModified);
 
 const clampLastModified = (
   date: string | Date | undefined,
@@ -97,24 +98,31 @@ export default async function sitemap(props: {
     >,
   );
 
+  const homeLastModified = new Date(
+    Math.max(
+      manualMinLastModified,
+      ...Object.values(countryConfigs).map(({ build }) => build),
+    ),
+  );
+
   return [locale]
     .flatMap((locale) => {
       return [
         {
           url: `${BASE_URL}/${locale}`,
-          lastModified,
+          lastModified: homeLastModified,
         },
         {
           url: `${BASE_URL}/${locale}/about`,
-          lastModified,
+          lastModified: staticLastModified,
         },
         {
           url: `${BASE_URL}/${locale}/other-countries`,
-          lastModified,
+          lastModified: staticLastModified,
         },
         {
           url: `${BASE_URL}/${locale}/enterprise`,
-          lastModified,
+          lastModified: staticLastModified,
         },
         ...countriesArray.flatMap((country) => {
           const { config, partyYearsSums, build, biggestDonors, wikiDonors } =
@@ -180,38 +188,32 @@ export default async function sitemap(props: {
             }),
             filledYears.flatMap((year) => {
               const yearsBaseUrl = `${BASE_URL}/${locale}/${country}/${year}`;
-              const lastDonation = lastPartyStatsDonation(
-                getBuild(config.id).t,
-                partyYearsSums,
-                {
-                  year,
-                },
+              const yearsModified = clampLastModified(
+                yearsLastModified(config, partyYearsSums, [year]),
+                lastModified,
               );
 
               return yearSubPages
                 .filter(filterConditionalSubPages)
                 .map((subPage) => ({
                   url: `${yearsBaseUrl}/${subPage}`,
-                  lastModified: clampLastModified(lastDonation, lastModified),
+                  lastModified: yearsModified,
                 }));
             }),
             (config.legislativeYears ?? []).flatMap((years) => {
               const yearsBaseUrl = `${BASE_URL}/${locale}/${country}/${years.at(
                 0,
               )}-${years.at(-1)}`;
-              const lastDonation = lastPartyStatsDonation(
-                getBuild(config.id).t,
-                partyYearsSums,
-                {
-                  year: years.at(-1),
-                },
+              const yearsModified = clampLastModified(
+                yearsLastModified(config, partyYearsSums, years),
+                lastModified,
               );
 
               return yearSubPages
                 .filter(filterConditionalSubPages)
                 .map((subPage) => ({
                   url: `${yearsBaseUrl}/${subPage}`,
-                  lastModified: clampLastModified(lastDonation, lastModified),
+                  lastModified: yearsModified,
                 }));
             }),
             (() => {
@@ -241,7 +243,7 @@ export default async function sitemap(props: {
         }),
         {
           url: `${BASE_URL}/${locale}/fun`,
-          lastModified,
+          lastModified: staticLastModified,
         },
       ];
     })

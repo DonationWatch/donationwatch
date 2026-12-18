@@ -44,6 +44,7 @@ export const DatasetSchema = ({
   spatialCoverage,
   sourceUrl,
   license,
+  dateModified,
 }: {
   name: string;
   description: string;
@@ -52,6 +53,7 @@ export const DatasetSchema = ({
   spatialCoverage: string;
   sourceUrl: string;
   license: string;
+  dateModified?: string;
 }) => {
   const jsonLd: WithContext<Dataset> = {
     "@context": "https://schema.org",
@@ -68,6 +70,7 @@ export const DatasetSchema = ({
     temporalCoverage,
     spatialCoverage,
     isBasedOn: sourceUrl,
+    ...(dateModified ? { dateModified } : {}),
   };
 
   return <JsonLdScript data={jsonLd} />;

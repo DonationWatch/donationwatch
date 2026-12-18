@@ -121,7 +121,8 @@
       "copy_failed": "Falha ao copiar",
       "how_it_works": "Como funcionam os IDs"
     },
-    "open_donation": "Abrir página da doação"
+    "open_donation": "Abrir página da doação",
+    "latest_donation": "Última doação: {date}"
   },
   "sort": {
     "asc": "Ordenar em ordem crescente",

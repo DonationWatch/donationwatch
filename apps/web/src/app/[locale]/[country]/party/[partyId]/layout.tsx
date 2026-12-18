@@ -8,9 +8,11 @@ import {
   THUMBNAIL_PREFIX,
 } from "@donationwatch/core/utils/config";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import { formatDonationDate } from "@donationwatch/core/utils/formatter";
 import {
   getPartyFullAndShortName,
   lastPartyStatsDonation,
+  latestPartyStatsDonation,
 } from "@donationwatch/core/utils/party";
 import {
   findCorrectParty,
@@ -191,6 +193,9 @@ export default async function PartyLayout(
       partyId,
     },
   );
+  const latestDonation = latestPartyStatsDonation(partyYearsSums, {
+    partyId,
+  });
 
   return (
     <CountryScopedIntl
@@ -222,6 +227,17 @@ export default async function PartyLayout(
             <PartyClientPageHead
               party={party}
               partyYearsSums={singlePartyYearsSums}
+              subtitle={
+                latestDonation ? (
+                  <p className="text-muted-foreground mt-1 text-sm">
+                    <time dateTime={latestDonation}>
+                      {tCommon("latest_donation", {
+                        date: formatDonationDate(locale, latestDonation),
+                      })}
+                    </time>
+                  </p>
+                ) : null
+              }
             />
             <div className="mb-3">
               {wikiPageId && wikiExtract && (

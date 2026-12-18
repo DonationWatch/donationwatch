@@ -121,7 +121,8 @@
       "copy_failed": "Kopiranje nije uspjelo",
       "how_it_works": "Kako ID-ovi funkcioniraju"
     },
-    "open_donation": "Otvori stranicu donacije"
+    "open_donation": "Otvori stranicu donacije",
+    "latest_donation": "Posljednja donacija: {date}"
   },
   "sort": {
     "asc": "Sortiraj uzlazno",

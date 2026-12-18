@@ -121,7 +121,8 @@
       "copy_failed": "Kopēšana neizdevās",
       "how_it_works": "Kā darbojas ID"
     },
-    "open_donation": "Atvērt ziedojuma lapu"
+    "open_donation": "Atvērt ziedojuma lapu",
+    "latest_donation": "Pēdējais ziedojums: {date}"
   },
   "sort": {
     "asc": "Kārtot augošā secībā",

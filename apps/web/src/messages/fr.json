@@ -121,7 +121,8 @@
       "copy_failed": "Échec de la copie",
       "how_it_works": "Fonctionnement des ID"
     },
-    "open_donation": "Ouvrir la page du don"
+    "open_donation": "Ouvrir la page du don",
+    "latest_donation": "Dernier don : {date}"
   },
   "sort": {
     "asc": "Tri croissant",

@@ -111,7 +111,10 @@ export const FilteredYearsHeroHeader = ({
       data-toc-header-title={formatYearsRange(years)}
     >
       <HighscoreHeader.Frame className={className}>
-        <HighscoreHeader.InlineTitle title={title} years={years} />
+        <div className="mb-4 space-y-1">
+          <HighscoreHeader.InlineTitle title={title} years={years} />
+          {children}
+        </div>
         <HighscoreHeader.Meta country={country} count={count} sum={sum}>
           <HighscoreHeader.AverageMeta
             country={country}
@@ -119,7 +122,6 @@ export const FilteredYearsHeroHeader = ({
             avg={avg}
           />
         </HighscoreHeader.Meta>
-        {children}
       </HighscoreHeader.Frame>
     </div>
   );

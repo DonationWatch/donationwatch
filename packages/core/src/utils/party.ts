@@ -96,8 +96,11 @@ export const hasYearSums = (
   return false;
 };
 
-export const lastPartyStatsDonation = (
-  buildTimestamp: number,
+/**
+ * Returns the latest donation date across `sums` as published by the source
+ * (year-only dates stay `"YYYY"` instead of being padded to December 31).
+ */
+export const latestPartyStatsDonation = (
   sums: PartyYearStatsByYear,
   filter?: { year?: string; partyId?: ReceiverId },
 ): string | undefined => {
@@ -127,6 +130,16 @@ export const lastPartyStatsDonation = (
       }
     }
   }
+
+  return lastDonation;
+};
+
+export const lastPartyStatsDonation = (
+  buildTimestamp: number,
+  sums: PartyYearStatsByYear,
+  filter?: { year?: string; partyId?: ReceiverId },
+): string | undefined => {
+  let lastDonation = latestPartyStatsDonation(sums, filter);
 
   if (lastDonation && isYearOnlyDate(lastDonation)) {
     // is just a year, pad it to the end of the year

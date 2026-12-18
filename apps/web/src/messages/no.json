@@ -121,7 +121,8 @@
       "copy_failed": "Kopiering mislyktes",
       "how_it_works": "Slik fungerer ID-er"
     },
-    "open_donation": "Åpne donasjonssiden"
+    "open_donation": "Åpne donasjonssiden",
+    "latest_donation": "Siste donasjon: {date}"
   },
   "sort": {
     "asc": "Sorter stigende",

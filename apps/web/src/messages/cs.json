@@ -121,7 +121,8 @@
       "copy_failed": "Kopírování se nezdařilo",
       "how_it_works": "Jak ID fungují"
     },
-    "open_donation": "Otevřít stránku daru"
+    "open_donation": "Otevřít stránku daru",
+    "latest_donation": "Poslední dar: {date}"
   },
   "sort": {
     "asc": "Řadit vzestupně",

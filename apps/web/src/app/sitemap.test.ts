@@ -91,6 +91,20 @@ describe("sitemap", () => {
         minTimestamp,
       );
     }
+
+    // Static pages should use the pinned minimum date rather than drifting to build time
+    for (const staticPath of [
+      "/about",
+      "/other-countries",
+      "/enterprise",
+      "/fun",
+    ]) {
+      const entry = urls.find(
+        (item) => item.url === `${BASE_URL}/en${staticPath}`,
+      );
+      expect(entry).toBeDefined();
+      expect((entry!.lastModified as Date).getTime()).toBe(minTimestamp);
+    }
   });
 
   it("lists every locale from CONST_LOCALES in public/sitemap_index.xml", () => {

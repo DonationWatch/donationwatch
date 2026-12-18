@@ -121,7 +121,8 @@
       "copy_failed": "Copy failed",
       "how_it_works": "How IDs work"
     },
-    "open_donation": "Open donation page"
+    "open_donation": "Open donation page",
+    "latest_donation": "Latest donation: {date}"
   },
   "sort": {
     "asc": "Sort ascending",
