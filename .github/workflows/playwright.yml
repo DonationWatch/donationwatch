@@ -74,6 +74,8 @@ jobs:
     name: "Merge Playwright Reports"
     if: ${{ !cancelled() }}
     needs: [test]
+    # A hung artifact download otherwise holds a runner for the 6-hour default.
+    timeout-minutes: 10
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
