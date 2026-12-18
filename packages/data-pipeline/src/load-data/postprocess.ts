@@ -22,6 +22,7 @@ import type {
 } from "@donationwatch/data/loader/global-biggest-donations";
 import type { CountryPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats";
 import type { PartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
+import type { WikiArticleExtract } from "@donationwatch/data/queries/server-loaders";
 
 import {
   DonationField,
@@ -512,9 +513,10 @@ const prebuildWikipediaJsons = async (country: CountryConfig) => {
     Object.entries(articles),
     FILE_WRITE_CONCURRENCY,
     async ([pageId, article]) => {
+      const payload: WikiArticleExtract = { extract: article };
       await fs.writeFile(
         path.join(byPageId, `${pageId}.json`),
-        JSON.stringify({ extract: article }),
+        JSON.stringify(payload),
       );
     },
   );
@@ -871,6 +873,10 @@ const postprocess = async (
   const dataDir = path.join(DATA_COUNTRIES_DIR, countryConfig.id);
 
   await Promise.all([
+    // Migration cleanup: remove old bundled .ts stats modules from local workspaces
+    // once they are no longer present in dev/CI checkouts.
+    fs.rm(path.join(dataDir, "party-donor-stats.ts"), { force: true }),
+    fs.rm(path.join(dataDir, "period-donor-stats.ts"), { force: true }),
     fs.writeFile(
       path.join(dataDir, "most-recent.ts"),
       jsonAsTsModuleWithType(
@@ -895,24 +901,6 @@ const postprocess = async (
       ),
     ),
     fs.writeFile(
-      path.join(dataDir, "party-donor-stats.ts"),
-      jsonAsTsModuleWithType(
-        JSON.stringify(
-          buildPartyDonorStats(
-            countryConfig,
-            parties,
-            donations,
-            donorInterests,
-          ),
-        ),
-        {
-          name: "CountryPartyDonorStats",
-          import:
-            "import type {CountryPartyDonorStats} from '../../loader/party-donor-stats';",
-        },
-      ),
-    ),
-    fs.writeFile(
       path.join(dataDir, "year-donation-stats.ts"),
       jsonAsTsModuleWithType(
         JSON.stringify(
@@ -925,32 +913,6 @@ const postprocess = async (
           name: "CountryYearDonationStats",
           import:
             "import type {CountryYearDonationStats} from '../../loader/year-donation-stats';",
-        },
-      ),
-    ),
-    fs.writeFile(
-      path.join(dataDir, "period-donor-stats.ts"),
-      jsonAsTsModuleWithType(
-        JSON.stringify(
-          computePeriodDonorStats(donations, {
-            years: countryConfig.years,
-            legislativeYears: countryConfig.legislativeYears,
-            parties: partyIds,
-            pageStats: {
-              partyList: parties,
-              ...(hasFeature(countryConfig, Features.DonorInterests)
-                ? { donorInterests }
-                : {}),
-              ...(hasFeature(countryConfig, Features.Origin)
-                ? { originCountry: countryConfig }
-                : {}),
-            },
-          }),
-        ),
-        {
-          name: "CountryPeriodDonorStats",
-          import:
-            "import type {CountryPeriodDonorStats} from '../../loader/period-donor-stats';",
         },
       ),
     ),
@@ -1004,6 +966,31 @@ const postprocess = async (
   await fs.mkdir(publicDataDir, { recursive: true });
 
   await Promise.all([
+    fs.writeFile(
+      path.join(publicDataDir, "party-donor-stats.json"),
+      JSON.stringify(
+        buildPartyDonorStats(countryConfig, parties, donations, donorInterests),
+      ),
+    ),
+    fs.writeFile(
+      path.join(publicDataDir, "period-donor-stats.json"),
+      JSON.stringify(
+        computePeriodDonorStats(donations, {
+          years: countryConfig.years,
+          legislativeYears: countryConfig.legislativeYears,
+          parties: partyIds,
+          pageStats: {
+            partyList: parties,
+            ...(hasFeature(countryConfig, Features.DonorInterests)
+              ? { donorInterests }
+              : {}),
+            ...(hasFeature(countryConfig, Features.Origin)
+              ? { originCountry: countryConfig }
+              : {}),
+          },
+        }),
+      ),
+    ),
     prebuildStaticDonationJsons(countryConfig, parties, donations),
     prebuiltDonorIds(countryConfig, donations),
     prebuildWikipediaJsons(countryConfig),

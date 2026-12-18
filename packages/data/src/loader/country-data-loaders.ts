@@ -6,9 +6,7 @@ import type { Party } from "@donationwatch/core/types/party";
 
 import type { HistoryEntry } from "../queries/get-history";
 import type { BigDonor } from "./biggest-donors";
-import type { CountryPartyDonorStats } from "./party-donor-stats";
 import type { PartyYearStatsByYear } from "./party-year-stats";
-import type { CountryPeriodDonorStats } from "./period-donor-stats";
 import type { CountryYearDonationStats } from "./year-donation-stats";
 
 type DefaultExport<T> = { default: T };
@@ -17,9 +15,6 @@ interface CountryLoaders {
   partySums: (
     country: TrackedCountry,
   ) => Promise<DefaultExport<PartyYearStatsByYear>>;
-  partyDonorStats: (
-    country: TrackedCountry,
-  ) => Promise<DefaultExport<CountryPartyDonorStats>>;
   mostRecent: (
     country: TrackedCountry,
   ) => Promise<DefaultExport<HistoryEntry[]>>;
@@ -37,17 +32,12 @@ interface CountryLoaders {
   yearDonationStats: (
     country: TrackedCountry,
   ) => Promise<DefaultExport<CountryYearDonationStats>>;
-  periodDonorStats: (
-    country: TrackedCountry,
-  ) => Promise<DefaultExport<CountryPeriodDonorStats>>;
 }
 
 // Note: anything that's imported here will be bundled in the server bundle
 const loaders: CountryLoaders = {
   partySums: (country: TrackedCountry) =>
     import(`@donationwatch/data/countries/${country}/party-sums`),
-  partyDonorStats: (country: TrackedCountry) =>
-    import(`@donationwatch/data/countries/${country}/party-donor-stats`),
   mostRecent: (country: TrackedCountry) =>
     import(`@donationwatch/data/countries/${country}/most-recent`),
   biggestDonors: (country: TrackedCountry) =>
@@ -62,8 +52,6 @@ const loaders: CountryLoaders = {
     import(`@donationwatch/data/countries/${country}/biggest-donations`),
   yearDonationStats: (country: TrackedCountry) =>
     import(`@donationwatch/data/countries/${country}/year-donation-stats`),
-  periodDonorStats: (country: TrackedCountry) =>
-    import(`@donationwatch/data/countries/${country}/period-donor-stats`),
 };
 
 export const loadCountryData = async <KIND extends keyof CountryLoaders>(

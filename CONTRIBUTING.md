@@ -83,18 +83,22 @@ To test data loader changes, you need to run the ingestion pipeline:
 
 ## Adding a Server-Loaded Dataset
 
-Server Components can only read data that is bundled as a module. Year pages are statically generated, and the per-year donation files in `apps/web/public/data/<country>/donations/by-year/` are static assets that the client fetches. The server cannot read them when it renders a page. Anything a page needs in its server HTML (an `h1` figure, a lead sentence, a meta description) has to be precomputed in `postprocess` into a module under `packages/data/src/countries/<country>/`.
+Anything a page needs in its server HTML (an `h1` figure, a lead sentence, a meta description) has to be precomputed in `postprocess`. Where it lives depends on when the route renders:
 
-Precompute only what cannot be derived from existing per-year values. Sums and counts add up across years, so the server can compute them for any year range. Rankings and distinct counts (top donors, number of donors) do not, so a range needs its own entry. `period-donor-stats` therefore covers only single years and legislative periods, the ranges `generateStaticParams` and `isCanonicalYearRange` index, and pages leave those figures out for other ranges.
+- **On-demand ISR routes** (`generateStaticParams() { return []; }` with `revalidate = false`, such as party, year, donor, and donation pages): write JSON under `apps/web/public/data/<country>/` and read it via `loadServerData` (the Cloudflare `ASSETS` binding) in `packages/data/src/queries/server-loaders.ts` (see `party-donor-stats`, `period-donor-stats`, and `wikipedia/by-pageId`). This keeps large datasets out of the Worker JS bundle. Wrap repeated calls in React `cache()` when both `generateMetadata` and the page read the same file.
+- **Prerendered routes** (root/country homepages, sitemaps, and other pages built during `next build`, where `ASSETS` is not available): write a small TypeScript module under `packages/data/src/countries/<country>/` and load it via `loadCountryData` (see `year-donation-stats`).
 
-A new dataset touches four places (see `period-donor-stats` as an example):
+Precompute only what cannot be derived from existing per-year values. Sums and counts add up across years, so the server can compute them for any year range. Rankings and distinct counts (top donors, number of donors) do not, so a range needs its own entry. `period-donor-stats` therefore covers only single years and legislative periods (`isCanonicalYearRange`), and pages leave those figures out for other ranges.
+
+A new `ASSETS`-loaded dataset touches three places (see `period-donor-stats` as an example):
 
 1.  **Query:** `packages/data/src/queries/get-<name>.ts` with the type, the pure `compute…` function used by postprocess, and a unit test.
-2.  **Loader:** `packages/data/src/loader/<name>.ts`, a `server-only` getter around `loadCountryData(country, "<key>")`.
-3.  **Registry:** `packages/data/src/loader/country-data-loaders.ts`, the `CountryLoaders` entry and its dynamic `import()`.
-4.  **Postprocess:** `packages/data-pipeline/src/load-data/postprocess.ts` writes `<name>.ts` with `jsonAsTsModuleWithType`.
+2.  **Loader:** `packages/data/src/queries/server-loaders.ts` reading `/data/${country}/<name>.json` via `loadServerData` (and optionally re-exported from `packages/data/src/loader/<name>.ts`).
+3.  **Postprocess:** `packages/data-pipeline/src/load-data/postprocess.ts` writes `<name>.json` under `WEB_PUBLIC_DATA_DIR/<country>/`.
 
-Then run `pnpm data:postprocess` (and `pnpm data:fake --force` for the e2e dataset): the web app cannot import the module until it has been generated. Generated modules under `packages/data/src/countries/` are gitignored, except for a few tracked ones (`git ls-files packages/data/src/countries/germany` lists them), so a new dataset is not committed.
+For a small build-time module, add the `CountryLoaders` entry in `packages/data/src/loader/country-data-loaders.ts` and write `<name>.ts` with `jsonAsTsModuleWithType` into `DATA_COUNTRIES_DIR/<country>/` instead.
+
+Then run `pnpm data:postprocess` (and `pnpm data:fake --force` for the e2e dataset). Generated files under `apps/web/public/data/` and `packages/data/src/countries/` are gitignored, except for a few tracked modules (`git ls-files packages/data/src/countries/germany` lists them), so a new dataset is not committed.
 
 ### Text That Follows the Filters
 

@@ -25,6 +25,7 @@ import {
 } from "@donationwatch/data/queries/validate";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 import { Article } from "@/components/layout/article";
 import { selectPartyDonorTypeAnswer } from "@/components/parties/party-donor-type-answer";
@@ -33,6 +34,8 @@ import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 import { PartyDonorsClientPage } from "./_components/party-donors-client-page";
+
+const loadPartyDonorStats = cache(getPartyDonorStats);
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/[country]/party/[partyId]/donors">,
@@ -58,7 +61,7 @@ export async function generateMetadata(
     getTranslations({ locale, namespace: "page_title" }),
     getCountryConfig(country),
     getPartyYearStatsByYear(country),
-    getPartyDonorStats(country),
+    loadPartyDonorStats(country),
   ]);
 
   if (!isValidParty(partyId, countryConfig)) return notFoundMetadata;
@@ -183,7 +186,7 @@ export default async function DonorPage(
   const [tCountries, countryConfig, partyDonorStats] = await Promise.all([
     getTranslations({ locale: params.locale, namespace: "countries" }),
     getCountryConfig(country),
-    getPartyDonorStats(country),
+    loadPartyDonorStats(country),
   ]);
 
   if (!isValidParty(partyId, countryConfig)) return notFound();

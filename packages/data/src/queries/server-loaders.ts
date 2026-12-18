@@ -12,10 +12,13 @@ import {
 } from "@donationwatch/core/utils/entity-id";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
+import type { FoundDonation } from "./donation-lookup";
+import type { CountryPartyDonorStats } from "./get-party-donor-stats";
+import type { CountryPeriodDonorStats } from "./get-period-donor-stats";
+
 import {
   findDonationInShard,
   findDonorDonationsInShard,
-  type FoundDonation,
   legacyDonorIdFromTable,
 } from "./donation-lookup";
 
@@ -120,4 +123,38 @@ export async function resolveLegacyDonor(
     console.error("Error resolving legacy donor id:", sha1);
     return null;
   }
+}
+
+export interface WikiArticleExtract {
+  extract: string;
+}
+
+export async function getWikiArticle(
+  country: TrackedCountry,
+  pageId: number,
+): Promise<string | undefined> {
+  try {
+    const data = await loadServerData<WikiArticleExtract>(
+      `/data/${country}/wikipedia/by-pageId/${pageId}.json`,
+    );
+    return data?.extract;
+  } catch {
+    return undefined;
+  }
+}
+
+export function getPartyDonorStats(
+  country: TrackedCountry,
+): Promise<CountryPartyDonorStats> {
+  return loadServerData<CountryPartyDonorStats>(
+    `/data/${country}/party-donor-stats.json`,
+  );
+}
+
+export function getCountryPeriodDonorStats(
+  country: TrackedCountry,
+): Promise<CountryPeriodDonorStats> {
+  return loadServerData<CountryPeriodDonorStats>(
+    `/data/${country}/period-donor-stats.json`,
+  );
 }

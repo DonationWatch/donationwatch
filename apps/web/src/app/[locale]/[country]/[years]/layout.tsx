@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import {
-  CACHED_LAST_LEGISLATIVE_YEARS,
-  CACHED_LAST_YEARS,
-  THUMBNAIL_PREFIX,
-} from "@donationwatch/core/utils/config";
+import { THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
@@ -44,37 +40,13 @@ import { includesLatestYear, yearsLastModified } from "@/utils/data-date";
 import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
-import type { ParamsOf } from "../../../../../.next/types/routes";
-
 export const dynamicParams = true;
-// Is needed because with the hybird static/dynamic generation.
-// Without it next reports STALE and will always try to re-generate the page which causes unneeded CPU load.
+// Render on demand as static pages (`s-maxage=31536000`) cached by Cloudflare
+// Workers Cache, keeping PrerenderManifest small in the Worker bundle.
 export const revalidate = false;
 
-const sortYearsDesc = (a: string, b: string) =>
-  parseInt(b, 10) - parseInt(a, 10);
-
-export async function generateStaticParams({
-  params,
-}: {
-  params: ParamsOf<"/[locale]/[country]/[years]">;
-}) {
-  if (!isValidCountry(params.country)) return [];
-
-  const countryConfig = await getCountryConfig(params.country);
-
-  return [
-    // singular years
-    ...countryConfig.years.toSorted(sortYearsDesc).slice(0, CACHED_LAST_YEARS),
-
-    // legislative year ranges
-    ...(countryConfig.legislativeYears ?? [])
-      .map((years) => serializeYears(years))
-      .toSorted(sortYearsDesc)
-      .slice(0, CACHED_LAST_LEGISLATIVE_YEARS),
-  ].map((year) => ({
-    years: year,
-  }));
+export async function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata(

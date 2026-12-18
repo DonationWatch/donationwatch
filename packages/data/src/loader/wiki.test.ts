@@ -3,27 +3,20 @@ import { describe, expect, test, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { getWikiArticle, getWikiArticles } from "./wiki";
+import { getWikiArticles } from "./wiki";
 
-describe("getWikiArticle", () => {
-  test("returns article extract for an existing country and pageId", async () => {
+describe("getWikiArticles", () => {
+  test("returns articles map for an existing country", async () => {
     const { articles } = await getWikiArticles(TrackedCountry.germany);
-    const [firstId, firstExtract] = Object.entries(articles)[0];
+    const entries = Object.entries(articles);
 
-    const result = await getWikiArticle(
-      TrackedCountry.germany,
-      Number(firstId),
-    );
-    expect(result).toBe(firstExtract);
+    expect(entries.length).toBeGreaterThan(0);
+    expect(typeof entries[0]?.[1]).toBe("string");
   });
 
-  test("returns undefined for an unknown pageId", async () => {
-    const result = await getWikiArticle(TrackedCountry.germany, -1);
-    expect(result).toBeUndefined();
-  });
-
-  test("returns undefined when country has no wikipedia-articles module", async () => {
-    const result = await getWikiArticle("nonexistent" as TrackedCountry, 123);
-    expect(result).toBeUndefined();
+  test("rejects when country has no wikipedia-articles module", async () => {
+    await expect(
+      getWikiArticles("nonexistent" as TrackedCountry),
+    ).rejects.toThrow();
   });
 });

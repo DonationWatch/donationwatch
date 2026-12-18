@@ -1,12 +1,8 @@
-import type { TrackedCountry } from "@donationwatch/core/types/country";
 import type { Metadata } from "next";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import {
-  CACHED_PARTIES_COUNT,
-  THUMBNAIL_PREFIX,
-} from "@donationwatch/core/utils/config";
+import { THUMBNAIL_PREFIX } from "@donationwatch/core/utils/config";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatDonationDate } from "@donationwatch/core/utils/formatter";
 import {
@@ -14,16 +10,12 @@ import {
   lastPartyStatsDonation,
   latestPartyStatsDonation,
 } from "@donationwatch/core/utils/party";
-import {
-  findCorrectParty,
-  getPartiesSync,
-  getParty,
-} from "@donationwatch/data/config/parties";
+import { findCorrectParty, getParty } from "@donationwatch/data/config/parties";
 import { getBuild } from "@donationwatch/data/loader/build";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
-import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getSinglePartyYearsSums } from "@donationwatch/data/queries/party-timeline-stats";
+import { getWikiArticle } from "@donationwatch/data/queries/server-loaders";
 import {
   isValidCountry,
   isValidLocale,
@@ -47,30 +39,15 @@ import { baseOpenGraph, baseTwitter } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 import { generateCountryTitlePart } from "@/utils/title";
 
-import type { ParamsOf } from "../../../../../../.next/types/routes";
-
 import { PartyClientPageHead } from "./party-client-page-head";
 
 export const dynamicParams = true;
-// Is needed because with the hybird static/dynamic generation.
-// Without it next reports STALE and will always try to re-generate the page which causes unneeded CPU load.
+// Render on demand as static pages (`s-maxage=31536000`) cached by Cloudflare
+// Workers Cache, keeping PrerenderManifest small in the Worker bundle.
 export const revalidate = false;
 
-export async function generateStaticParams({
-  params,
-}: {
-  params: ParamsOf<"/[locale]/[country]/party/[partyId]">;
-}) {
-  if (!isValidLocale(params.locale)) return [];
-  const { country } = params;
-
-  const parties = getPartiesSync(country as TrackedCountry);
-  return parties
-    .toSorted((a, b) => b[PartyField.Sum] - a[PartyField.Sum])
-    .slice(0, CACHED_PARTIES_COUNT)
-    .map((party) => ({
-      partyId: party[PartyField.Id],
-    }));
+export async function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata(

@@ -25,11 +25,11 @@ import {
 import { getParty } from "@donationwatch/data/config/parties";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
-import { getWikiArticle } from "@donationwatch/data/loader/wiki";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import {
   getDonationsByDonorId,
   getDonorMeta,
+  getWikiArticle,
 } from "@donationwatch/data/queries/server-loaders";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
