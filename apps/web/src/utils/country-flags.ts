@@ -25,4 +25,5 @@ export const countryFlags: Record<TrackedCountry, string> = {
   [TrackedCountry.brazil]: "/flags/brazil.svg",
   [TrackedCountry.italy]: "/flags/italy.svg",
   [TrackedCountry.taiwan]: "/flags/taiwan.svg",
+  [TrackedCountry.lithuania]: "/flags/lithuania.svg",
 };

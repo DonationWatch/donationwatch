@@ -51,6 +51,8 @@ const loaderFactories: Record<TrackedCountry, () => Promise<DataLoader>> = {
     new (await import("./it/it-loader")).ItLoader(),
   [TrackedCountry.taiwan]: async () =>
     new (await import("./tw/tw-loader")).TwLoader(),
+  [TrackedCountry.lithuania]: async () =>
+    new (await import("./lt/lt-loader")).LtLoader(),
 };
 
 const loaded = new Map<TrackedCountry, Promise<DataLoader>>();

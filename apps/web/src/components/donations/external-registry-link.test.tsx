@@ -48,6 +48,11 @@ describe("ExternalRegistryLink", () => {
       "https://ares.gov.cz/ekonomicke-subjekty/ros/60197501",
     ],
     [
+      "LT" as const,
+      "156595448",
+      "https://www.registrucentras.lt/jar/p/dok.php?kod=156595448",
+    ],
+    [
       "BE" as const,
       "0439652401",
       "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0439652401",

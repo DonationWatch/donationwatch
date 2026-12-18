@@ -904,6 +904,44 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
     },
     states: [],
   },
+  [TrackedCountry.lithuania]: {
+    id: TrackedCountry.lithuania,
+    minYear: "2008",
+    preliminaryDataSince: "2026",
+    features:
+      Features.Date |
+      Features.Donors |
+      Features.DonorType |
+      Features.DonationType |
+      Features.DonorRegistrationNumber,
+    minPublicDonationAmount: 1.0,
+    currency: "EUR",
+    updateCadence: "annual",
+    source: {
+      name: "Vyriausioji rinkimų komisija (VRK)",
+      url: "https://www.vrk.lt/",
+    },
+    legislativeYears: [
+      ["2008", "2009", "2010", "2011"],
+      ["2012", "2013", "2014", "2015"],
+      ["2016", "2017", "2018", "2019"],
+      ["2020", "2021", "2022", "2023"],
+      ["2024", "2025", "2026", "2027"],
+    ],
+    code: "LT",
+    wikiCountry: "en",
+    markers: {
+      label: "Seimo rinkimai",
+      dates: [
+        "2008-10-12",
+        "2012-10-14",
+        "2016-10-09",
+        "2020-10-11",
+        "2024-10-13",
+      ],
+    },
+    states: [],
+  },
 };
 
 export const COUNTRY_CONFIG_BY_CODE = Object.fromEntries(

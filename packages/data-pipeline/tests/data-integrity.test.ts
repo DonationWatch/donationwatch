@@ -1,5 +1,6 @@
 import type { Donation } from "@donationwatch/core/types/donation";
 
+import { TrackedCountry } from "@donationwatch/core/types/country";
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
@@ -12,6 +13,15 @@ import { beforeAll, describe, expect, test } from "vitest";
 
 import { getDonations } from "../src/load-donations";
 import { WEB_PUBLIC_DIR } from "../src/paths";
+
+/**
+ * Years a country has no donations in by nature of its source, e.g. campaign
+ * finance data in a year without an election.
+ */
+const YEARS_WITHOUT_DONATIONS: Partial<Record<TrackedCountry, number[]>> = {
+  // 2013 had no election with party donations, only a referendum
+  [TrackedCountry.lithuania]: [2013],
+};
 
 const countryConfigs = await Promise.all(
   [...COUNTRIES].map(async (country) => {
@@ -49,7 +59,9 @@ describe.each(countryConfigs)(
       const minYear = Math.min(...yearsArray);
       const maxYear = Math.max(...yearsArray);
 
+      const allowedGaps = YEARS_WITHOUT_DONATIONS[country] ?? [];
       for (let year = minYear; year <= maxYear; year++) {
+        if (allowedGaps.includes(year)) continue;
         expect(years.has(year), `Missing data for year ${year}`).toBe(true);
       }
     });

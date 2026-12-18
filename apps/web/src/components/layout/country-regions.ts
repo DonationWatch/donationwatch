@@ -38,6 +38,7 @@ export const COUNTRY_REGIONS: Record<TrackedCountryCode, CountryRegion> = {
   GE: "europe",
   HR: "europe",
   IT: "europe",
+  LT: "europe",
   LV: "europe",
   NL: "europe",
   NO: "europe",

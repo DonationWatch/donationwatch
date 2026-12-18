@@ -18,6 +18,10 @@ const externalRegistryUrls: Partial<
     `https://tietopalvelu.ytj.fi/yritys/${registrationNumber}`,
   FR: (registrationNumber: string) =>
     `https://annuaire-entreprises.data.gouv.fr/entreprise/${registrationNumber}`,
+  // the public search of the Register of Legal Entities; it also finds the
+  // 7-digit codes issued before 2004
+  LT: (registrationNumber: string) =>
+    `https://www.registrucentras.lt/jar/p/dok.php?kod=${registrationNumber}`,
   LU: (registrationNumber: string) =>
     `https://www.lbr.lu/mjrcs-web-front/consult-company/${registrationNumber}`,
   LV: (registrationNumber: string) =>

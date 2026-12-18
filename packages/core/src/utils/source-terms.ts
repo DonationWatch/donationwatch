@@ -234,6 +234,12 @@ export const SOURCE_TERMS: Record<TrackedCountry, SourceTerms> = {
       "監察院 2018年 (107年度) 起各年度 政黨政治獻金會計報告書 (https://ardata.cy.gov.tw/). 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：https://data.gov.tw/license. Transformed by DonationWatch.",
     attributionDate: "Data as of {date}.",
   },
+  // no reuse terms found on vrk.lt yet
+  [TrackedCountry.lithuania]: {
+    reuse: "unverified",
+    attribution:
+      "Vyriausioji rinkimų komisija (VRK), political campaign finance accounting data (https://www.rinkejopuslapis.lt/ataskaitu-formavimas).",
+  },
 };
 
 export interface DataLicense {
