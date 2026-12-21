@@ -70,6 +70,9 @@ pnpm build
 # 3001), so real data and a running `pnpm dev:turbo` are left alone.
 pnpm test:e2e
 
+# Run one spec file without compiling every route first
+E2E_SKIP_WARMUP=1 pnpm test:e2e donation.spec.ts
+
 # Run E2E tests in interactive UI mode
 pnpm test:e2e:ui
 

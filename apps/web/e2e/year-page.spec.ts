@@ -37,6 +37,57 @@ test.describe("Year page", () => {
     await expect(page).toHaveURL(new RegExp(`/${locale}/${country}/2023`));
   });
 
+  test.describe("election results on the overview page", () => {
+    // One election year per country with official results
+    const ELECTIONS = [
+      { country: TrackedCountry.germany, year: 2021 },
+      { country: TrackedCountry.unitedkingdom, year: 2024 },
+    ];
+
+    for (const { country, year } of ELECTIONS) {
+      test(`compares donation and vote shares for ${country} ${year}`, async ({
+        page,
+        baseURL,
+        yearOverviewPage,
+        locale,
+      }) => {
+        await page.goto(`${baseURL}/${country}/${year}/overview`);
+
+        await expect(
+          yearOverviewPage.electionResults.getByRole("heading", { level: 2 }),
+        ).toContainText(String(year));
+        await yearOverviewPage.electionResultsChart.expectHasFeature();
+
+        // A party only gets a row when the official result matches one of
+        // the country's party ids, so no rows means the ids drifted apart
+        const rows = yearOverviewPage.electionResultsRows;
+        await expect.poll(() => rows.count()).toBeGreaterThan(1);
+
+        const firstRow = rows.first();
+        await expect(firstRow.getByRole("link")).toHaveAttribute(
+          "href",
+          new RegExp(`^/${locale}/${country}/party/[^/]+`),
+        );
+        // donation share and vote share
+        await expect(firstRow.locator("td").nth(2)).toHaveText(/^[\d.]+%$/);
+        await expect(firstRow.locator("td").nth(3)).toHaveText(/^[\d.]+%$/);
+      });
+    }
+
+    test("is left out for a year without an election", async ({
+      page,
+      baseURL,
+      yearOverviewPage,
+    }) => {
+      await page.goto(
+        `${baseURL}/${TrackedCountry.germany}/${CHECK_YEAR}/overview`,
+      );
+
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(yearOverviewPage.electionResults).toHaveCount(0);
+    });
+  });
+
   [...COUNTRIES]
     .filter((c) => c !== TrackedCountry.croatia)
     .forEach((country) => {

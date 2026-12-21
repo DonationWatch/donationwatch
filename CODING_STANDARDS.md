@@ -1,6 +1,6 @@
 # CODING_STANDARDS.md
 
-Judgement-call standards for writing and reviewing UI copy, i18n strings, page layouts, and shared components. Mechanical checks (`oxfmt`, `oxlint`, `tsc`, `test:i18n`) already enforce formatting, imports, package boundaries, types, and translation key parity. To read a page's server HTML as a crawler without JavaScript does, run `pnpm ssr:check <path-or-url>`.
+Judgement-call standards for writing and reviewing UI copy, i18n strings, page layouts, shared components, and tests. Mechanical checks (`oxfmt`, `oxlint`, `tsc`, `test:i18n`) already enforce formatting, imports, package boundaries, types, and translation key parity. To read a page's server HTML as a crawler without JavaScript does, run `pnpm ssr:check <path-or-url>`.
 
 ## Editorial & Copy
 
@@ -22,3 +22,7 @@ Judgement-call standards for writing and reviewing UI copy, i18n strings, page l
 - **Domain Types:** Prefer existing enums and union types (`TrackedCountry`, `ConstLocale`, `Features`, or narrow string unions for region/category codes) over unconstrained `string` in data modules.
 - **Label-to-Data Parity:** When adding or removing items in curated lists (citations, methodology notes, feature tables), verify section titles and descriptions still match the actual entries.
 - **Cross-Page Anchors:** Keep deep-link fragments (e.g., `/about#sec-citations`) synchronized with their target section `id`s.
+
+## Tests
+
+- **Rewrite Outcome:** A middleware rewrite that hands a value to a route (locale, id, format) is covered by a Playwright test that requests the public URL and asserts the response. The route receives the URL from before the rewrite, so a unit test on the rewrite target passes while the route never sees the value (`/de/donation/{id}?format=json` served the English record this way).

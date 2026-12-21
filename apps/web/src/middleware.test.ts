@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { expect, test } from "vitest";
 
 import { middleware } from "@/middleware";
+import { DONATION_LOCALE_HEADER } from "@/utils/entity-routes";
 import { getLocale } from "@/utils/middleware";
 
 test("redirects with locale if missing", async () => {
@@ -136,8 +137,13 @@ test("serves donation pages as JSON with ?format=json", async () => {
   const response = await middleware(request);
 
   expect(response.headers.get("x-middleware-rewrite")).toBe(
-    "https://example.com/api/v1/donation/txn_de_b4w3ytejee3y14pc?locale=de",
+    "https://example.com/api/v1/donation/txn_de_b4w3ytejee3y14pc",
   );
+  // the locale travels as a request header: the route handler never sees
+  // the query string of a rewrite
+  expect(
+    response.headers.get(`x-middleware-request-${DONATION_LOCALE_HEADER}`),
+  ).toBe("de");
 });
 
 test("redirects non-canonical entity ids and rewrites legacy sha1 donors, preserving query strings", async () => {

@@ -1,7 +1,7 @@
 import { parseId } from "@donationwatch/core/utils/entity-id";
 import { isValidLocale } from "@donationwatch/core/utils/validate";
 
-import { safeDecode } from "@/utils/entity-routes";
+import { DONATION_LOCALE_HEADER, safeDecode } from "@/utils/entity-routes";
 import { loadDonationRecord } from "@/utils/load-donation-record";
 
 /**
@@ -13,7 +13,11 @@ export async function GET(
   { params }: { params: Promise<{ donationId: string }> },
 ) {
   const { donationId } = await params;
-  const requestedLocale = new URL(request.url).searchParams.get("locale");
+  // The middleware names the locale of the page URL in a header; a direct
+  // call to this route may pass `?locale=` instead.
+  const requestedLocale =
+    request.headers.get(DONATION_LOCALE_HEADER) ??
+    new URL(request.url).searchParams.get("locale");
   const locale =
     requestedLocale && isValidLocale(requestedLocale) ? requestedLocale : "en";
 

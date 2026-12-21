@@ -12,6 +12,9 @@ import path from "node:path";
  * CPU and tests time out (painful on small machines like a Raspberry Pi).
  * Requesting one URL per page route, one at a time, compiles everything
  * serially up front. On a production server (`next start`) this is cheap.
+ *
+ * `E2E_SKIP_WARMUP=1` skips it, for a run of one or two spec files where each
+ * test compiling its own route is faster than compiling all of them.
  */
 
 const APP_DIR = path.join(import.meta.dirname, "../src/app");
@@ -67,6 +70,7 @@ async function warm(origin: string, url: string): Promise<void> {
 }
 
 export default async function globalSetup(config: FullConfig): Promise<void> {
+  if (process.env.E2E_SKIP_WARMUP) return;
   const baseURL = config.projects[0]?.use.baseURL;
   if (!baseURL) throw new Error("e2e warm-up: no baseURL configured");
   const { origin } = new URL(baseURL);

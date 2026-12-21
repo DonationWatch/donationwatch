@@ -10,7 +10,10 @@ import {
   NO_SHARED_CACHE_CONTROL,
   PERMANENT_REDIRECT_CACHE_CONTROL,
 } from "./utils/cache-control";
-import { entityRouteAction } from "./utils/entity-routes";
+import {
+  DONATION_LOCALE_HEADER,
+  entityRouteAction,
+} from "./utils/entity-routes";
 import { getLocale } from "./utils/middleware";
 
 const PATHS_WITHOUT_COUNTRY = [
@@ -70,11 +73,12 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.searchParams.get("format") === "json"
   ) {
     const donationId = segments[3] ?? "";
-    const url = new URL(
-      `/api/v1/donation/${donationId}?locale=${firstSegment}`,
-      request.url,
-    );
-    return NextResponse.rewrite(url);
+    const url = new URL(`/api/v1/donation/${donationId}`, request.url);
+    // The route handler sees the URL from before this rewrite, so a query
+    // parameter added here would never reach it; a request header does.
+    const headers = new Headers(request.headers);
+    headers.set(DONATION_LOCALE_HEADER, firstSegment);
+    return NextResponse.rewrite(url, { request: { headers } });
   }
 
   // Donor and donation pages are static and never read the query string, so

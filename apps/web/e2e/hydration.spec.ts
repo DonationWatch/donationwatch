@@ -29,8 +29,20 @@ const PAGES: {
   // A legislative period has its own stored stats
   { path: `/${GERMANY}/2018-2021/donors` },
   { path: `/${GERMANY}/2023/overview` },
+  // An election year compares donation shares with vote shares
+  {
+    path: `/${GERMANY}/2021/overview`,
+    sections: ["sec-election-results"],
+  },
   { path: `/${GERMANY}/2023/origin/overview` },
-  { path: `/${GERMANY}/party/CSU/donors` },
+  {
+    path: `/${GERMANY}/party/CSU/donors`,
+    sections: [
+      "sec-party-election-cycles",
+      "sec-party-donor-concentration",
+      "sec-party-donor-churn",
+    ],
+  },
   { path: `/${GERMANY}/party/CSU/timeline` },
   {
     path: `/${GERMANY}/party/CSU/origin/overview`,

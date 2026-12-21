@@ -1,0 +1,2 @@
+# One-line JSON modules of up to 34 MB: a text diff prints the whole file twice.
+packages/data-pipeline/src/data/**/donations.ts -diff

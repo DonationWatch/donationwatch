@@ -12,6 +12,9 @@ export type DonorIdParam =
   | { kind: "legacy"; sha1: string }
   | { kind: "notFound" };
 
+/** Request header the middleware uses to tell the donation JSON route its locale. */
+export const DONATION_LOCALE_HEADER = "x-donation-locale";
+
 export const safeDecode = (segment: string): string | undefined => {
   try {
     return decodeURIComponent(segment);

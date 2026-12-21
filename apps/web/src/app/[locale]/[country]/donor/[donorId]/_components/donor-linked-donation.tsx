@@ -56,6 +56,7 @@ export const DonorLinkedDonation = ({
   return (
     <div
       ref={setElement}
+      data-testid="linked-donation"
       className="border-primary-300 bg-primary-50 dark:border-primary-800 dark:bg-primary-900/30 my-4 rounded-md border"
     >
       <DonorDonationsDetail

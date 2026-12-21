@@ -1,4 +1,5 @@
 import { PageObject } from "../util/page";
+import { Chart } from "./components/chart";
 import { DonorTypeSection } from "./components/donor-type-section";
 import { YearsHeader } from "./components/years-header";
 
@@ -14,6 +15,30 @@ export class PartyPage extends PageObject {
     this.page.getByRole("region", {
       name: this.translations("party.donor_types.title"),
     }),
+    this.props,
+  );
+  public readonly electionCycles = this.page.locator(
+    'section[aria-labelledby="sec-party-election-cycles"]',
+  );
+  public readonly electionCyclesChart = new Chart(
+    "line",
+    this.electionCycles,
+    this.props,
+  );
+  public readonly donorConcentration = this.page.locator(
+    'section[aria-labelledby="sec-party-donor-concentration"]',
+  );
+  public readonly donorConcentrationChart = new Chart(
+    "bar",
+    this.donorConcentration,
+    this.props,
+  );
+  public readonly donorChurn = this.page.locator(
+    'section[aria-labelledby="sec-party-donor-churn"]',
+  );
+  public readonly donorChurnChart = new Chart(
+    "bar",
+    this.donorChurn,
     this.props,
   );
   public readonly donationTypeSection = new DonorTypeSection(

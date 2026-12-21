@@ -44,6 +44,19 @@ test.describe("Donor page", () => {
       await meta.expectIndexed();
     });
 
+    await test.step("shows the donor's share of each party's donations", async () => {
+      const rows = donorPage.partyWeightRows;
+      await expect.poll(() => rows.count()).toBeGreaterThan(0);
+      await expect(rows.first().getByRole("link")).toHaveAttribute(
+        "href",
+        new RegExp(`^/${locale}/germany/party/[^/]+`),
+      );
+      // at least one year in which the donor gave to the party
+      await expect(rows.first().locator("td[title]").first()).toHaveText(
+        /^[<\d.]+\s?%$/,
+      );
+    });
+
     await test.step("donation table loads", async () => {
       await expect
         .poll(() => donorPage.changesTable.rows.count())

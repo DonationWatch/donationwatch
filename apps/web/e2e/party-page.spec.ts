@@ -150,6 +150,40 @@ test.describe("Party page", () => {
     });
   });
 
+  test("donor insight sections chart election cycles, concentration and churn", async ({
+    page,
+    baseURL,
+    partyPage,
+  }) => {
+    await page.goto(`${baseURL}/germany/party/${CHECK_PARTY}/donors`);
+
+    await test.step("election cycles, with the party's official result", async () => {
+      await partyPage.electionCyclesChart.expectHasFeature();
+      // The sentence is only written when the election results name the party
+      await expect(partyPage.electionCycles.locator("p").first()).toContainText(
+        /Bundestagswahl \d{4}, CSU won [\d.]+% of the vote/,
+      );
+    });
+
+    await test.step("donor concentration", async () => {
+      await partyPage.donorConcentrationChart.expectHasFeature();
+      await expect(
+        partyPage.donorConcentration.getByRole("link"),
+      ).not.toHaveCount(0);
+    });
+
+    await test.step("donor churn", async () => {
+      await partyPage.donorChurnChart.expectHasFeature();
+    });
+
+    await test.step("concentration and churn are left out where donors are not named", async () => {
+      await page.goto(`${baseURL}/sweden/party/2/donors`);
+      await expect(partyPage.pageTitle).toBeVisible();
+      await expect(partyPage.donorConcentration).toHaveCount(0);
+      await expect(partyPage.donorChurn).toHaveCount(0);
+    });
+  });
+
   test("donor type section", async ({ page, baseURL, partyPage }) => {
     await page.goto(`${baseURL}/unitedkingdom/party/REFORM/donors`);
     await partyPage.donorTypeSection.perYearBar.expectHasFeature();

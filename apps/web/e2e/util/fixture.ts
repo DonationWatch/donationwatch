@@ -10,6 +10,7 @@ import type { FixtureProps } from "./props";
 
 import { Accessibility } from "../fixtures/accessibility";
 import { ClipboardAccess } from "../fixtures/clipboard-access";
+import { DonationPage } from "../fixtures/donation";
 import { DonorPage } from "../fixtures/donor";
 import { DonorsPage } from "../fixtures/donors";
 import { EnterprisePage } from "../fixtures/enterprise";
@@ -39,6 +40,7 @@ type SharedFixtures = {
   originPage: OriginPage;
 
   donorPage: DonorPage;
+  donationPage: DonationPage;
   partyPage: PartyPage;
   partyDonorsPage: DonorsPage;
   enterprisePage: EnterprisePage;
@@ -160,6 +162,9 @@ export const test = base.extend<SharedFixtures>({
   },
   donorPage: async ({ props }, use) => {
     await use(new DonorPage(props));
+  },
+  donationPage: async ({ props }, use) => {
+    await use(new DonationPage(props));
   },
   search: async ({ props }, use) => {
     await use(new GlobalSearch(props));
