@@ -100,6 +100,7 @@ const DetectedCountryToast = ({
       id={popoverId}
       popover="manual"
       role="region"
+      data-nosnippet=""
       aria-label={actionLabel}
       onToggle={handleToggle}
       className="detected-country-popover text-foreground fixed inset-x-4 top-auto bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 m-0 mx-auto max-w-md overflow-visible border-0 bg-transparent p-0 sm:right-6 sm:bottom-6 sm:left-auto sm:mx-0 sm:w-auto"
@@ -134,6 +135,11 @@ const DetectedCountryToast = ({
   );
 };
 
+/**
+ * Suggests the visitor's own country. Googlebot renders the page from a US
+ * address and sees the suggestion too, so both elements carry
+ * `data-nosnippet` to keep the text out of search result snippets.
+ */
 export const DetectedCountry = ({
   countryCode,
 }: {
@@ -180,7 +186,12 @@ export const DetectedCountry = ({
 
   return (
     <>
-      <div className="sr-only" aria-live="polite" aria-atomic="true">
+      <div
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+        data-nosnippet=""
+      >
         {liveRegionText}
       </div>
       {detectedCountryCode && detectedCountry ? (
