@@ -19,6 +19,7 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { LOCALES } from "@donationwatch/core/utils/locales";
+import { yearPartiesHaveYearOnlyDonations } from "@donationwatch/core/utils/party";
 import {
   isValidCountry,
   isValidLocale,
@@ -174,6 +175,9 @@ export default async function Page(
 
   const hasIndividualDonors = hasFeature(countryConfig, Features.Donors);
   const hasExactDates = hasFeature(countryConfig, Features.Date);
+  const hasMixedDates =
+    hasExactDates &&
+    yearPartiesHaveYearOnlyDonations(partySums, countryConfig.years);
   const hasOrigin = hasFeature(countryConfig, Features.Origin);
   const hasExternalTransactionIds = hasFeature(
     countryConfig,
@@ -345,9 +349,11 @@ export default async function Page(
             </KeyValueRow>
 
             <KeyValueRow label={tMethodology("profile.temporal_resolution")}>
-              {hasExactDates
-                ? tMethodology("profile.resolution_date")
-                : tMethodology("profile.resolution_year")}
+              {hasMixedDates
+                ? tMethodology("profile.resolution_mixed")
+                : hasExactDates
+                  ? tMethodology("profile.resolution_date")
+                  : tMethodology("profile.resolution_year")}
             </KeyValueRow>
 
             <KeyValueRow label={tMethodology("profile.origin_coverage")}>
@@ -519,6 +525,9 @@ export default async function Page(
                 <li>{tMethodology("processing.step_clustering")}</li>
               )}
               <li>{tMethodology("processing.step_receivers")}</li>
+              {hasMixedDates && (
+                <li>{tMethodology("processing.step_year_only_dates")}</li>
+              )}
             </ul>
             {hasIndividualDonors && (
               <p>{tMethodology("processing.donor_identity")}</p>

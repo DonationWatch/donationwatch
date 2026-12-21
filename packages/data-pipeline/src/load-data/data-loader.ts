@@ -329,6 +329,21 @@ export abstract class DataLoader {
       .toUpperCase();
   }
 
+  /**
+   * The key under which `processYearData` merges the spellings of one donor.
+   * Use it when rows must be matched by donor before processing.
+   */
+  protected donorMergeKey(
+    donor: string,
+    address: ExtractedDonationAddress,
+  ): string {
+    return this.generateDonorKey(
+      this.preNormalizeDonor(
+        this.normalizeDonor(this.preNormalizeDonor(donor), address),
+      ),
+    );
+  }
+
   // This is mostly a non-destructive normalization
   private preNormalizeDonor(donor: string): string {
     return (
@@ -424,6 +439,16 @@ export abstract class DataLoader {
     return (
       Math.abs(amount) < COUNTRY_CONFIG[this.country].minPublicDonationAmount
     );
+  }
+
+  /**
+   * Whether a row below `minPublicDonationAmount` is still published. Override
+   * for rows that are one part of a published total above the threshold (for
+   * example the undated remainder of a German annual total).
+   */
+  // oxlint-disable-next-line @typescript-eslint/no-unused-vars
+  protected keepBelowThreshold(_donation: ExtractedYearData): boolean {
+    return false;
   }
 
   protected partyId(party: string): string {
@@ -561,7 +586,10 @@ export abstract class DataLoader {
 
         // Filter out lower than minPublicDonationAmount
         // Uses absolute value to also filter out negative donations below the threshold
-        if (this.isBelowPublicDonationThreshold(d[DonationField.Amount])) {
+        if (
+          this.isBelowPublicDonationThreshold(d[DonationField.Amount]) &&
+          !this.keepBelowThreshold(d)
+        ) {
           return false;
         }
 

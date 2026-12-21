@@ -1,0 +1,14 @@
+{
+  "_comment": "Notice donor name (as normalized by de-loader.ts) -> name printed in the annual list. Only for names a similarity check cannot match (renames, brand names). Checked against the report image or the same address and amount.",
+  "Berenberg Bank": ["Joh. Berenberg, Gossler & Co. KG"],
+  "GLS Germany GmbH + Co OHG": [
+    "General Logistics Systems Germany GmbH & Co. OHG"
+  ],
+  "Geschwister Oetker Beteiligungen KG": ["Oetker Collection KG"],
+  "METALL NRW - Verband der Metall- und Elektro-Industrie Nordrhein-Westfalen e.V.": [
+    "Metall NRW Verband der Metall- und Elektroindustrie NRW e.V."
+  ],
+  "Verband der Nordwestdeutschen Textil- und Bekleidungsindustrie e.V.": [
+    "Verband der Nord-Westdt.Textilu. Bekleidungsindustrie e. V."
+  ]
+}

@@ -5,6 +5,9 @@ import {
   AddressField,
   DonationField,
 } from "@donationwatch/core/types/donation";
+import fs from "fs/promises";
+import os from "os";
+import path from "path";
 import { beforeEach, expect, test } from "vitest";
 
 import type { ExtractedYearData } from "../data-loader";
@@ -405,4 +408,62 @@ test("keeps the Drucksache number of a linked publication", () => {
 
 test("leaves out the Drucksache for rows not yet printed in one", () => {
   expect(extractDrucksache("02.12.2026")).toBeUndefined();
+});
+
+class PagesLoader extends DeLoader {
+  pages: Record<string, string> = {};
+  annualListDir = "";
+
+  protected override async cachedYearData(year: string): Promise<string> {
+    return this.pages[year] ?? "";
+  }
+
+  override annualListFile(year: string) {
+    return path.join(this.annualListDir, `annual-list-${year}.json`);
+  }
+}
+
+const noticePage = (date: string) => `
+  <div class="bt-standard-content"><table><tbody><tr>
+    <td><p>CDU</p></td>
+    <td><p>60.000 Euro</p></td>
+    <td><p>Example GmbH<br>Musterweg 1<br>70597 Stuttgart</p></td>
+    <td><p>${date}</p></td>
+    <td><p>05.01.2024 Drs. 20/10000</p></td>
+  </tr></tbody></table></div>`;
+
+test("subtracts a December notice that the Bundestag lists on the page of the next year", async () => {
+  const pagesLoader = new PagesLoader();
+  pagesLoader.annualListDir = await fs.mkdtemp(
+    path.join(os.tmpdir(), "de-annual-list-"),
+  );
+  await fs.writeFile(
+    pagesLoader.annualListFile("2023"),
+    JSON.stringify({
+      year: 2023,
+      parties: ["CDU"],
+      rows: [
+        {
+          party: "CDU",
+          name: "Example GmbH",
+          amount: 75_000,
+          country: "DE",
+          zip: "70597",
+          drucksache: "20/14930",
+          page: 30,
+        },
+      ],
+    }),
+  );
+  pagesLoader.pages = { "2023": "", "2024": noticePage("27.12.2023") };
+
+  const rows2023 = await pagesLoader.extractYearData("2023");
+  const rows2024 = await pagesLoader.extractYearData("2024");
+
+  expect(
+    rows2023.map((d) => [d[DonationField.Date], d[DonationField.Amount]]),
+  ).toEqual([["2023", 15_000]]);
+  expect(
+    rows2024.map((d) => [d[DonationField.Date], d[DonationField.Amount]]),
+  ).toEqual([["2023-12-27", 60_000]]);
 });

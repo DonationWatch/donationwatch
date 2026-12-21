@@ -210,9 +210,9 @@
       "no_donors": "En raison des réglementations nationales, {country} ne publie pas l'identité des donateurs individuels. Par conséquent, nous affichons les montants agrégés audités par parti plutôt que les transactions individuelles. Les fonctions « Principaux donateurs » ou « Recherche de donateurs » sont désactivées pour cette région.",
       "source": {
         "austria": "Les données proviennent de la Cour des comptes autrichienne et incluent tous les dons documentés depuis 2012.\n\nNote : Avant le 8 juillet 2019, les partis devaient déclarer les dons de plus de 51 000 € (50 000 € avant 2018). Depuis juillet 2019, la limite de déclaration est de 2 500 €.\n\nLes données sont normalement mises à jour trimestriellement.",
-        "germany": "Les données proviennent du Bundestag allemand et incluent tous les dons supérieurs à 50 000 € documentés depuis 2010 et supérieurs à 35 000 € depuis le 5 mars 2024.",
+        "germany": "Les données proviennent du Bundestag allemand et incluent tous les dons supérieurs à 50 000 € documentés depuis 2010 et supérieurs à 35 000 € depuis le 5 mars 2024.\n\nPour 2010–2024, les données incluent aussi les listes de donateurs des rapports annuels des partis (Rechenschaftsberichte). Elles citent chaque donateur ayant donné plus de 10 000 € à un parti dans l'année. Pour l'instant, seules les entreprises et les associations y sont reprises. Chacune apparaît comme un montant annuel sans date : le total annuel moins les dons datés ci-dessus. Nous avons lu ces listes dans les PDF scannés par OCR et les avons vérifiées. Les années depuis 2025 sont provisoires jusqu'à la publication des rapports des partis.",
         "switzerland": "Les données proviennent du Contrôle fédéral des finances (CDF) et incluent tous les dons politiques documentés depuis 2023.",
-        "netherlands": "Les informations proviennent du gouvernement des Pays-Bas et incluent les dons supérieurs à 1 000 € enregistrés depuis 2022. Pour l'année en cours, seuls les dons supérieurs à 10 000 € sont inclus.\n\nNote : Certains dons n'ont pas de date précise et sont donc exclus des visualisations chronologiques.\n\nLes dons pour le SP et GL peuvent paraître élevés car ces partis exigent que leurs élus reversent une part importante de leur salaire au parti.",
+        "netherlands": "Les informations proviennent du gouvernement des Pays-Bas et incluent les dons supérieurs à 1 000 € enregistrés depuis 2022. Pour l'année en cours, seuls les dons supérieurs à 10 000 € sont inclus.\n\nNote : Certains dons n'ont qu'une année dans la source et apparaissent au 31 décembre de cette année dans les graphiques chronologiques cumulés.\n\nLes dons pour le SP et GL peuvent paraître élevés car ces partis exigent que leurs élus reversent une part importante de leur salaire au parti.",
         "europeanunion": "Les données proviennent de l'Autorité pour les partis politiques européens et les fondations politiques européennes (APPF) depuis 2018. Nous suivons les fondations au même titre que les partis.\n\nComme les données officielles ne comportent pas toujours de dates précises, les séries chronologiques peuvent être limitées.\n\nNote : Des règles de déclaration hebdomadaires s'appliquaient avant les élections européennes de 2024. Depuis juin 2024, seuls les dons de plus de 12 000 € doivent être signalés immédiatement.\n\nLorsque l'APPF les mentionne pour les personnes morales, les numéros d'enregistrement d'entreprise (tels que le SIREN français, le KBO belge, l'IČO tchèque, le KVK néerlandais, etc.) sont extraits, validés par clé de contrôle et directement liés au registre officiel du commerce national correspondant.",
         "estonia": "Les données proviennent du Comité de surveillance du financement des partis estoniens et incluent tous les dons supérieurs à 1 € depuis 2014, mis à jour trimestriellement.",
         "czechrepublic": "Les données proviennent du Bureau de contrôle de la gestion des partis politiques et incluent les dons supérieurs à 25 CZK depuis 2018. Les données sont mises à jour annuellement.",
@@ -284,7 +284,8 @@
     "title": "Dons aux partis",
     "subtitle": "Somme cumulée des dons publiés pour chaque parti en {country}, {years}.",
     "goto_year": "Aller à l'année {year}",
-    "no_date_omitted": "Exclut {count, plural, one {{formattedCount} don} other {{formattedCount} dons}} ({sum}) dont la source n'a fourni que l'année.",
+    "no_date_year_end": "{count, plural, one {{formattedCount} don ({sum}) n'a qu'une année dans la source. Il figure au 31 décembre de cette année.} other {{formattedCount} dons ({sum}) n'ont qu'une année dans la source. Ils figurent au 31 décembre de cette année.}}",
+    "no_exact_date": "{year} · sans date exacte",
     "no_data": {
       "title": "Aucune donnée disponible",
       "summary": "Désolé, nous n'avons pas encore de données pour l'année {year}.",
@@ -385,7 +386,7 @@
   "timeline": {
     "title": "Chronologie",
     "description": "Suivez l'évolution des dons aux partis en {country} pour {years}, avec les totaux mensuels et les tendances annuelles.",
-    "year_resolution_note": "Cette vue est standardisée à une résolution annuelle car certains registres ne fournissent que l'année de contribution. Pour garantir une comparaison exacte sans dates estimées, toutes les données sont agrégées par an.",
+    "year_resolution_note": "Cette vue est standardisée à une résolution annuelle car certains registres ne fournissent que l'année de contribution. Pour garantir une comparaison exacte, toutes les données sont agrégées par an.",
     "detail": {
       "title": "Chronologie des dons aux partis politiques",
       "summary": "Utilisez le graphique interactif pour suivre l'historique des dons. L'axe X représente le temps et l'axe Y le montant cumulé.",
@@ -1328,7 +1329,8 @@
       "access": "Accès aux données & pipeline",
       "export_link": "Télécharger le jeu de données complet (CSV / JSON)",
       "pipeline_link": "Inspecter le code source du chargeur pays (GitHub)",
-      "election_results": "Résultats électoraux"
+      "election_results": "Résultats électoraux",
+      "resolution_mixed": "Date exacte de transaction (AAAA-MM-JJ) et année de déclaration (AAAA)"
     },
     "source": {
       "default": "Les données pour {country} proviennent directement de {source}.",
@@ -1356,7 +1358,8 @@
       "step_cleaning": "Nettoyage de base des chaînes : Tous les noms d'entités subissent une normalisation Unicode NFKC, la suppression des guillemets englobants et des virgules finales, ainsi que la réduction des espaces multiples.",
       "step_clustering": "Regroupement par clé de donateur & règles nationales : Une clé de recherche canonique (supprimant tous les caractères non alphanumériques et convertie en majuscules) regroupe les variantes de casse, d'espacement et de ponctuation sous un nom de donateur canonique unique. Lorsque configurées pour le pays, des règles supplémentaires standardisent les formes juridiques locales, retirent les titres de civilité ou associent les alias connus — chaque variante fusionnée étant listée dans la section Donateurs agrégés ci-dessous.",
       "step_receivers": "Association & consolidation des bénéficiaires : Les noms des bénéficiaires déclarés sont associés aux partis politiques canoniques. Lorsque les registres déclarent séparément les contributions aux unités régionales, locales ou de jeunesse, celles-ci sont consolidées en un total unique par parti (listé dans Bénéficiaires agrégés ci-dessous le cas échéant).",
-      "donor_identity": "Limitation importante concernant l'identité des donateurs (homonymes vs variantes non fusionnées) : Les registres officiels de financement politique publient rarement des identifiants personnels uniques (tels que les numéros d'identité nationale, identifiants fiscaux ou dates de naissance) pour les donateurs individuels. Les totaux sur les pages de profil des donateurs sont agrégés strictement par nom de donateur normalisé. Par conséquent, un même profil peut regrouper les contributions de plusieurs personnes distinctes portant exactement le même nom (sur-agrégation), tandis que des variantes comportant un deuxième prénom ou des abréviations non répertoriées peuvent rester sur des profils distincts (sous-agrégation)."
+      "donor_identity": "Limitation importante concernant l'identité des donateurs (homonymes vs variantes non fusionnées) : Les registres officiels de financement politique publient rarement des identifiants personnels uniques (tels que les numéros d'identité nationale, identifiants fiscaux ou dates de naissance) pour les donateurs individuels. Les totaux sur les pages de profil des donateurs sont agrégés strictement par nom de donateur normalisé. Par conséquent, un même profil peut regrouper les contributions de plusieurs personnes distinctes portant exactement le même nom (sur-agrégation), tandis que des variantes comportant un deuxième prénom ou des abréviations non répertoriées peuvent rester sur des profils distincts (sous-agrégation).",
+      "step_year_only_dates": "Granularité mixte des dates : Lorsqu'une source publie à la fois des transactions datées et des totaux annuels sans date exacte, les courbes cumulatives affichent les montants annuels sous forme de palier au 31 décembre de l'année concernée, et les graphiques en barres pluriannuels agrègent par année."
     },
     "anonymisation": {
       "summary": "Nous distinguons les suppressions effectuées en amont par l'autorité de publication des anonymisations discrétionnaires effectuées sur demande.",

@@ -80,4 +80,7 @@ next-env.d.ts
 /packages/data-pipeline/src/data-fake
 /packages/data/src/countries-fake
 **/.next-fake/
+# Python
+__pycache__/
+
 /packages/data-pipeline/src/load-data/**/anonymized-donors.json

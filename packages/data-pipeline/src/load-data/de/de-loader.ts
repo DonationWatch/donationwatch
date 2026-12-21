@@ -9,7 +9,7 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
-import { formatIsoDate } from "@donationwatch/core/utils/date";
+import { formatIsoDate, isYearOnlyDate } from "@donationwatch/core/utils/date";
 import * as cheerio from "cheerio";
 import fs from "fs/promises";
 import path from "path";
@@ -20,6 +20,7 @@ import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { containsWords, spawnBrowser, timeout, trimRow } from "../util";
 import { extractAddress } from "./address";
+import { annualListRemainders, readAnnualList } from "./annual-list";
 import { donorMeta } from "./donor-meta";
 
 const normalizedReceivers: Record<string, string> = {
@@ -199,6 +200,14 @@ export class DeLoader extends DataLoader {
       name: "Nationaldemokratische Partei Deutschlands",
       wiki: 36663,
     },
+    PIRATEN: {
+      color: "#ff8800",
+      code: "PIRATEN",
+      short: "Piraten",
+      abbr: "Piraten",
+      name: "Piratenpartei Deutschland",
+      wiki: 2152698,
+    },
     SPD: {
       color: "#db4240",
       code: "SPD",
@@ -262,6 +271,69 @@ export class DeLoader extends DataLoader {
     return path.join(this.cacheDir, `donations-${year}.html`);
   }
 
+  /** Annual donor list of the Rechenschaftsberichte (pdf-extractor/rb_export.py). */
+  annualListFile(year: string) {
+    return path.join(this.cacheDir, `annual-list-${year}.json`);
+  }
+
+  // A year-only row is an annual-list remainder: the part of a total above
+  // 10,000 € that the dated notices do not cover, so it stays even when it is
+  // smaller. Dated notices always have a full date.
+  protected override keepBelowThreshold(donation: ExtractedYearData): boolean {
+    return isYearOnlyDate(donation[DonationField.Date]);
+  }
+
+  private receiverForParty(code: string): ReceiverId {
+    const receiver = Object.entries(this.parties).find(
+      ([, config]) => config.code === code,
+    )?.[0];
+    if (!receiver) {
+      throw new Error(`Annual list: unknown party code ${code}`);
+    }
+    return receiver as ReceiverId;
+  }
+
+  /**
+   * Rows of the annual list that the dated notices do not cover, so the yearly
+   * total per donor and party matches the Rechenschaftsbericht.
+   */
+  private async annualListDonations(
+    year: string,
+    notices: ExtractedYearData[],
+  ): Promise<ExtractedYearData[]> {
+    const list = await readAnnualList(this.annualListFile(year));
+    if (!list) return [];
+
+    // The Bundestag page of a year lists the notices published in that year,
+    // so a donation from late December is on the page of the next year.
+    const nextYear = String(Number(year) + 1);
+    const { donations, noticesAboveTotal, sameAmountNotices } =
+      annualListRemainders({
+        year,
+        rows: list.rows,
+        notices: [...notices, ...(await this.pageNotices(nextYear))],
+        receiverForParty: (code) => this.receiverForParty(code),
+        receiverKey: (receiver) => this.normalizeReceiver(receiver),
+        donorKey: (donor, address) => this.donorMergeKey(donor, address),
+      });
+
+    for (const n of noticesAboveTotal) {
+      this.log(
+        `Annual list ${year}: notices of ${n.donor} (${n.party}) sum to ${n.notices}, above the annual total ${n.annual}; kept the notices`,
+      );
+    }
+    for (const s of sameAmountNotices) {
+      this.log(
+        `Annual list ${year}: check for a double count (${s.party}, ${s.amount}): list row "${s.donor}" and notice "${s.notice}" have the same amount and state, and the names do not match`,
+      );
+    }
+    this.log(
+      `Annual list ${year}: ${donations.length} rows not covered by dated notices`,
+    );
+
+    return donations;
+  }
+
   override partyId(party: string): string {
     if (party === "BASIS") return "DIEBASIS";
 
@@ -320,7 +392,9 @@ export class DeLoader extends DataLoader {
     donor: string,
     address: ExtractedDonationAddress,
   ): string {
-    donor = super.normalizeDonor(donor, address);
+    // Some Bundestag notices contain soft hyphens ("Elektro-\u00adIndustrie"),
+    // which stop the name rules below from matching.
+    donor = super.normalizeDonor(donor, address).replaceAll("\u00ad", "");
 
     if (donor.includes("Carl Rudolf Thies Knauf")) {
       return "Carl Rudolf Thies Knauf";
@@ -392,7 +466,8 @@ export class DeLoader extends DataLoader {
     }
 
     // remove herr/frau
-    donor = donor.replaceAll(/^herr/gi, "").replaceAll(/^frau/gi, "");
+    // A form of address before a name, not the start of "Herrenknecht AG".
+    donor = donor.replace(/^(?:herrn?|frau)\s+/i, "");
 
     if (donor.includes("Susanne Klatten")) {
       donor = "Susanne Klatten";
@@ -634,16 +709,21 @@ export class DeLoader extends DataLoader {
     };
   }
 
-  public async extractYearData(year: string): Promise<ExtractedYearData[]> {
+  /** Dated notices on the Bundestag page of one year. */
+  private async pageNotices(year: string): Promise<ExtractedYearData[]> {
     const html = await this.cachedYearData(year);
 
-    this.log(`Extracting donation data for year ${year}`);
-
-    const rawDonationData = this.parseHtmlToRawDonations(html);
-
-    return rawDonationData
+    return this.parseHtmlToRawDonations(html)
       .filter((data) => data.columns.length > 1)
       .flatMap((data) => this.transformRawDonation(data, year))
       .filter(isNotNullandNotUndefined);
+  }
+
+  public async extractYearData(year: string): Promise<ExtractedYearData[]> {
+    this.log(`Extracting donation data for year ${year}`);
+
+    const notices = await this.pageNotices(year);
+
+    return [...notices, ...(await this.annualListDonations(year, notices))];
   }
 }

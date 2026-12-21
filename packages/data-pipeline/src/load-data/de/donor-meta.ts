@@ -350,5 +350,43 @@ export const donorMeta: DonorMetaSource = {
       ["Dr. Karl Gerhold", RelationKind.owner],
       ["Verein Wirtschaft für Demokratie e.V. i.G.", RelationKind.company],
     ],
+
+    // Allianz Group
+    [
+      ["Allianz SE", RelationKind.company],
+      ["Allianz Deutschland AG", RelationKind.company],
+      ["Allianz Deutschland SE", RelationKind.company],
+    ],
+
+    // Munich Re / ERGO Group
+    [
+      ["Münchener Rückversicherungsgesellschaft AG", RelationKind.company],
+      ["ERGO Group AG", RelationKind.company],
+      ["ERGO Versicherungsgruppe AG", RelationKind.company],
+    ],
+
+    // UNITI
+    [
+      ["UNITI Kraftstoff GmbH", RelationKind.company],
+      ["UNITI Services GmbH", RelationKind.company],
+    ],
+
+    // Ralph Dommermuth
+    [
+      ["Ralph Dommermuth", RelationKind.owner],
+      ["Ralph Dommermuth GmbH & Co. KG Beteiligungsges.", RelationKind.company],
+    ],
+
+    // Christoph Gröner
+    [
+      ["Christoph Gröner", RelationKind.owner],
+      ["Gröner Family Office GmbH", RelationKind.company],
+    ],
+
+    // Dr. Wolff Group
+    [
+      ["Dr. Kurt Wolff GmbH & Co. KG", RelationKind.company],
+      ["Dr. August Wolff GmbH & Co. KG Arzneimittel", RelationKind.company],
+    ],
   ],
 };

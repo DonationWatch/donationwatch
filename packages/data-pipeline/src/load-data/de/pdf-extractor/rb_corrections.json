@@ -1,0 +1,340 @@
+{
+  "_doc": "Hand-checked corrections of parsed rows. Each entry was checked against the page image. 'match' selects exactly one parsed row (drucksache, page, amount, name_raw); rb_clean.py fails when a match finds no row or more than one. Actions: 'set' changes fields, 'drop' removes the row, 'move' sets the year of a correction row for an earlier report. 'add' creates a row that the parser lost. No entry may hold a street: the public data has no street, and this file is public (rb_clean.py rejects a 'street' key).",
+  "corrections": [
+    {
+      "match": {
+        "drucksache": "18/400",
+        "page": 26,
+        "amount": 13000.0,
+        "name_raw": "Stihl, Dipl-Ing. Hans Peter"
+      },
+      "action": "set",
+      "set": {
+        "amount": 18000.0
+      },
+      "reason": "CDU 2013 report (Drs. 18/4300, p. 35) corrects 2012: 13,000 was published, 18,000 was to be published."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 35,
+        "amount": 13000.0,
+        "name_raw": "Korrektur Stihl, Dipl-Ing. Hans Peter"
+      },
+      "action": "drop",
+      "reason": "Correction note for 2012 (old value); applied to the 2012 row."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 35,
+        "amount": 18000.0,
+        "name_raw": ""
+      },
+      "action": "drop",
+      "reason": "Correction note for 2012 (new value); applied to the 2012 row."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 203,
+        "amount": 27500.0,
+        "name_raw": "Gasser, Prof. Dr. Otto"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Gaßner, Prof. Dr. Otto"
+      },
+      "reason": "CSU 2014 report (Drs. 18/7910, p. 217) corrects 2013: published as 'Gasser', correct is 'Gaßner'."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 217,
+        "amount": 14200.0,
+        "name_prefix": "Wurzer Umwelt GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Wurzer Umwelt GmbH",
+        "plz": "85462",
+        "city": "Eitting"
+      },
+      "reason": "The 2013 correction note below this row (Gasser -> Gaßner) was merged into the name."
+    },
+    {
+      "match": {
+        "drucksache": "19/16760",
+        "page": 28,
+        "amount": 10126.54,
+        "name_prefix": "Korrektur Benning, Sybille"
+      },
+      "action": "move",
+      "set": {
+        "year": 2014,
+        "name_raw": "Benning, Sybille",
+        "plz": "48143",
+        "city": "Münster"
+      },
+      "reason": "CDU 2018 report corrects 2014: this row was not published and was to be published."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 32,
+        "amount": 21157.56,
+        "name_prefix": "Korrektur EUR Förderverein"
+      },
+      "action": "move",
+      "set": {
+        "year": 2015,
+        "name_raw": "Förderverein und Freundeskreis Rähnitzgasse 10 e.V. i.L.",
+        "plz": "01097",
+        "city": "Dresden"
+      },
+      "reason": "CDU 2016 report corrects 2015: this row was not published and was to be published."
+    },
+    {
+      "match": {
+        "drucksache": "20/1860",
+        "page": 105,
+        "amount": 12360.0,
+        "name_prefix": "Ilona Nicklisch"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Ilona Nicklisch",
+        "plz": "01968",
+        "city": "Senftenberg"
+      },
+      "reason": "Two rows with 12,360 merged; page image: Ilona Nicklisch, 01968 Senftenberg."
+    },
+    {
+      "match": {
+        "drucksache": "20/1860",
+        "page": 105,
+        "amount": 12360.0,
+        "name_raw": ""
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Matthias Stefke",
+        "plz": "15827",
+        "city": "Blankenfelde-Mahlow"
+      },
+      "reason": "Name lost; page image: Matthias Stefke, 15827 Blankenfelde-Mahlow."
+    },
+    {
+      "match": {
+        "drucksache": "21/7100",
+        "page": 16,
+        "amount": 60000.0,
+        "name_prefix": "Stallbau Weiland GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Stallbau Weiland GmbH & Co. KG"
+      },
+      "reason": "Page image: name 'Stallbau Weiland GmbH & Co. KG' on two lines; the second line went to the street."
+    },
+    {
+      "match": {
+        "drucksache": "20/7841",
+        "page": 57,
+        "amount": 280007.0,
+        "name_prefix": "Global Shopping Collective GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Global Shopping Collective GmbH"
+      },
+      "reason": "Page image: street and house number are separate columns; the street went to the name."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 87,
+        "amount": 15000.0,
+        "name_raw": "Accon Köin GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Accon Köln GmbH"
+      },
+      "reason": "OCR error; page image: 'Accon Köln GmbH'."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 194,
+        "amount": 20000.0,
+        "name_raw": "WestfalenWND GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "WestfalenWIND GmbH"
+      },
+      "reason": "OCR error; page image: 'WestfalenWIND GmbH'."
+    },
+    {
+      "match": {
+        "drucksache": "18/401",
+        "page": 60,
+        "amount": 11900.0,
+        "name_raw": "Landesverband Bayern:"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Reconnect GmbH",
+        "plz": null,
+        "city": "Neubiberg"
+      },
+      "reason": "Page image: heading 'Landesverband Bayern:' (receiving party unit), then 'Reconnect GmbH' in Neubiberg (no postcode printed)."
+    },
+    {
+      "match": {
+        "drucksache": "18/401",
+        "page": 60,
+        "amount": 10168.55,
+        "name_raw": "Bundesverband:"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Prolux GmbH",
+        "plz": "03238",
+        "city": "Sallgast"
+      },
+      "reason": "Page image: heading 'Bundesverband:' (receiving party unit), then 'Prolux GmbH' in 03238 Sallgast."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 21,
+        "amount": 21000.0,
+        "name_raw": "Niederlassung Dresden"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Baywobau Baubetreuung GmbH Niederlassung Dresden"
+      },
+      "reason": "Page image: name on two lines, 'Baywobau Baubetreuung GmbH' and 'Niederlassung Dresden'; the parser lost the first line."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 99,
+        "amount": 30000.0,
+        "name_raw": "2 Allianz SE"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Allianz SE"
+      },
+      "reason": "Page image: 'Allianz SE'; the leading '2' is OCR noise."
+    },
+    {
+      "match": {
+        "drucksache": "19/27595",
+        "page": 148,
+        "amount": 40000.0,
+        "name_prefix": "HUSKELAPP Vermögensverwal-"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "HUSKELAPP Vermögensverwaltungs GmbH"
+      },
+      "reason": "Page image: name 'HUSKELAPP Vermögensverwaltungs GmbH' on two lines; the street went into the name."
+    },
+    {
+      "match": {
+        "drucksache": "19/25700",
+        "page": 19,
+        "amount": 14300.0,
+        "name_raw": "AW Automaten-Wirtschaftsverbände-Info GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "AWI Automaten-Wirtschaftsverbände-Info GmbH"
+      },
+      "reason": "Page image: 'AWI Automaten-Wirtschaftsverbände-Info GmbH'; OCR read 'AW'."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 302,
+        "amount": 25000.0,
+        "name_prefix": "Krossa Vermögensverwaltungs GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Krossa Vermögensverwaltungs GmbH"
+      },
+      "reason": "Page image: the street went into the name."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 305,
+        "amount": 50000.0,
+        "name_prefix": "Sauter Verpachtungsgesellschaft mbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Sauter Verpachtungsgesellschaft mbH"
+      },
+      "reason": "Page image: the street went into the name."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 199,
+        "amount": 12756.8,
+        "name_raw": "TITANIC-Verlag GmbH &"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "TITANIC-Verlag GmbH & Co. KG"
+      },
+      "reason": "Page image: name 'TITANIC-Verlag GmbH & Co. KG' on two lines; the second line went to the street."
+    },
+    {
+      "match": {
+        "drucksache": "20/1490",
+        "page": 82,
+        "amount": 10500.0,
+        "name_raw": "Immolnvest Projektentwicklungsgesellschaft mbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "ImmoInvest Projektentwicklungsgesellschaft mbH"
+      },
+      "reason": "Page image: 'ImmoInvest'; OCR read the capital I as l."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 35,
+        "amount": 19500.0,
+        "name_raw": "N+PInformationssysteme GmbH"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "N+P Informationssysteme GmbH"
+      },
+      "reason": "Page image: 'N+P Informationssysteme GmbH'; OCR lost the space."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 315,
+        "amount": 16000.0,
+        "name_raw": "See-Residenzen UG & Co. KG Herrschinger"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "See-Residenzen UG & Co. KG"
+      },
+      "reason": "Page image: the first word of the street went into the name."
+    }
+  ]
+}

@@ -60,27 +60,32 @@ export const yearPartiesHaveYearOnlyDonations = (
   );
 };
 
+export const yearPartiesHaveDatedDonations = (
+  partySums: PartyYearStatsByYear,
+  years: string[],
+): boolean =>
+  years.some((year) =>
+    Object.values(partySums[year] ?? {}).some((partyStats) => {
+      const lastDonation = partyStats[PartyStatField.LastDonation];
+      return Boolean(lastDonation) && !isYearOnlyDate(lastDonation);
+    }),
+  );
+
 export const canShowYearsTimeline = (
   countryConfig: CountryConfig,
   partySums: PartyYearStatsByYear,
   years: string[],
 ): boolean => {
-  const containsYearOnlyDonations = yearPartiesHaveYearOnlyDonations(
-    partySums,
-    years,
-  );
-
   if (
-    !hasFeature(countryConfig, Features.Date) ||
-    // if we have years with year donations, we consider this as country without date for the picked range
-    containsYearOnlyDonations
+    hasFeature(countryConfig, Features.Date) &&
+    yearPartiesHaveDatedDonations(partySums, years)
   ) {
-    // Timeline charts have a fallback for countries without date to show sums per year.
-    // This makes sense only if we filter for multiple years
-    return years.length > 1;
+    return true;
   }
 
-  return true;
+  // Without dated donations, the timeline falls back to yearly bars, which only
+  // makes sense across multiple years.
+  return years.length > 1;
 };
 
 export const hasYearSums = (

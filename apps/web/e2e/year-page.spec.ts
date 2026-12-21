@@ -5,6 +5,7 @@ import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   canShowYearsTimeline,
   getLongName,
+  yearPartiesHaveYearOnlyDonations,
 } from "@donationwatch/core/utils/party";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
@@ -330,7 +331,14 @@ test.describe("Year page", () => {
             });
 
             await timelinePage.timelineChart.expectHasFeature();
-            await timelinePage.monthChart.expectHasFeature();
+            const partyYearSums = await getPartyYearStatsByYear(country);
+            if (
+              !yearPartiesHaveYearOnlyDonations(partyYearSums, [
+                `${CHECK_YEAR}`,
+              ])
+            ) {
+              await timelinePage.monthChart.expectHasFeature();
+            }
           });
         });
 

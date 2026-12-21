@@ -8,6 +8,7 @@ import {
   DAY_MS,
   currentYear,
   donationYear,
+  isYearOnlyDate,
   toIsoDate,
 } from "@donationwatch/core/utils/date";
 import {
@@ -44,6 +45,47 @@ export interface SharedTimeseriesInput extends Omit<
   isDark: boolean;
   now: number;
   limitToFirstDateYear?: boolean;
+  /** Tooltip header for a step of donations that have only a year ("2024"). */
+  formatYearOnly?: (year: string) => string;
+}
+
+/**
+ * X position of a donation date. A year-only date ("2024") has no day, so it
+ * goes on 31 December: the cumulative line is then right at each year end. In
+ * the current year it goes on today at the latest.
+ */
+export function donationDatePosition(date: string, now: number): number {
+  if (!isYearOnlyDate(date)) return new Date(date).getTime();
+  return Math.min(
+    new Date(`${date}-12-31`).getTime(),
+    Math.floor(now / DAY_MS) * DAY_MS,
+  );
+}
+
+const yearOnlyLabel = (input: SharedTimeseriesInput, year: string) =>
+  input.formatYearOnly?.(year) ?? year;
+
+/** Donations of `years` in chart order, each with its x position. */
+function positionedDonations(input: SharedTimeseriesInput) {
+  const yearsSet = new Set<string>(input.years);
+  return input.donations
+    .filter((donation) => yearsSet.has(donationYear(donation)))
+    .map((donation) => ({
+      donation,
+      x: donationDatePosition(donation[DonationField.Date], input.now),
+    }))
+    .toSorted(
+      (a, b) =>
+        a.x - b.x ||
+        Number(isYearOnlyDate(a.donation[DonationField.Date])) -
+          Number(isYearOnlyDate(b.donation[DonationField.Date])),
+    );
+}
+
+export interface TimeseriesOptionResult {
+  option: EChartsOption;
+  yearOnlyDonationCount: number;
+  yearOnlyDonationSum: number;
 }
 
 function padPartyLines(
@@ -65,7 +107,6 @@ function buildTimeseriesEChartsOption({
   input,
   leftmostYear,
   rightmostYear,
-  maxX,
   minValueSpan,
   minInterval,
   partyLines,
@@ -76,7 +117,6 @@ function buildTimeseriesEChartsOption({
   input: SharedTimeseriesInput;
   leftmostYear: string;
   rightmostYear: string;
-  maxX: number;
   minValueSpan: number;
   minInterval: number;
   partyLines: LineSeriesOption[];
@@ -86,7 +126,7 @@ function buildTimeseriesEChartsOption({
     partyShort: string,
     formattedSum: string,
   ) => string;
-  formatTooltipHeader: (date: number | Date) => string;
+  formatTooltipHeader: (date: number | Date, dateStr?: string) => string;
 }): EChartsOption {
   const {
     years,
@@ -97,7 +137,6 @@ function buildTimeseriesEChartsOption({
     backgroundColor,
     isMobile,
     isDark,
-    now,
   } = input;
 
   return {
@@ -140,8 +179,8 @@ function buildTimeseriesEChartsOption({
         const lines: string[] = [];
 
         for (const param of params) {
-          const [timestamp, sum] = param.value as [number, number];
-          if (timestamp === now || timestamp === maxX) continue;
+          const [, sum, dateStr] = param.value as LineDatum;
+          if (!dateStr) continue;
 
           const partyLine = partyLines[param.seriesIndex as number];
           const previousPartyValue =
@@ -167,7 +206,8 @@ function buildTimeseriesEChartsOption({
 
         if (!lines.length) return "";
 
-        return `${formatTooltipHeader((params[0].data as LineDatum)[0])}${lines.join("<br/>")}`;
+        const [date, , dateStr] = params[0].data as LineDatum;
+        return `${formatTooltipHeader(date, dateStr)}${lines.join("<br/>")}`;
       },
     },
     xAxis: buildTimeXAxis(leftmostYear, rightmostYear, minInterval),
@@ -181,11 +221,7 @@ function buildTimeseriesEChartsOption({
 
 export function buildDonationSumTimeseriesOption(
   input: SharedTimeseriesInput,
-): {
-  option: EChartsOption;
-  filteredYearDonationCount: number;
-  filteredYearDonationSum: number;
-} {
+): TimeseriesOptionResult {
   const { donations, years, parties, now, limitToFirstDateYear, locale } =
     input;
 
@@ -204,48 +240,40 @@ export function buildDonationSumTimeseriesOption(
     name: party[PartyField.Id],
     type: "line",
     step: "end",
-    symbolSize: ([timestamp, value]: [number, number]) => {
-      if (value === 0) return 0;
-      if ((isOngoing && timestamp === now) || maxX === timestamp) return 0;
+    symbolSize: ([, value, dateStr]: LineDatum) => {
+      if (value === 0 || !dateStr) return 0;
       return 10;
     },
     color: party[PartyField.Color] ?? undefined,
     data: [],
   }));
 
-  const yearsSet = new Set<string>(years);
   const partyIndexById = new Map<string, number>(
     parties.map((p, idx) => [p[PartyField.Id], idx]),
   );
   const partySums: Record<string, number> = {};
-  let filteredYearDonationSum = 0;
-  let filteredYearDonationCount = 0;
+  let yearOnlyDonationSum = 0;
+  let yearOnlyDonationCount = 0;
 
-  for (const donation of donations) {
-    if (donation[DonationField.Date] === donationYear(donation)) {
-      filteredYearDonationCount++;
-      filteredYearDonationSum += donation[DonationField.Amount];
-      continue;
-    }
-    if (!yearsSet.has(donationYear(donation))) continue;
-
+  for (const { donation, x } of positionedDonations(input)) {
     const receiver = donation[DonationField.Receiver];
     const idx = partyIndexById.get(receiver);
     if (idx === undefined) continue;
 
+    const dateStr = donation[DonationField.Date];
+    if (isYearOnlyDate(dateStr)) {
+      yearOnlyDonationCount++;
+      yearOnlyDonationSum += donation[DonationField.Amount];
+    }
+
     const data = partyLines[idx].data as LineDatum[];
     const previousValue = data.at(-1);
     const previousAmount = previousValue?.[1] ?? 0;
-    const previousDate = previousValue?.[2];
 
-    if (previousDate === donation[DonationField.Date] && previousValue) {
+    if (previousValue && previousValue[0] === x) {
       previousValue[1] += donation[DonationField.Amount];
     } else {
-      data.push([
-        new Date(donation[DonationField.Date]),
-        previousAmount + donation[DonationField.Amount],
-        donation[DonationField.Date],
-      ]);
+      data.push([x, previousAmount + donation[DonationField.Amount], dateStr]);
     }
 
     partySums[receiver] =
@@ -258,18 +286,21 @@ export function buildDonationSumTimeseriesOption(
     input,
     leftmostYear,
     rightmostYear,
-    maxX,
     minValueSpan: DAY_MS * 5,
     minInterval: DAY_MS,
     partyLines,
     partySums,
     formatLineItem: (marker, partyShort, formattedSum) =>
       `${marker} ${partyShort}: ${formattedSum}`,
-    formatTooltipHeader: (date) =>
-      `<div style="font-size:14px;color:#666;font-weight:600;line-height:1;margin-bottom:5px">${formatDonationDate(locale, toIsoDate(date))}</div>`,
+    formatTooltipHeader: (date, dateStr) =>
+      `<div style="font-size:14px;color:#666;font-weight:600;line-height:1;margin-bottom:5px">${
+        dateStr && isYearOnlyDate(dateStr)
+          ? yearOnlyLabel(input, dateStr)
+          : formatDonationDate(locale, toIsoDate(date))
+      }</div>`,
   });
 
-  return { option, filteredYearDonationCount, filteredYearDonationSum };
+  return { option, yearOnlyDonationCount, yearOnlyDonationSum };
 }
 
 export interface DonationStackedTimeseriesInput extends SharedTimeseriesInput {
@@ -278,7 +309,7 @@ export interface DonationStackedTimeseriesInput extends SharedTimeseriesInput {
 
 export function buildDonationStackedTimeseriesOption(
   input: DonationStackedTimeseriesInput,
-): EChartsOption {
+): TimeseriesOptionResult {
   const {
     donations,
     years,
@@ -298,7 +329,7 @@ export function buildDonationStackedTimeseriesOption(
   const minX = new Date(leftmostYear).getTime();
   const maxX = new Date(`${parseInt(rightmostYear, 10) + 1}`).getTime();
 
-  const partySumsPerDate: Record<string, Record<string, number>> = {};
+  const partySumsPerX = new Map<number, Record<string, number>>();
 
   const partyLines: LineSeriesOption[] = parties.map((party, idx) => ({
     ...symbolConfiguration(idx),
@@ -311,64 +342,56 @@ export function buildDonationStackedTimeseriesOption(
     emphasis: {
       focus: "series",
     },
-    symbolSize: ([timestamp, value, date]: [number, number, string?]) => {
-      if (value === 0) return 0;
-      if ((isOngoing && timestamp === now) || maxX === timestamp) return 0;
-      if (!date || !partySumsPerDate[date]?.[party[PartyField.Id]]) return 0;
+    symbolSize: ([timestamp, value, dateStr]: LineDatum) => {
+      if (value === 0 || !dateStr) return 0;
+      const x = timestamp instanceof Date ? timestamp.getTime() : timestamp;
+      if (!partySumsPerX.get(x)?.[party[PartyField.Id]]) return 0;
       return 10;
     },
     color: party[PartyField.Color] ?? undefined,
     data: [],
   }));
 
-  const yearsSet = new Set<string>(years);
   const partyIndexById = new Map<string, number>(
     parties.map((p, idx) => [p[PartyField.Id], idx]),
   );
   const partySums: Record<string, number> = {};
+  let yearOnlyDonationSum = 0;
+  let yearOnlyDonationCount = 0;
 
-  for (const donation of donations) {
-    if (
-      donation[DonationField.Date] === donationYear(donation) &&
-      !donationsHaveYearsOnly
-    ) {
-      continue;
-    }
-    if (!yearsSet.has(donationYear(donation))) continue;
-
+  for (const { donation, x } of positionedDonations(input)) {
     const receiver = donation[DonationField.Receiver];
     const idx = partyIndexById.get(receiver);
     if (idx === undefined) continue;
 
     const dateStr = donation[DonationField.Date];
-    partySumsPerDate[dateStr] ??= {};
-    partySumsPerDate[dateStr][receiver] =
-      (partySumsPerDate[dateStr][receiver] ?? 0) +
-      donation[DonationField.Amount];
+    if (isYearOnlyDate(dateStr)) {
+      yearOnlyDonationCount++;
+      yearOnlyDonationSum += donation[DonationField.Amount];
+    }
+
+    let sumsAtX = partySumsPerX.get(x);
+    if (!sumsAtX) {
+      sumsAtX = {};
+      partySumsPerX.set(x, sumsAtX);
+    }
+    sumsAtX[receiver] =
+      (sumsAtX[receiver] ?? 0) + donation[DonationField.Amount];
 
     const data = partyLines[idx].data as LineDatum[];
     const previousValue = data.at(-1);
     const previousAmount = previousValue?.[1] ?? 0;
-    const previousDate = previousValue?.[2];
 
-    if (previousDate === dateStr && previousValue) {
+    if (previousValue && previousValue[0] === x) {
       previousValue[1] += donation[DonationField.Amount];
     } else {
-      data.push([
-        new Date(dateStr),
-        previousAmount + donation[DonationField.Amount],
-        dateStr,
-      ]);
+      data.push([x, previousAmount + donation[DonationField.Amount], dateStr]);
 
       // Keep all other party series aligned on the same dates for stacking
       partyLines.forEach((line, lineIdx) => {
         if (lineIdx !== idx) {
           const lineData = line.data as LineDatum[];
-          lineData.push([
-            new Date(dateStr),
-            lineData.at(-1)?.[1] ?? 0,
-            dateStr,
-          ]);
+          lineData.push([x, lineData.at(-1)?.[1] ?? 0, dateStr]);
         }
       });
     }
@@ -379,24 +402,29 @@ export function buildDonationStackedTimeseriesOption(
 
   padPartyLines(partyLines, minX, maxX, isOngoing, now);
 
-  return buildTimeseriesEChartsOption({
+  const option = buildTimeseriesEChartsOption({
     input,
     leftmostYear,
     rightmostYear,
-    maxX,
     minValueSpan: donationsHaveYearsOnly ? DAY_MS * 365 : DAY_MS * 5,
     minInterval: donationsHaveYearsOnly ? DAY_MS * 365 : DAY_MS,
     partyLines,
     partySums,
     formatLineItem: (marker, partyShort, formattedSum) =>
       `${marker} <span class="font-medium">${partyShort}</span>: ${formattedSum}`,
-    formatTooltipHeader: (date) => {
-      const formattedDate = formatDonationDate(
-        locale,
-        toIsoDate(date),
-        donationsHaveYearsOnly ? "year" : "long",
-      );
+    formatTooltipHeader: (date, dateStr) => {
+      // When every donation has only a year, the year alone is clear enough.
+      const formattedDate =
+        dateStr && isYearOnlyDate(dateStr) && !donationsHaveYearsOnly
+          ? yearOnlyLabel(input, dateStr)
+          : formatDonationDate(
+              locale,
+              toIsoDate(date),
+              donationsHaveYearsOnly ? "year" : "long",
+            );
       return `<div class="text-sm font-semibold mb-2">${formattedDate}</div>`;
     },
   });
+
+  return { option, yearOnlyDonationCount, yearOnlyDonationSum };
 }

@@ -9,7 +9,9 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
   [TrackedCountry.germany]: {
     id: TrackedCountry.germany,
     minYear: "2010",
-    preliminaryDataSince: "2026",
+    // The annual donor lists of the Rechenschaftsberichte (pdf-extractor) reach 2024;
+    // later years have only the dated notices above 35,000 € until the reports are out.
+    preliminaryDataSince: "2025",
     legislativeYears: [
       ["2010", "2011", "2012", "2013"],
       ["2014", "2015", "2016", "2017"],
@@ -23,7 +25,8 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       Features.Donors |
       Features.DonorInterests |
       Features.ElectionResults,
-    minPublicDonationAmount: 35_000,
+    // § 25 Abs. 3 PartG: the annual donor lists name every donor above 10,000 € a year.
+    minPublicDonationAmount: 10_000,
     currency: "EUR",
     source: {
       name: "Deutscher Bundestag",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { CountryConfig } from "../types/country-config";
 import type { ReceiverId } from "../types/donation";
 import type { Party } from "../types/party";
 import type { PartyYearStatsByYear } from "../types/party-stats";
@@ -8,12 +9,14 @@ import { PartyField } from "../types/party";
 import { PartyStatField } from "../types/party-stats";
 import { Features } from "./features";
 import {
+  canShowYearsTimeline,
   getLongName,
   getPartyAlternateNames,
   getPartyFullAndShortName,
   getPrimaryPartySubPage,
   lastPartyStatsDonation,
   latestPartyStatsDonation,
+  yearPartiesHaveDatedDonations,
 } from "./party";
 
 describe("getPartyFullAndShortName", () => {
@@ -252,5 +255,43 @@ describe("latestPartyStatsDonation", () => {
     expect(
       latestPartyStatsDonation(sums, { partyId: "cdu" as ReceiverId }),
     ).toBe("2024-11-05");
+  });
+});
+
+describe("canShowYearsTimeline", () => {
+  const withDates = { features: Features.Date } as CountryConfig;
+  const withoutDates = { features: Features.None } as CountryConfig;
+
+  const sums = {
+    "2023": {
+      cdu: {
+        [PartyStatField.LastDonation]: "2023-11-05",
+        [PartyStatField.HasYearOnlyDonations]: true,
+      },
+    },
+    "2024": {
+      cdu: {
+        [PartyStatField.LastDonation]: "2024",
+        [PartyStatField.HasYearOnlyDonations]: true,
+      },
+    },
+  } as unknown as PartyYearStatsByYear;
+
+  it("shows single-year timeline when a dated country has mixed dated and year-only donations", () => {
+    expect(yearPartiesHaveDatedDonations(sums, ["2023"])).toBe(true);
+    expect(canShowYearsTimeline(withDates, sums, ["2023"])).toBe(true);
+  });
+
+  it("hides single-year timeline when a dated country has only year-only donations", () => {
+    expect(yearPartiesHaveDatedDonations(sums, ["2024"])).toBe(false);
+    expect(canShowYearsTimeline(withDates, sums, ["2024"])).toBe(false);
+    expect(canShowYearsTimeline(withDates, sums, ["2023", "2024"])).toBe(true);
+  });
+
+  it("requires multiple years when Features.Date is disabled", () => {
+    expect(canShowYearsTimeline(withoutDates, sums, ["2023"])).toBe(false);
+    expect(canShowYearsTimeline(withoutDates, sums, ["2023", "2024"])).toBe(
+      true,
+    );
   });
 });
