@@ -311,6 +311,28 @@
     "pie": {
       "title": "Répartition des dons aux partis",
       "subtitle": "Total des dons publiés pour chaque parti, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Dons aux partis et résultats de {election}",
+      "toc_title": "Résultats électoraux",
+      "summary": "Cette comparaison met en regard la part de chaque parti dans les dons publiés supérieurs à {minSum} ({years}) et sa part officielle des voix lors de {election} (source : {source}). Les partis au-dessus de la ligne de parité 1:1 ont reçu une plus grande part de dons que de voix, tandis que ceux en dessous ont reçu moins.",
+      "chart_title": "Part des dons déclarés vs part des voix ({election})",
+      "chart_subtitle": "Part des dons déclarés supérieurs à {minSum} ({years}) comparée à la part officielle des voix ({election})",
+      "source_note": "Résultats électoraux : {source}",
+      "source_note_ballot": "Résultats électoraux : {source} ({ballot})",
+      "chart": {
+        "donation_share": "Dons déclarés (%)",
+        "vote_share": "Part des voix (%)",
+        "donations": "Dons",
+        "seats": "{count, plural, one {{formattedCount} siège} other {{formattedCount} sièges}}",
+        "no_seats": "aucun siège",
+        "parity": "Parité 1:1",
+        "party": "Parti",
+        "table_title": "Part des dons vs part des voix par parti",
+        "donation_share_short": "Dons %",
+        "vote_share_short": "Voix %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} des dons publiés contre {aboveVoteShare} des voix) se situait le plus au-dessus de sa part des voix, tandis que {belowParty} ({belowDonationShare} contre {belowVoteShare}) se situait le plus en dessous."
     }
   },
   "changes": {
@@ -633,7 +655,11 @@
         "final_stretch_column": "{count, plural, one {Dernier {formattedCount} jour} many {{formattedCount} derniers jours} other {{formattedCount} derniers jours}}",
         "by_then": "À ce stade",
         "whole_cycle": "Cycle complet"
-      }
+      },
+      "result_summary_with_seats": "Lors de {election}, {party} a obtenu {voteShare} des voix ({seats, plural, one {{formattedSeats} siège} other {{formattedSeats} sièges}}).",
+      "result_summary_no_seats": "Lors de {election}, {party} a obtenu {voteShare} des voix (aucun siège).",
+      "results_source": "Résultats électoraux : {source}",
+      "results_source_ballot": "Résultats électoraux : {source} ({ballot})"
     }
   },
   "origin": {
@@ -1301,7 +1327,8 @@
       "external_ids_none": "Aucun publié dans le registre source",
       "access": "Accès aux données & pipeline",
       "export_link": "Télécharger le jeu de données complet (CSV / JSON)",
-      "pipeline_link": "Inspecter le code source du chargeur pays (GitHub)"
+      "pipeline_link": "Inspecter le code source du chargeur pays (GitHub)",
+      "election_results": "Résultats électoraux"
     },
     "source": {
       "default": "Les données pour {country} proviennent directement de {source}.",
@@ -1358,6 +1385,12 @@
       "computed": "Un identifiant est calculé à partir de l’enregistrement lui-même (pays, nom normalisé du donateur, bénéficiaire, date, montant et un compteur pour les lignes autrement identiques) : des données inchangées donnent toujours le même identifiant, et l’ajout ou la suppression d’autres dons ne le décale jamais.",
       "changes": "Si la source officielle corrige un champ d’identification d’un don (nom du donateur, bénéficiaire, date ou montant), ce don reçoit un nouvel identifiant. Son ancienne page indique alors que l’enregistrement a été modifié ou retiré à la source.",
       "source_ref": "Lorsque le registre officiel publie sa propre référence, elle est affichée à côté de notre identifiant."
+    },
+    "election_results": {
+      "title": "Résultats électoraux officiels",
+      "source": "Les résultats électoraux officiels définitifs proviennent de {source} et couvrent {elections}.",
+      "source_ballot": "Les résultats électoraux officiels définitifs ({ballot}) proviennent de {source} et couvrent {elections}.",
+      "scope": "Les comparaisons électorales mettent en regard la part officielle des voix de chaque parti et sa part des dons publiés supérieurs à {minSum}. Elles contextualisent les dons publiés et ne représentent ni les recettes totales des partis, ni les petits dons, ni les cotisations, ni les dépenses de campagne."
     }
   },
   "interests": {

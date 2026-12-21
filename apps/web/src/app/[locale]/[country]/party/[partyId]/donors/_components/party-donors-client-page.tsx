@@ -1,5 +1,6 @@
 "use client";
 
+import type { CountryElectionResults } from "@donationwatch/core/types/election-results";
 import type { DonorInterestMap } from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
 import type { ClientPartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
@@ -42,6 +43,7 @@ interface PartyDonorsClientPageProps {
   latestYearInProgress: boolean;
   donorTypeAnswer: PartyDonorTypeAnswer | null;
   donorInterests?: DonorInterestMap;
+  electionResults?: CountryElectionResults;
 }
 
 const PartyDonorInterestsSection = () => {
@@ -145,6 +147,7 @@ export const PartyDonorsClientPage = ({
   latestYearInProgress,
   donorTypeAnswer,
   donorInterests,
+  electionResults,
 }: PartyDonorsClientPageProps) => (
   <PartyRouteDonationsProvider party={party}>
     <PartyDonationsProvider
@@ -153,6 +156,7 @@ export const PartyDonorsClientPage = ({
       latestYearInProgress={latestYearInProgress}
       donorTypeAnswer={donorTypeAnswer}
       donorInterests={donorInterests}
+      electionResults={electionResults}
     >
       <PartyDonorsContent />
     </PartyDonationsProvider>

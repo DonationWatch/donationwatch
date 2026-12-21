@@ -311,6 +311,28 @@
     "pie": {
       "title": "Distribuição das doações partidárias",
       "subtitle": "Total de doações publicadas para cada partido, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Doações a partidos e resultados de {election}",
+      "toc_title": "Resultados eleitorais",
+      "summary": "Esta comparação coloca lado a lado a parcela de cada partido nas doações divulgadas acima de {minSum} ({years}) e sua parcela oficial de votos em {election} (fonte: {source}). Partidos acima da linha de paridade 1:1 receberam uma parcela maior de doações do que de votos, enquanto partidos abaixo receberam menos.",
+      "chart_title": "Parcela de doações declaradas vs. parcela de votos ({election})",
+      "chart_subtitle": "Parcela de doações declaradas acima de {minSum} ({years}) comparada à parcela oficial de votos ({election})",
+      "source_note": "Resultados eleitorais: {source}",
+      "source_note_ballot": "Resultados eleitorais: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Doações declaradas (%)",
+        "vote_share": "Parcela de votos (%)",
+        "donations": "Doações",
+        "seats": "{count, plural, one {{formattedCount} assento} other {{formattedCount} assentos}}",
+        "no_seats": "sem assentos",
+        "parity": "Paridade 1:1",
+        "party": "Partido",
+        "table_title": "Parcela de doações vs. votos por partido",
+        "donation_share_short": "Doações %",
+        "vote_share_short": "Votos %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} das doações divulgadas contra {aboveVoteShare} dos votos) ficou mais acima de sua parcela de votos, enquanto {belowParty} ({belowDonationShare} contra {belowVoteShare}) ficou mais abaixo."
     }
   },
   "changes": {
@@ -633,7 +655,11 @@
         "final_stretch_column": "{count, plural, one {Último {formattedCount} dia} other {Últimos {formattedCount} dias}}",
         "by_then": "Até então",
         "whole_cycle": "Ciclo completo"
-      }
+      },
+      "result_summary_with_seats": "Em {election}, {party} obteve {voteShare} dos votos ({seats, plural, one {{formattedSeats} assento} other {{formattedSeats} assentos}}).",
+      "result_summary_no_seats": "Em {election}, {party} obteve {voteShare} dos votos (sem assentos).",
+      "results_source": "Resultados eleitorais: {source}",
+      "results_source_ballot": "Resultados eleitorais: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1301,7 +1327,8 @@
       "external_ids_none": "Nenhum publicado no registro oficial",
       "access": "Acesso aos dados e pipeline",
       "export_link": "Baixar conjunto de dados em massa (CSV / JSON)",
-      "pipeline_link": "Inspecionar código-fonte do carregador do país (GitHub)"
+      "pipeline_link": "Inspecionar código-fonte do carregador do país (GitHub)",
+      "election_results": "Resultados eleitorais"
     },
     "source": {
       "default": "Os dados de {country} são obtidos diretamente de {source}.",
@@ -1358,6 +1385,12 @@
       "computed": "O ID é calculado a partir do próprio registro (país, nome normalizado do doador, destinatário, data, valor e um contador para linhas idênticas). Assim, reprocessar dados inalterados gera sempre o mesmo ID, e adicionar ou remover outras doações nunca o altera.",
       "changes": "Se a fonte oficial corrigir um campo identificador de uma doação (nome do doador, destinatário, data ou valor), essa doação recebe um novo ID. A página do ID anterior passa a informar que o registro foi alterado ou retirado na origem.",
       "source_ref": "Quando o registro oficial publica sua própria referência (por exemplo, a Comissão Eleitoral do Reino Unido), ela é exibida ao lado do nosso ID."
+    },
+    "election_results": {
+      "title": "Resultados eleitorais oficiais",
+      "source": "Os resultados eleitorais oficiais finais são provenientes de {source} e cobrem {elections}.",
+      "source_ballot": "Os resultados eleitorais oficiais finais ({ballot}) são provenientes de {source} e cobrem {elections}.",
+      "scope": "As comparações eleitorais colocam lado a lado a parcela oficial de votos de cada partido e sua parcela nas doações divulgadas acima de {minSum}. Elas contextualizam as doações divulgadas e não representam a receita total dos partidos, pequenas doações, mensalidades ou gastos de campanha."
     }
   },
   "interests": {

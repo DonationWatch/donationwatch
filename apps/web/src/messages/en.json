@@ -311,6 +311,28 @@
     "pie": {
       "title": "Distribution of party donations",
       "subtitle": "Total published donations to each party, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Party donations and {election} results",
+      "toc_title": "Election results",
+      "summary": "This comparison pairs each party's share of disclosed donations over {minSum} ({years}) with its official vote share in {election} (source: {source}). Parties above the 1:1 parity line received a larger share of disclosed donations than votes, while parties below received less.",
+      "chart_title": "Disclosed donation share vs. {election} vote share",
+      "chart_subtitle": "Share of disclosed donations over {minSum} ({years}) compared with official vote share in {election}",
+      "source_note": "Election results: {source}",
+      "source_note_ballot": "Election results: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Disclosed donations (%)",
+        "vote_share": "Vote share (%)",
+        "donations": "Donations",
+        "seats": "{count, plural, one {{formattedCount} seat} other {{formattedCount} seats}}",
+        "no_seats": "no seats",
+        "parity": "1:1 parity",
+        "party": "Party",
+        "table_title": "Donation share vs. vote share by party",
+        "donation_share_short": "Donations %",
+        "vote_share_short": "Votes %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} of disclosed donations vs. {aboveVoteShare} of votes) sat furthest above its vote share, while {belowParty} ({belowDonationShare} vs. {belowVoteShare}) sat furthest below."
     }
   },
   "changes": {
@@ -633,7 +655,11 @@
         "final_stretch_column": "{count, plural, one {Final {formattedCount} day} other {Final {formattedCount} days}}",
         "by_then": "By then",
         "whole_cycle": "Whole cycle"
-      }
+      },
+      "result_summary_with_seats": "In {election}, {party} won {voteShare} of the vote ({seats, plural, one {{formattedSeats} seat} other {{formattedSeats} seats}}).",
+      "result_summary_no_seats": "In {election}, {party} won {voteShare} of the vote (no seats).",
+      "results_source": "Election results: {source}",
+      "results_source_ballot": "Election results: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1301,7 +1327,8 @@
       "external_ids_none": "None published in source register",
       "access": "Data access & pipeline",
       "export_link": "Download bulk dataset (CSV / JSON)",
-      "pipeline_link": "Inspect country loader source code (GitHub)"
+      "pipeline_link": "Inspect country loader source code (GitHub)",
+      "election_results": "Election results"
     },
     "source": {
       "default": "Data for {country} is sourced directly from {source}.",
@@ -1358,6 +1385,12 @@
       "computed": "An ID is computed from the record itself (country, normalized donor name, recipient, date, amount, and a counter for otherwise identical rows), so rebuilding unchanged data always yields the same ID, and adding or removing other donations never shifts it.",
       "changes": "If the official source corrects an identifying field of a donation (donor name, recipient, date or amount), that donation gets a new ID. Its old donation page then reports that the record changed or was withdrawn upstream.",
       "source_ref": "Where the official register publishes its own reference (e.g. the UK Electoral Commission), it is shown next to our ID."
+    },
+    "election_results": {
+      "title": "Official election results",
+      "source": "Official final election results are sourced from {source} and cover {elections}.",
+      "source_ballot": "Official final election results ({ballot}) are sourced from {source} and cover {elections}.",
+      "scope": "Election comparisons pair each party's official vote share with its share of disclosed donations over {minSum}. They provide context for publicly disclosed donations and do not represent total party revenue, small donations, membership dues, or campaign spending."
     }
   },
   "interests": {

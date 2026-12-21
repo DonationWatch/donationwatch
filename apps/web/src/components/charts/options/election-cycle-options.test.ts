@@ -117,11 +117,11 @@ describe("buildElectionCycleOption", () => {
     ]);
   });
 
-  it("drops the whole-cycle column on mobile", () => {
+  it("drops the whole-cycle column and shortens cycle labels on mobile", () => {
     const html = tooltipHtml(cycles, 200, true);
 
     expect(headers(html)).toEqual(["By then", "Final 90 days"]);
-    expect(rows(html)[1]).toEqual(["2021 election", "€150", "€150"]);
+    expect(rows(html)[1]).toEqual(["2021", "€150", "€150"]);
   });
 
   it("leaves the current cycle blank for days still ahead", () => {
@@ -164,5 +164,43 @@ describe("buildElectionCycleOption", () => {
     expect(axis.axisLabel.formatter(0)).toBe("Election day");
     expect(axis.axisLabel.formatter(730)).toBe("2 yrs before");
     expect(axis.axisLabel.formatter(1461)).toBe("");
+  });
+
+  it("shows each cycle's vote share inline on both desktop and mobile", () => {
+    const desktopOption = buildElectionCycleOption({
+      ...options(cycles),
+      electionResultsByYear: {
+        "2021": { voteShare: 25.7, seats: 206 },
+        "2017": { voteShare: 20.5, seats: 153 },
+      },
+    });
+    const desktopHtml = (desktopOption.tooltip as unknown as Tooltip).formatter(
+      [{ axisValue: 200 }],
+    );
+
+    expect(headers(desktopHtml)).toEqual([
+      "By then",
+      "Whole cycle",
+      "Final 90 days",
+    ]);
+    expect(rows(desktopHtml)).toEqual([
+      ["This cycle so far", "€25", "–", "–"],
+      ["2021 election25.7%", "€150", "€300", "€150"],
+      ["2017 election20.5%", "€100", "€200", "€100"],
+      ["2013 election", "€50", "€100", "€50"],
+    ]);
+
+    const mobileOption = buildElectionCycleOption({
+      ...options(cycles, true),
+      electionResultsByYear: {
+        "2021": { voteShare: 25.7, seats: 206 },
+      },
+    });
+    const mobileHtml = (mobileOption.tooltip as unknown as Tooltip).formatter([
+      { axisValue: 200 },
+    ]);
+
+    expect(headers(mobileHtml)).toEqual(["By then", "Final 90 days"]);
+    expect(rows(mobileHtml)[1]).toEqual(["202125.7%", "€150", "€150"]);
   });
 });

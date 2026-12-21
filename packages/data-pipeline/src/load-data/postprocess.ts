@@ -9,6 +9,7 @@ import type {
   DonorMetaSource,
   DonorMetaRelation,
 } from "@donationwatch/core/types/donor";
+import type { CountryElectionResults } from "@donationwatch/core/types/election-results";
 import type {
   DonorInterestAttribution,
   DonorInterestMap,
@@ -868,6 +869,21 @@ const postprocess = async (
     // Fall back to prebuilt donorMeta if load-data/<cc>/donor-meta.ts is absent
   }
   const donorInterests = buildDonorInterests(sourceDonorMeta);
+
+  let electionResults: CountryElectionResults | undefined;
+  const electionResultsPath = path.join(
+    import.meta.dirname,
+    `./${countryConfig.code.toLowerCase()}/election-results.ts`,
+  );
+  try {
+    const mod: { electionResults?: CountryElectionResults } = await import(
+      electionResultsPath
+    );
+    electionResults = mod.electionResults;
+  } catch {
+    // Optional per-country election results dataset
+  }
+
   const parties = await getPartiesForCountry(countryConfig.id);
   const partyIds = new Set(parties.map((party) => party[PartyField.Id]));
   const dataDir = path.join(DATA_COUNTRIES_DIR, countryConfig.id);
@@ -955,6 +971,18 @@ const postprocess = async (
               name: "DonorInterestMap",
               import:
                 "import type {DonorInterestMap} from '@donationwatch/core/types/interests';",
+            }),
+          ),
+        ]
+      : []),
+    ...(electionResults
+      ? [
+          fs.writeFile(
+            path.join(dataDir, "election-results.ts"),
+            jsonAsTsModuleWithType(JSON.stringify(electionResults), {
+              name: "CountryElectionResults",
+              import:
+                'import type { CountryElectionResults } from "@donationwatch/core/types/election-results";',
             }),
           ),
         ]

@@ -235,6 +235,21 @@ export const formatPercentFormat = (
   return percentFormatter(locale).format(value);
 };
 
+const oneFractionPercentFormatter = createIntlCache(
+  (locale: BrowserBasedLocale | ImageLocale) =>
+    new Intl.NumberFormat(locale, {
+      style: "percent",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 1,
+    }),
+);
+export const formatOneFractionPercent = (
+  locale: BrowserBasedLocale | ImageLocale,
+  value: number,
+) => {
+  return oneFractionPercentFormatter(locale).format(value);
+};
+
 export const andFormatter = createIntlCache(
   (locale) =>
     new Intl.ListFormat(locale, {
@@ -285,6 +300,20 @@ export const formatNumber = (
   value: number,
 ): string => {
   return numberFormatter(locale).format(value);
+};
+
+const compactNumberFormatter = createIntlCache(
+  (locale: BrowserBasedLocale | ImageLocale | MetadataLocale) =>
+    new Intl.NumberFormat(locale, {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }),
+);
+export const formatCompactNumber = (
+  locale: BrowserBasedLocale | ImageLocale | MetadataLocale,
+  value: number,
+): string => {
+  return compactNumberFormatter(locale).format(value);
 };
 
 const oneFractionNumberFormatter = createIntlCache(

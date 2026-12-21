@@ -321,6 +321,28 @@
     "pie": {
       "title": "Partijgiftenverdeling",
       "subtitle": "Totale gepubliceerde donaties aan elke partij, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Partijdonaties en uitslag van {election}",
+      "toc_title": "Verkiezingsuitslag",
+      "summary": "Deze vergelijking zet het aandeel van elke partij in gepubliceerde donaties boven {minSum} ({years}) naast het officiële stemmenaandeel bij {election} (bron: {source}). Partijen boven de 1:1-pariteitslijn ontvingen een groter aandeel donaties dan stemmen, partijen eronder een kleiner aandeel.",
+      "chart_title": "Aandeel openbare giften vs. stemmenaandeel ({election})",
+      "chart_subtitle": "Aandeel openbare giften boven {minSum} ({years}) vergeleken met het officiële stemmenaandeel ({election})",
+      "source_note": "Verkiezingsuitslagen: {source}",
+      "source_note_ballot": "Verkiezingsuitslagen: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Openbare giften (%)",
+        "vote_share": "Stemmenaandeel (%)",
+        "donations": "Giften",
+        "seats": "{count, plural, one {{formattedCount} zetel} other {{formattedCount} zetels}}",
+        "no_seats": "geen zetels",
+        "parity": "1:1-pariteit",
+        "party": "Partij",
+        "table_title": "Donatieaandeel vs. stemmenaandeel per partij",
+        "donation_share_short": "Donaties %",
+        "vote_share_short": "Stemmen %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} van de gepubliceerde donaties tegenover {aboveVoteShare} van de stemmen) lag het verst boven het eigen stemmenaandeel, terwijl {belowParty} ({belowDonationShare} tegenover {belowVoteShare}) het verst eronder lag."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, one {Laatste {formattedCount} dag} other {Laatste {formattedCount} dagen}}",
         "by_then": "Tot dan",
         "whole_cycle": "Hele cyclus"
-      }
+      },
+      "result_summary_with_seats": "Bij {election} behaalde {party} {voteShare} van de stemmen ({seats, plural, one {{formattedSeats} zetel} other {{formattedSeats} zetels}}).",
+      "result_summary_no_seats": "Bij {election} behaalde {party} {voteShare} van de stemmen (geen zetels).",
+      "results_source": "Verkiezingsuitslagen: {source}",
+      "results_source_ballot": "Verkiezingsuitslagen: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Geen gepubliceerd in bronregister",
       "access": "Gegevenstoegang & pipeline",
       "export_link": "Volledige dataset downloaden (CSV / JSON)",
-      "pipeline_link": "Broncode van de landen-loader bekijken (GitHub)"
+      "pipeline_link": "Broncode van de landen-loader bekijken (GitHub)",
+      "election_results": "Verkiezingsuitslagen"
     },
     "source": {
       "default": "Gegevens voor {country} zijn rechtstreeks afkomstig van {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "Een ID wordt berekend uit het record zelf (land, genormaliseerde naam van de donateur, ontvanger, datum, bedrag en een teller voor verder identieke rijen), zodat ongewijzigde data altijd dezelfde ID oplevert en het toevoegen of verwijderen van andere donaties hem nooit verschuift.",
       "changes": "Als de officiële bron een identificerend veld van een donatie corrigeert (naam van de donateur, ontvanger, datum of bedrag), krijgt die donatie een nieuwe ID. De oude donatiepagina meldt dan dat het record bij de bron is gewijzigd of ingetrokken.",
       "source_ref": "Waar het officiële register een eigen referentie publiceert, wordt die naast onze ID getoond."
+    },
+    "election_results": {
+      "title": "Officiële verkiezingsuitslagen",
+      "source": "De officiële definitieve verkiezingsuitslagen zijn afkomstig van {source} en omvatten {elections}.",
+      "source_ballot": "De officiële definitieve verkiezingsuitslagen ({ballot}) zijn afkomstig van {source} en omvatten {elections}.",
+      "scope": "Verkiezingsvergelijkingen zetten het officiële stemmenaandeel van elke partij naast haar aandeel in gepubliceerde donaties boven {minSum}. Ze bieden context voor gepubliceerde donaties en geven geen beeld van totale partij-inkomsten, kleine donaties, contributies of campagne-uitgaven."
     }
   },
   "interests": {

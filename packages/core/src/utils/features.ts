@@ -19,6 +19,8 @@ export const enum Features {
   DonorRegistrationNumber = 1 << 6,
   // has donor industry / policy-interest categorization metadata
   DonorInterests = 1 << 7,
+  // has official election results (vote shares, seat counts) for comparison
+  ElectionResults = 1 << 8,
 }
 
 export const hasFeature = (

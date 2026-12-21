@@ -82,6 +82,9 @@ const featureImports: Record<
       import("echarts/lib/component/singleAxis/install").then(
         (mod) => mod.install,
       ),
+      import("echarts/lib/component/marker/installMarkLine").then(
+        (mod) => mod.install,
+      ),
     ]);
   },
   line: () => {

@@ -27,6 +27,7 @@ import { getBuild } from "@donationwatch/data/loader/build";
 import { getParties } from "@donationwatch/data/loader/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryCategorizedDonors } from "@donationwatch/data/queries/categorized-donors";
+import { getCountryElectionResults } from "@donationwatch/data/queries/election-results";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -164,7 +165,12 @@ export default async function Page(
     ? formatDonationDate(locale, countryConfig.lastDonationDate)
     : null;
 
-  const categorizedDonors = await getCountryCategorizedDonors(countryConfig.id);
+  const [categorizedDonors, electionResults] = await Promise.all([
+    getCountryCategorizedDonors(countryConfig.id),
+    hasFeature(countryConfig, Features.ElectionResults)
+      ? getCountryElectionResults(countryConfig.id)
+      : undefined,
+  ]);
 
   const hasIndividualDonors = hasFeature(countryConfig, Features.Donors);
   const hasExactDates = hasFeature(countryConfig, Features.Date);
@@ -366,6 +372,19 @@ export default async function Page(
               </KeyValueWideRow>
             )}
 
+            {electionResults && (
+              <KeyValueWideRow label={tMethodology("profile.election_results")}>
+                <ExternalTextLink href={electionResults.source.url}>
+                  {electionResults.source.name}
+                </ExternalTextLink>
+                {electionResults.source.ballot
+                  ? ` (${electionResults.source.ballot})`
+                  : null}
+                {" · "}
+                {electionResults.elections.map((e) => e.year).join(", ")}
+              </KeyValueWideRow>
+            )}
+
             <KeyValueWideRow label={tMethodology("profile.access")}>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
                 <TextLink href={exportPageHref}>
@@ -544,6 +563,53 @@ export default async function Page(
             />
           </div>
         </ArticleSection>
+
+        {electionResults && (
+          <ArticleSection
+            id="sec-election-results"
+            title={tMethodology("election_results.title")}
+          >
+            <div className="space-y-3">
+              <p>
+                <Translation
+                  t={tMethodology}
+                  translationId={
+                    electionResults.source.ballot
+                      ? "election_results.source_ballot"
+                      : "election_results.source"
+                  }
+                  variables={{
+                    source: (
+                      <ExternalTextLink href={electionResults.source.url}>
+                        {electionResults.source.name}
+                      </ExternalTextLink>
+                    ),
+                    ballot: electionResults.source.ballot ?? "",
+                    elections: (
+                      <FormatAnd
+                        locale={locale}
+                        items={electionResults.elections.map((e) => e.name)}
+                      />
+                    ),
+                  }}
+                />
+              </p>
+              <p>
+                <Translation
+                  t={tMethodology}
+                  translationId="election_results.scope"
+                  variables={{
+                    minSum: (
+                      <FormattedCountryCurrency
+                        value={countryConfig.minPublicDonationAmount}
+                      />
+                    ),
+                  }}
+                />
+              </p>
+            </div>
+          </ArticleSection>
+        )}
 
         {categorizedDonors.length > 0 && (
           <ArticleSection

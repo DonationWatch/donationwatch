@@ -311,6 +311,28 @@
     "pie": {
       "title": "Ripartizione delle donazioni ai partiti",
       "subtitle": "Totale delle donazioni pubblicate per ciascun partito, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Donazioni ai partiti e risultati di {election}",
+      "toc_title": "Risultati elettorali",
+      "summary": "Questo confronto affianca la quota di ciascun partito nelle donazioni pubblicate oltre {minSum} ({years}) alla sua quota ufficiale di voti in {election} (fonte: {source}). I partiti sopra la linea di parità 1:1 hanno ricevuto una quota di donazioni superiore a quella dei voti, mentre quelli sotto una quota inferiore.",
+      "chart_title": "Quota donazioni dichiarate vs. quota voti ({election})",
+      "chart_subtitle": "Quota delle donazioni dichiarate oltre {minSum} ({years}) rispetto alla quota ufficiale di voti ({election})",
+      "source_note": "Risultati elettorali: {source}",
+      "source_note_ballot": "Risultati elettorali: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Donazioni dichiarate (%)",
+        "vote_share": "Quota voti (%)",
+        "donations": "Donazioni",
+        "seats": "{count, plural, one {{formattedCount} seggio} other {{formattedCount} seggi}}",
+        "no_seats": "nessun seggio",
+        "parity": "Parità 1:1",
+        "party": "Partito",
+        "table_title": "Quota di donazioni vs quota di voti per partito",
+        "donation_share_short": "Donazioni %",
+        "vote_share_short": "Voti %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} delle donazioni pubblicate contro il {aboveVoteShare} dei voti) si collocava più in alto rispetto alla propria quota di voti, mentre {belowParty} ({belowDonationShare} contro {belowVoteShare}) più in basso."
     }
   },
   "changes": {
@@ -633,7 +655,11 @@
         "final_stretch_column": "{count, plural, one {{formattedCount} giorno finale} other {Ultimi {formattedCount} giorni}}",
         "by_then": "Fino ad allora",
         "whole_cycle": "Intero ciclo"
-      }
+      },
+      "result_summary_with_seats": "In {election}, {party} ha ottenuto il {voteShare} dei voti ({seats, plural, one {{formattedSeats} seggio} other {{formattedSeats} seggi}}).",
+      "result_summary_no_seats": "In {election}, {party} ha ottenuto il {voteShare} dei voti (nessun seggio).",
+      "results_source": "Risultati elettorali: {source}",
+      "results_source_ballot": "Risultati elettorali: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1301,7 +1327,8 @@
       "external_ids_none": "Nessuno pubblicato nel registro ufficiale",
       "access": "Accesso ai dati e pipeline",
       "export_link": "Scarica il dataset completo (CSV / JSON)",
-      "pipeline_link": "Esamina il codice del loader del paese (GitHub)"
+      "pipeline_link": "Esamina il codice del loader del paese (GitHub)",
+      "election_results": "Risultati elettorali"
     },
     "source": {
       "default": "I dati per {country} provengono direttamente da {source}.",
@@ -1358,6 +1385,12 @@
       "computed": "Ogni ID è calcolato direttamente dai dati del record (paese, nome normalizzato del donatore, beneficiario, data, importo e un contatore per eventuali righe identiche). Rigenerare dati invariati produce sempre lo stesso ID, e aggiungere o rimuovere altre donazioni non lo altera mai.",
       "changes": "Se la fonte ufficiale corregge un campo identificativo di una donazione (nome del donatore, beneficiario, data o importo), la donazione riceve un nuovo ID. La vecchia pagina segnala quindi che il record è stato modificato o ritirato alla fonte.",
       "source_ref": "Quando il registro ufficiale pubblica un proprio codice di riferimento (ad esempio la Electoral Commission del Regno Unito), questo viene mostrato accanto al nostro ID."
+    },
+    "election_results": {
+      "title": "Risultati elettorali ufficiali",
+      "source": "I risultati elettorali ufficiali definitivi provengono da {source} e coprono {elections}.",
+      "source_ballot": "I risultati elettorali ufficiali definitivi ({ballot}) provengono da {source} e coprono {elections}.",
+      "scope": "I confronti elettorali affiancano la quota ufficiale di voti di ciascun partito alla sua quota di donazioni pubblicate oltre {minSum}. Forniscono un contesto alle donazioni pubblicate e non rappresentano le entrate totali dei partiti, le piccole donazioni, le quote associative o le spese elettorali."
     }
   },
   "interests": {

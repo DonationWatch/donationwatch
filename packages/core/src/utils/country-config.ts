@@ -21,7 +21,8 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       Features.Origin |
       Features.Date |
       Features.Donors |
-      Features.DonorInterests,
+      Features.DonorInterests |
+      Features.ElectionResults,
     minPublicDonationAmount: 35_000,
     currency: "EUR",
     source: {

@@ -7,6 +7,7 @@ import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
 import { isYearInProgress } from "@donationwatch/core/utils/date";
 import { getDonorName } from "@donationwatch/core/utils/donor";
+import { findElectionForYears } from "@donationwatch/core/utils/election-results";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
@@ -23,6 +24,7 @@ import {
 import { getParty, getPartiesSync } from "@donationwatch/data/config/parties";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getYearDonationStats } from "@donationwatch/data/loader/year-donation-stats";
+import { getCountryElectionResults } from "@donationwatch/data/queries/election-results";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { getPartiesByYears } from "@donationwatch/data/queries/get-parties-by-years";
 import { getBiggestDonationsInYears } from "@donationwatch/data/queries/get-year-donation-stats";
@@ -64,6 +66,7 @@ import {
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 import {
+  YearsOverviewElectionResults,
   YearsOverviewScatterPlot,
   YearsOverviewStats,
 } from "./_components/years-overview-widgets";
@@ -90,6 +93,10 @@ const loadYearOverviewData = cache(
       count > 0 && hasFeature(countryConfig, Features.Donors)
         ? getBiggestDonationsInYears(await getYearDonationStats(country), years)
         : [];
+    const electionResults = hasFeature(countryConfig, Features.ElectionResults)
+      ? await getCountryElectionResults(countryConfig.id)
+      : undefined;
+    const election = findElectionForYears(electionResults, years);
 
     return {
       years,
@@ -100,6 +107,8 @@ const loadYearOverviewData = cache(
       count,
       sums,
       biggestDonations,
+      electionResults,
+      election,
     };
   },
 );
@@ -227,6 +236,8 @@ export default async function OverviewPage(props: {
     count,
     sums,
     biggestDonations,
+    electionResults,
+    election,
   } = overviewData;
 
   if (!hasYearSums(partyYearSums, years)) {
@@ -334,6 +345,15 @@ export default async function OverviewPage(props: {
               </ArticleSectionColumn>
             </ArticleSectionOneColumns>
           </ArticleSectionWrapper>
+
+          {election && electionResults ? (
+            <YearsOverviewElectionResults
+              parties={parties}
+              ssrStats={{ sum, sums }}
+              election={election}
+              source={electionResults.source}
+            />
+          ) : null}
 
           {count > 0 ? (
             <ArticleSectionWrapper id={"sec-scatter"}>

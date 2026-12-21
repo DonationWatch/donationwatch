@@ -1,4 +1,5 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
+import type { PartyElectionResult } from "@donationwatch/core/types/election-results";
 import type { ElectionCycle } from "@donationwatch/core/utils/election-cycles";
 import type { BrowserBasedLocale } from "@donationwatch/core/utils/locales";
 import type { EChartsOption, LineSeriesOption } from "echarts";
@@ -8,7 +9,10 @@ import {
   cycleSumAt,
   finalStretchSum,
 } from "@donationwatch/core/utils/election-cycles";
-import { formatCompactCountryCurrency } from "@donationwatch/core/utils/formatter";
+import {
+  formatCompactCountryCurrency,
+  formatOneFractionPercent,
+} from "@donationwatch/core/utils/formatter";
 
 import { renderSeriesTableTooltip } from "./tooltip-html";
 
@@ -61,6 +65,7 @@ export function buildElectionCycleOption({
   locale,
   country,
   isMobile,
+  electionResultsByYear,
 }: {
   cycles: ElectionCycle[];
   colors: ElectionCycleColors;
@@ -69,6 +74,7 @@ export function buildElectionCycleOption({
   locale: BrowserBasedLocale;
   country: CountryConfig;
   isMobile: boolean;
+  electionResultsByYear?: Record<string, PartyElectionResult>;
 }): EChartsOption {
   const money = (v: number) => formatCompactCountryCurrency(locale, v, country);
   const completed = cycles.filter((c) => !c.isCurrent);
@@ -86,6 +92,21 @@ export function buildElectionCycleOption({
           );
   const nameOf = (cycle: ElectionCycle) =>
     cycle.isCurrent ? labels.current : labels.cycle(cycle.year);
+
+  // Shorten completed cycle labels on mobile so the vote share fits cleanly
+  const tooltipLabelOf = (cycle: ElectionCycle) =>
+    cycle.isCurrent
+      ? labels.current
+      : isMobile
+        ? cycle.year
+        : labels.cycle(cycle.year);
+  const voteShareOf = (cycle: ElectionCycle) => {
+    if (cycle.isCurrent) return undefined;
+    const result = electionResultsByYear?.[cycle.year];
+    return result
+      ? formatOneFractionPercent(locale, result.voteShare / 100)
+      : undefined;
+  };
 
   // The whole-cycle column is left out on small screens, where the line ends
   // show those totals and the tooltip must fit a phone-width chart
@@ -194,7 +215,8 @@ export function buildElectionCycleOption({
           days === 0 ? labels.electionDay : labels.daysBefore(days),
           cycles.toReversed().map((cycle) => ({
             color: colorOf(cycle),
-            label: nameOf(cycle),
+            label: tooltipLabelOf(cycle),
+            sublabel: voteShareOf(cycle),
             cells: columns.map(({ value }) => value(cycle)),
           })),
           undefined,

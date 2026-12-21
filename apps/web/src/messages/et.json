@@ -321,6 +321,28 @@
     "pie": {
       "title": "Erakondade annetuste jagamine",
       "subtitle": "Kokku avaldatud annetused igale parteile, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Erakondade annetused ja {election} tulemused",
+      "toc_title": "Valimistulemused",
+      "summary": "Võrdlus seab kõrvuti iga erakonna osakaalu avalikustatud annetustest üle {minSum} ({years}) ja ametliku häälte osakaalu valimistel {election} (allikas: {source}). 1:1 pariteedijoonest ülevalpool olevad erakonnad said suurema osa annetustest kui häältest, allpool olevad väiksema.",
+      "chart_title": "Avalikustatud annetuste osakaal vs. häälte osakaal ({election})",
+      "chart_subtitle": "Avalikustatud annetuste osakaal ({years}, üle {minSum}) võrreldes ametliku häälte osakaaluga ({election})",
+      "source_note": "Valimistulemused: {source}",
+      "source_note_ballot": "Valimistulemused: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Avalikustatud annetused (%)",
+        "vote_share": "Häälte osakaal (%)",
+        "donations": "Annetused",
+        "seats": "{count, plural, one {{formattedCount} koht} other {{formattedCount} kohta}}",
+        "no_seats": "kohti pole",
+        "parity": "1:1 pariteet",
+        "party": "Erakond",
+        "table_title": "Annetuste ja häälte osakaal erakonniti",
+        "donation_share_short": "Annetused %",
+        "vote_share_short": "Hääled %"
+      },
+      "summary_highlight": "Oma häälte osakaalust kõige kõrgemal oli {aboveParty} ({aboveDonationShare} avalikustatud annetustest vs. {aboveVoteShare} häältest) ning kõige madalamal {belowParty} ({belowDonationShare} vs. {belowVoteShare})."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, one {Viimane {formattedCount} päev} other {Viimased {formattedCount} päeva}}",
         "by_then": "Selleks ajaks",
         "whole_cycle": "Kogu tsükkel"
-      }
+      },
+      "result_summary_with_seats": "Valimistel {election} sai {party} {voteShare} häältest ({seats, plural, one {{formattedSeats} koht} other {{formattedSeats} kohta}}).",
+      "result_summary_no_seats": "Valimistel {election} sai {party} {voteShare} häältest (kohtadeta).",
+      "results_source": "Valimistulemused: {source}",
+      "results_source_ballot": "Valimistulemused: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Allikaregistris ei avaldata",
       "access": "Andmetele ligipääs ja töövoog",
       "export_link": "Laadi alla kogu andmestik (CSV / JSON)",
-      "pipeline_link": "Tutvu riigi andmelaadija lähtekoodiga (GitHub)"
+      "pipeline_link": "Tutvu riigi andmelaadija lähtekoodiga (GitHub)",
+      "election_results": "Valimistulemused"
     },
     "source": {
       "default": "Riigi {country} andmed pärinevad otse allikast {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "ID arvutatakse kirjest endast (riik, normaliseeritud annetaja nimi, saaja, kuupäev, summa ja loendur muidu identsete ridade jaoks), nii et muutmata andmed annavad alati sama ID ja teiste annetuste lisamine või eemaldamine seda ei nihuta.",
       "changes": "Kui ametlik allikas parandab annetuse tuvastava välja (annetaja nimi, saaja, kuupäev või summa), saab annetus uue ID. Vana annetuse leht teatab siis, et kirje muutus või võeti allikas tagasi.",
       "source_ref": "Kui ametlik register avaldab oma viite, kuvatakse see meie ID kõrval."
+    },
+    "election_results": {
+      "title": "Ametlikud valimistulemused",
+      "source": "Ametlikud lõplikud valimistulemused pärinevad allikast {source} ja hõlmavad valimisi {elections}.",
+      "source_ballot": "Ametlikud lõplikud valimistulemused ({ballot}) pärinevad allikast {source} ja hõlmavad valimisi {elections}.",
+      "scope": "Valimisvõrdlused seavad kõrvuti iga erakonna ametliku häälte osakaalu ja osakaalu avalikustatud annetustest üle {minSum}. Need annavad konteksti avalikustatud annetustele ega kajasta erakondade kogutulu, väikeannetusi, liikmemakse ega kampaaniakulusid."
     }
   },
   "interests": {

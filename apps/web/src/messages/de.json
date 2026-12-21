@@ -321,6 +321,28 @@
     "pie": {
       "title": "Parteispendenverteilung",
       "subtitle": "Gesamtsumme der veröffentlichten Spenden an jede Partei, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Parteispenden und Ergebnis der {election}",
+      "toc_title": "Wahlergebnis",
+      "summary": "Der Vergleich stellt den Anteil jeder Partei an den veröffentlichten Parteispenden über {minSum} ({years}) ihrem amtlichen Stimmenanteil bei der {election} gegenüber (Quelle: {source}). Parteien oberhalb der 1:1-Paritätslinie erhielten einen höheren Anteil an veröffentlichten Spenden als an Stimmen, Parteien darunter einen geringeren.",
+      "chart_title": "Anteil an veröffentlichten Spenden vs. Stimmenanteil ({election})",
+      "chart_subtitle": "Anteil an veröffentlichten Spenden über {minSum} ({years}) im Vergleich zum amtlichen Stimmenanteil ({election})",
+      "source_note": "Wahlergebnisse: {source}",
+      "source_note_ballot": "Wahlergebnisse: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Veröffentlichte Spenden (%)",
+        "vote_share": "Stimmenanteil (%)",
+        "donations": "Spenden",
+        "seats": "{count, plural, one {{formattedCount} Sitz} other {{formattedCount} Sitze}}",
+        "no_seats": "keine Sitze",
+        "parity": "1:1-Parität",
+        "party": "Partei",
+        "table_title": "Spendenanteil vs. Stimmenanteil nach Partei",
+        "donation_share_short": "Spenden %",
+        "vote_share_short": "Stimmen %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} der veröffentlichten Spenden gegenüber {aboveVoteShare} der Stimmen) lag am deutlichsten über dem eigenen Stimmenanteil, {belowParty} ({belowDonationShare} gegenüber {belowVoteShare}) am deutlichsten darunter."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, one {Letzter {formattedCount} Tag} other {Letzte {formattedCount} Tage}}",
         "by_then": "Bis dahin",
         "whole_cycle": "Ganzer Zyklus"
-      }
+      },
+      "result_summary_with_seats": "Bei der {election} erreichte {party} {voteShare} der Stimmen ({seats, plural, one {{formattedSeats} Sitz} other {{formattedSeats} Sitze}}).",
+      "result_summary_no_seats": "Bei der {election} erreichte {party} {voteShare} der Stimmen (keine Sitze).",
+      "results_source": "Wahlergebnisse: {source}",
+      "results_source_ballot": "Wahlergebnisse: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Keine im Quellregister veröffentlicht",
       "access": "Datenzugang & Pipeline",
       "export_link": "Gesamtdatensatz herunterladen (CSV / JSON)",
-      "pipeline_link": "Quellcode des Länder-Loaders einsehen (GitHub)"
+      "pipeline_link": "Quellcode des Länder-Loaders einsehen (GitHub)",
+      "election_results": "Wahlergebnisse"
     },
     "source": {
       "default": "Die Daten für {country} stammen direkt von {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "Eine ID wird aus dem Datensatz selbst berechnet (Land, normalisierter Spendername, Empfänger, Datum, Betrag und ein Zähler für sonst identische Zeilen). Unveränderte Daten ergeben daher immer dieselbe ID, und das Hinzufügen oder Entfernen anderer Spenden verschiebt sie nie.",
       "changes": "Korrigiert die offizielle Quelle ein identifizierendes Feld einer Spende (Spendername, Empfänger, Datum oder Betrag), erhält diese Spende eine neue ID. Die alte Spendenseite meldet dann, dass der Datensatz an der Quelle geändert oder zurückgezogen wurde.",
       "source_ref": "Wo das offizielle Register eine eigene Referenz veröffentlicht (z. B. die britische Electoral Commission), wird sie neben unserer ID angezeigt."
+    },
+    "election_results": {
+      "title": "Amtliche Wahlergebnisse",
+      "source": "Die amtlichen endgültigen Wahlergebnisse stammen von {source} und umfassen {elections}.",
+      "source_ballot": "Die amtlichen endgültigen Wahlergebnisse ({ballot}) stammen von {source} und umfassen {elections}.",
+      "scope": "Die Wahlvergleiche stellen den amtlichen Stimmenanteil jeder Partei ihrem Anteil an den veröffentlichten Spenden über {minSum} gegenüber. Sie ordnen öffentlich gemeldete Spenden ein und bilden weder Gesamteinnahmen, Kleinspenden, Mitgliedsbeiträge noch Wahlkampfausgaben ab."
     }
   },
   "interests": {

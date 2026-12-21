@@ -321,6 +321,28 @@
     "pie": {
       "title": "Partiju ziedojumu sadale",
       "subtitle": "Kopējie publicētie ziedojumi katrai partijai, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Partiju ziedojumi un {election} rezultāti",
+      "toc_title": "Vēlēšanu rezultāti",
+      "summary": "Šis salīdzinājums pretstata katras partijas daļu publiskotajos ziedojumos virs {minSum} ({years}) tās oficiālajai balsu daļai vēlēšanās {election} (avots: {source}). Partijas virs 1:1 paritātes līnijas saņēma lielāku ziedojumu daļu nekā balsu daļu, bet zem tās mazāku.",
+      "chart_title": "Publiskoto ziedojumu daļa vs. balsu daļa ({election})",
+      "chart_subtitle": "Publiskoto ziedojumu daļa ({years}, virs {minSum}) salīdzinājumā ar oficiālo balsu daļu ({election})",
+      "source_note": "Vēlēšanu rezultāti: {source}",
+      "source_note_ballot": "Vēlēšanu rezultāti: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Publiskotie ziedojumi (%)",
+        "vote_share": "Balsu daļa (%)",
+        "donations": "Ziedojumi",
+        "seats": "{count, plural, zero {{formattedCount} mandātu} one {{formattedCount} mandāts} other {{formattedCount} mandāti}}",
+        "no_seats": "bez mandātiem",
+        "parity": "1:1 paritāte",
+        "party": "Partija",
+        "table_title": "Ziedojumu un balsu daļa pa partijām",
+        "donation_share_short": "Ziedojumi %",
+        "vote_share_short": "Balsis %"
+      },
+      "summary_highlight": "Visaugstāk virs savas balsu daļas bija {aboveParty} ({aboveDonationShare} no publiskotajiem ziedojumiem pret {aboveVoteShare} balsu), savukārt viszemāk zem tās — {belowParty} ({belowDonationShare} pret {belowVoteShare})."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, zero {Pēdējās {formattedCount} dienas} one {Pēdējā {formattedCount} diena} other {Pēdējās {formattedCount} dienas}}",
         "by_then": "Līdz tam",
         "whole_cycle": "Viss cikls"
-      }
+      },
+      "result_summary_with_seats": "Vēlēšanās {election} {party} ieguva {voteShare} balsu ({seats, plural, zero {{formattedSeats} mandātu} one {{formattedSeats} mandāts} other {{formattedSeats} mandāti}}).",
+      "result_summary_no_seats": "Vēlēšanās {election} {party} ieguva {voteShare} balsu (bez mandātiem).",
+      "results_source": "Vēlēšanu rezultāti: {source}",
+      "results_source_ballot": "Vēlēšanu rezultāti: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Avota reģistrā nav publicēti",
       "access": "Piekļuve datiem un apstrādes plūsma",
       "export_link": "Lejupielādēt pilnu datu kopu (CSV / JSON)",
-      "pipeline_link": "Apskatīt valsts ielādētāja pirmkodu (GitHub)"
+      "pipeline_link": "Apskatīt valsts ielādētāja pirmkodu (GitHub)",
+      "election_results": "Vēlēšanu rezultāti"
     },
     "source": {
       "default": "Dati valstij {country} tiek iegūti tieši no {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "ID tiek aprēķināts no paša ieraksta (valsts, normalizēts ziedotāja vārds, saņēmējs, datums, summa un skaitītājs citādi identiskām rindām), tāpēc nemainīgi dati vienmēr dod to pašu ID, un citu ziedojumu pievienošana vai noņemšana to nekad nepārbīda.",
       "changes": "Ja oficiālais avots labo ziedojuma identificējošu lauku (ziedotāja vārdu, saņēmēju, datumu vai summu), ziedojums saņem jaunu ID. Tā vecā lapa tad norāda, ka ieraksts avotā ir mainīts vai atsaukts.",
       "source_ref": "Ja oficiālais reģistrs publicē savu atsauci (piemēram, KNAB), tā tiek rādīta blakus mūsu ID."
+    },
+    "election_results": {
+      "title": "Oficiālie vēlēšanu rezultāti",
+      "source": "Oficiālie galīgie vēlēšanu rezultāti ir iegūti no {source} un aptver {elections}.",
+      "source_ballot": "Oficiālie galīgie vēlēšanu rezultāti ({ballot}) ir iegūti no {source} un aptver {elections}.",
+      "scope": "Vēlēšanu salīdzinājumi pretstata katras partijas oficiālo balsu daļu tās daļai publiskotajos ziedojumos virs {minSum}. Tie sniedz kontekstu publiskotajiem ziedojumiem un neatspoguļo partiju kopējos ieņēmumus, mazos ziedojumus, biedru naudas vai kampaņas izdevumus."
     }
   },
   "interests": {

@@ -17,6 +17,7 @@ const FEATURE_NAMES: Record<Exclude<Features, Features.None>, string> = {
   [Features.DonationType]: "DonationType",
   [Features.DonorRegistrationNumber]: "DonorRegistrationNumber",
   [Features.DonorInterests]: "DonorInterests",
+  [Features.ElectionResults]: "ElectionResults",
 };
 
 const getFeatureNames = (features: number): string[] =>

@@ -321,6 +321,28 @@
     "pie": {
       "title": "Fordeling av partidonasjoner",
       "subtitle": "Totale publiserte donasjoner til hvert parti, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Partidonasjoner og resultater for {election}",
+      "toc_title": "Valgresultat",
+      "summary": "Denne sammenligningen setter hvert partis andel av offentliggjorte donasjoner over {minSum} ({years}) opp mot partiets offisielle stemmeandel i {election} (kilde: {source}). Partier over 1:1-paritetslinjen mottok en større andel donasjoner enn stemmer, mens partier under mottok mindre.",
+      "chart_title": "Andel offentliggjorte bidrag vs. stemmeandel ({election})",
+      "chart_subtitle": "Andel offentliggjorte bidrag over {minSum} ({years}) sammenlignet med offisiell stemmeandel ({election})",
+      "source_note": "Valgresultater: {source}",
+      "source_note_ballot": "Valgresultater: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Offentliggjorte bidrag (%)",
+        "vote_share": "Stemmeandel (%)",
+        "donations": "Bidrag",
+        "seats": "{count, plural, one {{formattedCount} mandat} other {{formattedCount} mandater}}",
+        "no_seats": "ingen mandater",
+        "parity": "1:1-paritet",
+        "party": "Parti",
+        "table_title": "Donasjonsandel vs. stemmeandel per parti",
+        "donation_share_short": "Donasjoner %",
+        "vote_share_short": "Stemmer %"
+      },
+      "summary_highlight": "{aboveParty} ({aboveDonationShare} av offentliggjorte donasjoner mot {aboveVoteShare} av stemmene) lå lengst over sin stemmeandel, mens {belowParty} ({belowDonationShare} mot {belowVoteShare}) lå lengst under."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, one {Siste {formattedCount} dag} other {Siste {formattedCount} dager}}",
         "by_then": "Til da",
         "whole_cycle": "Hele syklusen"
-      }
+      },
+      "result_summary_with_seats": "I {election} fikk {party} {voteShare} av stemmene ({seats, plural, one {{formattedSeats} mandat} other {{formattedSeats} mandater}}).",
+      "result_summary_no_seats": "I {election} fikk {party} {voteShare} av stemmene (ingen mandater).",
+      "results_source": "Valgresultater: {source}",
+      "results_source_ballot": "Valgresultater: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Ingen publisert i kilderegisteret",
       "access": "Datatilgang og pipeline",
       "export_link": "Last ned hele datasettet (CSV / JSON)",
-      "pipeline_link": "Se kildekoden til landets innlaster (GitHub)"
+      "pipeline_link": "Se kildekoden til landets innlaster (GitHub)",
+      "election_results": "Valgresultater"
     },
     "source": {
       "default": "Data for {country} er hentet direkte fra {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "En ID beregnes fra selve oppføringen (land, normalisert givernavn, mottaker, dato, beløp og en teller for ellers identiske rader), så uendrede data gir alltid samme ID, og å legge til eller fjerne andre donasjoner flytter den aldri.",
       "changes": "Hvis den offisielle kilden retter et identifiserende felt i en donasjon (givernavn, mottaker, dato eller beløp), får donasjonen en ny ID. Den gamle donasjonssiden melder da at oppføringen er endret eller trukket tilbake hos kilden.",
       "source_ref": "Der det offisielle registeret publiserer sin egen referanse, vises den ved siden av vår ID."
+    },
+    "election_results": {
+      "title": "Offisielle valgresultater",
+      "source": "Offisielle endelige valgresultater er hentet fra {source} og omfatter {elections}.",
+      "source_ballot": "Offisielle endelige valgresultater ({ballot}) er hentet fra {source} og omfatter {elections}.",
+      "scope": "Valgsammenligninger setter hvert partis offisielle stemmeandel opp mot andelen av offentliggjorte donasjoner over {minSum}. De gir kontekst til offentliggjorte donasjoner og viser ikke totale partinntekter, smådonasjoner, medlemskontingenter eller valgkampkostnader."
     }
   },
   "interests": {

@@ -1,6 +1,7 @@
 "use client";
 
 import type { Donation } from "@donationwatch/core/types/donation";
+import type { CountryElectionResults } from "@donationwatch/core/types/election-results";
 import type { DonorInterestMap } from "@donationwatch/core/types/interests";
 import type { Party } from "@donationwatch/core/types/party";
 import type { ClientPartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
@@ -46,6 +47,8 @@ export interface PartyDonationsContextValue {
     donorTypeAnswer: PartyDonorTypeAnswer | null;
     // Name-keyed; set only for countries with donor interests
     donorInterests?: DonorInterestMap;
+    // Set only for countries with official election results
+    electionResults?: CountryElectionResults;
   };
 }
 
@@ -69,6 +72,7 @@ interface PartyDonationsProviderProps {
   latestYearInProgress: boolean;
   donorTypeAnswer: PartyDonorTypeAnswer | null;
   donorInterests?: DonorInterestMap;
+  electionResults?: CountryElectionResults;
   children: ReactNode;
 }
 
@@ -84,6 +88,7 @@ export const PartyDonationsProvider = ({
   latestYearInProgress,
   donorTypeAnswer,
   donorInterests,
+  electionResults,
   children,
 }: PartyDonationsProviderProps) => {
   const {
@@ -118,6 +123,7 @@ export const PartyDonationsProvider = ({
         latestYearInProgress,
         donorTypeAnswer,
         donorInterests,
+        electionResults,
       },
     }),
     [
@@ -130,6 +136,7 @@ export const PartyDonationsProvider = ({
       latestYearInProgress,
       donorTypeAnswer,
       donorInterests,
+      electionResults,
     ],
   );
 

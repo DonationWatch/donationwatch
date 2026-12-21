@@ -321,6 +321,28 @@
     "pie": {
       "title": "Distribuce darů stran",
       "subtitle": "Celkové zveřejněné dary každé straně, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Stranické dary a výsledky {election}",
+      "toc_title": "Výsledky voleb",
+      "summary": "Srovnání staví podíl každé strany na zveřejněných darech nad {minSum} ({years}) vedle jejího oficiálního podílu hlasů ve volbách {election} (zdroj: {source}). Strany nad linií parity 1:1 získaly vyšší podíl darů než hlasů, strany pod ní nižší.",
+      "chart_title": "Podíl zveřejněných darů vs. podíl hlasů ({election})",
+      "chart_subtitle": "Podíl zveřejněných darů nad {minSum} ({years}) ve srovnání s oficiálním podílem hlasů ({election})",
+      "source_note": "Výsledky voleb: {source}",
+      "source_note_ballot": "Výsledky voleb: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Zveřejněné dary (%)",
+        "vote_share": "Podíl hlasů (%)",
+        "donations": "Dary",
+        "seats": "{count, plural, one {{formattedCount} mandát} few {{formattedCount} mandáty} other {{formattedCount} mandátů}}",
+        "no_seats": "bez mandátu",
+        "parity": "Parita 1:1",
+        "party": "Strana",
+        "table_title": "Podíl darů vs. podíl hlasů podle strany",
+        "donation_share_short": "Dary %",
+        "vote_share_short": "Hlasy %"
+      },
+      "summary_highlight": "Nejvyšší přesah nad svým podílem hlasů měla strana {aboveParty} ({aboveDonationShare} zveřejněných darů oproti {aboveVoteShare} hlasů), nejhlouběji pod ním zůstala {belowParty} ({belowDonationShare} oproti {belowVoteShare})."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, one {Poslední {formattedCount} den} few {Poslední {formattedCount} dny} many {Posledních {formattedCount} dne} other {Posledních {formattedCount} dní}}",
         "by_then": "Do té doby",
         "whole_cycle": "Celý cyklus"
-      }
+      },
+      "result_summary_with_seats": "Ve volbách {election} získala strana {party} {voteShare} hlasů ({seats, plural, one {{formattedSeats} mandát} few {{formattedSeats} mandáty} other {{formattedSeats} mandátů}}).",
+      "result_summary_no_seats": "Ve volbách {election} získala strana {party} {voteShare} hlasů (bez mandátu).",
+      "results_source": "Výsledky voleb: {source}",
+      "results_source_ballot": "Výsledky voleb: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Ve zdrojovém registru nejsou zveřejněny",
       "access": "Přístup k datům a pipeline",
       "export_link": "Stáhnout kompletní datovou sadu (CSV / JSON)",
-      "pipeline_link": "Zobrazit zdrojový kód loaderu pro danou zemi (GitHub)"
+      "pipeline_link": "Zobrazit zdrojový kód loaderu pro danou zemi (GitHub)",
+      "election_results": "Výsledky voleb"
     },
     "source": {
       "default": "Data pro zemi {country} pocházejí přímo z {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "ID se počítá ze samotného záznamu (země, normalizované jméno dárce, příjemce, datum, částka a počítadlo pro jinak shodné řádky), takže nezměněná data dávají vždy stejné ID a přidání či odebrání jiných darů ho nikdy neposune.",
       "changes": "Pokud oficiální zdroj opraví identifikační údaj daru (jméno dárce, příjemce, datum nebo částku), dar dostane nové ID. Jeho stará stránka pak uvádí, že záznam byl u zdroje změněn nebo stažen.",
       "source_ref": "Pokud oficiální registr zveřejňuje vlastní referenci, zobrazuje se vedle našeho ID."
+    },
+    "election_results": {
+      "title": "Oficiální výsledky voleb",
+      "source": "Oficiální konečné výsledky voleb pocházejí ze zdroje {source} a pokrývají {elections}.",
+      "source_ballot": "Oficiální konečné výsledky voleb ({ballot}) pocházejí ze zdroje {source} a pokrývají {elections}.",
+      "scope": "Volební srovnání staví oficiální podíl hlasů každé strany vedle jejího podílu na zveřejněných darech nad {minSum}. Slouží jako kontext pro zveřejněné dary a nepokrývají celkové příjmy stran, malé dary, členské příspěvky ani výdaje na kampaň."
     }
   },
   "interests": {

@@ -321,6 +321,28 @@
     "pie": {
       "title": "Raspodjela donacija strankama",
       "subtitle": "Ukupno objavljene donacije svakoj stranci, {country}, {years}."
+    },
+    "election_results": {
+      "title": "Donacije strankama i rezultati {election}",
+      "toc_title": "Izborni rezultati",
+      "summary": "Ova usporedba sučeljava udio svake stranke u objavljenim donacijama iznad {minSum} ({years}) s njezinim službenim udjelom glasova na izborima {election} (izvor: {source}). Stranke iznad linije pariteta 1:1 primile su veći udio donacija nego glasova, a stranke ispod manji.",
+      "chart_title": "Udio objavljenih donacija vs. udio glasova ({election})",
+      "chart_subtitle": "Udio objavljenih donacija iznad {minSum} ({years}) u usporedbi sa službenim udjelom glasova ({election})",
+      "source_note": "Izborni rezultati: {source}",
+      "source_note_ballot": "Izborni rezultati: {source} ({ballot})",
+      "chart": {
+        "donation_share": "Objavljene donacije (%)",
+        "vote_share": "Udio glasova (%)",
+        "donations": "Donacije",
+        "seats": "{count, plural, one {{formattedCount} mandat} few {{formattedCount} mandata} other {{formattedCount} mandata}}",
+        "no_seats": "bez mandata",
+        "parity": "Paritet 1:1",
+        "party": "Stranka",
+        "table_title": "Udio donacija naspram udjela glasova po stranci",
+        "donation_share_short": "Donacije %",
+        "vote_share_short": "Glasovi %"
+      },
+      "summary_highlight": "Najviše iznad svog udjela glasova bila je stranka {aboveParty} ({aboveDonationShare} objavljenih donacija naspram {aboveVoteShare} glasova), dok je najniže ispod bila {belowParty} ({belowDonationShare} naspram {belowVoteShare})."
     }
   },
   "changes": {
@@ -643,7 +665,11 @@
         "final_stretch_column": "{count, plural, one {Posljednji {formattedCount} dan} few {Posljednja {formattedCount} dana} other {Posljednjih {formattedCount} dana}}",
         "by_then": "Do tada",
         "whole_cycle": "Cijeli ciklus"
-      }
+      },
+      "result_summary_with_seats": "Na izborima {election} stranka {party} osvojila je {voteShare} glasova ({seats, plural, one {{formattedSeats} mandat} few {{formattedSeats} mandata} other {{formattedSeats} mandata}}).",
+      "result_summary_no_seats": "Na izborima {election} stranka {party} osvojila je {voteShare} glasova (bez mandata).",
+      "results_source": "Izborni rezultati: {source}",
+      "results_source_ballot": "Izborni rezultati: {source} ({ballot})"
     }
   },
   "origin": {
@@ -1317,7 +1343,8 @@
       "external_ids_none": "Nisu objavljeni u izvornom registru",
       "access": "Pristup podacima i cjevovod (pipeline)",
       "export_link": "Preuzmi cjeloviti skup podataka (CSV / JSON)",
-      "pipeline_link": "Pregledaj izvorni kod učitavača za državu (GitHub)"
+      "pipeline_link": "Pregledaj izvorni kod učitavača za državu (GitHub)",
+      "election_results": "Rezultati izbora"
     },
     "source": {
       "default": "Podaci za {country} preuzeti su izravno iz {source}.",
@@ -1374,6 +1401,12 @@
       "computed": "ID se izračunava iz samog zapisa (država, normalizirano ime donatora, primatelj, datum, iznos i brojač za inače identične retke), pa nepromijenjeni podaci uvijek daju isti ID, a dodavanje ili uklanjanje drugih donacija ga nikad ne pomiče.",
       "changes": "Ako službeni izvor ispravi identifikacijsko polje donacije (ime donatora, primatelja, datum ili iznos), donacija dobiva novi ID. Njezina stara stranica tada navodi da je zapis promijenjen ili povučen na izvoru.",
       "source_ref": "Gdje službeni registar objavljuje vlastitu referencu, prikazuje se uz naš ID."
+    },
+    "election_results": {
+      "title": "Službeni rezultati izbora",
+      "source": "Službeni konačni rezultati izbora potječu iz izvora {source} i obuhvaćaju {elections}.",
+      "source_ballot": "Službeni konačni rezultati izbora ({ballot}) potječu iz izvora {source} i obuhvaćaju {elections}.",
+      "scope": "Izborne usporedbe sučeljavaju službeni udio glasova svake stranke s njezinim udjelom u objavljenim donacijama iznad {minSum}. One daju kontekst objavljenim donacijama i ne predstavljaju ukupne prihode stranaka, male donacije, članarine ni troškove kampanje."
     }
   },
   "interests": {

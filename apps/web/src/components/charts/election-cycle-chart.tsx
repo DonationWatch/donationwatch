@@ -1,5 +1,6 @@
 "use client";
 
+import type { PartyElectionResult } from "@donationwatch/core/types/election-results";
 import type { ElectionCycle } from "@donationwatch/core/utils/election-cycles";
 
 import { ELECTION_CYCLE_FINAL_DAYS } from "@donationwatch/core/utils/election-cycles";
@@ -72,8 +73,10 @@ export const ElectionCycleChart = ({
   years,
   footnotes,
   cycles,
+  electionResultsByYear,
 }: ElectionCycleChartFrameProps & {
   cycles: ElectionCycle[];
+  electionResultsByYear?: Record<string, PartyElectionResult>;
 }) => {
   const country = useRequiredCountryConfig();
   const locale = useBrowserBasedLocale();
@@ -115,6 +118,7 @@ export const ElectionCycleChart = ({
     locale,
     country,
     isMobile,
+    electionResultsByYear,
   });
 
   return (

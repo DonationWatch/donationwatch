@@ -15,6 +15,7 @@ import { getParty } from "@donationwatch/data/config/parties";
 import { getPartyDonorStats } from "@donationwatch/data/loader/party-donor-stats";
 import { getPartyYearStatsByYear } from "@donationwatch/data/loader/party-year-stats";
 import { getCountryDonorInterests } from "@donationwatch/data/queries/categorized-donors";
+import { getCountryElectionResults } from "@donationwatch/data/queries/election-results";
 import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { toClientPartyDonorStats } from "@donationwatch/data/queries/get-party-donor-stats";
 import {
@@ -199,9 +200,14 @@ export default async function DonorPage(
       ? selectPartyDonorTypeAnswer(stats, currentYear())
       : null;
   const ssrStats = stats ? toClientPartyDonorStats(stats) : null;
-  const donorInterests = hasFeature(countryConfig, Features.DonorInterests)
-    ? await getCountryDonorInterests(countryConfig.id)
-    : undefined;
+  const [donorInterests, electionResults] = await Promise.all([
+    hasFeature(countryConfig, Features.DonorInterests)
+      ? getCountryDonorInterests(countryConfig.id)
+      : undefined,
+    hasFeature(countryConfig, Features.ElectionResults)
+      ? getCountryElectionResults(countryConfig.id)
+      : undefined,
+  ]);
 
   return (
     <>
@@ -224,6 +230,7 @@ export default async function DonorPage(
           }
           donorTypeAnswer={donorTypeAnswer}
           donorInterests={donorInterests}
+          electionResults={electionResults}
         />
       </Article>
     </>

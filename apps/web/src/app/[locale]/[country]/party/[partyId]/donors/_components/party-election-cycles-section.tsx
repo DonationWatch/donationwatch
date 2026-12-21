@@ -8,8 +8,13 @@ import {
   summarizeElectionCycles,
 } from "@donationwatch/core/utils/election-cycles";
 import {
+  getPartyElectionResult,
+  getPartyElectionResultsByYear,
+} from "@donationwatch/core/utils/election-results";
+import {
   formatCompactCountryCurrency,
   formatNumber,
+  formatOneFractionPercent,
 } from "@donationwatch/core/utils/formatter";
 import { useMemo } from "react";
 
@@ -29,7 +34,7 @@ const SECTION_ID = "sec-party-election-cycles";
 export const PartyElectionCyclesSection = () => {
   const {
     state: { donations, loadedDonations, stats },
-    meta: { party, now },
+    meta: { party, now, electionResults },
   } = usePartyDonations();
   const country = useRequiredCountryConfig();
   const locale = useBrowserBasedLocale();
@@ -48,6 +53,10 @@ export const PartyElectionCyclesSection = () => {
   const years = useMemo(
     () => [...new Set(donations.map((d) => donationYear(d)))].toSorted(),
     [donations],
+  );
+  const partyResultsByYear = useMemo(
+    () => getPartyElectionResultsByYear(electionResults, party[PartyField.Id]),
+    [electionResults, party],
   );
 
   if (!headline) return null;
@@ -80,11 +89,48 @@ export const PartyElectionCyclesSection = () => {
         })
       : undefined;
 
+  const latestElectionEntry = getPartyElectionResult(
+    electionResults,
+    headline.latestYear,
+    party[PartyField.Id],
+  );
+  const latestElectionResult = latestElectionEntry?.result;
+  const electionResultSentence = latestElectionResult
+    ? latestElectionResult.seats && latestElectionResult.seats > 0
+      ? t("result_summary_with_seats", {
+          election: latestElectionEntry.election.name,
+          party: name,
+          voteShare: formatOneFractionPercent(
+            locale,
+            latestElectionResult.voteShare / 100,
+          ),
+          seats: latestElectionResult.seats,
+          formattedSeats: formatNumber(locale, latestElectionResult.seats),
+        })
+      : t("result_summary_no_seats", {
+          election: latestElectionEntry.election.name,
+          party: name,
+          voteShare: formatOneFractionPercent(
+            locale,
+            latestElectionResult.voteShare / 100,
+          ),
+        })
+    : undefined;
+
   const footnote = summary?.current?.isElectionEstimated
     ? t("estimated_election", { year: summary.current.year })
     : undefined;
   const yearOnlyNote = result?.yearOnlyCount ? t("full_dates_only") : undefined;
-  const footnotes = [footnote, yearOnlyNote].filter(
+  const electionSourceNote =
+    electionResults && Object.keys(partyResultsByYear).length > 0
+      ? electionResults.source.ballot
+        ? t("results_source_ballot", {
+            source: electionResults.source.name,
+            ballot: electionResults.source.ballot,
+          })
+        : t("results_source", { source: electionResults.source.name })
+      : undefined;
+  const footnotes = [footnote, yearOnlyNote, electionSourceNote].filter(
     (note) => note !== undefined,
   );
 
@@ -97,7 +143,9 @@ export const PartyElectionCyclesSection = () => {
       <div className="mb-8 flex min-w-0 flex-col gap-6">
         <p>
           {cycleSummary}
-          {introFinal ? ` ${introFinal}` : null} {t("intro", { party: name })}
+          {introFinal ? ` ${introFinal}` : null}
+          {electionResultSentence ? ` ${electionResultSentence}` : null}{" "}
+          {t("intro", { party: name })}
         </p>
         {result && summary ? (
           <ElectionCycleChart
@@ -106,12 +154,14 @@ export const PartyElectionCyclesSection = () => {
             years={years}
             footnotes={footnotes}
             cycles={result.cycles}
+            electionResultsByYear={partyResultsByYear}
           />
         ) : (
           <ElectionCycleChartLoading
             title={chartTitle}
             subtitle={subtitle}
             years={years}
+            footnotes={footnotes}
           />
         )}
       </div>
