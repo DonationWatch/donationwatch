@@ -56,7 +56,7 @@ Agents must map numeric keys to their human-readable equivalents using the OpenA
 ### Key Mapping Snippet:
 - **${DonationField.Id}**: \`Id\` - Unique transaction identifier.
 - **${DonationField.Date}**: \`Date\` - YYYY-MM-DD or YYYY.
-- **${DonationField.DonationType}**: \`DonationType\` - Integer code (0=Money [default when omitted], 1=MembershipFee, 2=JoiningFee, 3=PropertyOrService, 4=PublicFunds).
+- **${DonationField.DonationType}**: \`DonationType\` - Integer code (0=Money [default when omitted], 1=MembershipFee, 2=JoiningFee, 3=PropertyOrService, 4=PublicFunds, 5=DonationsAndFees).
 - **${DonationField.Amount}**: \`Amount\` - Total value in local currency (refer to index.json for currency).
 - **${DonationField.Receiver}**: \`Receiver\` - Party ID (matches ID in index.json).
 - **${DonationField.Address}**: \`Address\` - Object containing country and state.

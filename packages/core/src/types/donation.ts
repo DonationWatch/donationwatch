@@ -30,6 +30,9 @@ export const enum DonationType {
   PropertyOrService,
   // State subsidies (e.g., Short Money, Cranborne Money)
   PublicFunds,
+  // Annual total of donations and member or mandate holder fees of one natural person
+  // (German annual donor lists, § 25 Abs. 3 PartG: the reports do not separate them)
+  DonationsAndFees,
 }
 
 export const enum DonationField {

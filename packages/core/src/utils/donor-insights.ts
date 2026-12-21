@@ -101,8 +101,10 @@ export interface DonorChurnYear {
   lostSum: number;
   biggestNew?: { name: string; sum: number };
   biggestLost?: { name: string; sum: number };
-  /** The year is still open: donors counted as lost can still give. */
+  /** The year is still open or preliminary: donors counted as lost may still appear. */
   isPartial: boolean;
+  /** The calendar year itself is still in progress (`year === currentYear`). */
+  isInProgress?: boolean;
 }
 
 export interface DonorChurnSummary {
@@ -152,6 +154,7 @@ const biggest = (
 export function computeDonorChurn(
   donations: Donation[],
   currentYear: string,
+  preliminaryDataSince?: string,
 ): DonorChurnYear[] {
   const byYear = new Map<number, Map<string, number>>();
 
@@ -175,8 +178,13 @@ export function computeDonorChurn(
   for (let year = first; year <= last; year++) {
     const donors = byYear.get(year) ?? new Map<string, number>();
     const previous = byYear.get(year - 1) ?? new Map<string, number>();
+    const yearStr = String(year);
+    const isInProgress = yearStr === currentYear;
+    const isPartial =
+      yearStr >= currentYear ||
+      (preliminaryDataSince !== undefined && yearStr >= preliminaryDataSince);
     const row: DonorChurnYear = {
-      year: String(year),
+      year: yearStr,
       newCount: 0,
       stayedCount: 0,
       cameBackCount: 0,
@@ -185,7 +193,8 @@ export function computeDonorChurn(
       stayedSum: 0,
       cameBackSum: 0,
       lostSum: 0,
-      isPartial: String(year) === currentYear,
+      isPartial,
+      isInProgress,
     };
     for (const [name, sum] of donors) {
       if (previous.has(name)) {
@@ -223,7 +232,7 @@ export function summarizeDonorChurn(
   const comparable = rows.slice(1);
   const complete = comparable.filter((r) => !r.isPartial);
   const last = complete.at(-1);
-  const partial = comparable.find((r) => r.isPartial);
+  const inProgress = comparable.find((r) => r.isInProgress ?? r.isPartial);
   const totalNew = sumBy(rows, (r) => r.newCount);
   const totalCameBack = sumBy(rows, (r) => r.cameBackCount);
   const mostNewRow = comparable.toSorted((a, b) => b.newCount - a.newCount)[0];
@@ -272,6 +281,6 @@ export function summarizeDonorChurn(
           },
         }
       : {}),
-    ...(partial ? { partialYear: partial.year } : {}),
+    ...(inProgress ? { partialYear: inProgress.year } : {}),
   };
 }

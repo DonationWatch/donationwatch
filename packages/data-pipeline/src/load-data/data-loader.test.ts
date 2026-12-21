@@ -64,6 +64,11 @@ class TestDataLoader extends DataLoader {
     super("DE" as TrackedCountryCode, TrackedCountry.germany);
   }
 
+  // The tests use one or two donations per party
+  protected override partyRequirements() {
+    return { count: 0, sum: 0 };
+  }
+
   /**
    * Expose setting of anonymized donors for testing.
    */

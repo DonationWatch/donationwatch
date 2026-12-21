@@ -2,7 +2,7 @@
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { currentYear } from "@donationwatch/core/utils/date";
-import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import { mayHaveStateFunding } from "@donationwatch/core/utils/features";
 
 import {
   DonorChurnChart,
@@ -31,7 +31,11 @@ export const PartyDonorChurnSection = () => {
   // The chart needs the loaded donations; the text reads the stats
   const activeDonations = loadedDonations ?? undefined;
   const rows = activeDonations
-    ? computeDonorChurn(activeDonations, currentYear(now))
+    ? computeDonorChurn(
+        activeDonations,
+        currentYear(now),
+        country.preliminaryDataSince,
+      )
     : null;
   const summary = stats?.churn;
 
@@ -39,7 +43,7 @@ export const PartyDonorChurnSection = () => {
 
   const name = party[PartyField.Short];
   const chartTitle = t("chart_title", { party: name });
-  const chartSubtitle = hasFeature(country, Features.DonationType)
+  const chartSubtitle = mayHaveStateFunding(country)
     ? t("chart_subtitle_without_public_funds")
     : t("chart_subtitle");
 

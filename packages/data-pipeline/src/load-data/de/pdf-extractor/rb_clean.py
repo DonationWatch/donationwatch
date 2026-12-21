@@ -33,6 +33,11 @@ STREET_IN_NAME = re.compile(r"\s*\b(?:[A-ZÄÖÜ]\w*er\s)?(?:[A-ZÄÖÜ][\w-]*?(
                             r"\d+[a-z]?(?:\s*-\s*\d+[a-z]?)?\b", re.I)
 
 
+# A parliament address after a person's name ("in der Beek, Olaf* Platz der Republik 1": Bundestag;
+# "Täck, Ulrike Prof. Dr.Düsternbrooker Weg 70": Landtag Schleswig-Holstein).
+PARLIAMENT_IN_NAME = re.compile(r"\s*(?<![\w-])(?:Platz der Republik|Düsternbrooker Weg)\s*\d+\w?\s*$")
+
+
 def clean_name(name):
     name = name or ""
     for rx in NOISE:
@@ -44,6 +49,11 @@ def clean_name(name):
 
 def move_street(r):
     """Move a street out of the name into the empty street field."""
+    m = PARLIAMENT_IN_NAME.search(r["name_raw"])
+    if m and m.start() > 0:
+        r["street"] = (r.get("street") or "").strip() or m.group(0).strip()
+        r["name_raw"] = r["name_raw"][:m.start()].strip()
+        r["flags"] = list(r.get("flags", [])) + ["street_moved_from_name"]
     if (r.get("street") or "").strip():
         return
     m = STREET_IN_NAME.search(r["name_raw"])

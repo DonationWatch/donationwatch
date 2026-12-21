@@ -20,8 +20,16 @@ import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
 import { containsWords, spawnBrowser, timeout, trimRow } from "../util";
 import { extractAddress } from "./address";
-import { annualListRemainders, readAnnualList } from "./annual-list";
+import {
+  annualListAddress,
+  annualListRemainders,
+  readAnnualList,
+} from "./annual-list";
 import { donorMeta } from "./donor-meta";
+import {
+  DONOR_NAME_VARIANTS,
+  buildDonorNameVariants,
+} from "./donor-name-variants";
 
 const normalizedReceivers: Record<string, string> = {
   BÜNDNIS: "BÜNDNIS 90 / DIE GRÜNEN",
@@ -104,6 +112,30 @@ export class DeLoader extends DataLoader {
       name: "Bündnis 90/Die Grünen",
       wiki: 697216,
     },
+    BAYERNPARTEI: {
+      color: "#386ABC",
+      code: "BP",
+      short: "Bayernpartei",
+      abbr: "BP",
+      name: "Bayernpartei",
+      wiki: 760,
+    },
+    "BVB / FREIE WÄHLER": {
+      color: "#F28900",
+      code: "BVB_FW",
+      short: "BVB / Freie Wähler",
+      abbr: "BVB/FW",
+      name: "Brandenburger Vereinigte Bürgerbewegungen / Freie Wähler",
+      wiki: 4599517,
+    },
+    BÜSO: {
+      color: "#003366",
+      code: "BUESO",
+      short: "BüSo",
+      abbr: "BüSo",
+      name: "Bürgerrechtsbewegung Solidarität",
+      wiki: 158135,
+    },
     "BÜNDNIS SAHRA WAGENKNECHT": {
       color: "#bf1d46",
       code: "BSW",
@@ -168,6 +200,14 @@ export class DeLoader extends DataLoader {
       name: "Deutsche Volksunion",
       wiki: 114978,
     },
+    FAMILIE: {
+      color: "#FF6600",
+      code: "FAMILIE",
+      short: "Familie",
+      abbr: "FAMILIE",
+      name: "Familien-Partei Deutschlands",
+      wiki: 312405,
+    },
     FDP: {
       color: "#f6bb00",
       code: "FDP",
@@ -183,6 +223,22 @@ export class DeLoader extends DataLoader {
       abbr: "FW",
       name: "FREIE WÄHLER",
       wiki: 6634230,
+    },
+    "FREIE SACHSEN": {
+      color: "#169340",
+      code: "FREIESACHSEN",
+      short: "Freie Sachsen",
+      abbr: "Freie Sachsen",
+      name: "Freie Sachsen",
+      wiki: 12537636,
+    },
+    LKR: {
+      color: "#F29200",
+      code: "LKR",
+      short: "LKR",
+      abbr: "LKR",
+      name: "Liberal-Konservative Reformer",
+      wiki: 8913692,
     },
     MLPD: {
       color: "#D0011B",
@@ -200,6 +256,22 @@ export class DeLoader extends DataLoader {
       name: "Nationaldemokratische Partei Deutschlands",
       wiki: 36663,
     },
+    ÖDP: {
+      color: "#ED6E2D",
+      code: "OEDP",
+      short: "ÖDP",
+      abbr: "ÖDP",
+      name: "Ökologisch-Demokratische Partei",
+      wiki: 7333,
+    },
+    "PARTEI FÜR SCHULMEDIZINISCHE VERJÜNGUNGSFORSCHUNG": {
+      color: "#679676",
+      code: "VERJUENGUNG",
+      short: "Verjüngungsforschung",
+      abbr: "PfV",
+      name: "Partei für schulmedizinische Verjüngungsforschung",
+      wiki: 9535412,
+    },
     PIRATEN: {
       color: "#ff8800",
       code: "PIRATEN",
@@ -207,6 +279,14 @@ export class DeLoader extends DataLoader {
       abbr: "Piraten",
       name: "Piratenpartei Deutschland",
       wiki: 2152698,
+    },
+    "PRO NRW": {
+      color: "#0000FF",
+      code: "PRONRW",
+      short: "pro NRW",
+      abbr: "pro NRW",
+      name: "Bürgerbewegung pro NRW",
+      wiki: 4357615,
     },
     SPD: {
       color: "#db4240",
@@ -223,6 +303,14 @@ export class DeLoader extends DataLoader {
       abbr: "SSW",
       name: "Südschleswigscher Wählerverband",
       wiki: 21019,
+    },
+    TIERSCHUTZPARTEI: {
+      color: "#00545F",
+      code: "TIERSCHUTZ",
+      short: "Tierschutzpartei",
+      abbr: "Tierschutzpartei",
+      name: "Partei Mensch Umwelt Tierschutz",
+      wiki: 222424,
     },
     "TEAM TODENHÖFER": {
       color: "#bb1f2a",
@@ -303,6 +391,10 @@ export class DeLoader extends DataLoader {
   ): Promise<ExtractedYearData[]> {
     const list = await readAnnualList(this.annualListFile(year));
     if (!list) return [];
+
+    for (const row of list.rows) {
+      this.annualListNames.set(row.name, annualListAddress(row));
+    }
 
     // The Bundestag page of a year lists the notices published in that year,
     // so a donation from late December is on the page of the next year.
@@ -388,6 +480,16 @@ export class DeLoader extends DataLoader {
     return donor;
   }
 
+  private donorNameVariants?: Map<string, string>;
+
+  // Every name in the annual lists. Several list rows become one donation, so
+  // the donations alone do not show every spelling that was merged.
+  private annualListNames = new Map<string, ExtractedDonationAddress>();
+
+  protected override mergedDonorNames() {
+    return this.annualListNames;
+  }
+
   protected override normalizeDonor(
     donor: string,
     address: ExtractedDonationAddress,
@@ -395,6 +497,16 @@ export class DeLoader extends DataLoader {
     // Some Bundestag notices contain soft hyphens ("Elektro-\u00adIndustrie"),
     // which stop the name rules below from matching.
     donor = super.normalizeDonor(donor, address).replaceAll("\u00ad", "");
+
+    // Spellings of one donor in the annual donor lists (pdf-extractor tables).
+    this.donorNameVariants ??= buildDonorNameVariants(
+      DONOR_NAME_VARIANTS,
+      (name) =>
+        super
+          .normalizeDonor(name, { [AddressField.Country]: "DE" })
+          .replaceAll("\u00ad", ""),
+    );
+    donor = this.donorNameVariants.get(donor) ?? donor;
 
     if (donor.includes("Carl Rudolf Thies Knauf")) {
       return "Carl Rudolf Thies Knauf";

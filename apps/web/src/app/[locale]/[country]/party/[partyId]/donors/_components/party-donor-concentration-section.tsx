@@ -2,7 +2,7 @@
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
-import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import { mayHaveStateFunding } from "@donationwatch/core/utils/features";
 import { formatNumber } from "@donationwatch/core/utils/formatter";
 
 import {
@@ -53,7 +53,7 @@ export const PartyDonorConcentrationSection = () => {
     formattedCount: formatNumber(browserBasedLocale, PARETO_TOP_DONORS),
     party: name,
   });
-  const chartSubtitle = hasFeature(country, Features.DonationType)
+  const chartSubtitle = mayHaveStateFunding(country)
     ? t("chart_subtitle_without_public_funds")
     : t("chart_subtitle");
 

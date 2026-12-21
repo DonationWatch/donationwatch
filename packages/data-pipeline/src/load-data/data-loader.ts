@@ -407,6 +407,18 @@ export abstract class DataLoader {
       : this.normalizeDonorBase(donor);
   }
 
+  /**
+   * Donor names from the source that no extracted row carries, for the list of
+   * normalized donors in the transparency data. Override when a loader merges
+   * several source rows into one row (the German annual lists), so every
+   * merged spelling is still listed.
+   */
+  protected mergedDonorNames(): Iterable<
+    [name: string, address: ExtractedDonationAddress]
+  > {
+    return [];
+  }
+
   protected normalizeReceiver(receiver: string): string {
     return receiver.normalize("NFKC").trim();
   }
@@ -868,6 +880,25 @@ export abstract class DataLoader {
         yearDonations[extractedYear].push(donation);
         donations.push(donation);
       });
+
+      // Source spellings that a loader merged before extraction: listed like
+      // the others, when their donor is published.
+      for (const [name, address] of this.mergedDonorNames()) {
+        const sourceName = preNormalizeDonor(name);
+        const knownDonorName =
+          donorMappings[
+            generateDonorKey(
+              preNormalizeDonor(this.normalizeDonor(sourceName, address)),
+            )
+          ];
+        if (knownDonorName === undefined || knownDonorName === sourceName) {
+          continue;
+        }
+        normalizedDonors[knownDonorName] ??= [];
+        if (!normalizedDonors[knownDonorName].includes(sourceName)) {
+          normalizedDonors[knownDonorName].push(sourceName);
+        }
+      }
     } finally {
       this.activeNormalizeDonor = undefined;
     }
@@ -1234,15 +1265,21 @@ export abstract class DataLoader {
     this.printRebuildSummary(processedData, previousTotals, summaryYears);
   }
 
+  /** Minimum donation count or sum a party needs to be kept (tests turn it off). */
+  protected partyRequirements(): { count: number; sum: number } {
+    return (
+      COUNTRY_CONFIG[this.country].knownPartyRequirements ?? {
+        sum: 0,
+        count: 0,
+      }
+    );
+  }
+
   private expectNoUnknownParties(
     extractedDonations: ExtractedYearData[],
     donorFiltersRegex: RegExp[],
   ): ExtractedYearData[] {
-    const knownPartyRequirements = COUNTRY_CONFIG[this.country]
-      .knownPartyRequirements ?? {
-      sum: 0,
-      count: 0,
-    };
+    const knownPartyRequirements = this.partyRequirements();
 
     const partySumCounts: Record<string, { count: number; sum: number }> = {};
 

@@ -57,8 +57,7 @@
       "action": "set",
       "set": {
         "name_raw": "Wurzer Umwelt GmbH",
-        "plz": "85462",
-        "city": "Eitting"
+        "plz": "85462"
       },
       "reason": "The 2013 correction note below this row (Gasser -> Gaßner) was merged into the name."
     },
@@ -73,8 +72,7 @@
       "set": {
         "year": 2014,
         "name_raw": "Benning, Sybille",
-        "plz": "48143",
-        "city": "Münster"
+        "plz": "48143"
       },
       "reason": "CDU 2018 report corrects 2014: this row was not published and was to be published."
     },
@@ -89,8 +87,7 @@
       "set": {
         "year": 2015,
         "name_raw": "Förderverein und Freundeskreis Rähnitzgasse 10 e.V. i.L.",
-        "plz": "01097",
-        "city": "Dresden"
+        "plz": "01097"
       },
       "reason": "CDU 2016 report corrects 2015: this row was not published and was to be published."
     },
@@ -104,10 +101,9 @@
       "action": "set",
       "set": {
         "name_raw": "Ilona Nicklisch",
-        "plz": "01968",
-        "city": "Senftenberg"
+        "plz": "01968"
       },
-      "reason": "Two rows with 12,360 merged; page image: Ilona Nicklisch, 01968 Senftenberg."
+      "reason": "Two rows with 12,360 merged; page image: Ilona Nicklisch, 01968"
     },
     {
       "match": {
@@ -119,10 +115,9 @@
       "action": "set",
       "set": {
         "name_raw": "Matthias Stefke",
-        "plz": "15827",
-        "city": "Blankenfelde-Mahlow"
+        "plz": "15827"
       },
-      "reason": "Name lost; page image: Matthias Stefke, 15827 Blankenfelde-Mahlow."
+      "reason": "Name lost; page image: Matthias Stefke, 15827"
     },
     {
       "match": {
@@ -186,8 +181,7 @@
       "action": "set",
       "set": {
         "name_raw": "Reconnect GmbH",
-        "plz": null,
-        "city": "Neubiberg"
+        "plz": null
       },
       "reason": "Page image: heading 'Landesverband Bayern:' (receiving party unit), then 'Reconnect GmbH' in Neubiberg (no postcode printed)."
     },
@@ -201,10 +195,9 @@
       "action": "set",
       "set": {
         "name_raw": "Prolux GmbH",
-        "plz": "03238",
-        "city": "Sallgast"
+        "plz": "03238"
       },
-      "reason": "Page image: heading 'Bundesverband:' (receiving party unit), then 'Prolux GmbH' in 03238 Sallgast."
+      "reason": "Page image: heading 'Bundesverband:' (receiving party unit), then 'Prolux GmbH' in 03238"
     },
     {
       "match": {
@@ -335,6 +328,2548 @@
         "name_raw": "See-Residenzen UG & Co. KG"
       },
       "reason": "Page image: the first word of the street went into the name."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 149,
+        "amount": 43680.62,
+        "name_raw": "BMWAG"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "BMW AG"
+      },
+      "reason": "The image shows \"BMW AG\" (OCR joined the words)."
+    },
+    {
+      "match": {
+        "drucksache": "18/12720",
+        "page": 176,
+        "amount": 12115.85,
+        "name_raw": "Menz, Birgit Narme, Vorname"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Menz, Birgit"
+      },
+      "reason": "The image shows \"Menz, Birgit\"; the column header \"Name, Vorname\" was merged into the name."
+    },
+    {
+      "match": {
+        "drucksache": "18/400",
+        "page": 23,
+        "amount": 16900.0,
+        "name_raw": "Kupfer, Frank Laepple, Klaus"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Laepple, Klaus"
+      },
+      "reason": "Two rows were merged: the image shows \"Kupfer, Frank\" (10,045.72, 04758) and \"Laepple, Klaus\" (16,900.00, 40474). The Kupfer row is added separately."
+    },
+    {
+      "row": {
+        "drucksache": "18/400",
+        "page": 23,
+        "y": 1430,
+        "amount": 10045.72,
+        "name_raw": "Kupfer, Frank",
+        "plz": "04758",
+        "year": 2012,
+        "party": "CDU",
+        "party_label": "CDU",
+        "section": 0,
+        "layout": "block",
+        "mode": "last"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser (merged into the Laepple row); the image shows \"Kupfer, Frank\", 04758, 10,045.72."
+    },
+    {
+      "match": {
+        "drucksache": "18/401",
+        "page": 190,
+        "amount": 10467.0,
+        "name_raw": "Roleff"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Roleff, Werner"
+      },
+      "reason": "The image shows \"Roleff, Werner\" (OCR lost the given name)."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 101,
+        "amount": 10572.35,
+        "name_raw": "Ilgen,:Matthias"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Ilgen, Matthias"
+      },
+      "reason": "The image shows \"Ilgen, Matthias\" (stray OCR mark)."
+    },
+    {
+      "match": {
+        "drucksache": "19/8223",
+        "page": 144,
+        "amount": 11500.0,
+        "name_raw": "Sick-Thies"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Sick-Thies, Dorothea"
+      },
+      "reason": "The image shows \"Sick-Thies, Dorothea\" (OCR lost the given name)."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 250,
+        "amount": 11640.0,
+        "name_raw": "Lizureck, Frank, Otto"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Lizureck, Frank Otto"
+      },
+      "reason": "The image shows surname \"Lizureck\" and the given names \"Frank, Otto\" in the given-name column."
+    },
+    {
+      "match": {
+        "drucksache": "20/10490",
+        "page": 51,
+        "amount": 10028.36,
+        "name_raw": "von Sebastian Kieler Kamp"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "von Baudissin, Sebastian"
+      },
+      "reason": "The image shows surname \"von Baudissin\" (two lines) and given name \"Sebastian\"; the street was read into the name."
+    },
+    {
+      "match": {
+        "drucksache": "20/10490",
+        "page": 98,
+        "amount": 10450.0,
+        "name_raw": "Ripa"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Ripa, Manuela"
+      },
+      "reason": "The image shows \"Ripa, Manuela\" (OCR lost the given name)."
+    },
+    {
+      "match": {
+        "drucksache": "20/11910",
+        "page": 192,
+        "amount": 25000.0,
+        "name_prefix": "Christine Sidonie Lohbauer, "
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Lohbauer, Christine Sidonie",
+        "plz": "",
+        "country": "ES"
+      },
+      "reason": "The image shows \"Christine Sidonie Lohbauer\" with an address in Spain; the address was read into the name."
+    },
+    {
+      "match": {
+        "drucksache": "20/12240",
+        "page": 233,
+        "amount": 18187.74,
+        "name_raw": "< Piwodda, Luca"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Piwodda, Luca"
+      },
+      "reason": "The image shows \"Piwodda, Luca\" between angle brackets that are not part of the name."
+    },
+    {
+      "match": {
+        "drucksache": "20/12607",
+        "page": 31,
+        "amount": 13000.0,
+        "name_raw": "Langenohl"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Langenohl, Jörg"
+      },
+      "reason": "The image shows \"Langenohl, Jörg\" (OCR lost the given name)."
+    },
+    {
+      "match": {
+        "drucksache": "20/15141",
+        "page": 31,
+        "amount": 13200.0,
+        "name_raw": "Wackernagel"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Wackernagel, Peter"
+      },
+      "reason": "The image shows \"Wackernagel, Peter\" (OCR lost the given name)."
+    },
+    {
+      "match": {
+        "drucksache": "20/7841",
+        "page": 57,
+        "amount": 12906.32,
+        "name_prefix": "Feest Patric "
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Feest, Patric"
+      },
+      "reason": "The image shows surname \"Feest\" and given name \"Patric\" in separate columns; the street was read into the name."
+    },
+    {
+      "match": {
+        "drucksache": "20/7841",
+        "page": 57,
+        "amount": 13658.0,
+        "name_prefix": "Just Felix "
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Just, Felix"
+      },
+      "reason": "The image shows surname \"Just\" and given name \"Felix\" in separate columns; the street was read into the name."
+    },
+    {
+      "match": {
+        "drucksache": "20/10490",
+        "page": 51,
+        "amount": 14072.4,
+        "name_raw": "Feest Patric"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Feest, Patric"
+      },
+      "reason": "The image shows surname \"Feest\" and given name \"Patric\" in separate columns."
+    },
+    {
+      "match": {
+        "drucksache": "20/7920",
+        "page": 14,
+        "amount": 50000.0,
+        "name_prefix": "Schiemann, Kay, "
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Schiemann, Kay"
+      },
+      "reason": "The image shows \"Schiemann, Kay\"; the street was read into the name."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 247,
+        "amount": 18941.0,
+        "name_raw": "Fried!, Patrick"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Friedl, Patrick"
+      },
+      "reason": "The image shows \"Friedl, Patrick\" (OCR read l as !)."
+    },
+    {
+      "match": {
+        "drucksache": "21/4185",
+        "page": 49,
+        "amount": 12000.0,
+        "name_raw": "Vorname Peter, Nachname Ackermann"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Peter, Ackermann"
+      },
+      "reason": "The column headers were merged into the first row; the image shows given name \"Peter\" and surname \"Ackermann\" (this section prints the given name first)."
+    },
+    {
+      "match": {
+        "drucksache": "21/9510",
+        "page": 107,
+        "amount": 13450.0,
+        "name_raw": "Straße"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Schippl, Peter",
+        "plz": "91154"
+      },
+      "reason": "The column header was read as the name; the image shows given name \"Peter\", surname \"Schippl\", 91154"
+    },
+    {
+      "match": {
+        "drucksache": "18/12720",
+        "page": 23,
+        "amount": 15500.0,
+        "name_raw": "Karan, lan K."
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian K."
+      },
+      "reason": "The image shows \"Karan, Ian K.\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "18/400",
+        "page": 22,
+        "amount": 35000.0,
+        "name_raw": "Karan, lan K."
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian K."
+      },
+      "reason": "The image shows \"Karan, Ian K.\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 26,
+        "amount": 65670.0,
+        "name_raw": "Karan, lan"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian"
+      },
+      "reason": "The image shows \"Karan, Ian\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 27,
+        "amount": 31481.92,
+        "name_raw": "Koeppen, jens"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Koeppen, Jens"
+      },
+      "reason": "The image shows \"Koeppen, Jens\" (OCR read the capital initial as a lowercase letter)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 89,
+        "amount": 25000.0,
+        "name_raw": "Karan, lan Kiru"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian Kiru"
+      },
+      "reason": "The image shows \"Karan, Ian Kiru\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 11711.79,
+        "name_raw": "Korter, ina"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Korter, Ina"
+      },
+      "reason": "The image shows \"Korter, Ina\" (OCR read the capital initial as a lowercase letter)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 14315.95,
+        "name_raw": "Mihalic, trene"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Mihalic, Irene"
+      },
+      "reason": "The image shows \"Mihalic, Irene\" (OCR read the capital I as t)."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 26,
+        "amount": 13000.0,
+        "name_raw": "Karan, lan"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian"
+      },
+      "reason": "The image shows \"Karan, Ian\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 28,
+        "amount": 12050.0,
+        "name_raw": "11 Maikranz, Siegbert"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Maikranz, Siegbert"
+      },
+      "reason": "The image shows \"Maikranz, Siegbert\"; the digit is not part of the name (OCR noise)."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 28,
+        "amount": 20000.0,
+        "name_raw": "Marguerre, Wolfgang 1"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Marguerre, Wolfgang"
+      },
+      "reason": "The image shows \"Marguerre, Wolfgang\"; the digit is not part of the name (OCR noise)."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 150,
+        "amount": 11307.2,
+        "name_raw": "Strehlau-Thomas, ines"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Strehlau-Thomas, Ines"
+      },
+      "reason": "The image shows \"Strehlau-Thomas, Ines\" (OCR read the capital initial as a lowercase letter)."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 24,
+        "amount": 20000.0,
+        "name_raw": "Karan, lan K."
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian K."
+      },
+      "reason": "The image shows \"Karan, Ian K.\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "19/7000",
+        "page": 25,
+        "amount": 27300.0,
+        "name_raw": "Karan, lan K."
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian K."
+      },
+      "reason": "The image shows \"Karan, Ian K.\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "19/7000",
+        "page": 26,
+        "amount": 14990.0,
+        "name_raw": "Lang, llse"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Lang, Ilse"
+      },
+      "reason": "The image shows \"Lang, Ilse\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "19/7000",
+        "page": 100,
+        "amount": 10088.82,
+        "name_raw": "Deckwerth, llona"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Deckwerth, Ilona"
+      },
+      "reason": "The image shows \"Deckwerth, Ilona\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "20/10085",
+        "page": 18,
+        "amount": 25270.0,
+        "name_raw": "Borgwardt 2, Sonja"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Borgwardt, Sonja"
+      },
+      "reason": "The image shows \"Borgwardt, Sonja\"; the digit is not part of the name (OCR noise)."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 180,
+        "amount": 13779.08,
+        "name_raw": "Byl, imke"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Byl, Imke"
+      },
+      "reason": "The image shows \"Byl, Imke\" (OCR read the capital initial as a lowercase letter)."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 292,
+        "amount": 10192.0,
+        "name_raw": "Hahn Svenja llona"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hahn Svenja Ilona"
+      },
+      "reason": "The image shows \"Hahn Svenja Ilona\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 178,
+        "amount": 17769.85,
+        "name_raw": "Bostancieri, llayda"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Bostancieri, Ilayda"
+      },
+      "reason": "The image shows \"Bostancieri, Ilayda\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "20/325",
+        "page": 16,
+        "amount": 10192.0,
+        "name_raw": "Hahn, Svenja llona"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hahn, Svenja Ilona"
+      },
+      "reason": "The image shows \"Hahn, Svenja Ilona\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 29,
+        "amount": 22000.0,
+        "name_raw": "Karan, lan Kiru"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian Kiru"
+      },
+      "reason": "The image shows \"Karan, Ian Kiru\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 31,
+        "amount": 25000.0,
+        "name_raw": "Langmann, Annegret llse Marie"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Langmann, Annegret Ilse Marie"
+      },
+      "reason": "The image shows \"Langmann, Annegret Ilse Marie\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 305,
+        "amount": 10088.0,
+        "name_raw": "Schmitt Daniela à"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Schmitt Daniela"
+      },
+      "reason": "The image shows \"Schmitt Daniela\" (OCR noise after the name)."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 31,
+        "amount": 15000.0,
+        "name_raw": "Karan, lan K."
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Karan, Ian K."
+      },
+      "reason": "The image shows \"Karan, Ian K.\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 246,
+        "amount": 18212.15,
+        "name_raw": "Bostancieri, llayda"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Bostancieri, Ilayda"
+      },
+      "reason": "The image shows \"Bostancieri, Ilayda\" (OCR read the capital I as l)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 19332.0,
+        "name_raw": "Kretschmann Krickel, Winfried Wemer"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kretschmann, Winfried"
+      },
+      "reason": "Two rows were merged. The image shows \"Kretschmann, Winfried\" (72488, 19,332.00) and, in the next line, \"Krickel, Werner\" (52156, 13,633.72); that row is added separately."
+    },
+    {
+      "row": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "y": 1224,
+        "amount": 13633.72,
+        "name_raw": "Krickel, Werner",
+        "plz": "52156",
+        "year": 2013,
+        "party": "GRUENE",
+        "party_label": "GRÜNE",
+        "section": 2,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser (merged into the row above). The image shows \"Krickel, Werner\", 52156, 13,633.72."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 165,
+        "amount": 14261.34,
+        "name_raw": "Aras Asendorf, Muhterem Regina"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Aras, Muhterem"
+      },
+      "reason": "Two rows were merged. The image shows \"Aras, Muhterem\" (70193, 14,261.34) and, in the next line, \"Asendorf, Regina\" (30880, 14,476.01); that row is added separately."
+    },
+    {
+      "row": {
+        "drucksache": "19/2300",
+        "page": 165,
+        "y": 1228,
+        "amount": 14476.01,
+        "name_raw": "Asendorf, Regina",
+        "plz": "30880",
+        "year": 2016,
+        "party": "GRUENE",
+        "party_label": "GRÜNE",
+        "section": 2,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser (merged into the row above). The image shows \"Asendorf, Regina\", 30880, 14,476.01."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 167,
+        "amount": 11328.64,
+        "name_raw": "Nimmermann Nouripour, Philipp Omid"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Nimmermann, Philipp"
+      },
+      "reason": "Two rows were merged. The image shows \"Nimmermann, Philipp\" (24116, 11,328.64) and, in the next line, \"Nouripour, Omid\" (11011, 14,187.60); that row is added separately."
+    },
+    {
+      "row": {
+        "drucksache": "19/2300",
+        "page": 167,
+        "y": 3081,
+        "amount": 14187.6,
+        "name_raw": "Nouripour, Omid",
+        "plz": "11011",
+        "year": 2016,
+        "party": "GRUENE",
+        "party_label": "GRÜNE",
+        "section": 2,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser (merged into the row above). The image shows \"Nouripour, Omid\", 11011, 14,187.60."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 168,
+        "amount": 11344.93,
+        "name_raw": "Strehlau-Thomas Strengmann-Kuhn, Dr. Ines Wolfgang"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Strehlau-Thomas, Ines"
+      },
+      "reason": "Two rows were merged. The image shows \"Strehlau-Thomas, Ines\" (25469, 11,344.93) and, in the next line, \"Strengmann-Kuhn, Dr. Wolfgang\" (60487, 15,251.60); that row is added separately."
+    },
+    {
+      "row": {
+        "drucksache": "19/2300",
+        "page": 168,
+        "y": 3095,
+        "amount": 15251.6,
+        "name_raw": "Strengmann-Kuhn, Dr. Wolfgang",
+        "plz": "60487",
+        "year": 2016,
+        "party": "GRUENE",
+        "party_label": "GRÜNE",
+        "section": 2,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser (merged into the row above). The image shows \"Strengmann-Kuhn, Dr. Wolfgang\", 60487, 15,251.60."
+    },
+    {
+      "match": {
+        "drucksache": "19/28000",
+        "page": 17,
+        "amount": 10663.82,
+        "name_raw": "Tritschler Uhlig, Sven Andreas"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Tritschler, Sven"
+      },
+      "reason": "Two rows were merged. The image shows \"Tritschler, Sven\" (40002, 10,663.82) and, in the next line, \"Uhlig, Andreas\" (01471, 15,000.00); that row is added separately."
+    },
+    {
+      "row": {
+        "drucksache": "19/28000",
+        "page": 17,
+        "y": 567,
+        "amount": 15000.0,
+        "name_raw": "Uhlig, Andreas",
+        "plz": "01471",
+        "year": 2019,
+        "party": "AFD",
+        "party_label": "AfD",
+        "section": 0,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser (merged into the row above). The image shows \"Uhlig, Andreas\", 01471, 15,000.00."
+    },
+    {
+      "match": {
+        "drucksache": "18/12720",
+        "page": 21,
+        "amount": 13574.72,
+        "name_raw": "Betrag A Feiler, Uwe"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Feiler, Uwe"
+      },
+      "reason": "The image shows \"Feiler, Uwe\"; the column header \"Betrag\" was merged into the name."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 147,
+        "amount": 11592.0,
+        "name_raw": "- Becker, Horst"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Becker, Horst"
+      },
+      "reason": "The image shows \"Becker, Horst\"; the dash before the name is a mark in the margin."
+    },
+    {
+      "match": {
+        "drucksache": "18/400",
+        "page": 20,
+        "amount": 14800.0,
+        "name_prefix": "Daun, Claas "
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Daun, Claas"
+      },
+      "reason": "The image shows \"Daun, Claas\"; the first address line was read into the name."
+    },
+    {
+      "row": {
+        "drucksache": "17/8550",
+        "page": 230,
+        "y": 700,
+        "amount": 16140.0,
+        "name_raw": "Werner, Katrin",
+        "plz": "54295",
+        "year": 2010,
+        "party": "LINKE",
+        "party_label": "DIE LINKE",
+        "section": 4,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "The list continues on page 230, which the page locator missed. The image shows \"Werner, Katrin\", 54295, 16,140.00."
+    },
+    {
+      "row": {
+        "drucksache": "17/8550",
+        "page": 230,
+        "y": 930,
+        "amount": 11430.0,
+        "name_raw": "Wils, Sabine",
+        "plz": "22415",
+        "year": 2010,
+        "party": "LINKE",
+        "party_label": "DIE LINKE",
+        "section": 4,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "The list continues on page 230, which the page locator missed. The image shows \"Wils, Sabine\", 22415, 11,430.00."
+    },
+    {
+      "row": {
+        "drucksache": "17/8550",
+        "page": 230,
+        "y": 1160,
+        "amount": 13180.0,
+        "name_raw": "Wissler, Janine",
+        "plz": "60486",
+        "year": 2010,
+        "party": "LINKE",
+        "party_label": "DIE LINKE",
+        "section": 4,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "The list continues on page 230, which the page locator missed. The image shows \"Wissler, Janine\", 60486, 13,180.00."
+    },
+    {
+      "row": {
+        "drucksache": "17/8550",
+        "page": 230,
+        "y": 1390,
+        "amount": 14195.0,
+        "name_raw": "Wunderlich, Jörn Heinz Adolf",
+        "plz": "09212",
+        "year": 2010,
+        "party": "LINKE",
+        "party_label": "DIE LINKE",
+        "section": 4,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "The list continues on page 230, which the page locator missed. The image shows \"Wunderlich, Jörn Heinz Adolf\", 09212, 14,195.00."
+    },
+    {
+      "row": {
+        "drucksache": "17/8550",
+        "page": 230,
+        "y": 1620,
+        "amount": 13890.0,
+        "name_raw": "Zimmer, Gabriele",
+        "plz": "98553",
+        "year": 2010,
+        "party": "LINKE",
+        "party_label": "DIE LINKE",
+        "section": 4,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "The list continues on page 230, which the page locator missed. The image shows \"Zimmer, Gabriele\", 98553, 13,890.00."
+    },
+    {
+      "row": {
+        "drucksache": "17/8550",
+        "page": 230,
+        "y": 1850,
+        "amount": 17460.0,
+        "name_raw": "Zimmermann, Sabine",
+        "plz": "08412",
+        "year": 2010,
+        "party": "LINKE",
+        "party_label": "DIE LINKE",
+        "section": 4,
+        "layout": "columns",
+        "mode": "first"
+      },
+      "action": "add",
+      "reason": "The list continues on page 230, which the page locator missed. The image shows \"Zimmermann, Sabine\", 08412, 17,460.00."
+    },
+    {
+      "row": {
+        "drucksache": "18/400",
+        "page": 79,
+        "y": 693,
+        "amount": 14100.28,
+        "name_raw": "Maget, Franz",
+        "plz": "80995",
+        "year": 2012,
+        "party": "SPD",
+        "party_label": "SPD",
+        "section": 1,
+        "layout": "semi",
+        "mode": "nearest"
+      },
+      "action": "add",
+      "reason": "Row lost by the parser. The image shows \"Maget, Franz\", 80995, 14,100.28 (between Löwenthal and Marks)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 28,
+        "amount": 20126.67,
+        "name_raw": "Michalk, Maria"
+      },
+      "action": "set",
+      "set": {
+        "plz": "02694"
+      },
+      "reason": "The image shows the postcode 02694 (OCR read 0 as O)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 33,
+        "amount": 12100.0,
+        "name_raw": "Tillich, Stanislaw"
+      },
+      "action": "set",
+      "set": {
+        "plz": "01920"
+      },
+      "reason": "The image shows the postcode 01920 (OCR read 0 as O)."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 32,
+        "amount": 13400.0,
+        "name_raw": "Tillich, Stanislaw"
+      },
+      "action": "set",
+      "set": {
+        "plz": "01920"
+      },
+      "reason": "The image shows the postcode 01920 (OCR read 0 as O)."
+    },
+    {
+      "match": {
+        "drucksache": "19/16760",
+        "page": 20,
+        "amount": 23351.72,
+        "name_raw": "de Vries, Christoph"
+      },
+      "action": "set",
+      "set": {
+        "plz": "",
+        "country": "DE"
+      },
+      "reason": "The report blacks out the address (footnote *). Country DE (a list of a German party), no postcode."
+    },
+    {
+      "match": {
+        "drucksache": "19/25700",
+        "page": 20,
+        "amount": 10100.0,
+        "name_raw": "de Vries, Christoph"
+      },
+      "action": "set",
+      "set": {
+        "plz": "",
+        "country": "DE"
+      },
+      "reason": "The report blacks out the address (footnote *). Country DE (a list of a German party), no postcode."
+    },
+    {
+      "match": {
+        "drucksache": "20/1490",
+        "page": 78,
+        "amount": 10100.0,
+        "name_raw": "de Vries, Christoph"
+      },
+      "action": "set",
+      "set": {
+        "plz": "",
+        "country": "DE"
+      },
+      "reason": "The report blacks out the address (footnote *). Country DE (a list of a German party), no postcode."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 101,
+        "amount": 12594.59,
+        "name_raw": "Podstatny, Roger"
+      },
+      "action": "set",
+      "set": {
+        "plz": "",
+        "country": "DE"
+      },
+      "reason": "The report prints a street without postcode and city. Country DE, no postcode."
+    },
+    {
+      "match": {
+        "drucksache": "20/15050",
+        "page": 161,
+        "amount": 12360.0,
+        "name_raw": "Matthias Stefke"
+      },
+      "action": "set",
+      "set": {
+        "plz": "15827"
+      },
+      "reason": "The image shows 15827 (the rest of the address is on the next line)."
+    },
+    {
+      "match": {
+        "drucksache": "21/1205",
+        "page": 137,
+        "amount": 20050.0,
+        "name_raw": "Slave, Günter"
+      },
+      "action": "set",
+      "set": {
+        "plz": "01127"
+      },
+      "reason": "The image shows \"1127\" + city: the postcode 01127 without the leading zero (the same donor has 01127 in the other years)."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 151,
+        "amount": 10994.12,
+        "name_raw": "Fröhlich, Ines"
+      },
+      "action": "set",
+      "set": {
+        "plz": "",
+        "country": "DE"
+      },
+      "reason": "The image shows the incomplete postcode \"0197\". Country DE, no postcode."
+    },
+    {
+      "match": {
+        "drucksache": "21/4185",
+        "page": 227,
+        "amount": 25360.0,
+        "name_raw": "Matthias Stefke"
+      },
+      "action": "set",
+      "set": {
+        "plz": "15827"
+      },
+      "reason": "The image shows 15827 (the rest of the address is on the next line)."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 26195.0,
+        "name_raw": "Wiedenroth, Felix"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 23227.9,
+        "name_raw": "Storr, Andreas"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 18831.25,
+        "name_raw": "Pastörs, Udo"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 13000.0,
+        "name_raw": "Meißner, Gerald"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 10876.33,
+        "name_raw": "Voigt, Udo"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 10662.03,
+        "name_raw": "Zimmermann, Jan"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "18/8475",
+        "page": 120,
+        "amount": 10401.83,
+        "name_raw": "Schüßler, Gitta"
+      },
+      "action": "set",
+      "set": {
+        "party_label": "NPD",
+        "party": "NPD"
+      },
+      "reason": "The page header reads \"NPD 2014 (Erläuterungen, Zuwendungen, Spenden)\"; OCR read the party as \"kma\"."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 187,
+        "amount": 28084.12,
+        "name_raw": "Spellerberg, Merie"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Spellerberg, Merle"
+      },
+      "reason": "Two readings of the page image agree: \"Spellerberg, Merle\" (OCR: \"Spellerberg, Merie\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 361,
+        "amount": 34319.6,
+        "name_raw": "Pelimann, Sören"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Pellmann, Sören"
+      },
+      "reason": "Two readings of the page image agree: \"Pellmann, Sören\" (OCR: \"Pelimann, Sören\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 104,
+        "amount": 10141.36,
+        "name_raw": "Gnadi, Lisa"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Gnadl, Lisa"
+      },
+      "reason": "Two readings of the page image agree: \"Gnadl, Lisa\" (OCR: \"Gnadi, Lisa\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 26,
+        "amount": 10355.18,
+        "name_raw": "Kippeis, Dr. Georg"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kippels, Dr. Georg"
+      },
+      "reason": "Two readings of the page image agree: \"Kippels, Dr. Georg\" (OCR: \"Kippeis, Dr. Georg\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 177,
+        "amount": 15190.76,
+        "name_raw": "Amold, Roswitha"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Arnold, Roswitha"
+      },
+      "reason": "Two readings of the page image agree: \"Arnold, Roswitha\" (OCR: \"Amold, Roswitha\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 177,
+        "amount": 22112.77,
+        "name_raw": "Bechtler, Cormelius"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Bechtler, Cornelius"
+      },
+      "reason": "Two readings of the page image agree: \"Bechtler, Cornelius\" (OCR: \"Bechtler, Cormelius\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 181,
+        "amount": 14551.64,
+        "name_raw": "Keliermann, Britta Anita"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kellermann, Britta Anita"
+      },
+      "reason": "Two readings of the page image agree: \"Kellermann, Britta Anita\" (OCR: \"Keliermann, Britta Anita\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 182,
+        "amount": 13831.32,
+        "name_raw": "Krickel, Wemer"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Krickel, Werner"
+      },
+      "reason": "Two readings of the page image agree: \"Krickel, Werner\" (OCR: \"Krickel, Wemer\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 133,
+        "amount": 21334.31,
+        "name_raw": "Dómer, Katja"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dörner, Katja"
+      },
+      "reason": "Two readings of the page image agree: \"Dörner, Katja\" (OCR: \"Dómer, Katja\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 133,
+        "amount": 10903.8,
+        "name_raw": "Dûn, Sepp"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dürr, Sepp"
+      },
+      "reason": "Two readings of the page image agree: \"Dürr, Sepp\" (OCR: \"Dûn, Sepp\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 187,
+        "amount": 20154.0,
+        "name_raw": "Wimmer, Barti"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Wimmer, Bartl"
+      },
+      "reason": "Two readings of the page image agree: \"Wimmer, Bartl\" (OCR: \"Wimmer, Barti\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 187,
+        "amount": 26018.0,
+        "name_raw": "WinkImann, Tina"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Winklmann, Tina"
+      },
+      "reason": "Two readings of the page image agree: \"Winklmann, Tina\" (OCR: \"WinkImann, Tina\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 134,
+        "amount": 21785.26,
+        "name_raw": "Heinen-KIjajic, Gabriele"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Heinen-Kljajic, Gabriele"
+      },
+      "reason": "Two readings of the page image agree: \"Heinen-Kljajic, Gabriele\" (OCR: \"Heinen-KIjajic, Gabriele\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 134,
+        "amount": 11579.24,
+        "name_raw": "Jantzen, Elf"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Jantzen, Elfi"
+      },
+      "reason": "Two readings of the page image agree: \"Jantzen, Elfi\" (OCR: \"Jantzen, Elf\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 13720.76,
+        "name_raw": "Mager, Christian"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Magerl, Christian"
+      },
+      "reason": "Two readings of the page image agree: \"Magerl, Christian\" (OCR: \"Mager, Christian\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 149,
+        "amount": 11472.0,
+        "name_raw": "Cramer, Mchael"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Cramer, Michael"
+      },
+      "reason": "Two readings of the page image agree: \"Cramer, Michael\" (OCR: \"Cramer, Mchael\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 137,
+        "amount": 15381.26,
+        "name_raw": "Onal, Arif"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Ünal, Arif"
+      },
+      "reason": "Two readings of the page image agree: \"Ünal, Arif\" (OCR: \"Onal, Arif\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 137,
+        "amount": 12233.82,
+        "name_raw": "VoB, Bemd"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Voß, Bernd"
+      },
+      "reason": "Two readings of the page image agree: \"Voß, Bernd\" (OCR: \"VoB, Bemd\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 149,
+        "amount": 11843.0,
+        "name_raw": "Deligäz, Ekin"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Deligöz, Ekin"
+      },
+      "reason": "Two readings of the page image agree: \"Deligöz, Ekin\" (OCR: \"Deligäz, Ekin\")."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 256,
+        "amount": 31420.0,
+        "name_raw": "WinkImann, Tina"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Winklmann, Tina"
+      },
+      "reason": "Two readings of the page image agree: \"Winklmann, Tina\" (OCR: \"WinkImann, Tina\")."
+    },
+    {
+      "match": {
+        "drucksache": "21/4150",
+        "page": 162,
+        "amount": 11388.28,
+        "name_raw": "Watermann, Uirich"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Watermann, Ulrich"
+      },
+      "reason": "Two readings of the page image agree: \"Watermann, Ulrich\" (OCR: \"Watermann, Uirich\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 149,
+        "amount": 14684.52,
+        "name_raw": "Düker, Mbnika"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Düker, Monika"
+      },
+      "reason": "Two readings of the page image agree: \"Düker, Monika\" (OCR: \"Düker, Mbnika\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 149,
+        "amount": 12901.56,
+        "name_raw": "Enslin, Elen"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Enslin, Ellen"
+      },
+      "reason": "Two readings of the page image agree: \"Enslin, Ellen\" (OCR: \"Enslin, Elen\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 91,
+        "amount": 13010.0,
+        "name_raw": "Steinmeier, Dr. Frank-Waiter"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Steinmeier, Dr. Frank-Walter"
+      },
+      "reason": "Two readings of the page image agree: \"Steinmeier, Dr. Frank-Walter\" (OCR: \"Steinmeier, Dr. Frank-Waiter\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 149,
+        "amount": 16896.06,
+        "name_raw": "Haßelmam, Britta"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Haßelmann, Britta"
+      },
+      "reason": "Two readings of the page image agree: \"Haßelmann, Britta\" (OCR: \"Haßelmam, Britta\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 29,
+        "amount": 40000.0,
+        "name_raw": "Pohi, Prof. Dr. Reinfried"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Pohl, Prof. Dr. Reinfried"
+      },
+      "reason": "Two readings of the page image agree: \"Pohl, Prof. Dr. Reinfried\" (OCR: \"Pohi, Prof. Dr. Reinfried\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 147,
+        "amount": 12528.65,
+        "name_raw": "Armold, Roswitha"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Arnold, Roswitha"
+      },
+      "reason": "Two readings of the page image agree: \"Arnold, Roswitha\" (OCR: \"Armold, Roswitha\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 150,
+        "amount": 18312.51,
+        "name_raw": "Kinder, Sven-Christian"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kindler, Sven-Christian"
+      },
+      "reason": "Two readings of the page image agree: \"Kindler, Sven-Christian\" (OCR: \"Kinder, Sven-Christian\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 147,
+        "amount": 10148.25,
+        "name_raw": "Dūrr, Dr. Sepp"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dürr, Dr. Sepp"
+      },
+      "reason": "Two readings of the page image agree: \"Dürr, Dr. Sepp\" (OCR: \"Dūrr, Dr. Sepp\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 149,
+        "amount": 15603.01,
+        "name_raw": "Mageri, Dr. Christian"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Magerl, Dr. Christian"
+      },
+      "reason": "Two readings of the page image agree: \"Magerl, Dr. Christian\" (OCR: \"Mageri, Dr. Christian\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 185,
+        "amount": 14670.0,
+        "name_raw": "Scholz, Heimut"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Scholz, Helmut"
+      },
+      "reason": "Two readings of the page image agree: \"Scholz, Helmut\" (OCR: \"Scholz, Heimut\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 99,
+        "amount": 11540.0,
+        "name_raw": "Amdt-Brauer, Ingrid"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Arndt-Brauer, Ingrid"
+      },
+      "reason": "Two readings of the page image agree: \"Arndt-Brauer, Ingrid\" (OCR: \"Amdt-Brauer, Ingrid\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 150,
+        "amount": 15057.71,
+        "name_raw": "Kotting-Uh, Sylvia"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kotting-Uhl, Sylvia"
+      },
+      "reason": "Two readings of the page image agree: \"Kotting-Uhl, Sylvia\" (OCR: \"Kotting-Uh, Sylvia\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 100,
+        "amount": 10361.36,
+        "name_raw": "Emstberger, Petra"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Ernstberger, Petra"
+      },
+      "reason": "Two readings of the page image agree: \"Ernstberger, Petra\" (OCR: \"Emstberger, Petra\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 101,
+        "amount": 10540.0,
+        "name_raw": "Heid, Marcus"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Held, Marcus"
+      },
+      "reason": "Two readings of the page image agree: \"Held, Marcus\" (OCR: \"Heid, Marcus\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 103,
+        "amount": 12127.5,
+        "name_raw": "Sonnenhoizner, Kathrin"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Sonnenholzner, Kathrin"
+      },
+      "reason": "Two readings of the page image agree: \"Sonnenholzner, Kathrin\" (OCR: \"Sonnenhoizner, Kathrin\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/2240",
+        "page": 15,
+        "amount": 58999.99,
+        "name_raw": "Nordmam, Klaus"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Nordmann, Klaus"
+      },
+      "reason": "Two readings of the page image agree: \"Nordmann, Klaus\" (OCR: \"Nordmam, Klaus\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 150,
+        "amount": 18153.0,
+        "name_raw": "Lazar, Morika"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Lazar, Monika"
+      },
+      "reason": "Two readings of the page image agree: \"Lazar, Monika\" (OCR: \"Lazar, Morika\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/12720",
+        "page": 140,
+        "amount": 10484.81,
+        "name_raw": "Schuier, Camilla"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Schuler, Camilla"
+      },
+      "reason": "Two readings of the page image agree: \"Schuler, Camilla\" (OCR: \"Schuier, Camilla\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 19,
+        "amount": 10745.0,
+        "name_raw": "BrandI, Martin"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Brandl, Martin"
+      },
+      "reason": "Two readings of the page image agree: \"Brandl, Martin\" (OCR: \"BrandI, Martin\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 151,
+        "amount": 11264.4,
+        "name_raw": "Sprinkart, Ad"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Sprinkart, Adi"
+      },
+      "reason": "Two readings of the page image agree: \"Sprinkart, Adi\" (OCR: \"Sprinkart, Ad\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 166,
+        "amount": 22676.42,
+        "name_raw": "Höhn, Bärbei"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Höhn, Bärbel"
+      },
+      "reason": "Two readings of the page image agree: \"Höhn, Bärbel\" (OCR: \"Höhn, Bärbei\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 169,
+        "amount": 10804.08,
+        "name_raw": "VoB, Bruno"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Voß, Bruno"
+      },
+      "reason": "Two readings of the page image agree: \"Voß, Bruno\" (OCR: \"VoB, Bruno\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/7000",
+        "page": 32,
+        "amount": 15486.26,
+        "name_raw": "Trienekens, Helimut"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Trienekens, Hellmut"
+      },
+      "reason": "Two readings of the page image agree: \"Trienekens, Hellmut\" (OCR: \"Trienekens, Helimut\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/7000",
+        "page": 103,
+        "amount": 12087.24,
+        "name_raw": "Jost, Reinhoid"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Jost, Reinhold"
+      },
+      "reason": "Two readings of the page image agree: \"Jost, Reinhold\" (OCR: \"Jost, Reinhoid\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/27595",
+        "page": 82,
+        "amount": 19446.0,
+        "name_raw": "Friedi, Patrick"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Friedl, Patrick"
+      },
+      "reason": "Two readings of the page image agree: \"Friedl, Patrick\" (OCR: \"Friedi, Patrick\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 187,
+        "amount": 16745.0,
+        "name_raw": "Friedi, Patrick"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Friedl, Patrick"
+      },
+      "reason": "Two readings of the page image agree: \"Friedl, Patrick\" (OCR: \"Friedi, Patrick\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 181,
+        "amount": 15259.0,
+        "name_raw": "Friedi, Patrick"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Friedl, Patrick"
+      },
+      "reason": "Two readings of the page image agree: \"Friedl, Patrick\" (OCR: \"Friedi, Patrick\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/27595",
+        "page": 83,
+        "amount": 10308.0,
+        "name_raw": "Kem, Manfred"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kern, Manfred"
+      },
+      "reason": "Two readings of the page image agree: \"Kern, Manfred\" (OCR: \"Kem, Manfred\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/27595",
+        "page": 84,
+        "amount": 21741.0,
+        "name_raw": "Langhorst, Uirich"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Langhorst, Ulrich"
+      },
+      "reason": "Two readings of the page image agree: \"Langhorst, Ulrich\" (OCR: \"Langhorst, Uirich\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/27595",
+        "page": 84,
+        "amount": 20309.0,
+        "name_raw": "Lüddemann, Comelia"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Lüddemann, Cornelia"
+      },
+      "reason": "Two readings of the page image agree: \"Lüddemann, Cornelia\" (OCR: \"Lüddemann, Comelia\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/325",
+        "page": 18,
+        "amount": 12240.0,
+        "name_raw": "Willius-Senzer, Comelia"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Willius-Senzer, Cornelia"
+      },
+      "reason": "Two readings of the page image agree: \"Willius-Senzer, Cornelia\" (OCR: \"Willius-Senzer, Comelia\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/27595",
+        "page": 85,
+        "amount": 11109.24,
+        "name_raw": "Oltmann, Jöm"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Oltmann, Jörn"
+      },
+      "reason": "Two readings of the page image agree: \"Oltmann, Jörn\" (OCR: \"Oltmann, Jöm\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/325",
+        "page": 18,
+        "amount": 12818.0,
+        "name_raw": "Dr. Tonear, Florian"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dr. Toncar, Florian"
+      },
+      "reason": "Two readings of the page image agree: \"Dr. Toncar, Florian\" (OCR: \"Dr. Tonear, Florian\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/1490",
+        "page": 149,
+        "amount": 25943.0,
+        "name_raw": "Grundi, Erhard"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Grundl, Erhard"
+      },
+      "reason": "Two readings of the page image agree: \"Grundl, Erhard\" (OCR: \"Grundi, Erhard\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 187,
+        "amount": 26080.0,
+        "name_raw": "Grundi, Erhard"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Grundl, Erhard"
+      },
+      "reason": "Two readings of the page image agree: \"Grundl, Erhard\" (OCR: \"Grundi, Erhard\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/1490",
+        "page": 22,
+        "amount": 10880.6,
+        "name_raw": "Hoch, Ciemens"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hoch, Clemens"
+      },
+      "reason": "Two readings of the page image agree: \"Hoch, Clemens\" (OCR: \"Hoch, Ciemens\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 306,
+        "amount": 22870.0,
+        "name_raw": "Prof. Dr. Ulimann Andrew J."
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Prof. Dr. Ullmann Andrew J."
+      },
+      "reason": "Two readings of the page image agree: \"Prof. Dr. Ullmann Andrew J.\" (OCR: \"Prof. Dr. Ulimann Andrew J.\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4301",
+        "page": 51,
+        "amount": 22345.22,
+        "name_raw": "Dr. Schuhmann, Winfried Rüdigheimer"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dr. Schuhmann, Winfried"
+      },
+      "reason": "Two readings of the page image agree; \"Rüdigheimer\" is the street: \"Dr. Schuhmann, Winfried\" (OCR: \"Dr. Schuhmann, Winfried Rüdigheimer\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 193,
+        "amount": 30464.81,
+        "name_raw": "von Kaiben, Erika"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "von Kalben, Erika"
+      },
+      "reason": "Two readings of the page image agree: \"von Kalben, Erika\" (OCR: \"von Kaiben, Erika\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 367,
+        "amount": 10547.59,
+        "name_raw": "Hoffmann, Heimut"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hoffmann, Helmut"
+      },
+      "reason": "Two readings of the page image agree: \"Hoffmann, Helmut\" (OCR: \"Hoffmann, Heimut\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/12240",
+        "page": 270,
+        "amount": 20200.0,
+        "name_raw": "Haller, Wafgang"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Haller, Wolfgang"
+      },
+      "reason": "Two readings of the page image agree: \"Haller, Wolfgang\" (OCR: \"Haller, Wafgang\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 34,
+        "amount": 16835.0,
+        "name_raw": "Uhi, Markus"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Uhl, Markus"
+      },
+      "reason": "Two readings of the page image agree: \"Uhl, Markus\" (OCR: \"Uhi, Markus\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 182,
+        "amount": 17388.07,
+        "name_raw": "Heere, Geraid"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Heere, Gerald"
+      },
+      "reason": "Two readings of the page image agree: \"Heere, Gerald\" (OCR: \"Heere, Geraid\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 189,
+        "amount": 24018.0,
+        "name_raw": "WinkImann, Tina"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Winklmann, Tina"
+      },
+      "reason": "Two readings of the page image agree: \"Winklmann, Tina\" (OCR: \"WinkImann, Tina\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/12720",
+        "page": 28,
+        "amount": 12480.8,
+        "name_raw": "Waismann, Marion"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Walsmann, Marion"
+      },
+      "reason": "Two readings of the page image agree: \"Walsmann, Marion\" (OCR: \"Waismann, Marion\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/12240",
+        "page": 270,
+        "amount": 13560.0,
+        "name_raw": "Mast, Dr. Wini"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Mast, Dr. Willi"
+      },
+      "reason": "Two readings of the page image agree: \"Mast, Dr. Willi\" (OCR: \"Mast, Dr. Wini\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 119,
+        "amount": 10967.64,
+        "name_raw": "Noichi, Maria"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Noichl, Maria"
+      },
+      "reason": "Two readings of the page image agree: \"Noichl, Maria\" (OCR: \"Noichi, Maria\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 183,
+        "amount": 18414.0,
+        "name_raw": "Hiemeis, Christian"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hierneis, Christian"
+      },
+      "reason": "Two readings of the page image agree: \"Hierneis, Christian\" (OCR: \"Hiemeis, Christian\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 133,
+        "amount": 10412.78,
+        "name_raw": "Braún, Dr. Bemhard"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Braun, Dr. Bernhard"
+      },
+      "reason": "The print is unclear (rn or m, ú or u); the other list rows of this donor (same party and postcode) print \"Braun, Bernhard\" clearly: \"Braun, Dr. Bernhard\" (OCR: \"Braún, Dr. Bemhard\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 185,
+        "amount": 11429.92,
+        "name_raw": "Braun, Dr. Bemhard"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Braun, Dr. Bernhard"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Bernhard\" clearly: \"Braun, Dr. Bernhard\" (OCR: \"Braun, Dr. Bemhard\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 133,
+        "amount": 13852.8,
+        "name_raw": "Dom-Rancke, Angela"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dorn-Rancke, Angela"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Dorn-Rancke\" clearly: \"Dorn-Rancke, Angela\" (OCR: \"Dom-Rancke, Angela\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 186,
+        "amount": 22647.12,
+        "name_raw": "Dom-Rancke, Angela"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dorn-Rancke, Angela"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Dorn-Rancke\" clearly: \"Dorn-Rancke, Angela\" (OCR: \"Dom-Rancke, Angela\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 180,
+        "amount": 22647.12,
+        "name_raw": "Don-Rancke, Angela"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dorn-Rancke, Angela"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Dorn-Rancke\" clearly: \"Dorn-Rancke, Angela\" (OCR: \"Don-Rancke, Angela\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/14930",
+        "page": 185,
+        "amount": 25278.0,
+        "name_raw": "Spailek, Anne-Monika"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Spallek, Anne-Monika"
+      },
+      "reason": "The print is unclear (il or ll); the other list rows of this donor (same party and postcode) print \"Spallek\" clearly: \"Spallek, Anne-Monika\" (OCR: \"Spailek, Anne-Monika\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 15525.0,
+        "name_raw": "Klocke, Amdt"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Klocke, Arndt"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Arndt\" clearly: \"Klocke, Arndt\" (OCR: \"Klocke, Amdt\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 189,
+        "amount": 28057.0,
+        "name_raw": "Klocke, Amdt"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Klocke, Arndt"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Arndt\" clearly: \"Klocke, Arndt\" (OCR: \"Klocke, Amdt\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 183,
+        "amount": 15796.38,
+        "name_raw": "Klocke, Amdt"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Klocke, Arndt"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Arndt\" clearly: \"Klocke, Arndt\" (OCR: \"Klocke, Amdt\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 136,
+        "amount": 11292.0,
+        "name_raw": "Murschel, Bemd"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Murschel, Bernd"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Bernd\" clearly: \"Murschel, Bernd\" (OCR: \"Murschel, Bemd\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 136,
+        "amount": 13683.9,
+        "name_raw": "Sckerl, Hans-Utrich"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Sckerl, Hans-Ulrich"
+      },
+      "reason": "The print is unclear (t or l); the other list rows of this donor (same party and postcode) print \"Hans-Ulrich\" clearly: \"Sckerl, Hans-Ulrich\" (OCR: \"Sckerl, Hans-Utrich\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 88,
+        "amount": 10543.03,
+        "name_raw": "Hagedon, Bettina"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hagedorn, Bettina"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Hagedorn\" clearly: \"Hagedorn, Bettina\" (OCR: \"Hagedon, Bettina\")."
+    },
+    {
+      "match": {
+        "drucksache": "17/8550",
+        "page": 150,
+        "amount": 20021.36,
+        "name_raw": "Heindd, Monika"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Heinold, Monika"
+      },
+      "reason": "The print is unclear (ol or d); the other list rows of this donor (same party and postcode) print \"Heinold\" clearly: \"Heinold, Monika\" (OCR: \"Heindd, Monika\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/1490",
+        "page": 217,
+        "amount": 23480.12,
+        "name_raw": "Wiehie, Wolfgang"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Wiehle, Wolfgang"
+      },
+      "reason": "The print is unclear (i or l); the other list rows of this donor (same party and postcode) print \"Wiehle\" clearly: \"Wiehle, Wolfgang\" (OCR: \"Wiehie, Wolfgang\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10085",
+        "page": 18,
+        "amount": 34322.49,
+        "name_raw": "Jauemig, Dorothea"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Jauernig, Dorothea"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Jauernig\" clearly: \"Jauernig, Dorothea\" (OCR: \"Jauemig, Dorothea\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10085",
+        "page": 18,
+        "amount": 20000.0,
+        "name_raw": "Jauemig, Wemer"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Jauernig, Werner"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Jauernig\" clearly; given name: The print is unclear (rn or m); \"Werner\" is the best reading of two readers (please confirm): \"Jauernig, Werner\" (OCR: \"Jauemig, Wemer\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10084",
+        "page": 18,
+        "amount": 50055.0,
+        "name_raw": "Kai, Müller-Horm"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kai, Müller-Horn"
+      },
+      "reason": "The print is unclear (rn or m); \"Horn\" is the best reading of two readers (please confirm): \"Kai, Müller-Horn\" (OCR: \"Kai, Müller-Horm\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 37,
+        "amount": 13540.0,
+        "name_raw": "Seibeld, Comelia"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Seibeld, Cornelia"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Cornelia\" clearly: \"Seibeld, Cornelia\" (OCR: \"Seibeld, Comelia\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 302,
+        "amount": 22688.0,
+        "name_raw": "Dr. Kem Timm"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Dr. Kern Timm"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Kern\" clearly: \"Dr. Kern Timm\" (OCR: \"Dr. Kem Timm\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 183,
+        "amount": 12025.0,
+        "name_raw": "Kem, Catherine"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kern, Catherine"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Kern\" clearly: \"Kern, Catherine\" (OCR: \"Kem, Catherine\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 186,
+        "amount": 11680.0,
+        "name_raw": "Depamay-Grunenberg, Anna"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Deparnay-Grunenberg, Anna"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Deparnay-Grunenberg\" clearly: \"Deparnay-Grunenberg, Anna\" (OCR: \"Depamay-Grunenberg, Anna\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/10430",
+        "page": 180,
+        "amount": 11700.0,
+        "name_raw": "Depamay-Grunenberg, Anna"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Deparnay-Grunenberg, Anna"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Deparnay-Grunenberg\" clearly: \"Deparnay-Grunenberg, Anna\" (OCR: \"Depamay-Grunenberg, Anna\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/5960",
+        "page": 190,
+        "amount": 14030.0,
+        "name_raw": "Oltmann, Jöm"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Oltmann, Jörn"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Jörn\" clearly: \"Oltmann, Jörn\" (OCR: \"Oltmann, Jöm\")."
+    },
+    {
+      "match": {
+        "drucksache": "20/1490",
+        "page": 215,
+        "amount": 12120.0,
+        "name_raw": "Hemmelgam, Udo"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Hemmelgarn, Udo"
+      },
+      "reason": "The print is unclear (rn or m); the other list rows of this donor (same party and postcode) print \"Hemmelgarn\" clearly: \"Hemmelgarn, Udo\" (OCR: \"Hemmelgam, Udo\")."
+    },
+    {
+      "match": {
+        "drucksache": "21/4185",
+        "page": 17,
+        "name_raw": "Niedecker, Frank Christoph",
+        "amount": 50000.0
+      },
+      "action": "set",
+      "set": {
+        "country": "CH"
+      },
+      "reason": "The page shows a place in Switzerland; the same donor has \"06948 (CH)\" in the 2021 list."
+    },
+    {
+      "action": "add",
+      "row": {
+        "party_label": "Volt",
+        "year": 2023,
+        "section": 1,
+        "layout": "block",
+        "mode": "first",
+        "drucksache": "20/15050",
+        "page": 65,
+        "y": 2420,
+        "name_raw": "Thadaeus Otto",
+        "amount": 250480.0,
+        "plz": "38640",
+        "party": "VOLT"
+      },
+      "reason": "The image of p. 65 shows \"Thadaeus Otto, 38640, 250.480,00 €\"; the parser lost the row (the amount stands between name and address)."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 133,
+        "amount": 16519.16,
+        "name_raw": "Alt, Iręne"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Alt, Irene"
+      },
+      "reason": "The image of p. 133 shows \"Alt, Irene\"; the OCR read a wrong accent (\"Alt, Iręne\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 134,
+        "amount": 11378.55,
+        "name_raw": "Kămpfer, Dr. Ulf"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Kämpfer, Dr. Ulf"
+      },
+      "reason": "The image of p. 134 shows \"Kämpfer, Dr. Ulf\"; the OCR read a wrong accent (\"Kămpfer, Dr. Ulf\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 22030.02,
+        "name_raw": "Kūnast, Renate"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Künast, Renate"
+      },
+      "reason": "The image of p. 135 shows \"Künast, Renate\"; the OCR read a wrong accent (\"Kūnast, Renate\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 135,
+        "amount": 20905.09,
+        "name_raw": "Lindner, Dr. Tobías"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Lindner, Dr. Tobias"
+      },
+      "reason": "The image of p. 135 shows \"Lindner, Dr. Tobias\"; the OCR read a wrong accent (\"Lindner, Dr. Tobías\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/4300",
+        "page": 136,
+        "amount": 10915.52,
+        "name_raw": "Rūße, Norwich"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Rüße, Norwich"
+      },
+      "reason": "The image of p. 136 shows \"Rüße, Norwich\"; the OCR read a wrong accent (\"Rūße, Norwich\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 147,
+        "amount": 13547.28,
+        "name_raw": "Deligóz, Ekin"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Deligöz, Ekin"
+      },
+      "reason": "The image of p. 147 shows \"Deligöz, Ekin\"; the OCR read a wrong accent (\"Deligóz, Ekin\")."
+    },
+    {
+      "match": {
+        "drucksache": "18/7910",
+        "page": 186,
+        "amount": 22260.0,
+        "name_raw": "Zdebel, Hübertus"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Zdebel, Hubertus"
+      },
+      "reason": "The image of p. 186 shows \"Zdebel, Hubertus\"; the OCR read a wrong accent (\"Zdebel, Hübertus\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 165,
+        "amount": 16149.0,
+        "name_raw": "Deligoz, Ekin"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Deligöz, Ekin"
+      },
+      "reason": "The image of p. 165 shows \"Deligöz, Ekin\"; the OCR read a wrong accent (\"Deligoz, Ekin\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 167,
+        "amount": 13378.33,
+        "name_raw": "Mielich, Bārbl"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Mielich, Bärbl"
+      },
+      "reason": "The image of p. 167 shows \"Mielich, Bärbl\"; the OCR read a wrong accent (\"Mielich, Bārbl\")."
+    },
+    {
+      "match": {
+        "drucksache": "19/2300",
+        "page": 168,
+        "amount": 13384.5,
+        "name_raw": "Steinberger, Rosí"
+      },
+      "action": "set",
+      "set": {
+        "name_raw": "Steinberger, Rosi"
+      },
+      "reason": "The image of p. 168 shows \"Steinberger, Rosi\"; the OCR read a wrong accent (\"Steinberger, Rosí\")."
     }
   ]
 }

@@ -10,7 +10,7 @@ import re
 # Legal forms (case-sensitive, they are abbreviations).
 LEGAL_FORM = re.compile(r"""(
     \bGmbH\b|\bgGmbH\b|\bmbH\b|\bm\.\s?b\.\s?H\.|\bAG\b|\bSE\b|\bKG\b|\bKGaA\b|\b[oO]HG\b|\bGbR\b|
-    \bPartG(mbB)?\b|\bPartmbB\b|\bmbB\b|\bUG\b|\beG\b|\bVVaG\b|\bLtd\b\.?|\bLLC\b|\bInc\b\.?|
+    \bPartG(mbB)?\b|\bPartGmbH\b|\bPartmbB\b|\bGMBH\b|\bmbB\b|\bUG\b|\beG\b|\bVVaG\b|\bLtd\b\.?|\bLLC\b|\bInc\b\.?|
     \bS\.\s?A\.|\bN\.\s?V\.|\bB\.\s?V\.|\bA/S\b|\bS\.à\s?r\.l\.|\bplc\b|
     \be\.\s?V\b\.?|\be\.\s?G\b\.?|\ba\.\s?G\b\.?|\bKöR\b
 )""", re.X)
@@ -21,7 +21,7 @@ ORG_WORD = re.compile(r"""(
     rückversicherung|\bpartei\b|fraktion|gewerkschaft|handwerkskammer|handelskammer|ärztekammer|\bkammer\b|
     akademie|institut\b|werke?\b|industrie|beteiligung|verwaltung|immobilien|\binvest|capital\b|\btrust\b|
     management\b|consulting|logistik|pharma|klinik|kreisverband|landesverband|ortsverband|förderverein|
-    freundeskreis|komitee|kulturministeriet|sydslesvig|rechtsanwälte|steuerberat|wirtschaftsprüf|ingenieure\b|
+    freundeskreis|komitee|ministeriet\b|ministerium\b|sydslesvig|rechtsanwälte|steuerberat|wirtschaftsprüf|ingenieure\b|
     \bpartner\b|anlagenbau|baubetreuung|gaststätte|gasthof|brauerei|apotheke\b|autohaus|niederlassung|\bfirma\b|
     \bmunich re\b|\bbmw\b|family office
 )""", re.X | re.I)

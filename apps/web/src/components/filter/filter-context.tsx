@@ -231,6 +231,71 @@ const areArraysEqual = <T,>(a: T[] | null, b: T[] | null): boolean => {
   return b.every((x) => setA.has(x));
 };
 
+const BASE_DONATION_TYPES: DonationType[] = [
+  DonationType.Money,
+  DonationType.MembershipFee,
+  DonationType.JoiningFee,
+  DonationType.PropertyOrService,
+  DonationType.PublicFunds,
+  DonationType.DonationsAndFees,
+];
+
+const BASE_DONOR_TYPES: DonorType[] = [
+  DonorType.Other,
+  DonorType.Individual,
+  DonorType.Company,
+  DonorType.TradeUnion,
+  DonorType.PublicFund,
+  DonorType.UnincorporatedAssociation,
+  DonorType.RegisteredPoliticalParty,
+  DonorType.Trust,
+  DonorType.FriendlySociety,
+  DonorType.LimitedLiabilityPartnership,
+  DonorType.BuildingSociety,
+  DonorType.NonProfitLegalEntity,
+  DonorType.AnonymizedDonor,
+];
+
+export const computeFilterBounds = (
+  donations: readonly Donation[],
+  countryParties: Party[],
+  minYear: number,
+  maxYear: number,
+): FilterBounds => {
+  const presentPartyIds = new Set<ReceiverId>();
+  const presentDonationTypes = new Set<DonationType>();
+  const presentDonorTypes = new Set<DonorType>();
+
+  for (let i = 0; i < donations.length; i++) {
+    const d = donations[i];
+    presentPartyIds.add(d[DonationField.Receiver]);
+    // The type filter below reads a missing type as money, so count it as money here too
+    presentDonationTypes.add(
+      d[DonationField.DonationType] ?? DonationType.Money,
+    );
+    if (d[DonationField.DonorType] !== undefined) {
+      presentDonorTypes.add(d[DonationField.DonorType]!);
+    }
+  }
+
+  return {
+    minYear,
+    maxYear,
+    availableParties:
+      donations.length > 0
+        ? countryParties.filter((p) => presentPartyIds.has(p[PartyField.Id]))
+        : countryParties,
+    availableDonationTypes:
+      donations.length > 0
+        ? BASE_DONATION_TYPES.filter((t) => presentDonationTypes.has(t))
+        : BASE_DONATION_TYPES,
+    availableDonorTypes:
+      donations.length > 0
+        ? BASE_DONOR_TYPES.filter((t) => presentDonorTypes.has(t))
+        : BASE_DONOR_TYPES,
+  };
+};
+
 export const FilterProvider = ({
   donations: initialDonations = [],
   accentColor = BRAND_COLOR,
@@ -361,63 +426,10 @@ export const FilterProvider = ({
   }, [clampedFrom, clampedTo]);
 
   // Dynamic bounds
-  const bounds = useMemo<FilterBounds>(() => {
-    const presentPartyIds = new Set<ReceiverId>();
-    const presentDonationTypes = new Set<DonationType>();
-    const presentDonorTypes = new Set<DonorType>();
-
-    for (let i = 0; i < donations.length; i++) {
-      const d = donations[i];
-      presentPartyIds.add(d[DonationField.Receiver]);
-      if (d[DonationField.DonationType] !== undefined) {
-        presentDonationTypes.add(d[DonationField.DonationType]!);
-      }
-      if (d[DonationField.DonorType] !== undefined) {
-        presentDonorTypes.add(d[DonationField.DonorType]!);
-      }
-    }
-
-    const baseDonationTypes = [
-      DonationType.Money,
-      DonationType.MembershipFee,
-      DonationType.JoiningFee,
-      DonationType.PropertyOrService,
-      DonationType.PublicFunds,
-    ];
-
-    const baseDonorTypes = [
-      DonorType.Other,
-      DonorType.Individual,
-      DonorType.Company,
-      DonorType.TradeUnion,
-      DonorType.PublicFund,
-      DonorType.UnincorporatedAssociation,
-      DonorType.RegisteredPoliticalParty,
-      DonorType.Trust,
-      DonorType.FriendlySociety,
-      DonorType.LimitedLiabilityPartnership,
-      DonorType.BuildingSociety,
-      DonorType.NonProfitLegalEntity,
-      DonorType.AnonymizedDonor,
-    ];
-
-    return {
-      minYear,
-      maxYear,
-      availableParties:
-        donations.length > 0
-          ? countryParties.filter((p) => presentPartyIds.has(p[PartyField.Id]))
-          : countryParties,
-      availableDonationTypes:
-        donations.length > 0
-          ? baseDonationTypes.filter((t) => presentDonationTypes.has(t))
-          : baseDonationTypes,
-      availableDonorTypes:
-        donations.length > 0
-          ? baseDonorTypes.filter((t) => presentDonorTypes.has(t))
-          : baseDonorTypes,
-    };
-  }, [minYear, maxYear, countryParties, donations]);
+  const bounds = useMemo<FilterBounds>(
+    () => computeFilterBounds(donations, countryParties, minYear, maxYear),
+    [minYear, maxYear, countryParties, donations],
+  );
 
   const activePartyIds = useMemo(() => {
     if (!parsedFilters.parties) {

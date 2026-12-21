@@ -7,6 +7,7 @@ import type {
 import {
   AddressField,
   DonationField,
+  DonationType,
 } from "@donationwatch/core/types/donation";
 import fs from "fs/promises";
 
@@ -17,10 +18,13 @@ import { zipToBundesland } from "./address";
 /**
  * One row of an annual donor list (§ 25 Abs. 3 PartG, "Rechenschaftsbericht").
  * Written by pdf-extractor/rb_export.py to `.donations-cache/annual-list-<year>.json`.
- * Only legal entities: they cannot be party members, so their annual total is donations only.
+ * A legal entity cannot be a party member, so its annual total is donations only.
+ * The total of a natural person (`kind: "person"`) also holds member and mandate
+ * holder fees, which the reports do not separate.
  */
 export interface AnnualListRow {
   party: string;
+  kind?: "person";
   name: string;
   printedName?: string;
   amount: number;
@@ -145,6 +149,11 @@ export const annualListRemainders = ({
       donorKey(row.name, annualListAddress(row)),
     );
     const entry = totals.get(k) ?? { receiver, rows: [], amount: 0 };
+    if (entry.rows.length > 0 && entry.rows[0].kind !== row.kind) {
+      throw new Error(
+        `Annual list ${year}: "${row.name}" (${row.party}) has rows of a person and of a company under one donor key`,
+      );
+    }
     entry.rows.push(row);
     entry.amount += row.amount;
     totals.set(k, entry);
@@ -196,6 +205,9 @@ export const annualListRemainders = ({
       [DonationField.DonorName]: first.name,
       [DonationField.Address]: annualListAddress(first),
       [DonationField.Date]: year,
+      ...(first.kind === "person"
+        ? { [DonationField.DonationType]: DonationType.DonationsAndFees }
+        : undefined),
     });
   }
   return result;

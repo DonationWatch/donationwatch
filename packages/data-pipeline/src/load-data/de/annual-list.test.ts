@@ -3,6 +3,7 @@ import type { ReceiverId } from "@donationwatch/core/types/donation";
 import {
   AddressField,
   DonationField,
+  DonationType,
 } from "@donationwatch/core/types/donation";
 import { normalizeName } from "@donationwatch/core/utils/entity-id";
 import { expect, test } from "vitest";
@@ -158,4 +159,31 @@ test("derives the federal state from a German postcode and keeps only the countr
   expect(annualListAddress({ country: "DK" })).toEqual({
     [AddressField.Country]: "DK",
   });
+});
+
+test("gives a person row the donation type for donations and fees, and a company row none", () => {
+  const { donations } = remainders(
+    [
+      row({ kind: "person", name: "Erika Mustermann", amount: 12_000 }),
+      row({}),
+    ],
+    [notice("Erika Mustermann", 2_000)],
+  );
+
+  expect(
+    donations.map((d) => [
+      d[DonationField.DonorName],
+      d[DonationField.Amount],
+      d[DonationField.DonationType],
+    ]),
+  ).toEqual([
+    ["Erika Mustermann", 10_000, DonationType.DonationsAndFees],
+    ["Example GmbH", 20_000, undefined],
+  ]);
+});
+
+test("throws when a person and a company share one donor key", () => {
+  expect(() =>
+    remainders([row({ kind: "person", name: "Example GmbH" }), row({})], []),
+  ).toThrow(/a person and of a company/);
 });

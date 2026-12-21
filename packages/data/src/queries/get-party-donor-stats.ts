@@ -123,7 +123,10 @@ export interface PartyDonorStatsOptions {
   /** Year that counts as still in progress; defaults to the year of `now`. */
   currentYear?: string;
   /** Adds the election cycle headline when the country publishes full dates. */
-  country?: Pick<CountryConfig, "markers" | "minYear" | "features">;
+  country?: Pick<
+    CountryConfig,
+    "markers" | "minYear" | "features" | "preliminaryDataSince"
+  >;
   /** Name-keyed donor interests; adds the interests summary when the country has them. */
   donorInterests?: DonorInterestMap;
 }
@@ -236,7 +239,7 @@ export const computePartyDonorStats = (
     computeDonorConcentration(partyDonations),
   );
   const churn = summarizeDonorChurn(
-    computeDonorChurn(partyDonations, thisYear),
+    computeDonorChurn(partyDonations, thisYear, country?.preliminaryDataSince),
   );
   const cycleSummary =
     country && hasFeature(country, Features.Date)

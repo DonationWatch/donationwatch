@@ -139,10 +139,11 @@ class FakeDataLoader extends DataLoader {
 
     // Create fake donations
     const knownPartyRequirements = countryConfig.knownPartyRequirements;
+    // at least 100, so the e2e tests have enough donors per party
     const donationsPerParty =
       knownPartyRequirements?.count === -1
         ? 100
-        : (knownPartyRequirements?.count ?? 100);
+        : Math.max(100, knownPartyRequirements?.count ?? 100);
 
     const minAmount = countryConfig.minPublicDonationAmount + 1;
     const amountPerDonation =

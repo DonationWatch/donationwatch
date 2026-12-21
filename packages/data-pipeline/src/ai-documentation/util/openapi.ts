@@ -394,6 +394,10 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
               DonationType.PublicFunds,
               "PublicFunds (State subsidies, e.g. Short Money)",
             ],
+            [
+              DonationType.DonationsAndFees,
+              "DonationsAndFees (Combined donations, membership fees and mandate-holder payments)",
+            ],
           ]),
         },
 
@@ -548,7 +552,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
             [DonationField.DonationType]: {
               $ref: "#/components/schemas/DonationType",
               description:
-                "DonationType: See DonationType enum (0=Money [default when omitted], 1=MembershipFee, 2=JoiningFee, 3=PropertyOrService, 4=PublicFunds)",
+                "DonationType: See DonationType enum (0=Money [default when omitted], 1=MembershipFee, 2=JoiningFee, 3=PropertyOrService, 4=PublicFunds, 5=DonationsAndFees)",
             },
             [DonationField.Amount]: {
               type: "number",

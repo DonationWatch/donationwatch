@@ -4,7 +4,7 @@ import type { Party } from "@donationwatch/core/types/party";
 import type { DonorConcentrationSummary } from "@donationwatch/core/utils/donor-insights";
 
 import { PartyField } from "@donationwatch/core/types/party";
-import { Features, hasFeature } from "@donationwatch/core/utils/features";
+import { mayHaveStateFunding } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatNumber,
@@ -23,7 +23,7 @@ export const PartyDonorConcentrationIntro = ({ party }: { party: Party }) => {
   const country = useRequiredCountryConfig();
   const browserBasedLocale = useBrowserBasedLocale();
   const t = useTranslations("party.donor_concentration");
-  const key = hasFeature(country, Features.DonationType)
+  const key = mayHaveStateFunding(country)
     ? "intro_without_public_funds"
     : "intro";
   return (

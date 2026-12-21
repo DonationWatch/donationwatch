@@ -24,9 +24,16 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       Features.Date |
       Features.Donors |
       Features.DonorInterests |
-      Features.ElectionResults,
+      Features.ElectionResults |
+      Features.DonationType,
     // § 25 Abs. 3 PartG: the annual donor lists name every donor above 10,000 € a year.
     minPublicDonationAmount: 10_000,
+    // The annual lists name many small parties with one or two donors; skip parties
+    // with fewer than 10 donations unless they received at least 150,000 €
+    knownPartyRequirements: {
+      count: 10,
+      sum: 150_000,
+    },
     currency: "EUR",
     source: {
       name: "Deutscher Bundestag",

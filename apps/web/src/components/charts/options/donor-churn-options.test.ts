@@ -188,4 +188,47 @@ describe("buildDonorChurnOption", () => {
     ).formatter;
     expect(formatter({ dataIndex: 2 })).toContain("Net change: 0");
   });
+
+  it("hatches lost bars and excludes preliminary years from complete summary stats", () => {
+    const rows = computeDonorChurn(
+      [
+        donation("1", "A", "2023-01-01"),
+        donation("2", "A", "2024-01-01"),
+        donation("3", "B", "2024-02-01"),
+        donation("4", "C", "2025-01-01"),
+        donation("5", "C", "2026-01-01"),
+      ],
+      "2026",
+      "2025",
+    );
+
+    expect(rows.map((r) => [r.year, r.isPartial, r.isInProgress])).toEqual([
+      ["2023", false, false],
+      ["2024", false, false],
+      ["2025", true, false],
+      ["2026", true, true],
+    ]);
+
+    const summary = summarizeDonorChurn(rows);
+    expect(summary?.lastComplete?.year).toBe("2024");
+    expect(summary?.partialYear).toBe("2026");
+
+    const option = buildDonorChurnOption({
+      rows,
+      colors: COLORS,
+      labels: LABELS,
+      backgroundColor: "#fff",
+      locale: TEST_LOCALE,
+      country: TEST_COUNTRY,
+      isMobile: false,
+    });
+    const lostData = (option.series as BarSeriesOption[])[3].data as {
+      value: number | null;
+      itemStyle?: { decal?: unknown };
+    }[];
+
+    expect(lostData[1].itemStyle).toBeUndefined();
+    expect(lostData[2].itemStyle?.decal).toBeDefined();
+    expect(lostData[3].itemStyle?.decal).toBeDefined();
+  });
 });

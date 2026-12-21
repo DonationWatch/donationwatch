@@ -1,5 +1,8 @@
 import type { CountryConfig } from "../types/country-config";
 
+import { DonationType } from "../types/donation";
+import { DonorType } from "../types/donor";
+
 export const enum Features {
   // default value, no special features supported
   None = 0,
@@ -28,4 +31,23 @@ export const hasFeature = (
   feature: Features,
 ): boolean => {
   return (country.features & feature) === feature;
+};
+
+/**
+ * True when the donations of a country can hold state funding, which the donor
+ * charts leave out (their texts then say "excluding state funding").
+ * `usedDonationTypes` and `usedDonorTypes` come from the loaded data.
+ */
+export const mayHaveStateFunding = (
+  country: Pick<
+    CountryConfig,
+    "features" | "usedDonationTypes" | "usedDonorTypes"
+  >,
+): boolean => {
+  if (!hasFeature(country, Features.DonationType)) return false;
+  if (!country.usedDonationTypes) return true;
+  return (
+    country.usedDonationTypes.includes(DonationType.PublicFunds) ||
+    (country.usedDonorTypes?.includes(DonorType.PublicFund) ?? false)
+  );
 };
