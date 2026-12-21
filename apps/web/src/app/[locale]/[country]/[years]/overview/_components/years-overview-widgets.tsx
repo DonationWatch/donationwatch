@@ -304,6 +304,7 @@ export const YearsOverviewElectionResults = ({
               election: election.name,
             })}
             subtitle={t("overview.election_results.chart_subtitle", {
+              minSum,
               years: yearsRange,
               election: election.name,
             })}

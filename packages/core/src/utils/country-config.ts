@@ -312,7 +312,8 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
       Features.ExternalDonationIds |
       Features.DonationType |
       Features.DonorRegistrationNumber |
-      Features.DonorInterests,
+      Features.DonorInterests |
+      Features.ElectionResults,
     minPublicDonationAmount: 1000,
     knownPartyRequirements: {
       sum: 10_000,

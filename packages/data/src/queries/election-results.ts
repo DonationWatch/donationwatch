@@ -8,6 +8,8 @@ const COUNTRY_ELECTION_RESULTS_LOADERS: Partial<
 > = {
   [TrackedCountry.germany]: () =>
     import("@donationwatch/data/countries/germany/election-results"),
+  [TrackedCountry.unitedkingdom]: () =>
+    import("@donationwatch/data/countries/unitedkingdom/election-results"),
 };
 
 /**

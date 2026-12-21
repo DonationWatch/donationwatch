@@ -4,6 +4,10 @@ import type {
   PartyElectionResult,
 } from "../types/election-results";
 
+/** Share of `part` in `total` as a percentage with one decimal place. */
+export const sharePercent = (part: number, total: number): number =>
+  Math.round((part / total) * 1000) / 10;
+
 /** Finds the official election record for a given calendar year. */
 export function findElectionForYear(
   data: CountryElectionResults | undefined,
