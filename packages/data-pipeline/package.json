@@ -20,7 +20,7 @@
     "og-images:countries": "tsx src/social-images/cli-generate-images.ts",
     "og-images:preview": "tsx src/social-images/preview-og-images.ts",
     "test:unit": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "upload:images": "tsx src/social-images/upload.ts",
     "us:discover-pacs": "tsx src/load-data/us/discover-unmapped-pacs.ts"
   },

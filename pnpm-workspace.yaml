@@ -5,7 +5,8 @@ packages:
 # Supply-chain guard: only resolve versions published at least 7 days ago (minutes).
 minimumReleaseAge: 10080
 # Exact versions taken before they reached 7 days (2026-12-12 dependency update).
-# Each entry matures by 2026-12-19; remove the list after that date.
+# Each entry matures by 2026-12-19, except the oxfmt, oxlint and tsrs entries
+# (2026-12-21 update), which mature by 2026-12-25. Remove the list after that date.
 minimumReleaseAgeExclude:
   - "@cloudflare/vitest-plugin@1.11.3"
   - "@cloudflare/workerd-*@1.20261208.1"
@@ -37,14 +38,14 @@ minimumReleaseAgeExclude:
   - "@next/*@16.5.1"
   - "@opennextjs/aws@4.3.0"
   - "@opennextjs/cloudflare@1.21.0"
-  - "@oxfmt/*@0.82.0"
-  - "@oxlint/*@1.97.0"
+  - "@oxfmt/*@0.83.0"
+  - "@oxlint/*@1.98.0"
   - "@playwright/test@1.66.0"
   - "@tanstack/query-core@5.108.7"
   - "@tanstack/react-query@5.108.7"
   - "@tanstack/react-virtual@3.14.34"
   - "@tanstack/virtual-core@3.20.0"
-  - "@tsrs/*@7.1.0-rc.3"
+  - "@tsrs/*@7.1.0"
   - "@turbo/*@2.11.14"
   - "@types/node@24.19.5"
   - "evlog@2.40.1"
@@ -53,12 +54,12 @@ minimumReleaseAgeExclude:
   - "miniflare@5.20261208.1"
   - "next-intl@4.17.2"
   - "next@16.5.1"
-  - "oxfmt@0.82.0"
-  - "oxlint@1.97.0"
+  - "oxfmt@0.83.0"
+  - "oxlint@1.98.0"
   - "playwright-core@1.66.0"
   - "playwright@1.66.0"
   - "postcss@8.5.35"
-  - "tsrs@7.1.0-rc.3"
+  - "tsrs@7.1.0"
   - "turbo@2.11.14"
   - "use-intl@4.16.2"
   - "vite@8.4.2"

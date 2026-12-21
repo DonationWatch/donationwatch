@@ -1,6 +1,6 @@
 # CODING_STANDARDS.md
 
-Judgement-call standards for writing and reviewing UI copy, i18n strings, page layouts, shared components, and tests. Mechanical checks (`oxfmt`, `oxlint`, `tsc`, `test:i18n`) already enforce formatting, imports, package boundaries, types, and translation key parity. To read a page's server HTML as a crawler without JavaScript does, run `pnpm ssr:check <path-or-url>`.
+Judgement-call standards for writing and reviewing UI copy, i18n strings, page layouts, shared components, and tests. Mechanical checks (`oxfmt`, `oxlint`, `tsrs`, `test:i18n`) already enforce formatting, imports, package boundaries, types, and translation key parity. To read a page's server HTML as a crawler without JavaScript does, run `pnpm ssr:check <path-or-url>`.
 
 ## Editorial & Copy
 

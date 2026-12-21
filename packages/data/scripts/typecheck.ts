@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 /**
- * Runs `tsc --noEmit` and, when it fails on a generated country module that
+ * Runs `tsrs --noEmit` and, when it fails on a generated country module that
  * is missing, names the command that writes it. The modules under
  * `src/countries/` are gitignored pipeline output, so a checkout whose data
  * predates a new dataset fails with a bare TS2307.
@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 const MISSING_COUNTRY_MODULE =
   /TS2307: Cannot find module '@donationwatch\/data\/countries\/([a-z]+)\/[^']+'/g;
 
-const result = spawnSync("tsc", ["--noEmit", "--pretty", "false"], {
+const result = spawnSync("tsrs", ["--noEmit", "--pretty", "false"], {
   encoding: "utf8",
   shell: process.platform === "win32",
 });

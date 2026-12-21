@@ -51,7 +51,7 @@
     "test:unit": "turbo run test:unit",
     "test:unit:fake": "FAKE=true turbo run test:unit",
     "test:unit:watch": "turbo watch test:unit",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck && tsrs --noEmit"
   },
   "devDependencies": {
     "@google/design.md": "0.5.0",
@@ -60,9 +60,9 @@
     "@vitest/coverage-v8": "^5.1.2",
     "eslint-plugin-playwright": "^2.12.2",
     "husky": "^9.1.7",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "tsrs": "7.1.0-rc.3",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "tsrs": "7.1.0",
     "turbo": "^2.11.14",
     "typescript": "catalog:",
     "vite": "catalog:",
