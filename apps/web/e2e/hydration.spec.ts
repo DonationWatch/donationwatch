@@ -3,6 +3,7 @@ import { expect } from "@playwright/test";
 
 import { compareSectionTexts } from "../scripts/compare-section-texts";
 import {
+  SECTION_SELECTOR,
   readSectionTexts,
   waitForSectionsLoaded,
 } from "../scripts/read-section-texts";
@@ -76,6 +77,11 @@ test.describe("Section text before and after hydration", () => {
       }
 
       await page.goto(url);
+      // The route's loading state has no sections, so waitForSectionsLoaded would pass too early
+      await page
+        .locator(SECTION_SELECTOR)
+        .first()
+        .waitFor({ state: "attached", timeout: 30_000 });
       // Compare the text after the donations have loaded, not the stored stats
       await waitForSectionsLoaded(page, 30_000);
       const hydrated = await readSectionTexts(page);
