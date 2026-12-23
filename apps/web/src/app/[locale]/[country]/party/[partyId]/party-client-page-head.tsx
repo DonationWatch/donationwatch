@@ -112,7 +112,12 @@ export const PartyClientPageHead = ({
           <p className="text-muted-foreground mb-2">{t("years.title")}</p>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-semibold sm:text-4xl" id="hero-label">
-              {party[PartyField.Short]}
+              {t(
+                hasFeature(countryConfig, Features.Donors)
+                  ? "party.heading"
+                  : "party.heading_total",
+                { party: party[PartyField.Short] },
+              )}
             </h1>
             {party[PartyField.Abbr] &&
             party[PartyField.Abbr] !== party[PartyField.Short] ? (

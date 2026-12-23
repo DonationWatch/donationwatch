@@ -433,6 +433,8 @@
     "description": "See kuhjatud tulpdiagramm kujutab iga-aastaseid annetuste andmeid mitmele poliitilisele parteile. X-telg näitab aastaid, Y-telg annetuste summasid ning iga tulp on värvide kaupa jaotatud, et kuvada üksikute parteide panused, võimaldades hõlpsalt võrrelda annetusi nii aasta jooksul kui ka aastate vahel."
   },
   "party": {
+    "heading": "{party}: annetajad ja rahastamine",
+    "heading_total": "{party}: annetused ja rahastamine",
     "donors": {
       "title": "{party} doonorid",
       "title_total": "Annetused erakonnale {party}",

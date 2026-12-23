@@ -423,6 +423,8 @@
     "description": "This stacked bar chart illustrates annual donation data for multiple political parties. The x-axis shows years, the y-axis represents donation sums, and each bar is segmented by color to display individual party contributions, allowing for easy comparison of party donations within and across years."
   },
   "party": {
+    "heading": "{party} donors and funding",
+    "heading_total": "{party} donations and funding",
     "donors": {
       "title": "Donors for {party}",
       "title_total": "Donations to {party}",

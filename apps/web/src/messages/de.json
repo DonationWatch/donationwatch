@@ -72,7 +72,7 @@
       "origin": "Geografische Übersicht der Parteispenden: {country}, {year}"
     },
     "party": {
-      "donors": "{party} Spenderliste – {sum} ({country})",
+      "donors": "{party}: Spendenliste & Spenderliste – {sum} ({country})",
       "funding": "{party}: Spenden & Finanzierung – {sum} ({country})",
       "changes": "Aktuelle Änderungen der {party}-Spenden ({country})",
       "timeline": "{party}: Spendenentwicklung & Finanzierungshistorie ({country})",
@@ -433,6 +433,8 @@
     "description": "Dieses gestapelte Balkendiagramm zeigt die jährlichen Spendendaten für mehrere politische Parteien. Die x-Achse zeigt die Jahre, die y-Achse stellt die Spendensummen dar, und jeder Balken ist farblich segmentiert, um die Beiträge der einzelnen Parteien zu veranschaulichen und den Vergleich von Parteispenden innerhalb und zwischen Jahren zu erleichtern."
   },
   "party": {
+    "heading": "{party}: Spenden und Spender",
+    "heading_total": "{party}: Spenden und Finanzierung",
     "donors": {
       "title": "Spender für {party}",
       "title_total": "Spenden an {party}",

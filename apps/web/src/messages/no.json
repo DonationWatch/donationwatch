@@ -433,6 +433,8 @@
     "description": "Dette stablede stolpediagrammet viser årlige donasjonsdata for flere politiske partier. X-aksen viser år, Y-aksen representerer donasjonssummer, og hver stolpe er delt inn i fargede segmenter som viser bidragene fra de enkelte partiene, noe som gjør det enkelt å sammenligne donasjoner både innenfor og mellom år."
   },
   "party": {
+    "heading": "{party}: givere og finansiering",
+    "heading_total": "{party}: donasjoner og finansiering",
     "donors": {
       "title": "Givere til {party}",
       "title_total": "Donasjoner til {party}",

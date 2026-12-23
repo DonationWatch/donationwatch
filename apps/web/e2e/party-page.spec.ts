@@ -178,7 +178,9 @@ test.describe("Party page", () => {
 
     await test.step("concentration and churn are left out where donors are not named", async () => {
       await page.goto(`${baseURL}/sweden/party/2/donors`);
-      await expect(partyPage.pageTitle).toBeVisible();
+      await expect(partyPage.pageTitle).toHaveText(
+        "Socialdemokraterna donations and funding",
+      );
       await expect(partyPage.donorConcentration).toHaveCount(0);
       await expect(partyPage.donorChurn).toHaveCount(0);
     });

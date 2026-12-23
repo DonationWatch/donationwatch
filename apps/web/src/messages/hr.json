@@ -433,6 +433,8 @@
     "description": "Ovaj složeni stupčasti grafikon prikazuje godišnje podatke o donacijama za više političkih stranaka. X-os pokazuje godine, Y-os predstavlja iznose donacija, a svaki je stupac podijeljen bojama koje prikazuju doprinose pojedinih stranaka, što omogućuje jednostavnu usporedbu donacija unutar i između godina."
   },
   "party": {
+    "heading": "{party}: donatori i financiranje",
+    "heading_total": "{party}: donacije i financiranje",
     "donors": {
       "title": "Donatori za {party}",
       "title_total": "Donacije za {party}",

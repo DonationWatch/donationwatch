@@ -423,6 +423,8 @@
     "description": "Este gráfico de barras empilhadas mostra os dados anuais de doações para diversos partidos políticos. O eixo x apresenta os anos, o eixo y representa a soma das doações e cada barra é segmentada por cor para exibir as contribuições de cada partido, facilitando a comparação dentro de cada ano e entre anos."
   },
   "party": {
+    "heading": "{party}: doadores e financiamento",
+    "heading_total": "{party}: doações e financiamento",
     "donors": {
       "title": "Doadores de {party}",
       "title_total": "Doações para {party}",

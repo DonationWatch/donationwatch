@@ -65,6 +65,8 @@ test.describe("Search", () => {
     });
 
     await dialog.partyResults.first().click();
-    await expect(partyPage.partyName).toHaveText("Die BASIS");
+    await expect(partyPage.partyName).toHaveText(
+      "Die BASIS donors and funding",
+    );
   });
 });

@@ -433,6 +433,8 @@
     "description": "Deze gestapelde staafdiagram toont jaarlijkse donatiegegevens voor meerdere politieke partijen. De x-as toont de jaren, de y-as geeft de donatiebedragen weer, en elke staaf is in kleursegmenten verdeeld om de bijdragen van individuele partijen weer te geven, zodat vergelijkingen binnen en tussen jaren gemakkelijk zijn."
   },
   "party": {
+    "heading": "{party}: donateurs en financiering",
+    "heading_total": "{party}: donaties en financiering",
     "donors": {
       "title": "Donateur voor {party}",
       "title_total": "Donaties aan {party}",

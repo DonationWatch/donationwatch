@@ -433,6 +433,8 @@
     "description": "Tento skládaný sloupcový graf znázorňuje roční data o darech pro různé politické strany. Osa x zobrazuje roky, osa y představuje částky darů a každý sloupec je rozdělen barvami, které ukazují příspěvky jednotlivých stran, což umožňuje snadné srovnání darů mezi stranami i napříč roky."
   },
   "party": {
+    "heading": "{party}: dárci a financování",
+    "heading_total": "{party}: dary a financování",
     "donors": {
       "title": "Dárci pro {party}",
       "title_total": "Dary pro {party}",

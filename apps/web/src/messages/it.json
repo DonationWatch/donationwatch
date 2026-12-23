@@ -423,6 +423,8 @@
     "description": "Questo grafico a barre impilate mostra i dati annuali delle donazioni per più partiti politici. L'asse x indica gli anni, l'asse y rappresenta gli importi totali e ogni barra è suddivisa per colore in base ai singoli partiti, consentendo un confronto immediato dentro e tra gli anni."
   },
   "party": {
+    "heading": "{party}: donatori e finanziamenti",
+    "heading_total": "{party}: donazioni e finanziamenti",
     "donors": {
       "title": "Donatori di {party}",
       "title_total": "Donazioni a {party}",

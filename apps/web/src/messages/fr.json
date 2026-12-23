@@ -423,6 +423,8 @@
     "description": "Ce graphique illustre les données annuelles. L'axe X montre les années et l'axe Y les sommes, permettant de comparer l'évolution du financement entre les partis."
   },
   "party": {
+    "heading": "{party} : financement et donateurs",
+    "heading_total": "{party} : financement et dons",
     "donors": {
       "title": "Donateurs de {party}",
       "title_total": "Dons reçus par {party}",

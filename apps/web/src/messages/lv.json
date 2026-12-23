@@ -433,6 +433,8 @@
     "description": "Šajā sakrautajā stabiņu diagrammā attēloti vairāku politisko partiju gada ziedojumu dati. X ass parāda gadus, Y ass — ziedojumu summas, un katrs stabiņš ir sadalīts krāsu segmentos, kas attēlo atsevišķu partiju ieguldījumus, ļaujot viegli salīdzināt partiju ziedojumus dažādos gados."
   },
   "party": {
+    "heading": "{party}: ziedotāji un finansējums",
+    "heading_total": "{party}: ziedojumi un finansējums",
     "donors": {
       "title": "Ziedotāji {party}",
       "title_total": "Ziedojumi partijai {party}",
