@@ -55,6 +55,10 @@ Some official government websites change their URLs frequently (e.g., yearly), w
 2.  If the URL has changed, find the `loadYearDataToCache` method in the corresponding loader.
 3.  Update the `url` variable or the URL construction logic to match the new source location.
 
+The IT, EU and NL loaders read their file links from the source page on every run, because each new version of a file gets a new URL. If one of them fails with "the page layout may have changed", fix the link pattern in the loader (IT) or its `source-files.ts` (EU, NL) and refresh the saved page under `__fixtures__/` (EU, NL) or the inline test HTML (IT). NL reads one document page per year, so a new year needs a new entry in `documentPages`. The `yearFiles` in the EU and NL loaders are only a fallback for past years that the page no longer lists.
+
+The NL loader also checks every sheet from 2025 on against the per-party totals in the sheet itself (`nl/party-totals.ts`) and fails when the extracted donations do not add up, so `packages/data/tests/party-sums.test.ts` pins only the closed NL years. The EU tables of running years ship no totals, so their expected sums in that test are still updated by hand.
+
 #### Testing Your Changes
 
 To test data loader changes, you need to run the ingestion pipeline:

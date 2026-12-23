@@ -10,7 +10,6 @@ import {
   DonationField,
 } from "@donationwatch/core/types/donation";
 /* eslint-disable @typescript-eslint/no-unused-vars,@typescript-eslint/no-explicit-any */
-import fs from "fs/promises";
 import { parse } from "node-xlsx";
 import path from "path";
 
@@ -18,10 +17,16 @@ import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
-import { exists, trimRow } from "../util";
+import { downloadToFile, exists, trimRow } from "../util";
 import { donorMeta } from "./donor-meta";
 import { fromPdfDonations } from "./from-pdf-donations";
 import { inspectEuDonorRegistrationNumber } from "./registration-numbers";
+import {
+  extractTableUrls,
+  resolveYearTableUrls,
+  SOURCE_PAGE_URL,
+  type YearTableUrls,
+} from "./source-files";
 
 const FETCH_HEADERS = {
   "user-agent":
@@ -788,7 +793,9 @@ export class EuLoader extends DataLoader {
     return [];
   }
 
-  yearFiles: Record<string, { parties?: string; foundations?: string }> = {
+  // Fallback for years whose tables the source page no longer lists. The
+  // current tables are read from the page, see `loadTableUrls`.
+  yearFiles: Record<string, YearTableUrls> = {
     "2021": {
       parties:
         "https://www.appf.europa.eu/telastatic/cmsdata/297619/PARTIES%20Contributions%20and%20donations%20related%20to%20financial%20year%202021_Redacted.xlsx",
@@ -805,7 +812,7 @@ export class EuLoader extends DataLoader {
       parties:
         "https://www.appf.europa.eu/telastatic/cmsdata/302877/2023%20PARTIES%20Contributions%20and%20Donations_redacted.xlsx",
       foundations:
-        "https://www.appf.europa.eu/telastatic/cmsdata/302879/2023%20FOUNDATIONS%20Contributions%20and%20Donations_redacted.xlsx",
+        "https://www.appf.europa.eu/telastatic/cmsdata/313027/2023_FOUNDATIONS_Contributions_and_Donations_redacted.xlsx",
     },
     "2024": {
       parties:
@@ -823,7 +830,7 @@ export class EuLoader extends DataLoader {
       parties:
         "https://www.appf.europa.eu/telastatic/cmsdata/311350/2026_PARTIES_Donations-table_2026-10-19.xlsx",
       foundations:
-        "https://www.appf.europa.eu/telastatic/cmsdata/314278/2026_FOUNDATIONS_Donations_table_2026-12-15.xlsx",
+        "https://www.appf.europa.eu/telastatic/cmsdata/314320/2026_FOUNDATIONS_Donations_table_2026-12-16.xlsx",
     },
   };
 
@@ -919,39 +926,54 @@ export class EuLoader extends DataLoader {
     return normalized;
   }
 
+  private tableUrlsPromise?: Promise<Map<string, YearTableUrls>>;
+
+  private async loadTableUrls(): Promise<Map<string, YearTableUrls>> {
+    const res = await fetch(SOURCE_PAGE_URL, { headers: FETCH_HEADERS });
+    if (!res.ok) {
+      throw new Error(
+        `Failed to fetch ${SOURCE_PAGE_URL}: ${res.status} ${res.statusText}`,
+      );
+    }
+    return extractTableUrls(await res.text());
+  }
+
   async loadYearDataToCache(year: string): Promise<void> {
-    const url = this.yearFiles[year];
+    // older years are not read from spreadsheets, see `fromPdfDonations`
+    if (fromPdfDonations[year]) return;
 
-    if (url.parties) {
-      this.log(`loading ${year} parties`);
-      const res = await fetch(url.parties, {
-        headers: FETCH_HEADERS,
-      });
+    this.tableUrlsPromise ??= this.loadTableUrls();
+    const { urls, pinnedKinds } = resolveYearTableUrls(
+      await this.tableUrlsPromise,
+      year,
+      this.yearFiles[year],
+    );
 
-      if (!res.ok) {
-        throw `Unable to load ${url.parties}: ${res.status}, ${await res.text()}`;
-      }
+    if (!urls.parties && !urls.foundations) {
+      this.warn(
+        `[EU] No donation tables for ${year} on ${SOURCE_PAGE_URL} yet`,
+      );
+      return;
+    }
 
-      await fs.writeFile(
-        this.partiesCacheFile(year),
-        Buffer.from(await res.arrayBuffer()),
+    for (const kind of pinnedKinds) {
+      this.warn(
+        `[EU] No ${year} ${kind} table on ${SOURCE_PAGE_URL}, using the pinned file`,
       );
     }
 
-    if (url.foundations) {
-      this.log(`loading ${year} foundations`);
-      const resFoundations = await fetch(url.foundations, {
+    if (urls.parties) {
+      this.log(`loading ${year} parties: ${urls.parties}`);
+      await downloadToFile(urls.parties, this.partiesCacheFile(year), {
         headers: FETCH_HEADERS,
       });
+    }
 
-      if (!resFoundations.ok) {
-        throw `Unable to load ${url.foundations}: ${resFoundations.status}, ${await resFoundations.text()}`;
-      }
-
-      await fs.writeFile(
-        this.foundationsCacheFile(year),
-        Buffer.from(await resFoundations.arrayBuffer()),
-      );
+    if (urls.foundations) {
+      this.log(`loading ${year} foundations: ${urls.foundations}`);
+      await downloadToFile(urls.foundations, this.foundationsCacheFile(year), {
+        headers: FETCH_HEADERS,
+      });
     }
   }
 }

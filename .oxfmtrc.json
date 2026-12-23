@@ -8,6 +8,7 @@
     "packages/data-pipeline/src/data/**/*.ts",
     "packages/data-pipeline/src/data-fake/**/*.ts",
     "**/geojson/**/*",
+    "**/__fixtures__/**",
     "apps/web/cloudflare-env.d.ts"
   ],
   "sortTailwindcss": {

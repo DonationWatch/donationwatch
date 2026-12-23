@@ -108,46 +108,8 @@ describe("NL", () => {
     ]);
   });
 
-  test("2025 has expected values", async () => {
-    const data = nlSums["2025"];
-
-    hasExpectedDonations(data, [
-      ["PVV", 0],
-      ["VVD", 554_000],
-      ["GL", 1_160_009.72],
-      ["PVDA", 205_000],
-      ["NSC", 0],
-      ["D66", 1_031_913.5],
-      ["BBB", 0],
-      ["CDA", 164_070.5],
-      ["SP", 784_779.67],
-      ["DENK", 10_000],
-      ["PVDD", 514_310.13],
-      ["FVD", 265_000],
-      ["SGP", 104_500],
-      ["CU", 90_000],
-      ["VOLT", 246_849.73],
-      ["JA21", 180_000],
-    ]);
-  });
-
-  test("2026 has expected values", async () => {
-    const data = nlSums["2026"];
-
-    hasExpectedDonations(data, [
-      ["D66", 646_503.50],
-      ["VVD", 235_000.0],
-      ["GL", 35_000],
-      ["PVDA", 45_108.84],
-      ["PRO", 634_828.07],
-      ["CDA", 60_000],
-      ["FVD", 112_500],
-      ["PVDD", 401_913.96],
-      ["CU", 96_627.52],
-      ["SP", 724_975.99],
-      ["VOLT", 47_439.57],
-    ]);
-  });
+  // 2025 and later still change. The NL loader checks them on every run
+  // against the party totals in the sheet itself (`nl/party-totals.ts`).
 });
 
 describe("EU", () => {

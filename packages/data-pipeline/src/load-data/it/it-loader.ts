@@ -17,7 +17,7 @@ import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
-import { RANDOM_COLOR_MARKER } from "../util";
+import { downloadToFile, RANDOM_COLOR_MARKER } from "../util";
 import { donorMeta } from "./donor-meta";
 
 // The page that links the register of each year. A register is replaced by a
@@ -478,18 +478,9 @@ export class ItLoader extends DataLoader {
       return;
     }
 
-    const res = await fetch(url, { headers: FETCH_HEADERS });
-    if (!res.ok) {
-      throw new Error(
-        `Failed to fetch ${url}: ${res.status} ${res.statusText}`,
-      );
-    }
-
-    // write to a temp file first so a failed download can't break the cache
-    const targetFile = this.cacheFile(year);
-    const partFile = `${targetFile}.part`;
-    await fs.writeFile(partFile, Buffer.from(await res.arrayBuffer()));
-    await fs.rename(partFile, targetFile);
+    await downloadToFile(url, this.cacheFile(year), {
+      headers: FETCH_HEADERS,
+    });
   }
 
   async extractYearData(year: string): Promise<ExtractedYearData[]> {

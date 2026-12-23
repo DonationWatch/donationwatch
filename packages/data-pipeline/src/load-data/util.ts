@@ -10,7 +10,7 @@ import type { Page } from "@playwright/test";
 
 import { DonationField } from "@donationwatch/core/types/donation";
 import { donorIdFor } from "@donationwatch/core/utils/entity-id";
-import { access } from "node:fs/promises";
+import { access, writeFile } from "node:fs/promises";
 
 export const RANDOM_COLOR_MARKER = "#FF00FF";
 
@@ -38,6 +38,21 @@ export const exists = async (path: string): Promise<boolean> => {
   } catch {
     return false;
   }
+};
+
+/**
+ * Downloads `url` and writes it to `targetFile`.
+ */
+export const downloadToFile = async (
+  url: string,
+  targetFile: string,
+  init?: RequestInit,
+): Promise<void> => {
+  const res = await fetch(url, init);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+  }
+  await writeFile(targetFile, Buffer.from(await res.arrayBuffer()));
 };
 
 export class Deferred<T> {

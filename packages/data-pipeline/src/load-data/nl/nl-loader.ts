@@ -13,7 +13,6 @@ import { formatIsoDate } from "@donationwatch/core/utils/date";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import assert from "assert";
 import { parse } from "csv-parse/sync";
-import fs from "fs/promises";
 import cp from "node:child_process";
 import path from "path";
 
@@ -21,7 +20,10 @@ import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
+import { downloadToFile } from "../util";
 import { donorMeta } from "./donor-meta";
+import { findPartyTotalMismatches, readPartyTotals } from "./party-totals";
+import { resolveSpreadsheetUrl } from "./source-files";
 
 export const uboExtractorAfter2025 = (ubo: string): string[] => {
   return ubo.split("\n").filter(Boolean);
@@ -63,6 +65,11 @@ export const uboExtractor2024 = (
     );
   }
 };
+
+// Older sheets lay out their summary table differently and state that its
+// totals can deviate from the listed gifts, so only the sheets from 2025 on are
+// checked against their totals.
+const FIRST_YEAR_WITH_MATCHING_PARTY_TOTALS = "2025";
 
 export class NlLoader extends DataLoader {
   parties: Record<string, PartyConfig> = {
@@ -255,26 +262,61 @@ export class NlLoader extends DataLoader {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     }) as any[];
 
-    return (
-      rows
-        .map((row, idx) => {
-          assert(
-            typeof this.extractors[year] === "function",
-            `Has extractor for year: ${year}`,
-          );
+    const extracted = rows
+      .map((row, idx) => {
+        assert(
+          typeof this.extractors[year] === "function",
+          `Has extractor for year: ${year}`,
+        );
 
-          const extracted = this.extractors[year](year, row, idx, rows);
+        const extracted = this.extractors[year](year, row, idx, rows);
 
-          if (!extracted) return;
+        if (!extracted) return;
 
-          return {
-            idx: `r${idx}`,
-            ...extracted,
-          };
-        })
-        // remove empty rows
-        .filter(isNotNullandNotUndefined)
+        return {
+          idx: `r${idx}`,
+          ...extracted,
+        };
+      })
+      // remove empty rows
+      .filter(isNotNullandNotUndefined);
+
+    if (rows.length > 0 && year >= FIRST_YEAR_WITH_MATCHING_PARTY_TOTALS) {
+      this.assertMatchesPartyTotals(year, rows, extracted);
+    }
+
+    return extracted;
+  }
+
+  /**
+   * Sanity check against the summary table the ministry ships in the same
+   * sheet: the donations extracted for each party must add up to its total.
+   */
+  private assertMatchesPartyTotals(
+    year: string,
+    rows: string[][],
+    extracted: Array<{
+      [DonationField.Receiver]: ReceiverId;
+      [DonationField.Amount]: number;
+    }>,
+  ): void {
+    const mismatches = findPartyTotalMismatches(
+      readPartyTotals(rows),
+      extracted.map((donation) => ({
+        party: donation[DonationField.Receiver],
+        amount: donation[DonationField.Amount],
+      })),
     );
+    if (mismatches.length > 0) {
+      throw new Error(
+        `[NL] ${year} donations do not add up to the party totals of the sheet: ${mismatches
+          .map(
+            ({ party, total, extracted }) =>
+              `${party} (sheet: ${total ?? "missing"}, extracted: ${extracted})`,
+          )
+          .join(", ")}`,
+      );
+    }
   }
 
   private findAddress(address: string): ExtractedDonationAddress {
@@ -554,6 +596,18 @@ export class NlLoader extends DataLoader {
     },
   };
 
+  // The document page of each year. The ministry replaces the spreadsheet of a
+  // running year with a new file under a new name on every update, so its link
+  // is read from here.
+  documentPages: Record<string, string> = {
+    2026: "https://www.rijksoverheid.nl/documenten/2026/01/21/overzicht-substantiele-giften-aan-politieke-partijen-2026",
+    2025: "https://www.rijksoverheid.nl/documenten/2025/01/31/overzicht-substantiele-giften-aan-politieke-partijen-2025",
+    2024: "https://www.rijksoverheid.nl/documenten/2025/10/22/overzicht-van-giften-aan-politieke-partijen-en-hun-neveninstellingen-in-2024",
+    2023: "https://www.rijksoverheid.nl/documenten/2024/10/22/overzicht-giften-aan-politieke-partijen-2023",
+    2022: "https://www.rijksoverheid.nl/documenten/2023/09/25/overzicht-van-giften-aan-politieke-partijen-en-hun-neveninstellingen-2022",
+  };
+
+  // Fallback for years whose document page is gone.
   yearFiles: Record<string, string> = {
     2026: "https://www.rijksoverheid.nl/site/binaries/site-content/collections/documents/2026/01/21/overzicht-substantiele-giften-aan-politieke-partijen-2026/20261215-overzicht-substantiele-giften-politieke-partijen.ods",
     2025: "https://www.rijksoverheid.nl/site/binaries/site-content/collections/documents/2025/01/31/overzicht-substantiele-giften-aan-politieke-partijen-2025/overzicht-substantiele-giften-aan-politieke-partijen-2025-versie-29-06-2026.ods",
@@ -600,33 +654,33 @@ export class NlLoader extends DataLoader {
   }
 
   async loadYearDataToCache(year: string): Promise<void> {
-    const url = this.yearFiles[year];
-
-    this.log(`Loading donation page for year ${year}: ${url}`);
-
-    const res = await fetch(url);
-
-    if (!res.ok) {
-      throw new Error(`Unable to load ${url}: ${res.status}`);
+    const pageUrl = this.documentPages[year];
+    const { url, usedPin } = await resolveSpreadsheetUrl(
+      pageUrl,
+      this.yearFiles[year],
+    );
+    if (!url) {
+      this.warn(`[NL] No spreadsheet for ${year} yet`);
+      return;
+    }
+    if (usedPin && pageUrl) {
+      this.warn(`[NL] ${pageUrl} is gone, using the pinned file of ${year}`);
     }
 
-    const resBuf = await res.arrayBuffer();
+    this.log(`Loading donations for year ${year}: ${url}`);
 
-    const odtFile = this.cacheFile(year).replace(".csv", ".ods");
+    const odsFile = this.cacheFile(year).replace(".csv", ".ods");
+    await downloadToFile(url, odsFile);
 
-    await fs.writeFile(odtFile, Buffer.from(resBuf), {
-      encoding: "utf8",
-    });
-
-    this.log(`Converting ${odtFile} to csv`);
+    this.log(`Converting ${odsFile} to csv`);
 
     const convertOut = cp.execSync(
-      `libreoffice --headless --convert-to csv ${odtFile}`,
+      `libreoffice --headless --convert-to csv ${odsFile}`,
       {
         cwd: this.cacheDir,
       },
     );
 
-    this.log(`Converting ${odtFile} to csv\n${convertOut.toString("utf8")}`);
+    this.log(`Converting ${odsFile} to csv\n${convertOut.toString("utf8")}`);
   }
 }
