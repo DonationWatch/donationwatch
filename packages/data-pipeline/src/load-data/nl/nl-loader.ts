@@ -678,6 +678,9 @@ export class NlLoader extends DataLoader {
       `libreoffice --headless --convert-to csv ${odsFile}`,
       {
         cwd: this.cacheDir,
+        // LibreOffice writes dates in the format of the system locale, and
+        // `parseTheirDate` expects month/day/year.
+        env: { ...process.env, LC_ALL: "C.UTF-8" },
       },
     );
 
