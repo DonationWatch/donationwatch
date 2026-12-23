@@ -2,6 +2,7 @@
 
 import type { CountryDonationTotals } from "@donationwatch/data/queries/get-country-donation-totals";
 
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
@@ -32,7 +33,7 @@ export const CountryTotalsLead = ({
 
   return (
     <p className="max-w-prose">
-      {t("lead", {
+      {t(hasFeature(country, Features.Donors) ? "lead" : "lead_total", {
         firstYear,
         country: referencingCountryName,
         sum: formatCountryCurrency(browserBasedLocale, sum, country),

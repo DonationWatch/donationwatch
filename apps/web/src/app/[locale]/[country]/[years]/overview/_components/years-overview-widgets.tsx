@@ -12,6 +12,7 @@ import type {
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { computeDonationVsVoteShare } from "@donationwatch/core/utils/election-results";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatAnd,
   formatCompactCountryCurrency,
@@ -121,7 +122,7 @@ export const YearsOverviewStats = ({
           />
         </p>
       ) : null}
-      {mostDonations ? (
+      {mostDonations && hasFeature(countryConfig, Features.Donors) ? (
         <p className="mb-6">
           <Translation
             t={t}

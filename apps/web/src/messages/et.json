@@ -60,6 +60,7 @@
     "country": "Erakondade annetused: {country} – Erakondade rahastamine",
     "years": {
       "description": "{partial, select, true {{country}, {year}: seni on {parties, plural, one {{formattedParties} erakond} other {{formattedParties} erakonda}} saanud {sum} {count, plural, one {{formattedCount} annetusest} other {{formattedCount} annetusest}} üle {minAmount}.} other {{country}, {year}: {parties, plural, one {{formattedParties} erakond sai} other {{formattedParties} erakonda said}} kokku {sum} {count, plural, one {{formattedCount} annetusest} other {{formattedCount} annetusest}} üle {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}, {year}: seni on {parties, plural, one {{formattedParties} erakond} other {{formattedParties} erakonda}} saanud {sum} avalikustatud annetustena (erakonna aastasummad üle {minAmount}).} other {{country}, {year}: {parties, plural, one {{formattedParties} erakond sai} other {{formattedParties} erakonda said}} kokku {sum} avalikustatud annetustena (erakonna aastasummad üle {minAmount}).}}",
       "largest_donation": "Suurim annetus: {amount} annetajalt {donor} erakonnale {party}.",
       "top_parties": "Suurimad saajad: {parties}.",
       "overview": "Poliitilised annetused: {country} ({year}) – Aastaülevaade ja rahastamine",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "{country} erakondade annetuste jälgimine",
       "subtitle_no_country": "Poliitiliste parteide annetuste jälgimine",
-      "lead": "{country}, alates {firstYear}. aastast: erakonnad on saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}."
+      "lead": "{country}, alates {firstYear}. aastast: erakonnad on saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.",
+      "lead_total": "{country}, alates {firstYear}. aastast: erakonnad on saanud {sum} avalikustatud annetustena (erakonna aastasummad üle {minimumAmount})."
     },
     "last_period": "Kõige hiljutisem aasta:",
     "previous_period": "Eelmise aasta annetused.",
@@ -262,7 +264,8 @@
       "subtitle": "Aasta jooksul kogunenud kogusummad",
       "more": "Näita kõiki teisi aastaid",
       "summary": "Meie iga-aastane peo annetuste ülevaade annab ülevaate kõigist annetustest igal aastal. Klõpsake kaardil, et minna üksikasjalikule aastaülevaatele.",
-      "peak_note": "{count, plural, one {{formattedCount} salvestatud aasta} other {{formattedCount} salvestatud aasta}} jooksul riigis {country} saavutasid avalikustatud poliitilised annetused üle {minimumAmount} haripunkti {year}. aastal summaga {sum}. Valige allpool aasta, et vaadata igakuist ajajoont, erakondade osakaalu ja üksikuid aruandeid."
+      "peak_note": "{count, plural, one {{formattedCount} salvestatud aasta} other {{formattedCount} salvestatud aasta}} jooksul riigis {country} saavutasid avalikustatud poliitilised annetused üle {minimumAmount} haripunkti {year}. aastal summaga {sum}. Valige allpool aasta, et vaadata igakuist ajajoont, erakondade osakaalu ja üksikuid aruandeid.",
+      "peak_note_total": "{count, plural, one {{formattedCount} salvestatud aasta} other {{formattedCount} salvestatud aasta}} jooksul riigis {country} saavutasid avalikustatud poliitilised annetused (erakonna aastasummad üle {minimumAmount}) haripunkti {year}. aastal summaga {sum}. Valige allpool aasta, et vaadata erakondade osakaalu."
     },
     "parties": {
       "title": "Partei annetused",
@@ -283,6 +286,7 @@
       "official_source": "Ametlik allikas",
       "coverage": "Periood",
       "threshold": "Avaldamispiir",
+      "threshold_total": "Erakonna aastasumma alampiir",
       "documentation": "Dokumentatsioon",
       "methodology_link": "Metoodika",
       "methodology_note": "DonationWatch ühtlustab ametlikke aruandeid (rakendades piirmäärasid, erakondade sidumist, duplikaatide eemaldamist ja välistusi), et summad oleksid loetavad ja võrreldavad. Allpool toodud metoodikamärkuste lugemine on nende arvude täpseks tõlgendamiseks oluline.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Erakondade annetused – {country}, {years}",
       "lead": "{partial, select, true {{country}, {years}: seni on {partyCount, plural, one {{formattedPartyCount} erakond} other {{formattedPartyCount} erakonda}} saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} erakond sai} other {{formattedPartyCount} erakonda said}} {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}} üle {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years}: seni on {partyCount, plural, one {{formattedPartyCount} erakond} other {{formattedPartyCount} erakonda}} saanud {sum} avalikustatud annetustena (erakonna aastasummad üle {minimumAmount}).} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} erakond sai} other {{formattedPartyCount} erakonda said}} {sum} avalikustatud annetustena (erakonna aastasummad üle {minimumAmount}).}}",
       "biggest": "{count, plural, one {Suurim üksikannetus oli {donations}.} other {Suurimad üksikannetused olid {donations}.}}",
       "donation_item": "{amount} annetajalt {donor} erakonnale {party} ({date})",
       "most_donations": "Kõige rohkem annetusi sai {party}: kokku {count, plural, one {{formattedCount} annetus} other {{formattedCount} annetust}} kogusummas {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Annetuste jaotamine",
       "subtitle": "Individuaalsed annetused igale erakonnale summa ja sageduse järgi {country} alates {years}. Kujutatud logaritmilisel skaalal, et näidata jaotust erinevate suurusjärkude lõikes.",
+      "subtitle_total": "Annetuste aastasummad erakondade kaupa, {country}, {years}. Kujutatud logaritmilisel skaalal, et näidata jaotust erinevate suurusjärkude lõikes.",
       "summary": "Ülevaade erakondade annetuste jagunemisest annab ülevaatliku analüüsi annetuste jagunemisest erinevate erakondade vahel. Iga punkt tähistab ühte erakonda, x-telg näitab annetuste summasid ja hajuvusdiagramm annetuste sagedust.",
       "span": "Suurima annetuste vahega oli {biggestSpanParty} erakond, kus väikseima ja suurima annetuse vahe oli {biggestSpanAmount}."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Muudatused",
     "description": "Uurige üksikasjalikku tabelit poliitiliste parteide annetustest riigis {country} aastast {year}, ainult üle {minAmount} annetused, sorteeritud tehingukuupäeva järgi, koos annetaja ja summa teabega.",
+    "description_total": "{country}, {year}: avalikustatud annetuste summad erakondade kaupa, ainult aastasummad üle {minAmount}.",
     "detail": {
       "title": "Poolte annetused tehingu kuupäeva järgi",
       "summary": "Sellel lehel kuvatakse erakondade annetused tehingu kuupäeva järgi, kusjuures kõige eespool on loetletud kõige hiljutisemad annetused. Teave on esitatud selle kohta, kui palju raha on iga erakond milliselt annetajalt saanud.",
@@ -1340,6 +1347,7 @@
       "volume": "Koostatud andmestiku maht",
       "volume_value": "{count, plural, one {{formattedCount} kirje} other {{formattedCount} kirjet}} ({sum}) {parties, plural, one {{formattedParties} erakonna} other {{formattedParties} erakonna}} lõikes",
       "donation_threshold": "Annetuse alampiir",
+      "donation_threshold_total": "Erakonna aastasumma alampiir",
       "donation_threshold_all": "Kõik avaldatud annetused (ilma miinimumfiltrita)",
       "party_threshold": "Erakonna kaasamise künnis",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} annetus} other {{formattedCount} annetust}}} sum {≥ {sum} kumulatiivselt} other {≥ {count, plural, one {{formattedCount} annetus} other {{formattedCount} annetust}} või ≥ {sum} kumulatiivselt}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch rakendab selle andmestiku puhul iga tehingu kohta minimaalset kaasamisläve {amount}.",
+      "default_total": "Selles andmestikus on iga erakonna ja aasta kohta üks annetuste kogusumma. DonationWatch jätab välja aastasummad alla {amount}.",
       "note": "See lävi on meie määratud, et vältida liigset väikeannetuste hulka, ning see võib olla kõrgem kui allikaregistri avalikustatud miinimumsumma. Annetused, mille absoluutväärtus jääb sellest summast allapoole, filtreeritakse välja.",
       "all": "See andmestik sisaldab kõiki avaldatud annetusi ilma miinimumsumma filtrita.",
       "party": "Erakonna kaasamise künnis: Aktiivsetele poliitilistele üksustele keskendumiseks kaasatakse koostatud andmestikku ainult erakonnad, millel on {type, select, count {vähemalt {count, plural, one {{formattedCount} dokumenteeritud annetus} other {{formattedCount} dokumenteeritud annetust}}} sum {vähemalt {sum} kumulatiivseid annetusi} other {vähemalt {count, plural, one {{formattedCount} dokumenteeritud annetus} other {{formattedCount} dokumenteeritud annetust}} või {sum} kumulatiivseid annetusi}}.",

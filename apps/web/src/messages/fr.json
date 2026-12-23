@@ -60,6 +60,7 @@
     "country": "Dons aux partis politiques : {country} – Financement des partis",
     "years": {
       "description": "{partial, select, true {{year}, {country} : jusqu'à présent, {parties, plural, one {{formattedParties} parti a reçu} other {{formattedParties} partis ont reçu}} {sum} provenant de {count, plural, one {{formattedCount} don supérieur} other {{formattedCount} dons supérieurs}} à {minAmount}.} other {{year}, {country} : {parties, plural, one {{formattedParties} parti a reçu} other {{formattedParties} partis ont reçu}} au total {sum} provenant de {count, plural, one {{formattedCount} don supérieur} other {{formattedCount} dons supérieurs}} à {minAmount}.}}",
+      "description_total": "{partial, select, true {{year}, {country} : jusqu'à présent, {parties, plural, one {{formattedParties} parti a reçu} other {{formattedParties} partis ont reçu}} {sum} de dons déclarés (totaux annuels par parti supérieurs à {minAmount}).} other {{year}, {country} : {parties, plural, one {{formattedParties} parti a reçu} other {{formattedParties} partis ont reçu}} au total {sum} de dons déclarés (totaux annuels par parti supérieurs à {minAmount}).}}",
       "largest_donation": "Plus gros don : {amount} de {donor} à {party}.",
       "top_parties": "Principaux bénéficiaires : {parties}.",
       "overview": "Dons aux partis politiques : {country} ({year}) – Vue d'ensemble annuelle et financement",
@@ -203,7 +204,8 @@
     "hero": {
       "subtitle": "Traqueur des dons aux partis politiques pour : {country}",
       "subtitle_no_country": "Traqueur des dons aux partis politiques",
-      "lead": "Pour {country}, depuis {firstYear}, les partis politiques ont reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}."
+      "lead": "Pour {country}, depuis {firstYear}, les partis politiques ont reçu {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}.",
+      "lead_total": "Pour {country}, depuis {firstYear}, les partis politiques ont reçu {sum} de dons déclarés (totaux annuels par parti supérieurs à {minimumAmount})."
     },
     "last_period": "Année la plus récente :",
     "previous_period": "Dons de l'année précédente.",
@@ -252,7 +254,8 @@
       "subtitle": "Sommes agrégées au fil des ans",
       "more": "Voir toutes les années restantes",
       "summary": "Explorez notre résumé annuel des contributions. Cliquez sur une carte pour voir le détail de l'année choisie.",
-      "peak_note": "Sur {count, plural, one {{formattedCount} année enregistrée} other {{formattedCount} années enregistrées}} pour {country}, les dons politiques publiés de plus de {minimumAmount} ont atteint leur sommet en {year} avec {sum}. Sélectionnez une année ci-dessous pour consulter son évolution mensuelle, les parts par parti et les déclarations individuelles."
+      "peak_note": "Sur {count, plural, one {{formattedCount} année enregistrée} other {{formattedCount} années enregistrées}} pour {country}, les dons politiques publiés de plus de {minimumAmount} ont atteint leur sommet en {year} avec {sum}. Sélectionnez une année ci-dessous pour consulter son évolution mensuelle, les parts par parti et les déclarations individuelles.",
+      "peak_note_total": "Sur {count, plural, one {{formattedCount} année enregistrée} other {{formattedCount} années enregistrées}} pour {country}, les dons politiques publiés (totaux annuels par parti supérieurs à {minimumAmount}) ont atteint leur sommet en {year} avec {sum}. Sélectionnez une année ci-dessous pour consulter la part de chaque parti."
     },
     "parties": {
       "title": "Dons par parti",
@@ -273,6 +276,7 @@
       "official_source": "Source officielle",
       "coverage": "Période couverte",
       "threshold": "Seuil de publication",
+      "threshold_total": "Total annuel minimum par parti",
       "documentation": "Documentation",
       "methodology_link": "Méthodologie",
       "methodology_note": "DonationWatch normalise les déclarations officielles (seuils, rattachements de partis, déduplication et exclusions) pour rendre les totaux lisibles et comparables. Les notes méthodologiques ci-dessous sont essentielles pour interpréter correctement ces chiffres.",
@@ -301,6 +305,7 @@
     "detail": {
       "title": "Dons aux partis politiques : {country}, {years}",
       "lead": "{partial, select, true {{country}, {years} : jusqu'à présent, {partyCount, plural, one {{formattedPartyCount} parti a reçu} other {{formattedPartyCount} partis ont reçu}} {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}.} other {{country}, {years} : {partyCount, plural, one {{formattedPartyCount} parti a reçu} other {{formattedPartyCount} partis ont reçu}} {sum} provenant de {count, plural, one {{formattedCount} don déclaré} other {{formattedCount} dons déclarés}} de plus de {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years} : jusqu'à présent, {partyCount, plural, one {{formattedPartyCount} parti a reçu} other {{formattedPartyCount} partis ont reçu}} {sum} de dons déclarés (totaux annuels par parti supérieurs à {minimumAmount}).} other {{country}, {years} : {partyCount, plural, one {{formattedPartyCount} parti a reçu} other {{formattedPartyCount} partis ont reçu}} {sum} de dons déclarés (totaux annuels par parti supérieurs à {minimumAmount}).}}",
       "biggest": "{count, plural, one {Le plus gros don individuel était {donations}.} other {Les plus gros dons individuels étaient {donations}.}}",
       "donation_item": "{amount} de {donor} à {party} ({date})",
       "most_donations": "Le {party} a reçu le plus de dons avec un total de {count, plural, one {{formattedCount} contribution} other {{formattedCount} contributions}}, s'élevant à {sum}.",
@@ -310,6 +315,7 @@
     "scatter": {
       "title": "Distribution des dons",
       "subtitle": "Dons individuels à chaque parti par montant et fréquence en {country} de {years}. Représenté sur une échelle logarithmique pour illustrer la distribution à travers différents ordres de grandeur.",
+      "subtitle_total": "Totaux annuels des dons par parti, {country}, {years}. Représenté sur une échelle logarithmique pour illustrer la distribution à travers différents ordres de grandeur.",
       "summary": "Cette visualisation par nuage de points permet d'analyser la répartition des dons. Chaque point représente un parti ; l'axe X indique le montant et la taille du point reflète la fréquence des dons.",
       "span": "Le parti {biggestSpanParty} a enregistré l'écart le plus important, avec une différence de {biggestSpanAmount} entre le plus petit et le plus gros don."
     },
@@ -343,6 +349,7 @@
   "changes": {
     "title": "Mouvements",
     "description": "Consultez le tableau détaillé des dons aux partis en {country} depuis {year} (uniquement contributions > {minAmount}), trié par date de transaction.",
+    "description_total": "{country}, {year} : totaux des dons déclarés par parti, uniquement les totaux annuels supérieurs à {minAmount}.",
     "detail": {
       "title": "Dons aux partis par date de transaction",
       "summary": "Cette page affiche la liste des dons triés chronologiquement, les plus récents en premier.",
@@ -1324,6 +1331,7 @@
       "volume": "Volume du jeu de données compilé",
       "volume_value": "{count, plural, one {{formattedCount} entrée} other {{formattedCount} entrées}} ({sum}) pour {parties, plural, one {{formattedParties} parti} other {{formattedParties} partis}}",
       "donation_threshold": "Seuil par don",
+      "donation_threshold_total": "Total annuel minimum par parti",
       "donation_threshold_all": "Toutes les contributions publiées (sans filtre minimum)",
       "party_threshold": "Seuil d'inclusion des partis",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} don} other {{formattedCount} dons}}} sum {≥ {sum} cumulés} other {≥ {count, plural, one {{formattedCount} don} other {{formattedCount} dons}} ou ≥ {sum} cumulés}}",
@@ -1360,6 +1368,7 @@
     },
     "threshold": {
       "default": "DonationWatch applique un seuil d'inclusion minimum de {amount} par transaction pour ce jeu de données.",
+      "default_total": "Ce jeu de données contient un seul total de dons par parti et par an. DonationWatch exclut les totaux annuels inférieurs à {amount}.",
       "note": "Ce seuil est configuré par nos soins afin d'éviter un volume excessif de petits dons, et peut être supérieur au montant minimal exporté par le registre d'origine. Les contributions dont la valeur absolue est inférieure à ce montant sont filtrées.",
       "all": "Ce jeu de données inclut toutes les contributions publiées sans filtre de montant minimum.",
       "party": "Seuil d'inclusion des partis : Afin de cibler les entités politiques actives, seuls les partis comptant {type, select, count {au moins {count, plural, one {{formattedCount} don documenté} other {{formattedCount} dons documentés}}} sum {au moins {sum} de dons cumulés} other {au moins {count, plural, one {{formattedCount} don documenté} other {{formattedCount} dons documentés}} ou {sum} de dons cumulés}} sont inclus dans le jeu de données compilé.",

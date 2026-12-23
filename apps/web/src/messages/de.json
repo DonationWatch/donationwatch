@@ -60,6 +60,7 @@
     "country": "Parteispenden {country} – Liste & Parteienfinanzierung",
     "years": {
       "description": "{partial, select, true {{country}, {year}: Bisher {parties, plural, one {hat {formattedParties} Partei} other {haben {formattedParties} Parteien}} {sum} aus {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} über {minAmount} erhalten.} other {{country}, {year}: Bei {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}} gingen insgesamt {sum} aus {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} über {minAmount} ein.}}",
+      "description_total": "{partial, select, true {{country}, {year}: Bisher {parties, plural, one {hat {formattedParties} Partei} other {haben {formattedParties} Parteien}} {sum} an offengelegten Spenden (Jahressummen pro Partei über {minAmount}) erhalten.} other {{country}, {year}: Bei {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}} gingen insgesamt {sum} an offengelegten Spenden (Jahressummen pro Partei über {minAmount}) ein.}}",
       "largest_donation": "Größte Spende: {amount} von {donor} an {party}.",
       "top_parties": "Top-Empfänger: {parties}.",
       "overview": "Parteispenden {year} ({country}) – Übersicht & Parteienfinanzierung",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "Parteispenden-Tracker für {country}",
       "subtitle_no_country": "Parteispenden-Tracker",
-      "lead": "Seit {firstYear} haben politische Parteien in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten."
+      "lead": "Seit {firstYear} haben politische Parteien in {country} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten.",
+      "lead_total": "Seit {firstYear} haben politische Parteien in {country} insgesamt {sum} an offengelegten Spenden (Jahressummen pro Partei über {minimumAmount}) erhalten."
     },
     "last_period": "Letztes Jahr:",
     "previous_period": "Spenden aus dem vergangenen Jahr.",
@@ -262,7 +264,8 @@
       "subtitle": "Aggregierte Summen im Jahresverlauf",
       "more": "Alle übrigen Jahre anzeigen",
       "summary": "Unsere jährliche Parteispendenübersicht bietet eine Zusammenfassung aller Spenden für jedes Jahr. Klicke auf eine Karte, um zur detaillierten Jahresübersicht zu gelangen",
-      "peak_note": "Über {count, plural, one {{formattedCount} erfasstes Jahr} other {{formattedCount} erfasste Jahre}} in {country} erreichten die veröffentlichten Parteispenden über {minimumAmount} ihren Höchststand im Jahr {year} mit {sum}. Wählen Sie unten ein Jahr aus, um Monatsverlauf, Parteianteile und Einzelmeldungen anzusehen."
+      "peak_note": "Über {count, plural, one {{formattedCount} erfasstes Jahr} other {{formattedCount} erfasste Jahre}} in {country} erreichten die veröffentlichten Parteispenden über {minimumAmount} ihren Höchststand im Jahr {year} mit {sum}. Wählen Sie unten ein Jahr aus, um Monatsverlauf, Parteianteile und Einzelmeldungen anzusehen.",
+      "peak_note_total": "Über {count, plural, one {{formattedCount} erfasstes Jahr} other {{formattedCount} erfasste Jahre}} in {country} erreichten die veröffentlichten Parteispenden (Jahressummen pro Partei über {minimumAmount}) ihren Höchststand im Jahr {year} mit {sum}. Wählen Sie unten ein Jahr aus, um die Anteile der Parteien anzusehen."
     },
     "parties": {
       "title": "Parteispenden",
@@ -283,6 +286,7 @@
       "official_source": "Offizielle Quelle",
       "coverage": "Zeitraum",
       "threshold": "Meldegrenze",
+      "threshold_total": "Mindest-Jahressumme pro Partei",
       "documentation": "Dokumentation",
       "methodology_link": "Methodik",
       "methodology_note": "DonationWatch bereitet offizielle Meldungen auf (mit Meldegrenzen, Parteizuordnungen, Deduplizierung und Ausschlüssen), damit Summen lesbar und vergleichbar bleiben. Die Methodikhinweise unten sind wichtig, um diese Zahlen richtig einzuordnen.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Parteispenden: {country} {years}",
       "lead": "{partial, select, true {{country}, {years}: Bisher {partyCount, plural, one {hat {formattedPartyCount} Partei} other {haben {formattedPartyCount} Parteien}} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount} erhalten.} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} Partei erhielt} other {{formattedPartyCount} Parteien erhielten}} insgesamt {sum} aus {count, plural, one {{formattedCount} offengelegten Spende} other {{formattedCount} offengelegten Spenden}} über {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years}: Bisher {partyCount, plural, one {hat {formattedPartyCount} Partei} other {haben {formattedPartyCount} Parteien}} insgesamt {sum} an offengelegten Spenden (Jahressummen pro Partei über {minimumAmount}) erhalten.} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} Partei erhielt} other {{formattedPartyCount} Parteien erhielten}} insgesamt {sum} an offengelegten Spenden (Jahressummen pro Partei über {minimumAmount}).}}",
       "biggest": "{count, plural, one {Die größte Einzelspende war {donations}.} other {Die größten Einzelspenden waren {donations}.}}",
       "donation_item": "{amount} von {donor} an {party} ({date})",
       "most_donations": "Die {party} erhielt die meisten Spenden mit insgesamt {count, plural, one {{formattedCount} Zuwendung} other {{formattedCount} Zuwendungen}} und einer Gesamtsumme von {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Spendenverteilung",
       "subtitle": "Individuelle Spenden an jede Partei nach Betrag und Häufigkeit in {country} von {years}. Auf einer logarithmischen Skala dargestellt, um die Verteilung über verschiedene Größenordnungen zu zeigen.",
+      "subtitle_total": "Jahressummen der Spenden pro Partei, {country}, {years}. Auf einer logarithmischen Skala dargestellt, um die Verteilung über verschiedene Größenordnungen zu zeigen.",
       "summary": "Die Übersicht über die Parteispendenverteilung bietet eine knappe Analyse der Spendenverteilung zwischen verschiedenen politischen Parteien. Jeder Punkt steht für eine Partei, wobei die x-Achse die Spendenbeträge und die Streuungsgröße die Spendenhäufigkeit angibt.",
       "span": "Bei der Partei {biggestSpanParty} wurde die größte Spendenspanne verzeichnet, mit einem Unterschied von {biggestSpanAmount} zwischen der kleinsten und größten Spende."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Änderungen",
     "description": "Entdecken Sie eine detaillierte Tabelle der Parteispenden in {country} aus dem Jahr {year}, nur Beiträge über {minAmount}, sortiert nach Transaktionsdatum, mit Angaben zu Spender und Betrag.",
+    "description_total": "{country}, {year}: offengelegte Spendensummen pro Partei, nur Jahressummen über {minAmount}.",
     "detail": {
       "title": "Parteispenden nach Transaktionsdatum",
       "summary": "Auf dieser Seite werden Parteispenden nach dem Transaktionsdatum sortiert angezeigt, wobei die neuesten Spenden oben aufgeführt sind. Es werden Informationen darüber bereitgestellt, wie viel Geld jede Partei von welchem Spender erhalten hat.",
@@ -1340,6 +1347,7 @@
       "volume": "Umfang des aufbereiteten Datensatzes",
       "volume_value": "{count, plural, one {{formattedCount} Eintrag} other {{formattedCount} Einträge}} ({sum}) über {parties, plural, one {{formattedParties} Partei} other {{formattedParties} Parteien}}",
       "donation_threshold": "Schwellenwert pro Spende",
+      "donation_threshold_total": "Mindest-Jahressumme pro Partei",
       "donation_threshold_all": "Alle veröffentlichten Zuwendungen (kein Mindestfilter)",
       "party_threshold": "Schwellenwert für Parteienaufnahme",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}}} sum {≥ {sum} kumulativ} other {≥ {count, plural, one {{formattedCount} Spende} other {{formattedCount} Spenden}} oder ≥ {sum} kumulativ}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch wendet für diesen Datensatz einen Mindestbetrag von {amount} pro Transaktion an.",
+      "default_total": "Dieser Datensatz enthält eine Spendensumme pro Partei und Jahr. DonationWatch lässt Jahressummen unter {amount} weg.",
       "note": "Dieser Schwellenwert wird von uns festgelegt, um eine übermäßige Menge an Kleinstspenden zu vermeiden, und kann höher sein als der von der zuständigen Stelle exportierte Mindestbetrag. Spenden mit einem Absolutwert unter diesem Betrag werden herausgefiltert.",
       "all": "Dieser Datensatz enthält alle veröffentlichten Spenden ohne Mindestbetragsfilter.",
       "party": "Aufnahmeschwelle für Parteien: Um den Fokus auf aktive politische Einheiten zu richten, werden nur Parteien mit {type, select, count {mindestens {count, plural, one {{formattedCount} dokumentierten Spende} other {{formattedCount} dokumentierten Spenden}}} sum {mindestens {sum} an kumulierten Spenden} other {mindestens {count, plural, one {{formattedCount} dokumentierten Spende} other {{formattedCount} dokumentierten Spenden}} oder {sum} an kumulierten Spenden}} in den aufbereiteten Datensatz aufgenommen.",

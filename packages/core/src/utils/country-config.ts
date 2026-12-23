@@ -637,6 +637,9 @@ export const COUNTRY_CONFIG: Record<TrackedCountry, CountrySourceConfig> = {
         "2017-05-07", // 2nd round 2017
         "2022-04-10", // 1st round 2022
         "2022-04-24", // 2nd round 2022
+        // Set by the government on 2026-07-01. The decree that confirms them is due by 2027-02-07.
+        "2027-04-18", // 1st round 2027
+        "2027-05-02", // 2nd round 2027
       ],
     },
     knownPartyRequirements: {

@@ -1,6 +1,7 @@
 import type { CountryConfig } from "@donationwatch/core/types/country-config";
 import type { ConstLocale } from "@donationwatch/core/utils/locales";
 
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatYearsRange } from "@donationwatch/core/utils/formatter";
 import { ChevronRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -87,7 +88,11 @@ export const StructuredSourceSection = async ({
           {countryConfig.minPublicDonationAmount > 0 ? (
             <div>
               <dt className="text-muted-foreground text-sm">
-                {t("source_facts.threshold")}
+                {t(
+                  hasFeature(countryConfig, Features.Donors)
+                    ? "source_facts.threshold"
+                    : "source_facts.threshold_total",
+                )}
               </dt>
               <dd className="mt-1 font-medium tabular-nums">
                 <FormattedCompactCountryCurrency

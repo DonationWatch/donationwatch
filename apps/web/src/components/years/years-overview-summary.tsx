@@ -2,6 +2,7 @@
 
 import type { BiggestDonation } from "@donationwatch/data/queries/get-year-donation-stats";
 
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatCountryCurrency,
@@ -51,7 +52,7 @@ export const YearsOverviewSummary = ({
 
   return (
     <p className="mb-6">
-      {t("lead", {
+      {t(hasFeature(country, Features.Donors) ? "lead" : "lead_total", {
         partial: String(inProgress),
         years: formatYearsRange(years),
         country: countryName,

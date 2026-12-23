@@ -414,7 +414,9 @@ export default async function YearsPage(
                   <p>
                     <Translation
                       t={tHome}
-                      translationId="years.peak_note"
+                      translationId={
+                        hasDonors ? "years.peak_note" : "years.peak_note_total"
+                      }
                       variables={{
                         count: yearsWithDonations.length,
                         formattedCount: (

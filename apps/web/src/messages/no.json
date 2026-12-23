@@ -60,6 +60,7 @@
     "country": "Partidonasjoner: {country} – Partifinansiering",
     "years": {
       "description": "{partial, select, true {{country}, {year}: så langt har {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} mottatt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.} other {{country}, {year}: {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} mottok totalt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}, {year}: så langt har {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} mottatt {sum} i offentliggjorte donasjoner (årssummer per parti over {minAmount}).} other {{country}, {year}: {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} mottok totalt {sum} i offentliggjorte donasjoner (årssummer per parti over {minAmount}).}}",
       "largest_donation": "Største donasjon: {amount} fra {donor} til {party}.",
       "top_parties": "Største mottakere: {parties}.",
       "overview": "Politiske donasjoner: {country} ({year}) – Årsoversikt og finansiering",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "Sporing av politiske partidonasjoner for {country}",
       "subtitle_no_country": "Sporing av politiske partidonasjoner",
-      "lead": "Siden {firstYear} har politiske partier i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}."
+      "lead": "Siden {firstYear} har politiske partier i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.",
+      "lead_total": "Siden {firstYear} har politiske partier i {country} mottatt {sum} i offentliggjorte donasjoner (årssummer per parti over {minimumAmount})."
     },
     "last_period": "Siste år:",
     "previous_period": "Donasjoner fra forrige år.",
@@ -262,7 +264,8 @@
       "subtitle": "Aggregerte summer på tvers av år",
       "more": "Vis alle resterende år",
       "summary": "Utforsk vår årlige oversikt over partidonasjoner, som oppsummerer alle bidrag for hvert år. Klikk på et kort for å gå til den detaljerte årsvisningen.",
-      "peak_note": "Gjennom {count, plural, one {{formattedCount} registrert år} other {{formattedCount} registrerte år}} i {country} nådde offentliggjorte politiske donasjoner over {minimumAmount} toppen i {year} med {sum}. Velg et år nedenfor for å se månedlig utvikling, partiandeler og enkeltrapporteringer."
+      "peak_note": "Gjennom {count, plural, one {{formattedCount} registrert år} other {{formattedCount} registrerte år}} i {country} nådde offentliggjorte politiske donasjoner over {minimumAmount} toppen i {year} med {sum}. Velg et år nedenfor for å se månedlig utvikling, partiandeler og enkeltrapporteringer.",
+      "peak_note_total": "Gjennom {count, plural, one {{formattedCount} registrert år} other {{formattedCount} registrerte år}} i {country} nådde offentliggjorte politiske donasjoner (årssummer per parti over {minimumAmount}) toppen i {year} med {sum}. Velg et år nedenfor for å se partiandeler."
     },
     "parties": {
       "title": "Partidonasjoner",
@@ -283,6 +286,7 @@
       "official_source": "Offisiell kilde",
       "coverage": "Periode",
       "threshold": "Rapporteringsgrense",
+      "threshold_total": "Minste årssum per parti",
       "documentation": "Dokumentasjon",
       "methodology_link": "Metodikk",
       "methodology_note": "DonationWatch normaliserer offisielle innrapporteringer (med terskelverdier, partikoblinger, deduplisering og unntak) for å gjøre totalene lesbare og sammenlignbare. Det er viktig å lese metodikknotatene nedenfor for å tolke tallene riktig.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Partidonasjoner i {country}, {years}",
       "lead": "{partial, select, true {{years}: så langt har {partyCount, plural, one {{formattedPartyCount} parti} other {{formattedPartyCount} partier}} i {country} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.} other {{years}: {partyCount, plural, one {{formattedPartyCount} parti} other {{formattedPartyCount} partier}} i {country} mottok {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}} over {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{years}: så langt har {partyCount, plural, one {{formattedPartyCount} parti} other {{formattedPartyCount} partier}} i {country} mottatt {sum} i offentliggjorte donasjoner (årssummer per parti over {minimumAmount}).} other {{years}: {partyCount, plural, one {{formattedPartyCount} parti} other {{formattedPartyCount} partier}} i {country} mottok {sum} i offentliggjorte donasjoner (årssummer per parti over {minimumAmount}).}}",
       "biggest": "{count, plural, one {Den største enkeltdonasjonen var {donations}.} other {De største enkeltdonasjonene var {donations}.}}",
       "donation_item": "{amount} fra {donor} til {party} ({date})",
       "most_donations": "{party} mottok flest donasjoner med totalt {count, plural, one {{formattedCount} bidrag} other {{formattedCount} bidrag}}, som utgjør {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Donasjonsfordeling",
       "subtitle": "Individuelle donasjoner til hvert parti etter beløp og hyppighet i {country} fra {years}. Plottet på en logaritmisk skala for å vise fordelingen over varierende størrelsesordener.",
+      "subtitle_total": "Årssummer av donasjoner per parti, {country}, {years}. Plottet på en logaritmisk skala for å vise fordelingen over varierende størrelsesordener.",
       "summary": "Oversikten over donasjonsfordeling gir en kort analyse av hvordan donasjoner er fordelt mellom ulike politiske partier. I et spredningsdiagram representerer hvert punkt et parti, der x-aksen viser donasjonsbeløp og størrelsen på punktet reflekterer donasjonsfrekvens.",
       "span": "{biggestSpanParty}-partiet hadde det største spenn i donasjoner, med en forskjell på {biggestSpanAmount} mellom den minste og største donasjonen."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Endringer",
     "description": "Utforsk en detaljert tabell over politiske partidonasjoner i {country} fra {year}, kun bidrag over {minAmount}, sortert etter transaksjonsdato, med giver- og beløpsinformasjon.",
+    "description_total": "{country}, {year}: summer av offentliggjorte donasjoner per parti, kun årssummer over {minAmount}.",
     "detail": {
       "title": "Partidonasjoner etter transaksjonsdato",
       "summary": "Denne siden viser en liste over partidonasjoner sortert etter transaksjonsdato, med de nyeste donasjonene øverst. Den gir informasjon om beløpet hvert parti mottok og tilhørende givere.",
@@ -1340,6 +1347,7 @@
       "volume": "Sammenstilt datasettvolum",
       "volume_value": "{count, plural, one {{formattedCount} oppføring} other {{formattedCount} oppføringer}} ({sum}) på tvers av {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}}",
       "donation_threshold": "Terskel per donasjon",
+      "donation_threshold_total": "Minste årssum per parti",
       "donation_threshold_all": "Alle publiserte bidrag (ingen minimumsfilter)",
       "party_threshold": "Terskel for partiinkludering",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {≥ {sum} kumulativt} other {≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller ≥ {sum} kumulativt}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch bruker en minimumsgrense på {amount} per transaksjon for dette datasettet.",
+      "default_total": "Dette datasettet har én donasjonssum per parti og år. DonationWatch utelater årssummer under {amount}.",
       "note": "Denne terskelen er konfigurert av oss for å unngå en overveldende mengde smådonasjoner, og kan være høyere enn minstebeløpet som eksporteres av kilderegisteret. Bidrag med en absoluttverdi under dette beløpet filtreres bort.",
       "all": "Dette datasettet inkluderer alle publiserte bidrag uten et minimumsbeløpsfilter.",
       "party": "Inkluderingsterskel på partinivå: For å fokusere på aktive politiske enheter inkluderes kun partier med {type, select, count {minst {count, plural, one {{formattedCount} dokumentert donasjon} other {{formattedCount} dokumenterte donasjoner}}} sum {minst {sum} i kumulative donasjoner} other {minst {count, plural, one {{formattedCount} dokumentert donasjon} other {{formattedCount} dokumenterte donasjoner}} eller {sum} i kumulative donasjoner}} i det sammenstilte datasettet.",

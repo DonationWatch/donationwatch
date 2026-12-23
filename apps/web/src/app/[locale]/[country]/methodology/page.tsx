@@ -306,7 +306,13 @@ export default async function Page(
               {formattedBuildDate}
             </KeyValueRow>
 
-            <KeyValueRow label={tMethodology("profile.donation_threshold")}>
+            <KeyValueRow
+              label={tMethodology(
+                hasIndividualDonors
+                  ? "profile.donation_threshold"
+                  : "profile.donation_threshold_total",
+              )}
+            >
               {countryConfig.minPublicDonationAmount > 1 ? (
                 <>
                   &ge;{" "}
@@ -457,7 +463,11 @@ export default async function Page(
                 <p>
                   <Translation
                     t={tMethodology}
-                    translationId="threshold.default"
+                    translationId={
+                      hasIndividualDonors
+                        ? "threshold.default"
+                        : "threshold.default_total"
+                    }
                     variables={{
                       amount: (
                         <FormattedCountryCurrency
@@ -467,7 +477,9 @@ export default async function Page(
                     }}
                   />
                 </p>
-                <p>{tMethodology("threshold.note")}</p>
+                {hasIndividualDonors ? (
+                  <p>{tMethodology("threshold.note")}</p>
+                ) : null}
               </>
             ) : (
               <p>{tMethodology("threshold.all")}</p>

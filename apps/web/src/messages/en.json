@@ -60,6 +60,7 @@
     "country": "{country} Political Donations – Party Funding Tracker",
     "years": {
       "description": "{partial, select, true {{country}: So far in {year}, {parties, plural, one {{formattedParties} party has received} other {{formattedParties} parties have received}} {sum} from {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} over {minAmount}.} other {{country}: In {year}, {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}} received a total of {sum} from {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} over {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}: So far in {year}, {parties, plural, one {{formattedParties} party has received} other {{formattedParties} parties have received}} {sum} in disclosed donations (yearly party totals over {minAmount}).} other {{country}: In {year}, {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}} received a total of {sum} in disclosed donations (yearly party totals over {minAmount}).}}",
       "largest_donation": "Largest donation: {amount} from {donor} to {party}.",
       "top_parties": "Top recipients: {parties}.",
       "overview": "{country} Political Party Donations ({year}) – Annual Overview & Funding Breakdown",
@@ -203,7 +204,8 @@
     "hero": {
       "subtitle": "Political party donations tracker for {country}",
       "subtitle_no_country": "Political party donations tracker",
-      "lead": "Since {firstYear}, political parties in {country} have received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}."
+      "lead": "Since {firstYear}, political parties in {country} have received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.",
+      "lead_total": "Since {firstYear}, political parties in {country} have received {sum} in disclosed donations (yearly party totals over {minimumAmount})."
     },
     "last_period": "Most recent year:",
     "previous_period": "Donations from the previous year.",
@@ -211,7 +213,7 @@
       "title": "What is this?",
       "summary": "Party donations are an important part of politics. They are an important indicator of political support.\n\nWe try to present this data clearly and comprehensibly.",
       "threshold": "Due to the high number of minor political parties, we only track donations for parties that meet a specific threshold. The current threshold is set at {type, select, count {{count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {a total of {sum}} other {{count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or a total of {sum}}} in contributions to that party, regardless of the size of individual donations.",
-      "no_donors": "Due to national regulations, {country} does not publish the identities of individual political donors. Consequently, we do not displays audited total aggregate amounts per party rather than individual transaction records. Features like \"Top Donors\" or \"Donor Search\" are disabled for this region.",
+      "no_donors": "Due to national regulations, {country} does not publish the identities of individual political donors. Consequently, we display audited totals per party rather than individual transaction records. Features like \"Top Donors\" or \"Donor Search\" are disabled for this region.",
       "source": {
         "austria": "The data used here comes from the Austrian Court of Audit and includes all party donations documented there since 2012.\n\nPlease note: Before July 8, 2019, political parties had to report individual donations of over 51,000 euros (until 2018 over 50,000 euros) to the ACA. Since July 2019, the reporting limit has been 2,500 euros.\n\nThe parties' data is normally updated on a quarterly basis.",
         "germany": "The data used here comes from the German Bundestag and combines two sources: large donations that parties must report immediately (over €50,000 since 2010, and over €35,000 since March 5, 2024), and the donor lists from the parties' annual reports (Rechenschaftsberichte, 2010–2024). These annual lists name every donor who gave a party more than €10,000 in a year.\n\nAnnual donor lists (2010–2024):\n• One amount per year: Each donor appears with one amount per year and without a date. The amount is the annual total minus the dated donations above.\n• Same names: Persons with the same name appear as one donor unless the reports show that they are different people.\n• Scanned reports: We read the lists from the scanned PDFs with OCR and checked them.\n• Preliminary years: Years since 2025 are preliminary until the parties publish their reports.\n\nDonations and fees of persons:\nFor persons, the amount in the annual lists is not only donations. It can also include two kinds of fees.\n• Membership fees: the fees that members pay to their party.\n• Dues of elected officials: regular payments (Mandatsträgerbeiträge) that members of parliament and other elected officials make to their party from their salary.\nFor some persons, the amount is only these fees. The reports do not show the split, so these rows have the type “donations and fees”. The dated donations from the Bundestag and the amounts of companies and other organizations are only donations, because an organization cannot be a party member.",
@@ -252,7 +254,8 @@
       "subtitle": "Aggregated Sums Across the Years",
       "more": "View all remaining years",
       "summary": "Explore our annual party donations overview, summarizing all contributions for each year. Click on a card to navigate to the detailed yearly breakdown.",
-      "peak_note": "Across {count, plural, one {{formattedCount} recorded year} other {{formattedCount} recorded years}} in {country}, annual disclosed political donations over {minimumAmount} peaked in {year} at {sum}. Select any year below to inspect its monthly timeline, party shares, and individual filings."
+      "peak_note": "Across {count, plural, one {{formattedCount} recorded year} other {{formattedCount} recorded years}} in {country}, annual disclosed political donations over {minimumAmount} peaked in {year} at {sum}. Select any year below to inspect its monthly timeline, party shares, and individual filings.",
+      "peak_note_total": "Across {count, plural, one {{formattedCount} recorded year} other {{formattedCount} recorded years}} in {country}, annual disclosed political donations (yearly party totals over {minimumAmount}) peaked in {year} at {sum}. Select any year below to see the share of each party."
     },
     "parties": {
       "title": "Party donations",
@@ -273,6 +276,7 @@
       "official_source": "Official source",
       "coverage": "Coverage",
       "threshold": "Disclosure threshold",
+      "threshold_total": "Minimum yearly party total",
       "documentation": "Documentation",
       "methodology_link": "Methodology",
       "methodology_note": "DonationWatch normalizes official filings (applying reporting thresholds, party mappings, deduplication, and exclusions) to keep totals readable and comparable. Reading the methodology notes below is important for interpreting these figures accurately.",
@@ -301,6 +305,7 @@
     "detail": {
       "title": "Political party donations: {country}, {years}",
       "lead": "{partial, select, true {{country}: So far in {years}, {partyCount, plural, one {{formattedPartyCount} party} other {{formattedPartyCount} parties}} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.} other {{country}: In {years}, {partyCount, plural, one {{formattedPartyCount} party} other {{formattedPartyCount} parties}} received {sum} from {count, plural, one {{formattedCount} disclosed donation} other {{formattedCount} disclosed donations}} over {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}: So far in {years}, {partyCount, plural, one {{formattedPartyCount} party} other {{formattedPartyCount} parties}} received {sum} in disclosed donations (yearly party totals over {minimumAmount}).} other {{country}: In {years}, {partyCount, plural, one {{formattedPartyCount} party} other {{formattedPartyCount} parties}} received {sum} in disclosed donations (yearly party totals over {minimumAmount}).}}",
       "biggest": "{count, plural, one {The largest single donation was {donations}.} other {The largest single donations were {donations}.}}",
       "donation_item": "{amount} from {donor} to {party} ({date})",
       "most_donations": "The {party} received the most donations with a total of {count, plural, one {{formattedCount} contribution} other {{formattedCount} contributions}}, amounting to {sum}.",
@@ -310,6 +315,7 @@
     "scatter": {
       "title": "Donation distribution",
       "subtitle": "Individual donations to each party by amount and frequency in {country} from {years}. Plotted on a logarithmic scale to show distribution across varying orders of magnitude.",
+      "subtitle_total": "Yearly donation totals per party, {country}, {years}. Plotted on a logarithmic scale to show distribution across varying orders of magnitude.",
       "summary": "The party donation distribution overview provides a succinct analysis of donation distributions among various political parties. Through a scatter plot visualization, each point represents a party, with the x-axis indicating donation amounts and scatter size reflecting donation frequency.",
       "span": "The {biggestSpanParty} party recorded the largest donation margin, with a difference of {biggestSpanAmount} between the smallest and largest donation."
     },
@@ -343,6 +349,7 @@
   "changes": {
     "title": "Changes",
     "description": "Explore a detailed table of political party donations in {country} from {year}, only contributions above {minAmount}, sorted by transaction date, with donor and amount information.",
+    "description_total": "{country}, {year}: disclosed donation totals per party, only yearly totals over {minAmount}.",
     "detail": {
       "title": "Party donations by transaction date",
       "summary": "This page displays a list of party donations sorted by their transaction date, with the most recent donations appearing at the top. It provides information about the amount received by each party and the corresponding donors.",
@@ -1324,6 +1331,7 @@
       "volume": "Compiled dataset volume",
       "volume_value": "{count, plural, one {{formattedCount} record} other {{formattedCount} records}} ({sum}) across {parties, plural, one {{formattedParties} party} other {{formattedParties} parties}}",
       "donation_threshold": "Per-donation threshold",
+      "donation_threshold_total": "Minimum yearly party total",
       "donation_threshold_all": "All published contributions (no minimum filter)",
       "party_threshold": "Party inclusion threshold",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}}} sum {≥ {sum} cumulative} other {≥ {count, plural, one {{formattedCount} donation} other {{formattedCount} donations}} or ≥ {sum} cumulative}}",
@@ -1360,6 +1368,7 @@
     },
     "threshold": {
       "default": "DonationWatch applies a minimum inclusion threshold of {amount} per transaction for this dataset.",
+      "default_total": "This dataset has one donation total per party and year. DonationWatch leaves out yearly totals below {amount}.",
       "note": "This threshold is configured by us to avoid an excessive volume of small donations, and may be higher than the minimum amount exported by the upstream registry. Contributions with an absolute value below this amount are filtered out.",
       "all": "This dataset includes all published contributions without a minimum amount filter.",
       "party": "Party-level inclusion threshold: To focus on active political entities, only parties with {type, select, count {at least {count, plural, one {{formattedCount} documented donation} other {{formattedCount} documented donations}}} sum {at least {sum} in cumulative donations} other {at least {count, plural, one {{formattedCount} documented donation} other {{formattedCount} documented donations}} or {sum} in cumulative donations}} are included in the compiled dataset.",

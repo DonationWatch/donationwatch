@@ -388,6 +388,8 @@ const PartyComparisonResults = () => {
   const overlappingDonors =
     allStats.length >= 2 ? computeOverlappingDonors(allStats) : [];
   const canCompare = selectedPartyIds.size >= 2;
+  // Rows in countries without Features.Donors are yearly party totals: there is no donation or donor to compare
+  const hasNamedDonors = hasFeature(countryConfig, Features.Donors);
 
   // Winner calculations
   const winners = {
@@ -420,23 +422,35 @@ const PartyComparisonResults = () => {
         formatCountryCurrency(browserBasedLocale, s.totalSum, countryConfig),
       winner: winners.totalSum,
     },
-    {
-      label: tCompareParties("stats.count"),
-      values: (s) => formatNumber(browserBasedLocale, s.count),
-      winner: winners.count,
-    },
-    {
-      label: tCompareParties("stats.avg"),
-      values: (s) =>
-        formatCountryCurrency(browserBasedLocale, s.average, countryConfig),
-      winner: winners.average,
-    },
-    {
-      label: tCompareParties("stats.median"),
-      values: (s) =>
-        formatCountryCurrency(browserBasedLocale, s.median, countryConfig),
-      winner: winners.median,
-    },
+    ...(hasNamedDonors
+      ? ([
+          {
+            label: tCompareParties("stats.count"),
+            values: (s) => formatNumber(browserBasedLocale, s.count),
+            winner: winners.count,
+          },
+          {
+            label: tCompareParties("stats.avg"),
+            values: (s) =>
+              formatCountryCurrency(
+                browserBasedLocale,
+                s.average,
+                countryConfig,
+              ),
+            winner: winners.average,
+          },
+          {
+            label: tCompareParties("stats.median"),
+            values: (s) =>
+              formatCountryCurrency(
+                browserBasedLocale,
+                s.median,
+                countryConfig,
+              ),
+            winner: winners.median,
+          },
+        ] satisfies ComparisonRow[])
+      : []),
   ];
 
   const timelineRows: ComparisonRow[] = [
@@ -465,19 +479,23 @@ const PartyComparisonResults = () => {
         ),
       winner: winners.mostActiveYearSum,
     },
-    {
-      label: tCompareParties("stats.active_year_count"),
-      values: (s) =>
-        s.yearWithMostDonations ? (
-          <TwoLineCell
-            primary={s.yearWithMostDonations.year}
-            secondary={nDonations(s.yearWithMostDonations.count)}
-          />
-        ) : (
-          NO_DATA_TEXT
-        ),
-      winner: winners.yearWithMostDonationsCount,
-    },
+    ...(hasNamedDonors
+      ? ([
+          {
+            label: tCompareParties("stats.active_year_count"),
+            values: (s) =>
+              s.yearWithMostDonations ? (
+                <TwoLineCell
+                  primary={s.yearWithMostDonations.year}
+                  secondary={nDonations(s.yearWithMostDonations.count)}
+                />
+              ) : (
+                NO_DATA_TEXT
+              ),
+            winner: winners.yearWithMostDonationsCount,
+          },
+        ] satisfies ComparisonRow[])
+      : []),
   ];
 
   const donorRows: ComparisonRow[] = [
@@ -583,9 +601,11 @@ const PartyComparisonResults = () => {
             title={tCompareParties("overview.title")}
             id="sec-compare-overview"
           >
-            <p className="text-muted-foreground mt-1 mb-4 text-sm">
-              {tCompareParties("overview.description")}
-            </p>
+            {hasNamedDonors ? (
+              <p className="text-muted-foreground mt-1 mb-4 text-sm">
+                {tCompareParties("overview.description")}
+              </p>
+            ) : null}
             <ComparisonTable stats={allStats} rows={overviewRows} />
           </ArticleSection>
 
@@ -594,144 +614,150 @@ const PartyComparisonResults = () => {
               title={tCompareParties("timeline.title")}
               id="sec-compare-timeline"
             >
-              <p className="text-muted-foreground mt-1 mb-4 text-sm">
-                {tCompareParties("overview.description")}
-              </p>
+              {hasNamedDonors ? (
+                <p className="text-muted-foreground mt-1 mb-4 text-sm">
+                  {tCompareParties("overview.description")}
+                </p>
+              ) : null}
               <ComparisonTable stats={allStats} rows={timelineRows} />
             </ArticleSection>
           )}
 
-          <ArticleSection
-            title={tCompareParties("top_donations.title")}
-            id="sec-compare-top-donations"
-          >
-            <p className="text-muted-foreground mt-1 mb-4 text-sm">
-              {tCompareParties("top_donations.description")}
-            </p>
-            <ComparisonTable stats={allStats} rows={topDonationRows} />
+          {hasNamedDonors ? (
+            <ArticleSection
+              title={tCompareParties("top_donations.title")}
+              id="sec-compare-top-donations"
+            >
+              <p className="text-muted-foreground mt-1 mb-4 text-sm">
+                {tCompareParties("top_donations.description")}
+              </p>
+              <ComparisonTable stats={allStats} rows={topDonationRows} />
 
-            {/* Top 3 Donors per party */}
-            <div className="mt-6">
-              <div className="w-full text-sm">
-                {/* Desktop/Tablet View */}
-                <div className="hidden md:block">
-                  <table className="w-full table-fixed text-sm">
-                    <thead>
-                      <tr className="border-b border-zinc-200 dark:border-zinc-700">
-                        <th className="bg-background text-muted-foreground sticky top-[72px] left-0 z-20 w-48 px-4 py-3 text-left text-sm font-medium">
-                          {tCompareParties("top_3_donors")}
-                        </th>
-                        {allStats.map((s) => (
-                          <th
-                            key={s.party[PartyField.Id]}
-                            className="bg-background sticky top-[72px] z-10 px-4 py-3"
-                          >
-                            <PartyHeader party={s.party} />
+              {/* Top 3 Donors per party */}
+              <div className="mt-6">
+                <div className="w-full text-sm">
+                  {/* Desktop/Tablet View */}
+                  <div className="hidden md:block">
+                    <table className="w-full table-fixed text-sm">
+                      <thead>
+                        <tr className="border-b border-zinc-200 dark:border-zinc-700">
+                          <th className="bg-background text-muted-foreground sticky top-[72px] left-0 z-20 w-48 px-4 py-3 text-left text-sm font-medium">
+                            {tCompareParties("top_3_donors")}
                           </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[0, 1, 2].map((rank) => (
-                        <tr
-                          key={rank}
-                          className="border-b border-zinc-100 dark:border-zinc-800"
-                        >
-                          <td className="bg-background text-muted-foreground sticky left-0 px-4 py-2 text-sm">
-                            #{rank + 1}
-                          </td>
-                          {allStats.map((stats) => {
-                            const donor = stats.topDonors[rank];
-                            return (
-                              <td
-                                key={stats.party[PartyField.Id]}
-                                className="px-4 py-2 text-right"
-                              >
-                                {donor ? (
-                                  <div>
-                                    <div className="truncate font-medium">
-                                      <DonorLink donor={donor.name} />
-                                    </div>
-                                    <div className="text-muted-foreground text-xs tabular-nums">
-                                      {formatCountryCurrency(
-                                        browserBasedLocale,
-                                        donor.sum,
-                                        countryConfig,
-                                      )}
-                                    </div>
-                                  </div>
-                                ) : (
-                                  NO_DATA_TEXT
-                                )}
-                              </td>
-                            );
-                          })}
+                          {allStats.map((s) => (
+                            <th
+                              key={s.party[PartyField.Id]}
+                              className="bg-background sticky top-[72px] z-10 px-4 py-3"
+                            >
+                              <PartyHeader party={s.party} />
+                            </th>
+                          ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Mobile View */}
-                <div className="grid gap-4 md:hidden">
-                  {[0, 1, 2].map((rank) => {
-                    const hasAnyDonor = allStats.some((s) => s.topDonors[rank]);
-                    if (!hasAnyDonor) return null;
-
-                    return (
-                      <Card key={rank} className="min-w-0">
-                        <h4 className="text-muted-foreground border-b border-zinc-100 pb-2 text-sm font-medium dark:border-zinc-700">
-                          #{rank + 1}
-                        </h4>
-                        <div className="mt-3 grid gap-4">
-                          {allStats.map((stats) => {
-                            const donor = stats.topDonors[rank];
-                            return (
-                              <div
-                                key={stats.party[PartyField.Id]}
-                                className="flex min-w-0 gap-3"
-                              >
-                                <div
-                                  className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-                                  style={{
-                                    backgroundColor:
-                                      stats.party[PartyField.Color],
-                                  }}
-                                />
-                                <div className="min-w-0 flex-1">
-                                  <div className="text-muted-foreground mb-1 text-xs font-semibold">
-                                    {stats.party[PartyField.Short]}
-                                  </div>
+                      </thead>
+                      <tbody>
+                        {[0, 1, 2].map((rank) => (
+                          <tr
+                            key={rank}
+                            className="border-b border-zinc-100 dark:border-zinc-800"
+                          >
+                            <td className="bg-background text-muted-foreground sticky left-0 px-4 py-2 text-sm">
+                              #{rank + 1}
+                            </td>
+                            {allStats.map((stats) => {
+                              const donor = stats.topDonors[rank];
+                              return (
+                                <td
+                                  key={stats.party[PartyField.Id]}
+                                  className="px-4 py-2 text-right"
+                                >
                                   {donor ? (
-                                    <>
-                                      <div className="truncate text-sm font-medium">
+                                    <div>
+                                      <div className="truncate font-medium">
                                         <DonorLink donor={donor.name} />
                                       </div>
                                       <div className="text-muted-foreground text-xs tabular-nums">
-                                        {formatCompactCountryCurrency(
+                                        {formatCountryCurrency(
                                           browserBasedLocale,
                                           donor.sum,
                                           countryConfig,
                                         )}
                                       </div>
-                                    </>
-                                  ) : (
-                                    <div className="text-muted-foreground text-sm italic">
-                                      -
                                     </div>
+                                  ) : (
+                                    NO_DATA_TEXT
                                   )}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Mobile View */}
+                  <div className="grid gap-4 md:hidden">
+                    {[0, 1, 2].map((rank) => {
+                      const hasAnyDonor = allStats.some(
+                        (s) => s.topDonors[rank],
+                      );
+                      if (!hasAnyDonor) return null;
+
+                      return (
+                        <Card key={rank} className="min-w-0">
+                          <h4 className="text-muted-foreground border-b border-zinc-100 pb-2 text-sm font-medium dark:border-zinc-700">
+                            #{rank + 1}
+                          </h4>
+                          <div className="mt-3 grid gap-4">
+                            {allStats.map((stats) => {
+                              const donor = stats.topDonors[rank];
+                              return (
+                                <div
+                                  key={stats.party[PartyField.Id]}
+                                  className="flex min-w-0 gap-3"
+                                >
+                                  <div
+                                    className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                                    style={{
+                                      backgroundColor:
+                                        stats.party[PartyField.Color],
+                                    }}
+                                  />
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-muted-foreground mb-1 text-xs font-semibold">
+                                      {stats.party[PartyField.Short]}
+                                    </div>
+                                    {donor ? (
+                                      <>
+                                        <div className="truncate text-sm font-medium">
+                                          <DonorLink donor={donor.name} />
+                                        </div>
+                                        <div className="text-muted-foreground text-xs tabular-nums">
+                                          {formatCompactCountryCurrency(
+                                            browserBasedLocale,
+                                            donor.sum,
+                                            countryConfig,
+                                          )}
+                                        </div>
+                                      </>
+                                    ) : (
+                                      <div className="text-muted-foreground text-sm italic">
+                                        -
+                                      </div>
+                                    )}
+                                  </div>
                                 </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </Card>
-                    );
-                  })}
+                              );
+                            })}
+                          </div>
+                        </Card>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
-          </ArticleSection>
+            </ArticleSection>
+          ) : null}
 
           {hasFeature(countryConfig, Features.DonorType) && (
             <ArticleSection
@@ -904,190 +930,194 @@ const PartyComparisonResults = () => {
             </ArticleSection>
           )}
 
-          <ArticleSection
-            title={tCompareParties("donors.title")}
-            id="sec-compare-donors"
-          >
-            <p className="text-muted-foreground mt-1 mb-4 text-sm">
-              {tCompareParties("donors.description")}
-            </p>
-            <ComparisonTable stats={allStats} rows={donorRows} />
+          {hasNamedDonors ? (
+            <ArticleSection
+              title={tCompareParties("donors.title")}
+              id="sec-compare-donors"
+            >
+              <p className="text-muted-foreground mt-1 mb-4 text-sm">
+                {tCompareParties("donors.description")}
+              </p>
+              <ComparisonTable stats={allStats} rows={donorRows} />
 
-            {/* Overlapping Donors */}
-            {overlappingDonors.length > 0 && (
-              <div className="mt-6">
-                <h3 className="mb-3 text-lg font-semibold">
-                  {tCompareParties("overlapping.title", {
-                    count: formatNumber(
-                      browserBasedLocale,
-                      overlappingDonors.length,
-                    ),
-                  })}
-                </h3>
-                <p className="text-muted-foreground mb-4 text-sm">
-                  {tCompareParties("overlapping.description")}
-                </p>
-                <div className="w-full text-sm">
-                  {/* Desktop/Tablet View */}
-                  <div className="hidden md:block">
-                    <table className="w-full table-fixed text-sm">
-                      <thead>
-                        <tr className="border-b border-zinc-200 dark:border-zinc-700">
-                          <th className="bg-background sticky top-[72px] left-0 z-20 w-48 px-4 py-2 text-left font-medium">
-                            {tCompareParties("donor")}
-                          </th>
-                          {allStats.map((s) => (
-                            <th
-                              key={s.party[PartyField.Id]}
-                              className="bg-background sticky top-[72px] z-10 px-4 py-2"
-                            >
-                              <PartyHeader party={s.party} />
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {overlappingDonors
-                          .slice(0, OVERLAP_MAX)
-                          .map((donor) => (
-                            <tr
-                              key={donor.name}
-                              className="border-b border-zinc-100 dark:border-zinc-800"
-                            >
-                              <td className="bg-background sticky left-0 w-48 px-4 py-2">
-                                <div className="truncate font-medium">
-                                  <DonorLink donor={donor.name} />
-                                </div>
-                                <div className="text-muted-foreground text-xs tabular-nums">
-                                  {formatCompactCountryCurrency(
-                                    browserBasedLocale,
-                                    donor.totalSum,
-                                    countryConfig,
-                                  )}
-                                  {" · "}
-                                  {nDonations(
-                                    donor.totalSum > 0
-                                      ? sumBy(
-                                          Object.values(donor.perParty),
-                                          (d) => d.count,
-                                        )
-                                      : 0,
-                                  )}
-                                </div>
-                              </td>
-                              {allStats.map((s) => {
-                                const data =
-                                  donor.perParty[s.party[PartyField.Id]];
-                                return (
-                                  <td
-                                    key={s.party[PartyField.Id]}
-                                    className="px-4 py-2 text-right"
-                                  >
-                                    {data ? (
-                                      <TwoLineCell
-                                        primary={formatCountryCurrency(
-                                          browserBasedLocale,
-                                          data.sum,
-                                          countryConfig,
-                                        )}
-                                        secondary={nDonations(data.count)}
-                                      />
-                                    ) : (
-                                      <span className="text-muted-foreground">
-                                        {NO_DATA_TEXT}
-                                      </span>
-                                    )}
-                                  </td>
-                                );
-                              })}
-                            </tr>
-                          ))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Mobile View */}
-                  <div className="grid gap-4 md:hidden">
-                    {overlappingDonors.slice(0, OVERLAP_MAX).map((donor) => (
-                      <Card key={donor.name} className="min-w-0">
-                        <div className="border-b border-zinc-100 pb-3 dark:border-zinc-700">
-                          <h4 className="truncate text-base font-semibold">
-                            <DonorLink donor={donor.name} />
-                          </h4>
-                          <div className="text-muted-foreground mt-0.5 text-xs font-medium tabular-nums">
-                            {formatCompactCountryCurrency(
-                              browserBasedLocale,
-                              donor.totalSum,
-                              countryConfig,
-                            )}
-                            {" · "}
-                            {nDonations(
-                              donor.totalSum > 0
-                                ? sumBy(
-                                    Object.values(donor.perParty),
-                                    (d) => d.count,
-                                  )
-                                : 0,
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="mt-3 grid gap-4">
-                          {allStats.map((s) => {
-                            const data = donor.perParty[s.party[PartyField.Id]];
-                            return (
-                              <div
-                                key={s.party[PartyField.Id]}
-                                className="flex min-w-0 gap-3"
-                              >
-                                <div
-                                  className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-                                  style={{
-                                    backgroundColor: s.party[PartyField.Color],
-                                  }}
-                                />
-                                <div className="min-w-0 flex-1">
-                                  <div className="text-muted-foreground mb-1 text-xs font-semibold">
-                                    {s.party[PartyField.Short]}
-                                  </div>
-                                  <div className="min-w-0 font-medium tabular-nums">
-                                    {data ? (
-                                      <TwoLineCell
-                                        primary={formatCountryCurrency(
-                                          browserBasedLocale,
-                                          data.sum,
-                                          countryConfig,
-                                        )}
-                                        secondary={nDonations(data.count)}
-                                      />
-                                    ) : (
-                                      <span className="text-muted-foreground">
-                                        {NO_DATA_TEXT}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-                {overlappingDonors.length > 50 && (
-                  <p className="text-muted-foreground px-4 py-2 text-sm">
-                    {tCompareParties("overlapping.more", {
+              {/* Overlapping Donors */}
+              {overlappingDonors.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="mb-3 text-lg font-semibold">
+                    {tCompareParties("overlapping.title", {
                       count: formatNumber(
                         browserBasedLocale,
-                        overlappingDonors.length - OVERLAP_MAX,
+                        overlappingDonors.length,
                       ),
                     })}
+                  </h3>
+                  <p className="text-muted-foreground mb-4 text-sm">
+                    {tCompareParties("overlapping.description")}
                   </p>
-                )}
-              </div>
-            )}
-          </ArticleSection>
+                  <div className="w-full text-sm">
+                    {/* Desktop/Tablet View */}
+                    <div className="hidden md:block">
+                      <table className="w-full table-fixed text-sm">
+                        <thead>
+                          <tr className="border-b border-zinc-200 dark:border-zinc-700">
+                            <th className="bg-background sticky top-[72px] left-0 z-20 w-48 px-4 py-2 text-left font-medium">
+                              {tCompareParties("donor")}
+                            </th>
+                            {allStats.map((s) => (
+                              <th
+                                key={s.party[PartyField.Id]}
+                                className="bg-background sticky top-[72px] z-10 px-4 py-2"
+                              >
+                                <PartyHeader party={s.party} />
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {overlappingDonors
+                            .slice(0, OVERLAP_MAX)
+                            .map((donor) => (
+                              <tr
+                                key={donor.name}
+                                className="border-b border-zinc-100 dark:border-zinc-800"
+                              >
+                                <td className="bg-background sticky left-0 w-48 px-4 py-2">
+                                  <div className="truncate font-medium">
+                                    <DonorLink donor={donor.name} />
+                                  </div>
+                                  <div className="text-muted-foreground text-xs tabular-nums">
+                                    {formatCompactCountryCurrency(
+                                      browserBasedLocale,
+                                      donor.totalSum,
+                                      countryConfig,
+                                    )}
+                                    {" · "}
+                                    {nDonations(
+                                      donor.totalSum > 0
+                                        ? sumBy(
+                                            Object.values(donor.perParty),
+                                            (d) => d.count,
+                                          )
+                                        : 0,
+                                    )}
+                                  </div>
+                                </td>
+                                {allStats.map((s) => {
+                                  const data =
+                                    donor.perParty[s.party[PartyField.Id]];
+                                  return (
+                                    <td
+                                      key={s.party[PartyField.Id]}
+                                      className="px-4 py-2 text-right"
+                                    >
+                                      {data ? (
+                                        <TwoLineCell
+                                          primary={formatCountryCurrency(
+                                            browserBasedLocale,
+                                            data.sum,
+                                            countryConfig,
+                                          )}
+                                          secondary={nDonations(data.count)}
+                                        />
+                                      ) : (
+                                        <span className="text-muted-foreground">
+                                          {NO_DATA_TEXT}
+                                        </span>
+                                      )}
+                                    </td>
+                                  );
+                                })}
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* Mobile View */}
+                    <div className="grid gap-4 md:hidden">
+                      {overlappingDonors.slice(0, OVERLAP_MAX).map((donor) => (
+                        <Card key={donor.name} className="min-w-0">
+                          <div className="border-b border-zinc-100 pb-3 dark:border-zinc-700">
+                            <h4 className="truncate text-base font-semibold">
+                              <DonorLink donor={donor.name} />
+                            </h4>
+                            <div className="text-muted-foreground mt-0.5 text-xs font-medium tabular-nums">
+                              {formatCompactCountryCurrency(
+                                browserBasedLocale,
+                                donor.totalSum,
+                                countryConfig,
+                              )}
+                              {" · "}
+                              {nDonations(
+                                donor.totalSum > 0
+                                  ? sumBy(
+                                      Object.values(donor.perParty),
+                                      (d) => d.count,
+                                    )
+                                  : 0,
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="mt-3 grid gap-4">
+                            {allStats.map((s) => {
+                              const data =
+                                donor.perParty[s.party[PartyField.Id]];
+                              return (
+                                <div
+                                  key={s.party[PartyField.Id]}
+                                  className="flex min-w-0 gap-3"
+                                >
+                                  <div
+                                    className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                                    style={{
+                                      backgroundColor:
+                                        s.party[PartyField.Color],
+                                    }}
+                                  />
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-muted-foreground mb-1 text-xs font-semibold">
+                                      {s.party[PartyField.Short]}
+                                    </div>
+                                    <div className="min-w-0 font-medium tabular-nums">
+                                      {data ? (
+                                        <TwoLineCell
+                                          primary={formatCountryCurrency(
+                                            browserBasedLocale,
+                                            data.sum,
+                                            countryConfig,
+                                          )}
+                                          secondary={nDonations(data.count)}
+                                        />
+                                      ) : (
+                                        <span className="text-muted-foreground">
+                                          {NO_DATA_TEXT}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                  {overlappingDonors.length > 50 && (
+                    <p className="text-muted-foreground px-4 py-2 text-sm">
+                      {tCompareParties("overlapping.more", {
+                        count: formatNumber(
+                          browserBasedLocale,
+                          overlappingDonors.length - OVERLAP_MAX,
+                        ),
+                      })}
+                    </p>
+                  )}
+                </div>
+              )}
+            </ArticleSection>
+          ) : null}
         </>
       )}
     </div>

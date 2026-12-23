@@ -60,6 +60,7 @@
     "country": "Donazioni ai partiti politici: {country} – Finanziamento dei partiti",
     "years": {
       "description": "{partial, select, true {{country}: Finora nel {year}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minAmount}.} other {{country}: Nel {year}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} un totale di {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}: Finora nel {year}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} {sum} in donazioni pubblicate (totali annuali per partito superiori a {minAmount}).} other {{country}: Nel {year}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} un totale di {sum} in donazioni pubblicate (totali annuali per partito superiori a {minAmount}).}}",
       "largest_donation": "Donazione più alta: {amount} da {donor} a {party}.",
       "top_parties": "Principali destinatari: {parties}.",
       "overview": "Donazioni ai partiti politici: {country} ({year}) – Panoramica annuale e ripartizione",
@@ -203,7 +204,8 @@
     "hero": {
       "subtitle": "Monitoraggio delle donazioni ai partiti politici in {country}",
       "subtitle_no_country": "Monitoraggio delle donazioni ai partiti politici",
-      "lead": "Dal {firstYear}, i partiti politici in {country} hanno ricevuto {sum} da {count, plural, one {{formattedCount} donazione pubblicata} other {{formattedCount} donazioni pubblicate}} superiori a {minimumAmount}."
+      "lead": "Dal {firstYear}, i partiti politici in {country} hanno ricevuto {sum} da {count, plural, one {{formattedCount} donazione pubblicata} other {{formattedCount} donazioni pubblicate}} superiori a {minimumAmount}.",
+      "lead_total": "Dal {firstYear}, i partiti politici in {country} hanno ricevuto {sum} in donazioni pubblicate (totali annuali per partito superiori a {minimumAmount})."
     },
     "last_period": "Anno più recente:",
     "previous_period": "Donazioni dell'anno precedente.",
@@ -252,7 +254,8 @@
       "subtitle": "Somme aggregate nel corso degli anni",
       "more": "Mostra tutti gli altri anni",
       "summary": "Esplora la panoramica annuale delle donazioni ai partiti, con il riepilogo di tutti i contributi per ciascun anno. Clicca su una scheda per aprire il dettaglio annuale.",
-      "peak_note": "In {count, plural, one {{formattedCount} anno registrato} other {{formattedCount} anni registrati}} in {country}, le donazioni politiche pubblicate superiori a {minimumAmount} hanno raggiunto il picco nel {year} con {sum}. Seleziona un anno qui sotto per consultare l’andamento mensile, le quote per partito e le singole dichiarazioni."
+      "peak_note": "In {count, plural, one {{formattedCount} anno registrato} other {{formattedCount} anni registrati}} in {country}, le donazioni politiche pubblicate superiori a {minimumAmount} hanno raggiunto il picco nel {year} con {sum}. Seleziona un anno qui sotto per consultare l’andamento mensile, le quote per partito e le singole dichiarazioni.",
+      "peak_note_total": "In {count, plural, one {{formattedCount} anno registrato} other {{formattedCount} anni registrati}} in {country}, le donazioni politiche pubblicate (totali annuali per partito superiori a {minimumAmount}) hanno raggiunto il picco nel {year} con {sum}. Seleziona un anno qui sotto per consultare le quote per partito."
     },
     "parties": {
       "title": "Donazioni ai partiti",
@@ -273,6 +276,7 @@
       "official_source": "Fonte ufficiale",
       "coverage": "Periodo",
       "threshold": "Soglia di pubblicazione",
+      "threshold_total": "Totale annuale minimo per partito",
       "documentation": "Documentazione",
       "methodology_link": "Metodologia",
       "methodology_note": "DonationWatch normalizza i dati ufficiali (applicando soglie di pubblicazione, mappature dei partiti, deduplicazione ed esclusioni) per mantenere i totali leggibili e comparabili. Leggere le note metodologiche qui sotto è importante per interpretare correttamente queste cifre.",
@@ -301,6 +305,7 @@
     "detail": {
       "title": "Donazioni ai partiti politici in {country}, {years}",
       "lead": "{partial, select, true {Finora nel periodo {years}, in {country} {partyCount, plural, one {{formattedPartyCount} partito ha ricevuto} other {{formattedPartyCount} partiti hanno ricevuto}} {sum} da {count, plural, one {{formattedCount} donazione pubblicata} other {{formattedCount} donazioni pubblicate}} oltre {minimumAmount}.} other {Nel periodo {years}, in {country} {partyCount, plural, one {{formattedPartyCount} partito ha ricevuto} other {{formattedPartyCount} partiti hanno ricevuto}} {sum} da {count, plural, one {{formattedCount} donazione pubblicata} other {{formattedCount} donazioni pubblicate}} oltre {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {Finora nel periodo {years}, in {country} {partyCount, plural, one {{formattedPartyCount} partito ha ricevuto} other {{formattedPartyCount} partiti hanno ricevuto}} {sum} in donazioni pubblicate (totali annuali per partito superiori a {minimumAmount}).} other {Nel periodo {years}, in {country} {partyCount, plural, one {{formattedPartyCount} partito ha ricevuto} other {{formattedPartyCount} partiti hanno ricevuto}} {sum} in donazioni pubblicate (totali annuali per partito superiori a {minimumAmount}).}}",
       "biggest": "{count, plural, one {La singola donazione più alta è stata {donations}.} other {Le singole donazioni più alte sono state {donations}.}}",
       "donation_item": "{amount} da {donor} a {party} ({date})",
       "most_donations": "{party} ha ricevuto il maggior numero di donazioni, per un totale di {count, plural, one {{formattedCount} contributo} other {{formattedCount} contributi}} pari a {sum}.",
@@ -310,6 +315,7 @@
     "scatter": {
       "title": "Distribuzione delle donazioni",
       "subtitle": "Singole donazioni a ciascun partito per importo e frequenza in {country} nel periodo {years}. Rappresentate su scala logaritmica per mostrare la distribuzione su diversi ordini di grandezza.",
+      "subtitle_total": "Totali annuali delle donazioni per partito, {country}, {years}. Rappresentate su scala logaritmica per mostrare la distribuzione su diversi ordini di grandezza.",
       "summary": "La panoramica sulla distribuzione delle donazioni ai partiti offre un'analisi sintetica dei contributi tra i diversi partiti politici. Nel grafico a dispersione ogni punto rappresenta un partito, con l'asse x che indica gli importi delle donazioni e la dimensione del punto che riflette la frequenza.",
       "span": "Il partito {biggestSpanParty} ha registrato il divario più ampio tra le donazioni, con una differenza di {biggestSpanAmount} tra la donazione più bassa e quella più alta."
     },
@@ -343,6 +349,7 @@
   "changes": {
     "title": "Movimenti",
     "description": "Consulta una tabella dettagliata delle donazioni ai partiti politici in {country} dal {year}, limitata ai contributi superiori a {minAmount}, ordinata per data di transazione con informazioni su donatore e importo.",
+    "description_total": "{country}, {year}: totali delle donazioni pubblicate per partito, solo totali annuali superiori a {minAmount}.",
     "detail": {
       "title": "Donazioni ai partiti per data di transazione",
       "summary": "Questa pagina mostra l'elenco delle donazioni ai partiti ordinate per data di transazione, con le più recenti in cima. Riporta l'importo ricevuto da ciascun partito e i rispettivi donatori.",
@@ -1324,6 +1331,7 @@
       "volume": "Volume del dataset compilato",
       "volume_value": "{count, plural, one {{formattedCount} record} other {{formattedCount} record}} ({sum}) su {parties, plural, one {{formattedParties} partito} other {{formattedParties} partiti}}",
       "donation_threshold": "Soglia per singola donazione",
+      "donation_threshold_total": "Totale annuale minimo per partito",
       "donation_threshold_all": "Tutte le donazioni pubblicate (nessun filtro minimo)",
       "party_threshold": "Soglia di inclusione dei partiti",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}}} sum {≥ {sum} cumulativi} other {≥ {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} o ≥ {sum} cumulativi}}",
@@ -1360,6 +1368,7 @@
     },
     "threshold": {
       "default": "DonationWatch applica una soglia minima di inclusione di {amount} per singola transazione per questo dataset.",
+      "default_total": "Questo dataset contiene un totale delle donazioni per partito e per anno. DonationWatch esclude i totali annuali inferiori a {amount}.",
       "note": "Questa soglia è configurata da noi per evitare un volume eccessivo di piccole donazioni e può essere superiore all'importo minimo esportato dal registro ufficiale. Le donazioni con valore assoluto inferiore a tale importo vengono filtrate.",
       "all": "Questo dataset include tutte le donazioni pubblicate senza alcun filtro sull'importo minimo.",
       "party": "Soglia di inclusione dei partiti: per concentrarsi sulle forze politiche attive, nel dataset compilato sono inclusi solo i partiti con {type, select, count {almeno {count, plural, one {{formattedCount} donazione documentata} other {{formattedCount} donazioni documentate}}} sum {almeno {sum} in donazioni complessive} other {almeno {count, plural, one {{formattedCount} donazione documentata} other {{formattedCount} donazioni documentate}} o {sum} in donazioni complessive}}.",

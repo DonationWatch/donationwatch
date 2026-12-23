@@ -60,6 +60,7 @@
     "country": "Ziedojumi politiskajām partijām: {country} – Partiju finansējums",
     "years": {
       "description": "{partial, select, true {{country}, {year}: līdz šim {parties, plural, zero {{formattedParties} partijas saņēmušas} one {{formattedParties} partija saņēmusi} other {{formattedParties} partijas saņēmušas}} {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minAmount}.} other {{country}, {year}: {parties, plural, zero {{formattedParties} partijas saņēma} one {{formattedParties} partija saņēma} other {{formattedParties} partijas saņēma}} kopā {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}, {year}: līdz šim {parties, plural, zero {{formattedParties} partijas saņēmušas} one {{formattedParties} partija saņēmusi} other {{formattedParties} partijas saņēmušas}} {sum} publiskotos ziedojumos (partiju gada kopsummas virs {minAmount}).} other {{country}, {year}: {parties, plural, zero {{formattedParties} partijas saņēma} one {{formattedParties} partija saņēma} other {{formattedParties} partijas saņēma}} kopā {sum} publiskotos ziedojumos (partiju gada kopsummas virs {minAmount}).}}",
       "largest_donation": "Lielākais ziedojums: {amount} no {donor} partijai {party}.",
       "top_parties": "Lielākie saņēmēji: {parties}.",
       "overview": "Politiskie ziedojumi: {country} ({year}) – Gada pārskats un finansējums",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "Politisko partiju ziedojumu izsekotājs {country}",
       "subtitle_no_country": "Politisko partiju ziedojumu izsekošana",
-      "lead": "{country}, kopš {firstYear}. gada: partijas ir saņēmušas {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}."
+      "lead": "{country}, kopš {firstYear}. gada: partijas ir saņēmušas {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.",
+      "lead_total": "{country}, kopš {firstYear}. gada: partijas ir saņēmušas {sum} publiskotos ziedojumos (partiju gada kopsummas virs {minimumAmount})."
     },
     "last_period": "Pēdējais gads:",
     "previous_period": "Iepriekšējā gada ziedojumi.",
@@ -262,7 +264,8 @@
       "subtitle": "Apkopotie kopsummas gada laikā",
       "more": "Rādīt visus citus gadus",
       "summary": "Mūsu ikgadējais partiju ziedojumu pārskats sniedz kopsavilkumu par visiem ziedojumiem par katru gadu. Noklikšķiniet uz kartes, lai atvērtu detalizētu gada pārskatu.",
-      "peak_note": "{count, plural, zero {{formattedCount} reģistrēto gadu} one {{formattedCount} reģistrētā gada} other {{formattedCount} reģistrēto gadu}} laikā {country} publiskotie politiskie ziedojumi virs {minimumAmount} sasniedza maksimumu {year}. gadā ar {sum}. Izvēlieties gadu zemāk, lai apskatītu mēnešu dinamiku, partiju daļas un atsevišķos ierakstus."
+      "peak_note": "{count, plural, zero {{formattedCount} reģistrēto gadu} one {{formattedCount} reģistrētā gada} other {{formattedCount} reģistrēto gadu}} laikā {country} publiskotie politiskie ziedojumi virs {minimumAmount} sasniedza maksimumu {year}. gadā ar {sum}. Izvēlieties gadu zemāk, lai apskatītu mēnešu dinamiku, partiju daļas un atsevišķos ierakstus.",
+      "peak_note_total": "{count, plural, zero {{formattedCount} reģistrēto gadu} one {{formattedCount} reģistrētā gada} other {{formattedCount} reģistrēto gadu}} laikā {country} publiskotie politiskie ziedojumi (partiju gada kopsummas virs {minimumAmount}) sasniedza maksimumu {year}. gadā ar {sum}. Izvēlieties gadu zemāk, lai apskatītu partiju daļas."
     },
     "parties": {
       "title": "Partiju ziedojumi",
@@ -283,6 +286,7 @@
       "official_source": "Oficiālais avots",
       "coverage": "Periods",
       "threshold": "Publiskošanas slieksnis",
+      "threshold_total": "Minimālā partijas gada kopsumma",
       "documentation": "Dokumentācija",
       "methodology_link": "Metodoloģija",
       "methodology_note": "DonationWatch standartizē oficiālos datus (piemērojot publiskošanas sliekšņus, partiju sasaisti, dublikātu dzēšanu un izņēmumus), lai kopsummas būtu lasāmas un salīdzināmas. Zemāk esošo metodoloģijas piezīmju izlasīšana ir būtiska, lai šos skaitļus interpretētu precīzi.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Partiju ziedojumi – {country}, {years}",
       "lead": "{partial, select, true {{country}, {years}: līdz šim {partyCount, plural, zero {{formattedPartyCount} partijas ir saņēmušas} one {{formattedPartyCount} partija ir saņēmusi} other {{formattedPartyCount} partijas ir saņēmušas}} {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.} other {{country}, {years}: {partyCount, plural, zero {{formattedPartyCount} partijas saņēma} one {{formattedPartyCount} partija saņēma} other {{formattedPartyCount} partijas saņēma}} {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}} virs {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years}: līdz šim {partyCount, plural, zero {{formattedPartyCount} partijas ir saņēmušas} one {{formattedPartyCount} partija ir saņēmusi} other {{formattedPartyCount} partijas ir saņēmušas}} {sum} publiskotos ziedojumos (partiju gada kopsummas virs {minimumAmount}).} other {{country}, {years}: {partyCount, plural, zero {{formattedPartyCount} partijas saņēma} one {{formattedPartyCount} partija saņēma} other {{formattedPartyCount} partijas saņēma}} {sum} publiskotos ziedojumos (partiju gada kopsummas virs {minimumAmount}).}}",
       "biggest": "{count, plural, =1 {Lielākais atsevišķais ziedojums bija {donations}.} zero {Lielākie atsevišķie ziedojumi bija {donations}.} one {Lielākie atsevišķie ziedojumi bija {donations}.} other {Lielākie atsevišķie ziedojumi bija {donations}.}}",
       "donation_item": "{amount} no {donor} partijai {party} ({date})",
       "most_donations": "Visvairāk ziedojumu saņēma {party} - {count, plural, zero {{formattedCount} ziedojumi} one {{formattedCount} ziedojums} other {{formattedCount} ziedojumi}}, kopsummā {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Ziedojumu sadale",
       "subtitle": "Individuālie ziedojumi katrai partijai pēc summas un biežuma {country} no {years}. Attēlots logaritmiskā skalā, lai parādītu sadalījumu dažādās lieluma kārtās.",
+      "subtitle_total": "Ziedojumu gada kopsummas pa partijām, {country}, {years}. Attēlots logaritmiskā skalā, lai parādītu sadalījumu dažādās lieluma kārtās.",
       "summary": "Pārskats par partiju ziedojumu sadalījumu sniedz kodolīgu analīzi par ziedojumu sadalījumu starp dažādām politiskajām partijām. Katrs punkts attēlo partiju, x ass norāda ziedojumu summas, bet izkliedes diagramma - ziedojumu biežumu.",
       "span": "Vislielākā ziedojumu starpība bija {biggestSpanParty} partijai - starpība starp mazāko un lielāko ziedojumu bija {biggestSpanAmount}."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Izmaiņas",
     "description": "Izpētiet detalizētu tabulu ar politisko partiju ziedojumiem {country} no {year}. Tikai ziedojumi virs {minAmount}, kārtoti pēc darījuma datuma, ar informāciju par ziedotāju un summu.",
+    "description_total": "{country}, {year}: publiskoto ziedojumu kopsummas pa partijām, tikai gada kopsummas virs {minAmount}.",
     "detail": {
       "title": "Pušu ziedojumi pēc darījuma datuma",
       "summary": "Šajā lapā ir redzami partiju ziedojumi, kas sakārtoti pēc darījuma datuma, un jaunākie ziedojumi ir norādīti augšpusē. Tiek sniegta informācija par to, cik daudz naudas katra partija ir saņēmusi no kāda ziedotāja.",
@@ -1340,6 +1347,7 @@
       "volume": "Apkopotās datu kopas apjoms",
       "volume_value": "{count, plural, zero {{formattedCount} ieraksti} one {{formattedCount} ieraksts} other {{formattedCount} ieraksti}} ({sum}) {parties, plural, zero {{formattedParties} partijās} one {{formattedParties} partijā} other {{formattedParties} partijās}}",
       "donation_threshold": "Slieksnis vienam ziedojumam",
+      "donation_threshold_total": "Minimālā partijas gada kopsumma",
       "donation_threshold_all": "Visi publicētie ziedojumi (bez minimālā filtra)",
       "party_threshold": "Partijas iekļaušanas slieksnis",
       "party_threshold_value": "{type, select, count {≥ {count, plural, zero {{formattedCount} ziedojumi} one {{formattedCount} ziedojums} other {{formattedCount} ziedojumi}}} sum {≥ {sum} kumulatīvi} other {≥ {count, plural, zero {{formattedCount} ziedojumi} one {{formattedCount} ziedojums} other {{formattedCount} ziedojumi}} vai ≥ {sum} kumulatīvi}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch šai datu kopai piemēro minimālo iekļaušanas slieksni {amount} katram darījumam.",
+      "default_total": "Šajā datu kopā ir viena ziedojumu kopsumma katrai partijai un gadam. DonationWatch neiekļauj gada kopsummas, kas ir mazākas par {amount}.",
       "note": "Šo slieksni esam noteikuši mēs, lai izvairītos no pārmērīga nelielu ziedojumu apjoma, un tas var būt augstāks par avota reģistra eksportēto minimālo summu. Ziedojumi, kuru absolūtā vērtība ir zem šīs summas, tiek atfiltrēti.",
       "all": "Šī datu kopa ietver visus publicētos ziedojumus bez minimālās summas filtra.",
       "party": "Partiju iekļaušanas slieksnis: Lai koncentrētos uz aktīviem politiskajiem subjektiem, apkopotajā datu kopā tiek iekļautas tikai partijas ar {type, select, count {vismaz {count, plural, zero {{formattedCount} dokumentētiem ziedojumiem} one {{formattedCount} dokumentētu ziedojumu} other {{formattedCount} dokumentētiem ziedojumiem}}} sum {vismaz {sum} kumulatīvo ziedojumu summu} other {vismaz {count, plural, zero {{formattedCount} dokumentētiem ziedojumiem} one {{formattedCount} dokumentētu ziedojumu} other {{formattedCount} dokumentētiem ziedojumiem}} vai {sum} kumulatīvo ziedojumu summu}}.",

@@ -60,6 +60,7 @@
     "country": "Dary politickým stranám: {country} – Financování stran",
     "years": {
       "description": "{partial, select, true {{country}: V roce {year} zatím {parties, plural, one {obdržela {formattedParties} strana} few {obdržely {formattedParties} strany} other {obdrželo {formattedParties} stran}} {sum} z {count, plural, one {{formattedCount} daru} few {{formattedCount} darů} other {{formattedCount} darů}} nad {minAmount}.} other {{country}: V roce {year} {parties, plural, one {obdržela {formattedParties} strana} few {obdržely {formattedParties} strany} other {obdrželo {formattedParties} stran}} celkem {sum} z {count, plural, one {{formattedCount} daru} few {{formattedCount} darů} other {{formattedCount} darů}} nad {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}: V roce {year} zatím {parties, plural, one {obdržela {formattedParties} strana} few {obdržely {formattedParties} strany} other {obdrželo {formattedParties} stran}} {sum} ve zveřejněných darech (roční součty stran nad {minAmount}).} other {{country}: V roce {year} {parties, plural, one {obdržela {formattedParties} strana} few {obdržely {formattedParties} strany} other {obdrželo {formattedParties} stran}} celkem {sum} ve zveřejněných darech (roční součty stran nad {minAmount}).}}",
       "largest_donation": "Největší dar: {amount} od {donor} pro {party}.",
       "top_parties": "Největší příjemci: {parties}.",
       "overview": "Politické dary: {country} ({year}) – Roční přehled a financování",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "Sledování darů politických stran v {country}",
       "subtitle_no_country": "Sledování darů politických stran",
-      "lead": "{country}, od roku {firstYear}: politické strany obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}."
+      "lead": "{country}, od roku {firstYear}: politické strany obdržely {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.",
+      "lead_total": "{country}, od roku {firstYear}: politické strany obdržely {sum} ve zveřejněných darech (roční součty stran nad {minimumAmount})."
     },
     "last_period": "Nejnovější rok:",
     "previous_period": "Dary z předchozího roku.",
@@ -262,7 +264,8 @@
       "subtitle": "Agregované součty v průběhu roku",
       "more": "Zobrazit všechna ostatní léta",
       "summary": "Náš roční přehled darů poskytuje souhrn všech darů pro každý rok. Klikněte na kartu pro zobrazení detailního přehledu roku.",
-      "peak_note": "Za {count, plural, one {{formattedCount} zaznamenaný rok} few {{formattedCount} zaznamenané roky} other {{formattedCount} zaznamenaných let}} v {country} dosáhly zveřejněné politické dary nad {minimumAmount} vrcholu v roce {year} s částkou {sum}. Vyberte níže libovolný rok pro zobrazení měsíčního vývoje, podílů stran a jednotlivých záznamů."
+      "peak_note": "Za {count, plural, one {{formattedCount} zaznamenaný rok} few {{formattedCount} zaznamenané roky} other {{formattedCount} zaznamenaných let}} v {country} dosáhly zveřejněné politické dary nad {minimumAmount} vrcholu v roce {year} s částkou {sum}. Vyberte níže libovolný rok pro zobrazení měsíčního vývoje, podílů stran a jednotlivých záznamů.",
+      "peak_note_total": "Za {count, plural, one {{formattedCount} zaznamenaný rok} few {{formattedCount} zaznamenané roky} other {{formattedCount} zaznamenaných let}} v {country} dosáhly zveřejněné politické dary (roční součty stran nad {minimumAmount}) vrcholu v roce {year} s částkou {sum}. Vyberte níže libovolný rok pro zobrazení podílů stran."
     },
     "parties": {
       "title": "Dary stranám",
@@ -283,6 +286,7 @@
       "official_source": "Oficiální zdroj",
       "coverage": "Období",
       "threshold": "Limit zveřejnění",
+      "threshold_total": "Minimální roční součet strany",
       "documentation": "Dokumentace",
       "methodology_link": "Metodika",
       "methodology_note": "DonationWatch normalizuje oficiální hlášení (uplatňuje limity zveřejnění, mapování stran, deduplikaci a vyloučení), aby součty zůstaly čitelné a srovnatelné. Pro přesnou interpretaci těchto údajů je důležité přečíst si níže uvedené metodické poznámky.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Dary politickým stranám – {country}, {years}",
       "lead": "{partial, select, true {{country}, {years}: zatím {partyCount, plural, one {obdržela {formattedPartyCount} strana} few {obdržely {formattedPartyCount} strany} other {obdrželo {formattedPartyCount} stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {obdržela {formattedPartyCount} strana} few {obdržely {formattedPartyCount} strany} other {obdrželo {formattedPartyCount} stran}} {sum} z {count, plural, one {{formattedCount} zveřejněného daru} few {{formattedCount} zveřejněných darů} other {{formattedCount} zveřejněných darů}} nad {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years}: zatím {partyCount, plural, one {obdržela {formattedPartyCount} strana} few {obdržely {formattedPartyCount} strany} other {obdrželo {formattedPartyCount} stran}} {sum} ve zveřejněných darech (roční součty stran nad {minimumAmount}).} other {{country}, {years}: {partyCount, plural, one {obdržela {formattedPartyCount} strana} few {obdržely {formattedPartyCount} strany} other {obdrželo {formattedPartyCount} stran}} {sum} ve zveřejněných darech (roční součty stran nad {minimumAmount}).}}",
       "biggest": "{count, plural, one {Největším jednotlivým darem byl {donations}.} few {Největšími jednotlivými dary byly {donations}.} other {Největšími jednotlivými dary byly {donations}.}}",
       "donation_item": "{amount} od {donor} pro {party} ({date})",
       "most_donations": "{party} obdržela nejvíce darů s celkovým počtem {count, plural, one {{formattedCount} příspěvku} few {{formattedCount} příspěvků} other {{formattedCount} příspěvků}} a celkovou částkou {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Distribuce darů",
       "subtitle": "Individuální dary každé straně podle výše a četnosti v {country} od {years}. Vyneseno na logaritmické škále pro zobrazení rozložení napříč různými řády velikosti.",
+      "subtitle_total": "Roční součty darů podle stran, {country}, {years}. Vyneseno na logaritmické škále pro zobrazení rozložení napříč různými řády velikosti.",
       "summary": "Přehled distribuce darů stran nabízí stručnou analýzu rozložení darů mezi různými politickými stranami. Každý bod představuje stranu, kde osa x ukazuje částky darů a rozptyl udává četnost darů.",
       "span": "Největší rozdíl v darech zaznamenala strana {biggestSpanParty}, kde rozdíl mezi nejmenším a největším darem činil {biggestSpanAmount}."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Změny",
     "description": "Prozkoumejte podrobnou tabulku darů politickým stranám v {country} za rok {year}, pouze příspěvky nad {minAmount}, seřazené podle data transakce, s informacemi o dárci a částce.",
+    "description_total": "{country}, {year}: součty zveřejněných darů podle stran, pouze roční součty nad {minAmount}.",
     "detail": {
       "title": "Dary stranám podle data transakce",
       "summary": "Na této stránce jsou Dary stranám seřazeny podle data transakce, přičemž nejnovější dary jsou uvedeny nahoře. Jsou zde uvedeny informace o tom, kolik peněz každá strana od jakého dárce obdržela.",
@@ -1340,6 +1347,7 @@
       "volume": "Objem kompilované datové sady",
       "volume_value": "{count, plural, one {{formattedCount} záznam} few {{formattedCount} záznamy} other {{formattedCount} záznamů}} ({sum}) napříč {parties, plural, one {{formattedParties} stranou} few {{formattedParties} stranami} other {{formattedParties} stranami}}",
       "donation_threshold": "Prahová hodnota na dar",
+      "donation_threshold_total": "Minimální roční součet strany",
       "donation_threshold_all": "Všechny zveřejněné příspěvky (bez minimálního filtru)",
       "party_threshold": "Prahová hodnota pro zahrnutí strany",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}}} sum {≥ {sum} kumulativně} other {≥ {count, plural, one {{formattedCount} dar} few {{formattedCount} dary} other {{formattedCount} darů}} nebo ≥ {sum} kumulativně}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch uplatňuje pro tuto datovou sadu minimální prahovou hodnotu {amount} na transakci.",
+      "default_total": "Tato datová sada obsahuje jeden součet darů na stranu a rok. DonationWatch vynechává roční součty pod {amount}.",
       "note": "Tento limit jsme nastavili, abychom se vyhnuli nadměrnému množství drobných darů, a může být vyšší než minimální částka exportovaná zdrojovým registrem. Příspěvky s absolutní hodnotou pod touto částkou jsou odfiltrovány.",
       "all": "Tento datový soubor obsahuje všechny zveřejněné dary bez filtru minimální částky.",
       "party": "Prahová hodnota pro zahrnutí strany: Abychom se zaměřili na aktivní politické subjekty, jsou do kompilované datové sady zahrnuty pouze strany s {type, select, count {alespoň {count, plural, one {{formattedCount} zdokumentovaným darem} few {{formattedCount} zdokumentovanými dary} other {{formattedCount} zdokumentovanými dary}}} sum {alespoň {sum} v kumulativních darech} other {alespoň {count, plural, one {{formattedCount} zdokumentovaným darem} few {{formattedCount} zdokumentovanými dary} other {{formattedCount} zdokumentovanými dary}} nebo {sum} v kumulativních darech}}.",

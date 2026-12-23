@@ -60,6 +60,7 @@
     "country": "Donacije političkim strankama: {country} – Financiranje stranaka",
     "years": {
       "description": "{partial, select, true {{country}: U {year}. godini dosad {parties, plural, one {je {formattedParties} stranka primila} few {su {formattedParties} stranke primile} other {je {formattedParties} stranaka primilo}} {sum} iz {count, plural, one {{formattedCount} donacije} few {{formattedCount} donacije} other {{formattedCount} donacija}} iznad {minAmount}.} other {{country}: U {year}. godini {parties, plural, one {primila je {formattedParties} stranka} few {primile su {formattedParties} stranke} other {primilo je {formattedParties} stranaka}} ukupno {sum} iz {count, plural, one {{formattedCount} donacije} few {{formattedCount} donacije} other {{formattedCount} donacija}} iznad {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}: U {year}. godini dosad {parties, plural, one {je {formattedParties} stranka primila} few {su {formattedParties} stranke primile} other {je {formattedParties} stranaka primilo}} {sum} u objavljenim donacijama (godišnji zbrojevi po stranci preko {minAmount}).} other {{country}: U {year}. godini {parties, plural, one {primila je {formattedParties} stranka} few {primile su {formattedParties} stranke} other {primilo je {formattedParties} stranaka}} ukupno {sum} u objavljenim donacijama (godišnji zbrojevi po stranci preko {minAmount}).}}",
       "largest_donation": "Najveća donacija: {amount} od {donor} za {party}.",
       "top_parties": "Najveći primatelji: {parties}.",
       "overview": "Političke donacije: {country} ({year}) – Godišnji pregled i financiranje",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "Praćenje donacija političkim strankama za {country}",
       "subtitle_no_country": "Praćenje donacija političkim strankama",
-      "lead": "{country}, od {firstYear}. godine: političke stranke primile su {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}."
+      "lead": "{country}, od {firstYear}. godine: političke stranke primile su {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.",
+      "lead_total": "{country}, od {firstYear}. godine: političke stranke primile su {sum} u objavljenim donacijama (godišnji zbrojevi po stranci preko {minimumAmount})."
     },
     "last_period": "Najnovija godina:",
     "previous_period": "Donacije iz prethodne godine.",
@@ -262,7 +264,8 @@
       "subtitle": "Agregirane sume kroz godine",
       "more": "Pogledajte sve preostale godine",
       "summary": "Istražite naš godišnji pregled donacija strankama, koji sažima sve doprinose za svaku godinu. Kliknite na karticu za navigaciju do detaljnog godišnjeg pregleda.",
-      "peak_note": "Tijekom {count, plural, one {{formattedCount} zabilježene godine} few {{formattedCount} zabilježene godine} other {{formattedCount} zabilježenih godina}} u {country}, objavljene političke donacije iznad {minimumAmount} dosegnule su vrhunac {year}. godine s {sum}. Odaberite godinu u nastavku za pregled mjesečnog tijeka, udjela stranaka i pojedinačnih prijava."
+      "peak_note": "Tijekom {count, plural, one {{formattedCount} zabilježene godine} few {{formattedCount} zabilježene godine} other {{formattedCount} zabilježenih godina}} u {country}, objavljene političke donacije iznad {minimumAmount} dosegnule su vrhunac {year}. godine s {sum}. Odaberite godinu u nastavku za pregled mjesečnog tijeka, udjela stranaka i pojedinačnih prijava.",
+      "peak_note_total": "Tijekom {count, plural, one {{formattedCount} zabilježene godine} few {{formattedCount} zabilježene godine} other {{formattedCount} zabilježenih godina}} u {country}, objavljene političke donacije (godišnji zbrojevi po stranci preko {minimumAmount}) dosegnule su vrhunac {year}. godine s {sum}. Odaberite godinu u nastavku za pregled udjela stranaka."
     },
     "parties": {
       "title": "Donacije strankama",
@@ -283,6 +286,7 @@
       "official_source": "Službeni izvor",
       "coverage": "Razdoblje",
       "threshold": "Prag objave",
+      "threshold_total": "Najmanji godišnji zbroj po stranci",
       "documentation": "Dokumentacija",
       "methodology_link": "Metodologija",
       "methodology_note": "DonationWatch normalizira službena izvješća (primjenjujući pragove objave, mapiranje stranaka, uklanjanje duplikata i izuzeća) kako bi ukupni iznosi bili čitljivi i usporedivi. Čitanje metodoloških napomena u nastavku važno je za točno tumačenje ovih podataka.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Donacije političkim strankama – {country}, {years}",
       "lead": "{partial, select, true {{country}, {years}: dosad {partyCount, plural, one {je {formattedPartyCount} stranka primila} few {su {formattedPartyCount} stranke primile} other {je {formattedPartyCount} stranaka primilo}} {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} stranka primila je} few {{formattedPartyCount} stranke primile su} other {{formattedPartyCount} stranaka primilo je}} {sum} iz {count, plural, one {{formattedCount} objavljene donacije} few {{formattedCount} objavljene donacije} other {{formattedCount} objavljenih donacija}} iznad {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years}: dosad {partyCount, plural, one {je {formattedPartyCount} stranka primila} few {su {formattedPartyCount} stranke primile} other {je {formattedPartyCount} stranaka primilo}} {sum} u objavljenim donacijama (godišnji zbrojevi po stranci preko {minimumAmount}).} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} stranka primila je} few {{formattedPartyCount} stranke primile su} other {{formattedPartyCount} stranaka primilo je}} {sum} u objavljenim donacijama (godišnji zbrojevi po stranci preko {minimumAmount}).}}",
       "biggest": "{count, plural, =1 {Najveća pojedinačna donacija bila je {donations}.} one {Najveće pojedinačne donacije bile su {donations}.} few {Najveće pojedinačne donacije bile su {donations}.} other {Najveće pojedinačne donacije bile su {donations}.}}",
       "donation_item": "{amount} od {donor} za {party} ({date})",
       "most_donations": "{party} je primila najviše donacija s ukupno {count, plural, one {{formattedCount} doprinosom} few {{formattedCount} doprinosa} other {{formattedCount} doprinosa}}, u iznosu od {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Raspodjela donacija",
       "subtitle": "Individualne donacije svakoj stranci prema iznosu i učestalosti u {country} od {years}. Prikazano na logaritamskoj skali radi prikaza raspodjele kroz različite redove veličine.",
+      "subtitle_total": "Godišnji zbrojevi donacija po stranci, {country}, {years}. Prikazano na logaritamskoj skali radi prikaza raspodjele kroz različite redove veličine.",
       "summary": "Pregled raspodjele donacija strankama pruža sažetu analizu raspodjele donacija među različitim političkim strankama. Kroz vizualizaciju točkastog dijagrama, svaka točka predstavlja stranku, s x-osi koja označava iznose donacija, a veličina točke odražava učestalost donacija.",
       "span": "Stranka {biggestSpanParty} zabilježila je najveću razliku u donacijama, s razlikom od {biggestSpanAmount} između najmanje i najveće donacije."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Promjene",
     "description": "Pregledajte detaljnu tablicu donacija političkim strankama u {country} iz {year}, samo doprinosi iznad {minAmount}, sortirano po datumu transakcije, s podacima o donatoru i iznosu.",
+    "description_total": "{country}, {year}: zbrojevi objavljenih donacija po stranci, samo godišnji zbrojevi iznad {minAmount}.",
     "detail": {
       "title": "Donacije strankama prema datumu transakcije",
       "summary": "Ova stranica prikazuje popis donacija strankama sortiranih prema datumu transakcije, s najnovijim donacijama na vrhu. Pruža informacije o iznosu koji je primila svaka stranka i odgovarajućim donatorima.",
@@ -1340,6 +1347,7 @@
       "volume": "Opseg kompiliranog skupa podataka",
       "volume_value": "{count, plural, one {{formattedCount} zapis} few {{formattedCount} zapisa} other {{formattedCount} zapisa}} ({sum}) kroz {parties, plural, one {{formattedParties} stranku} few {{formattedParties} stranke} other {{formattedParties} stranaka}}",
       "donation_threshold": "Prag po donaciji",
+      "donation_threshold_total": "Najmanji godišnji zbroj po stranci",
       "donation_threshold_all": "Svi objavljeni doprinosi (bez minimalnog filtra)",
       "party_threshold": "Prag za uključenje stranke",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donacija} few {{formattedCount} donacije} other {{formattedCount} donacija}}} sum {≥ {sum} kumulativno} other {≥ {count, plural, one {{formattedCount} donacija} few {{formattedCount} donacije} other {{formattedCount} donacija}} ili ≥ {sum} kumulativno}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch primjenjuje minimalni prag uključenja od {amount} po transakciji za ovaj skup podataka.",
+      "default_total": "Ovaj skup podataka ima jedan zbroj donacija po stranci i godini. DonationWatch izostavlja godišnje zbrojeve ispod {amount}.",
       "note": "Ovaj smo prag sami postavili kako bismo izbjegli preveliku količinu sitnih donacija, te može biti viši od minimalnog iznosa koji službeni registar objavljuje. Doprinosi čija je apsolutna vrijednost manja od ovog iznosa se filtriraju.",
       "all": "Ovaj skup podataka uključuje sve objavljene donacije bez filtera minimalnog iznosa.",
       "party": "Prag uključenja na razini stranke: Kako bismo se usredotočili na aktivne političke subjekte, u kompilirani skup podataka uključene su samo stranke s {type, select, count {najmanje {count, plural, one {{formattedCount} dokumentiranom donacijom} few {{formattedCount} dokumentirane donacije} other {{formattedCount} dokumentiranih donacija}}} sum {najmanje {sum} kumulativnih donacija} other {najmanje {count, plural, one {{formattedCount} dokumentiranom donacijom} few {{formattedCount} dokumentirane donacije} other {{formattedCount} dokumentiranih donacija}} ili {sum} kumulativnih donacija}}.",

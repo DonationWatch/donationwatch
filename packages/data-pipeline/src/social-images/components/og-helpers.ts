@@ -5,6 +5,7 @@ import type { ImageLocale } from "@donationwatch/core/utils/locales";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { preliminaryPeriod } from "@donationwatch/core/utils/date";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatDate,
@@ -114,11 +115,34 @@ export const buildCountryHeaderStats = (
     value: formatCompactCountryCurrency(locale, sum, countryConfig),
     accent: true,
   },
-  {
-    label: t("donation_count"),
-    value: formatNumber(locale, count),
-  },
+  // Rows in countries without Features.Donors are yearly party totals, not single donations
+  ...(hasFeature(countryConfig, Features.Donors)
+    ? [
+        {
+          label: t("donation_count"),
+          value: formatNumber(locale, count),
+        },
+      ]
+    : []),
 ];
+
+export const buildMinimumAmountText = (
+  locale: ImageLocale,
+  t: ReturnType<CreateTranslator>,
+  country: CountryConfig,
+): string =>
+  t(
+    hasFeature(country, Features.Donors)
+      ? "over_min_public_amount"
+      : "over_min_party_total",
+    {
+      amount: formatCompactCountryCurrency(
+        locale,
+        country.minPublicDonationAmount,
+        country,
+      ),
+    },
+  );
 
 export const buildLocalizedCountryFooter = (
   locale: ImageLocale,
@@ -135,15 +159,7 @@ export const buildLocalizedCountryFooter = (
     source: country.source.name,
   });
 
-  const secondaryParts: string[] = [
-    t("over_min_public_amount", {
-      amount: formatCompactCountryCurrency(
-        locale,
-        country.minPublicDonationAmount,
-        country,
-      ),
-    }),
-  ];
+  const secondaryParts: string[] = [buildMinimumAmountText(locale, t, country)];
 
   if (country.knownPartyRequirements) {
     secondaryParts.push(

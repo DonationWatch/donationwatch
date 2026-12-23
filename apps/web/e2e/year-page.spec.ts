@@ -38,6 +38,32 @@ test.describe("Year page", () => {
     await expect(page).toHaveURL(new RegExp(`/${locale}/${country}/2023`));
   });
 
+  // These countries publish one total per party and year, so a donation count or a
+  // per-donation threshold would be false
+  for (const country of [TrackedCountry.france, TrackedCountry.sweden]) {
+    test(`presents ${country} amounts as yearly party totals`, async ({
+      page,
+      baseURL,
+    }) => {
+      for (const path of ["", `/${CHECK_YEAR}/overview`, "/methodology"]) {
+        await page.goto(`${baseURL}/${country}${path}`);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+        const main = page.getByRole("main");
+        await expect(main).toContainText(/yearly party total/i);
+        await expect(main).not.toContainText(
+          /\d disclosed donations?|donations? over (?:€|SEK)|per transaction|per-donation|individual donations to|most donations/i,
+        );
+      }
+
+      await page.goto(`${baseURL}/${country}/${CHECK_YEAR}/overview`);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content",
+        /yearly party totals over/,
+      );
+    });
+  }
+
   test.describe("election results on the overview page", () => {
     // One election year per country with official results
     const ELECTIONS = [

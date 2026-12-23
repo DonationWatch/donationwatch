@@ -25,6 +25,7 @@ import {
   buildCountryHeaderStats,
   buildGradientSlices,
   buildLocalizedCountryFooter,
+  buildMinimumAmountText,
 } from "../components/og-helpers";
 
 const YEARS_TO_DISPLAY = 5;
@@ -106,15 +107,10 @@ export const CountryPageImage = async (
     countryConfig,
   );
 
-  const subtitle = `${t("stacked_years.title")} · ${t(
-    "over_min_public_amount",
-    {
-      amount: formatCompactCountryCurrency(
-        locale,
-        countryConfig.minPublicDonationAmount,
-        countryConfig,
-      ),
-    },
+  const subtitle = `${t("stacked_years.title")} · ${buildMinimumAmountText(
+    locale,
+    t,
+    countryConfig,
   )}`;
 
   return (

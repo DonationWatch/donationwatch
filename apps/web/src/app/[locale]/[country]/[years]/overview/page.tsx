@@ -146,17 +146,22 @@ export async function generateMetadata(
   const formatAmount = (amount: number) =>
     formatCompactCountryCurrency(locale, amount, countryConfig);
 
-  const baseDescription = tPageTitle("years.description", {
-    partial: String(isYearInProgress(deserializedYears)),
-    year: yearRange,
-    country: countryName,
-    parties: fundedParties.length,
-    formattedParties: formatNumber(locale, fundedParties.length),
-    sum: formatAmount(sum),
-    count,
-    formattedCount: formatNumber(locale, count),
-    minAmount: formatAmount(countryConfig.minPublicDonationAmount),
-  });
+  const baseDescription = tPageTitle(
+    hasFeature(countryConfig, Features.Donors)
+      ? "years.description"
+      : "years.description_total",
+    {
+      partial: String(isYearInProgress(deserializedYears)),
+      year: yearRange,
+      country: countryName,
+      parties: fundedParties.length,
+      formattedParties: formatNumber(locale, fundedParties.length),
+      sum: formatAmount(sum),
+      count,
+      formattedCount: formatNumber(locale, count),
+      minAmount: formatAmount(countryConfig.minPublicDonationAmount),
+    },
+  );
 
   const partyName = (partyId: ReceiverId) =>
     getParty(countryConfig.id, partyId)[PartyField.Short];
@@ -289,10 +294,16 @@ export default async function OverviewPage(props: {
   const yearsRange = formatYearsRange(years);
   const fundedPartyCount = withDonations(sums).length;
   const scatterTitle = t("overview.scatter.title");
-  const scatterSubtitle = t("overview.scatter.subtitle", {
-    country: countryName,
-    years: yearsRange,
-  });
+  const hasNamedDonors = hasFeature(countryConfig, Features.Donors);
+  const scatterSubtitle = t(
+    hasNamedDonors
+      ? "overview.scatter.subtitle"
+      : "overview.scatter.subtitle_total",
+    {
+      country: countryName,
+      years: yearsRange,
+    },
+  );
 
   // Every state keeps the h1 and the server-rendered summary: neither depends
   // on the filters or the client data.
@@ -364,7 +375,9 @@ export default async function OverviewPage(props: {
                     id={"sec-scatter"}
                     title={scatterTitle}
                   />
-                  <p className="mb-6">{t("overview.scatter.summary")}</p>
+                  {hasNamedDonors ? (
+                    <p className="mb-6">{t("overview.scatter.summary")}</p>
+                  ) : null}
                   <RouteDonationsReady
                     fallback={
                       <DonationYearScatterPlotLoading

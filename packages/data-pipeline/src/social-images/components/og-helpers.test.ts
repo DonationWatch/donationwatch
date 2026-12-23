@@ -3,11 +3,13 @@ import type { ImageLocale } from "@donationwatch/core/utils/locales";
 
 import { TrackedCountry } from "@donationwatch/core/types/country";
 import { makeBrand } from "@donationwatch/core/utils/brand";
+import { Features } from "@donationwatch/core/utils/features";
 import { describe, expect, test } from "vitest";
 
 import type { CreateTranslator } from "../utils";
 
 import {
+  buildCountryHeaderStats,
   buildGradientSlices,
   buildLocalizedCountryFooter,
   formatSharePct,
@@ -78,6 +80,7 @@ describe("buildLocalizedCountryFooter", () => {
     currency: "EUR",
     minYear: "2010",
     years: ["2023", "2024", "2025", "2026"],
+    features: Features.Donors,
     minPublicDonationAmount: 35_000,
     source: { name: "Deutscher Bundestag", url: "https://example.com" },
   } as CountryConfig;
@@ -145,5 +148,23 @@ describe("buildLocalizedCountryFooter", () => {
     expect(
       footerSecondary.split(" · ").map((part) => part.split("(")[0]),
     ).toEqual(["over_min_public_amount", "over_threshold", "prelim_data"]);
+  });
+
+  test("presents yearly party totals neither as single donations nor with a donation count", () => {
+    const totalsCountry = { ...baseCountry, features: Features.None };
+    const { footerSecondary } = buildLocalizedCountryFooter(
+      EN,
+      mockGetTranslations,
+      totalsCountry,
+    );
+    expect(footerSecondary).toContain("over_min_party_total(");
+    expect(footerSecondary).not.toContain("over_min_public_amount(");
+
+    const statLabels = (country: CountryConfig) =>
+      buildCountryHeaderStats(EN, mockGetTranslations(), country, 100, 2).map(
+        ({ label }) => label.split("(")[0],
+      );
+    expect(statLabels(baseCountry)).toEqual(["sum", "donation_count"]);
+    expect(statLabels(totalsCountry)).toEqual(["sum"]);
   });
 });

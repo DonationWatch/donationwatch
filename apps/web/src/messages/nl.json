@@ -60,6 +60,7 @@
     "country": "Politieke donaties {country} – Partijgiften & financiering",
     "years": {
       "description": "{partial, select, true {{country}, {year}: tot nu toe {parties, plural, one {heeft {formattedParties} partij} other {hebben {formattedParties} partijen}} {sum} ontvangen uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minAmount}.} other {{country}, {year}: bij {parties, plural, one {{formattedParties} partij} other {{formattedParties} partijen}} kwam in totaal {sum} binnen uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}, {year}: tot nu toe {parties, plural, one {heeft {formattedParties} partij} other {hebben {formattedParties} partijen}} {sum} aan openbaar gemaakte donaties ontvangen (jaartotalen per partij boven {minAmount}).} other {{country}, {year}: bij {parties, plural, one {{formattedParties} partij} other {{formattedParties} partijen}} kwam in totaal {sum} aan openbaar gemaakte donaties binnen (jaartotalen per partij boven {minAmount}).}}",
       "largest_donation": "Grootste donatie: {amount} van {donor} aan {party}.",
       "top_parties": "Grootste ontvangers: {parties}.",
       "overview": "Politieke donaties: {country} ({year}) – Jaaroverzicht & financiering",
@@ -213,7 +214,8 @@
     "hero": {
       "subtitle": "Tracker voor giften van politieke partijen in {country}",
       "subtitle_no_country": "Tracker voor giften van politieke partijen",
-      "lead": "Sinds {firstYear} hebben politieke partijen in {country} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}."
+      "lead": "Sinds {firstYear} hebben politieke partijen in {country} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.",
+      "lead_total": "Sinds {firstYear} hebben politieke partijen in {country} {sum} aan openbaar gemaakte donaties ontvangen (jaartotalen per partij boven {minimumAmount})."
     },
     "last_period": "Meest recente jaar:",
     "previous_period": "Donaties van vorig jaar.",
@@ -262,7 +264,8 @@
       "subtitle": "Geaggregeerde totalen in de loop van het jaar",
       "more": "Toon alle andere jaren",
       "summary": "Ons jaarlijkse overzicht van partijgiften geeft een overzicht van alle giften voor elk jaar. Klik op een kaart om naar het gedetailleerde jaaroverzicht te gaan.",
-      "peak_note": "Over {count, plural, one {{formattedCount} vastgelegd jaar} other {{formattedCount} vastgelegde jaren}} in {country} bereikten de openbaar gemaakte politieke donaties boven {minimumAmount} een piek in {year} met {sum}. Kies hieronder een jaar om de maandelijkse tijdlijn, partijaandelen en individuele meldingen te bekijken."
+      "peak_note": "Over {count, plural, one {{formattedCount} vastgelegd jaar} other {{formattedCount} vastgelegde jaren}} in {country} bereikten de openbaar gemaakte politieke donaties boven {minimumAmount} een piek in {year} met {sum}. Kies hieronder een jaar om de maandelijkse tijdlijn, partijaandelen en individuele meldingen te bekijken.",
+      "peak_note_total": "Over {count, plural, one {{formattedCount} vastgelegd jaar} other {{formattedCount} vastgelegde jaren}} in {country} bereikten de openbaar gemaakte politieke donaties (jaartotalen per partij boven {minimumAmount}) een piek in {year} met {sum}. Kies hieronder een jaar om de partijaandelen te bekijken."
     },
     "parties": {
       "title": "Partijgiften",
@@ -283,6 +286,7 @@
       "official_source": "Officiële bron",
       "coverage": "Periode",
       "threshold": "Meldingsdrempel",
+      "threshold_total": "Minimaal jaartotaal per partij",
       "documentation": "Documentatie",
       "methodology_link": "Methodologie",
       "methodology_note": "DonationWatch normaliseert officiële meldingen (met drempelwaarden, partijkoppelingen, ontdubbeling en uitsluitingen) om totalen leesbaar en vergelijkbaar te houden. Het lezen van de methodologische toelichting hieronder is belangrijk om deze cijfers juist te interpreteren.",
@@ -311,6 +315,7 @@
     "detail": {
       "title": "Partijdonaties in {country}, {years}",
       "lead": "{partial, select, true {{years}: tot nu toe {partyCount, plural, one {heeft {formattedPartyCount} partij} other {hebben {formattedPartyCount} partijen}} in {country} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.} other {{years}: {partyCount, plural, one {{formattedPartyCount} partij ontving} other {{formattedPartyCount} partijen ontvingen}} in {country} {sum} uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}} boven {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{years}: tot nu toe {partyCount, plural, one {heeft {formattedPartyCount} partij} other {hebben {formattedPartyCount} partijen}} in {country} {sum} aan openbaar gemaakte donaties ontvangen (jaartotalen per partij boven {minimumAmount}).} other {{years}: {partyCount, plural, one {{formattedPartyCount} partij ontving} other {{formattedPartyCount} partijen ontvingen}} in {country} {sum} aan openbaar gemaakte donaties (jaartotalen per partij boven {minimumAmount}).}}",
       "biggest": "{count, plural, one {De grootste afzonderlijke donatie was {donations}.} other {De grootste afzonderlijke donaties waren {donations}.}}",
       "donation_item": "{amount} van {donor} aan {party} ({date})",
       "most_donations": "De {party} ontving de meeste giften met een totaal van {count, plural, one {{formattedCount} gift} other {{formattedCount} giften}} en een totaalbedrag van {sum}.",
@@ -320,6 +325,7 @@
     "scatter": {
       "title": "Giftenverdeling",
       "subtitle": "Individuele donaties aan elke partij op basis van bedrag en frequentie in {country} vanaf {years}. Weergegeven op een logaritmische schaal om de verdeling over verschillende grootteordes te tonen.",
+      "subtitle_total": "Jaartotalen van donaties per partij, {country}, {years}. Weergegeven op een logaritmische schaal om de verdeling over verschillende grootteordes te tonen.",
       "summary": "Het overzicht van de verdeling van partijgiften geeft een beknopte analyse van de verdeling van giften over verschillende politieke partijen. Elk punt vertegenwoordigt een partij, waarbij de x-as de donatiebedragen aangeeft en de spreidingsplot de donatiefrequentie.",
       "span": "De {biggestSpanParty}-partij registreerde de grootste donatiemarge, met een verschil van {biggestSpanAmount} tussen de kleinste en de grootste donatie."
     },
@@ -353,6 +359,7 @@
   "changes": {
     "title": "Veranderingen",
     "description": "Bekijk een gedetailleerde tabel van donaties aan politieke partijen in {country} uit {year}, alleen bijdragen boven {minAmount}, gesorteerd op transactiedatum, met informatie over donateur en bedrag.",
+    "description_total": "{country}, {year}: totalen van openbaar gemaakte donaties per partij, alleen jaartotalen boven {minAmount}.",
     "detail": {
       "title": "Partijgiften naar transactiedatum",
       "summary": "Deze pagina toont partijgiften gesorteerd op transactiedatum, met de meest recente giften bovenaan. Er wordt informatie gegeven over hoeveel geld elke partij heeft ontvangen van welke donor.",
@@ -1340,6 +1347,7 @@
       "volume": "Omvang samengestelde dataset",
       "volume_value": "{count, plural, one {{formattedCount} record} other {{formattedCount} records}} ({sum}) over {parties, plural, one {{formattedParties} partij} other {{formattedParties} partijen}}",
       "donation_threshold": "Drempelwaarde per donatie",
+      "donation_threshold_total": "Minimaal jaartotaal per partij",
       "donation_threshold_all": "Alle gepubliceerde bijdragen (geen minimumfilter)",
       "party_threshold": "Drempelwaarde voor partijopname",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}}} sum {≥ {sum} cumulatief} other {≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} of ≥ {sum} cumulatief}}",
@@ -1376,6 +1384,7 @@
     },
     "threshold": {
       "default": "DonationWatch hanteert een minimale drempelwaarde van {amount} per transactie voor deze dataset.",
+      "default_total": "Deze dataset bevat één donatietotaal per partij en per jaar. DonationWatch laat jaartotalen onder {amount} weg.",
       "note": "Deze drempel is door ons geconfigureerd om een overmatige hoeveelheid kleine donaties te voorkomen, en kan hoger zijn dan het minimumbedrag dat door het officiële register wordt geëxporteerd. Bijdragen met een absolute waarde onder dit bedrag worden uitgefilterd.",
       "all": "Deze dataset bevat alle gepubliceerde bijdragen zonder minimumbedragfilter.",
       "party": "Opnamedrempel op partijniveau: Om de focus op actieve politieke entiteiten te leggen, worden alleen partijen met {type, select, count {ten minste {count, plural, one {{formattedCount} gedocumenteerde donatie} other {{formattedCount} gedocumenteerde donaties}}} sum {ten minste {sum} aan cumulatieve donaties} other {ten minste {count, plural, one {{formattedCount} gedocumenteerde donatie} other {{formattedCount} gedocumenteerde donaties}} of {sum} aan cumulatieve donaties}} opgenomen in de samengestelde dataset.",

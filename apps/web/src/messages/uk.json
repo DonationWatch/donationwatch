@@ -60,6 +60,7 @@
     "country": "Пожертви політичним партіям: {country} – Фінансування партій",
     "years": {
       "description": "{partial, select, true {{country}: У {year} році наразі {parties, plural, one {{formattedParties} партія отримала} few {{formattedParties} партії отримали} many {{formattedParties} партій отримали} other {{formattedParties} партії отримали}} {sum} із {count, plural, one {{formattedCount} пожертви} few {{formattedCount} пожертв} many {{formattedCount} пожертв} other {{formattedCount} пожертви}} понад {minAmount}.} other {{country}: У {year} році {parties, plural, one {отримала {formattedParties} партія} few {отримали {formattedParties} партії} many {отримали {formattedParties} партій} other {отримали {formattedParties} партії}} загалом {sum} із {count, plural, one {{formattedCount} пожертви} few {{formattedCount} пожертв} many {{formattedCount} пожертв} other {{formattedCount} пожертви}} понад {minAmount}.}}",
+      "description_total": "{partial, select, true {{country}: У {year} році наразі {parties, plural, one {{formattedParties} партія отримала} few {{formattedParties} партії отримали} many {{formattedParties} партій отримали} other {{formattedParties} партії отримали}} {sum} оприлюднених пожертв (річні суми партій понад {minAmount}).} other {{country}: У {year} році {parties, plural, one {отримала {formattedParties} партія} few {отримали {formattedParties} партії} many {отримали {formattedParties} партій} other {отримали {formattedParties} партії}} загалом {sum} оприлюднених пожертв (річні суми партій понад {minAmount}).}}",
       "largest_donation": "Найбільша пожертва: {amount} від {donor} для {party}.",
       "top_parties": "Найбільші отримувачі: {parties}.",
       "overview": "Політичні пожертви: {country} ({year}) – Річний огляд та фінансування",
@@ -203,7 +204,8 @@
     "hero": {
       "subtitle": "Моніторинг пожертв політичним партіям: {country}",
       "subtitle_no_country": "Моніторинг пожертв політичним партіям",
-      "lead": "Політичні партії {country} з {firstYear} року отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}."
+      "lead": "Політичні партії {country} з {firstYear} року отримали {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.",
+      "lead_total": "Політичні партії {country} з {firstYear} року отримали {sum} оприлюднених пожертв (річні суми партій понад {minimumAmount})."
     },
     "last_period": "Останній рік:",
     "previous_period": "Пожертви за попередній рік.",
@@ -252,7 +254,8 @@
       "subtitle": "Агреговані суми за роками",
       "more": "Переглянути всі інші роки",
       "summary": "Ознайомтеся з нашим щорічним оглядом пожертв партіям. Натисніть на картку, щоб перейти до детального річного розбиття.",
-      "peak_note": "За {count, plural, one {{formattedCount} зафіксований рік} few {{formattedCount} зафіксовані роки} many {{formattedCount} зафіксованих років} other {{formattedCount} зафіксованих років}} у {country} річний обсяг оприлюднених політичних внесків понад {minimumAmount} досяг піку в {year} році — {sum}. Оберіть рік нижче, щоб переглянути помісячну динаміку, частки партій та окремі звіти."
+      "peak_note": "За {count, plural, one {{formattedCount} зафіксований рік} few {{formattedCount} зафіксовані роки} many {{formattedCount} зафіксованих років} other {{formattedCount} зафіксованих років}} у {country} річний обсяг оприлюднених політичних внесків понад {minimumAmount} досяг піку в {year} році — {sum}. Оберіть рік нижче, щоб переглянути помісячну динаміку, частки партій та окремі звіти.",
+      "peak_note_total": "За {count, plural, one {{formattedCount} зафіксований рік} few {{formattedCount} зафіксовані роки} many {{formattedCount} зафіксованих років} other {{formattedCount} зафіксованих років}} у {country} річний обсяг оприлюднених політичних внесків (річні суми партій понад {minimumAmount}) досяг піку в {year} році — {sum}. Оберіть рік нижче, щоб переглянути частки партій."
     },
     "parties": {
       "title": "Пожертви партіям",
@@ -273,6 +276,7 @@
       "official_source": "Офіційне джерело",
       "coverage": "Період",
       "threshold": "Поріг розкриття",
+      "threshold_total": "Мінімальна річна сума партії",
       "documentation": "Документація",
       "methodology_link": "Методологія",
       "methodology_note": "DonationWatch нормалізує офіційні звіти (застосовуючи пороги розкриття, зіставлення партій, дедуплікацію та винятки), щоб суми залишалися зрозумілими та зіставними. Ознайомлення з методичними примітками нижче важливе для точної інтерпретації цих даних.",
@@ -301,6 +305,7 @@
     "detail": {
       "title": "Пожертви політичним партіям – {country}, {years}",
       "lead": "{partial, select, true {{country}, {years}: наразі {partyCount, plural, one {{formattedPartyCount} партія отримала} few {{formattedPartyCount} партії отримали} many {{formattedPartyCount} партій отримали} other {{formattedPartyCount} партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} партія отримала} few {{formattedPartyCount} партії отримали} many {{formattedPartyCount} партій отримали} other {{formattedPartyCount} партій отримали}} {sum} із {count, plural, one {{formattedCount} оприлюдненої пожертви} few {{formattedCount} оприлюднених пожертв} many {{formattedCount} оприлюднених пожертв} other {{formattedCount} оприлюднених пожертв}} понад {minimumAmount}.}}",
+      "lead_total": "{partial, select, true {{country}, {years}: наразі {partyCount, plural, one {{formattedPartyCount} партія отримала} few {{formattedPartyCount} партії отримали} many {{formattedPartyCount} партій отримали} other {{formattedPartyCount} партій отримали}} {sum} оприлюднених пожертв (річні суми партій понад {minimumAmount}).} other {{country}, {years}: {partyCount, plural, one {{formattedPartyCount} партія отримала} few {{formattedPartyCount} партії отримали} many {{formattedPartyCount} партій отримали} other {{formattedPartyCount} партій отримали}} {sum} оприлюднених пожертв (річні суми партій понад {minimumAmount}).}}",
       "biggest": "{count, plural, =1 {Найбільшою окремою пожертвою була {donations}.} one {Найбільшими окремими пожертвами були {donations}.} few {Найбільшими окремими пожертвами були {donations}.} many {Найбільшими окремими пожертвами були {donations}.} other {Найбільшими окремими пожертвами були {donations}.}}",
       "donation_item": "{amount} від {donor} для {party} ({date})",
       "most_donations": "Партія {party} отримала найбільше пожертв — загалом {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}} на суму {sum}.",
@@ -310,6 +315,7 @@
     "scatter": {
       "title": "Розподіл пожертв",
       "subtitle": "Індивідуальні пожертви кожній партії за сумою та частотою в {country} з {years}. Відображено в логарифмічному масштабі для показу розподілу в різних порядках величини.",
+      "subtitle_total": "Річні суми пожертв за партіями, {country}, {years}. Відображено в логарифмічному масштабі для показу розподілу в різних порядках величини.",
       "summary": "Графік розподілу надає стислий аналіз пожертв серед різних партій. Кожна точка представляє партію, де вісь X вказує на суми, а розмір точки відображає частоту пожертвувань.",
       "span": "Партія {biggestSpanParty} зафіксувала найбільший розрив у пожертвах — різниця між найменшою та найбільшою склала {biggestSpanAmount}."
     },
@@ -343,6 +349,7 @@
   "changes": {
     "title": "Зміни",
     "description": "Досліджуйте детальну таблицю пожертв політичним партіям у {country} з {year} року, тільки внески понад {minAmount}, відсортовані за датою транзакції.",
+    "description_total": "{country}, {year}: суми оприлюднених пожертв за партіями, лише річні суми понад {minAmount}.",
     "detail": {
       "title": "Пожертви партіям за датою транзакції",
       "summary": "Ця сторінка відображає список пожертв, відсортований за датою, де найсвіжіші знаходяться зверху. Вона містить інформацію про отримані суми та відповідних донорів.",
@@ -1324,6 +1331,7 @@
       "volume": "Обсяг скомпільованого набору даних",
       "volume_value": "{count, plural, one {{formattedCount} запис} few {{formattedCount} записи} many {{formattedCount} записів} other {{formattedCount} запису}} ({sum}) для {parties, plural, one {{formattedParties} партії} few {{formattedParties} партій} many {{formattedParties} партій} other {{formattedParties} партії}}",
       "donation_threshold": "Поріг на один внесок",
+      "donation_threshold_total": "Мінімальна річна сума партії",
       "donation_threshold_all": "Усі опубліковані внески (без мінімального фільтра)",
       "party_threshold": "Поріг включення партії",
       "party_threshold_value": "{type, select, count {≥ {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}}} sum {≥ {sum} сукупно} other {≥ {count, plural, one {{formattedCount} внесок} few {{formattedCount} внески} many {{formattedCount} внесків} other {{formattedCount} внеску}} або ≥ {sum} сукупно}}",
@@ -1360,6 +1368,7 @@
     },
     "threshold": {
       "default": "DonationWatch застосовує мінімальний поріг включення {amount} на одну транзакцію для цього набору даних.",
+      "default_total": "Цей набір даних містить одну суму пожертв на партію за рік. DonationWatch не враховує річні суми, менші за {amount}.",
       "note": "Цей поріг налаштовано нами, щоб уникнути надмірної кількості дрібних внесків, і він може бути вищим за мінімальну суму, яку оприлюднює первинний реєстр. Внески, абсолютне значення яких менше за цю суму, відфільтровуються.",
       "all": "Цей набір даних містить усі оприлюднені внески без фільтра мінімальної суми.",
       "party": "Поріг включення на рівні партії: Щоб зосередитися на активних політичних суб'єктах, до скомпільованого набору даних включаються лише партії, які мають {type, select, count {щонайменше {count, plural, one {{formattedCount} задокументований внесок} few {{formattedCount} задокументовані внески} many {{formattedCount} задокументованих внесків} other {{formattedCount} задокументованого внеску}}} sum {щонайменше {sum} сукупних внесків} other {щонайменше {count, plural, one {{formattedCount} задокументований внесок} few {{formattedCount} задокументовані внески} many {{formattedCount} задокументованих внесків} other {{formattedCount} задокументованого внеску}} або {sum} сукупних внесків}}.",

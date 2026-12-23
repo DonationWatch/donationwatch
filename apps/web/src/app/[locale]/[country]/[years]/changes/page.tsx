@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatYearsRange,
@@ -59,15 +60,20 @@ export async function generateMetadata(
   const deserializedYears = deserializeYears(years);
   const yearRange = formatYearsRange(deserializedYears);
 
-  const description = t("changes.description", {
-    country: countryName,
-    year: yearRange,
-    minAmount: formatCompactCountryCurrency(
-      locale,
-      countryConfig.minPublicDonationAmount,
-      countryConfig,
-    ),
-  });
+  const description = t(
+    hasFeature(countryConfig, Features.Donors)
+      ? "changes.description"
+      : "changes.description_total",
+    {
+      country: countryName,
+      year: yearRange,
+      minAmount: formatCompactCountryCurrency(
+        locale,
+        countryConfig.minPublicDonationAmount,
+        countryConfig,
+      ),
+    },
+  );
 
   return {
     title: tPageTitle("years.changes", {

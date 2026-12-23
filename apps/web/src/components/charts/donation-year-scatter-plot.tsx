@@ -11,6 +11,7 @@ import type {
 import { DonationField } from "@donationwatch/core/types/donation";
 import { PartyField } from "@donationwatch/core/types/party";
 import { donationYear } from "@donationwatch/core/utils/date";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { formatCountryCurrency } from "@donationwatch/core/utils/formatter";
 import { useLocale } from "next-intl";
 
@@ -237,7 +238,8 @@ ${partyPart}
 
   return (
     <>
-      {typeof biggestSpanParty === "string" ? (
+      {typeof biggestSpanParty === "string" &&
+      hasFeature(country, Features.Donors) ? (
         <p className="mb-6">
           <Translation
             t={t}
