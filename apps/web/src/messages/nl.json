@@ -57,24 +57,27 @@
     "donors": "Donateurs"
   },
   "page_title": {
+    "country": "Politieke donaties {country} – Partijgiften & financiering",
     "years": {
-      "description": "{partial, select, true {{year}: tot nu toe {parties, plural, one {heeft {formattedParties} partij in {country}} other {hebben {formattedParties} partijen in {country}}} {sum} ontvangen uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minAmount}.} other {{year}: bij {parties, plural, one {{formattedParties} partij} other {{formattedParties} partijen}} in {country} kwam in totaal {sum} binnen uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minAmount}.}}",
+      "description": "{partial, select, true {{country}, {year}: tot nu toe {parties, plural, one {heeft {formattedParties} partij} other {hebben {formattedParties} partijen}} {sum} ontvangen uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minAmount}.} other {{country}, {year}: bij {parties, plural, one {{formattedParties} partij} other {{formattedParties} partijen}} kwam in totaal {sum} binnen uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minAmount}.}}",
       "largest_donation": "Grootste donatie: {amount} van {donor} aan {party}.",
       "top_parties": "Grootste ontvangers: {parties}.",
-      "overview": "Politieke donaties in {country} ({year}) – Jaaroverzicht & financiering",
-      "changes": "Recente veranderingen in donaties aan politieke partijen in {country} voor {year}",
-      "donors": "Lijst van partijdonoren & topdonateurs in {country} ({year})",
+      "overview": "Politieke donaties: {country} ({year}) – Jaaroverzicht & financiering",
+      "changes": "Recente veranderingen in donaties aan politieke partijen: {country}, {year}",
+      "donors": "Lijst van partijdonoren & topdonateurs: {country} ({year})",
       "donors_description": "{partial, select, true {{year}: tot nu toe hebben partijen in {country} {sum} ontvangen van {donorCount, plural, one {{formattedDonorCount} donateur} other {{formattedDonorCount} donateurs}}.} other {{year}: partijen in {country} ontvingen {sum} van {donorCount, plural, one {{formattedDonorCount} donateur} other {{formattedDonorCount} donateurs}}.}}",
       "top_donors": "Grootste donateurs: {donors}.",
-      "timeline": "Tijdlijn van donaties aan politieke partijen in {country} voor {year}",
-      "origin": "Geografisch overzicht van partijdonaties in {country} voor {year}"
+      "timeline": "Tijdlijn van donaties aan politieke partijen: {country}, {year}",
+      "origin": "Geografisch overzicht van partijdonaties: {country}, {year}"
     },
     "party": {
       "donors": "{party} Donorenlijst – {sum} ({country})",
+      "funding": "{party}: donaties & financiering – {sum} ({country})",
       "changes": "Recente wijzigingen in {party}-donaties ({country})",
       "timeline": "{party}: Tijdlijn en financieringsgeschiedenis ({country})",
       "origin": "Geografisch overzicht van {party}-donaties ({country})",
       "description": "{party} ({country}): {sum} uit {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} boven {minimumAmount} sinds {year}.",
+      "description_total": "{party} ({country}): {sum} aan openbaar gemaakte donaties sinds {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} aan donaties tot nu toe in {year}, {sum} sinds {firstYear}.} other {{party} ({country}): {yearSum} aan donaties in {year}, {sum} sinds {firstYear}.}}",
       "top_donors": "Grootste donoren: {donors}.",
       "top_donors_year": "Grootste donoren in {year}: {donors}.",
@@ -94,6 +97,7 @@
     "filtered": "Gefilterde dataset"
   },
   "over_min_public_amount": "Donaties van meer dan {amount}",
+  "over_min_party_total": "Jaartotalen per partij boven {amount}",
   "over_threshold": "{type, select, count {Alleen partijen met ≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}}} sum {Alleen partijen met ≥ {sum}} other {Alleen partijen met ≥ {count, plural, one {{formattedCount} donatie} other {{formattedCount} donaties}} of ≥ {sum}}}",
   "prelim_data": "{period} voorlopig",
   "common": {
@@ -424,8 +428,11 @@
   "party": {
     "donors": {
       "title": "Donateur voor {party}",
+      "title_total": "Donaties aan {party}",
       "subtitle": "Totale gepubliceerde bijdragen van individuele donateurs aan de {party} in {country}.",
+      "subtitle_total": "Gepubliceerde donatietotalen voor {party} per jaar ({country}).",
       "summary": "Deze pagina toont alle officieel bekendgemaakte donaties boven {minSum} aan {party} sinds {minYear}, gegroepeerd per donor om totale bijdragen over tijd te tonen. Alle cijfers zijn gebaseerd op officiële bekendmakingen gepubliceerd door {source}, getoond zowel als een treemap voor visuele vergelijking als een uitklapbare lijst van de onderliggende transacties.",
+      "summary_total": "Deze pagina toont de openbaar gemaakte donatietotalen voor {party} sinds {minYear}. De gegevens bevatten één totaal per partij en jaar. Ze bevatten geen afzonderlijke donaties of namen van donateurs. Bron: {source}.",
       "latest_year": "{partial, select, true {Tot nu toe heeft {party} in {year} {sum} ontvangen uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}}.} other {In {year} ontving {party} {sum} uit {count, plural, one {{formattedCount} openbaar gemaakte donatie} other {{formattedCount} openbaar gemaakte donaties}}.}}",
       "latest_year_total": "{partial, select, true {Tot nu toe heeft {party} in {year} {sum} aan openbaar gemaakte donaties ontvangen.} other {In {year} ontving {party} {sum} aan openbaar gemaakte donaties.}}",
       "latest_year_donors": "{partial, select, true {{count, plural, one {De grootste donor in {year} is {donors}.} other {De grootste donoren in {year} zijn {donors}.}}} other {{count, plural, one {De grootste donor in {year} was {donors}.} other {De grootste donoren in {year} waren {donors}.}}}}",
@@ -433,8 +440,11 @@
     },
     "donor_list": {
       "title": "Topdonateurs aan {party} op basis van totale bijdragen",
+      "title_total": "Donaties aan {party} per jaar, hoogste totaal eerst",
       "p0": "Verken de organisaties en individuen die bijdragen aan {party}. Deze lijst is geordend op cumulatief gedoneerd bedrag en toont zowel het totaalbedrag als het relatieve percentage van de totale financiering van de partij. U kunt elk item uitklappen om een volledige chronologische geschiedenis van individuele donaties van die specifieke bron te bekijken.",
-      "toc_title": "Grootste donateurs"
+      "p0_total": "Elke regel is het totaal voor één jaar. De lijst toont het bedrag en het aandeel in alle openbaar gemaakte donaties aan {party}.",
+      "toc_title": "Grootste donateurs",
+      "toc_title_total": "Per jaar"
     },
     "donor_types": {
       "title": "Donortypes",
@@ -479,6 +489,13 @@
       "sum": {
         "q": "Hoeveel heeft {party} aan donaties ontvangen?",
         "a": "{party} heeft in totaal {sum} aan donaties ontvangen uit {count, plural, one {{formattedCount} gedocumenteerde donatie} other {{formattedCount} gedocumenteerde donaties}}."
+      },
+      "sum_total": {
+        "a": "{party} heeft sinds {minYear} in totaal {sum} aan openbaar gemaakte donaties ontvangen."
+      },
+      "who_funds_total": {
+        "q": "Wie financiert {party}?",
+        "a": "De gegevens achter deze totalen noemen de donateurs van {party} niet. Ze bevatten één donatietotaal per jaar. Overheidssubsidies en contributies zijn geen onderdeel van dit totaal."
       },
       "top_donors": {
         "q": "Wie financiert {party} en wie zijn de topdonoren?",

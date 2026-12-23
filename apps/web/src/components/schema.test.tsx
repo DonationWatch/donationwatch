@@ -1,6 +1,5 @@
 import { TrackedCountry } from "@donationwatch/core/types/country";
 import { PartyField } from "@donationwatch/core/types/party";
-import { Features } from "@donationwatch/core/utils/features";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 
@@ -151,7 +150,7 @@ describe("BreadcrumbSchema", () => {
 });
 
 describe("PartyStructuredData", () => {
-  test("targets /donors for countries with Features.Donors", () => {
+  test("targets /donors", () => {
     const html = renderToStaticMarkup(
       <PartyStructuredData
         party={{
@@ -166,7 +165,6 @@ describe("PartyStructuredData", () => {
         }}
         countryConfig={{
           id: TrackedCountry.unitedkingdom,
-          features: Features.Donors,
           wikiCountry: "en",
         }}
         locale="en"
@@ -206,63 +204,6 @@ describe("PartyStructuredData", () => {
             position: 3,
             name: "The Reclaim Party",
             item: "https://donation.watch/en/unitedkingdom/party/RECLAIM/donors",
-          },
-        ],
-      },
-    ]);
-  });
-
-  test("targets /timeline for countries without Features.Donors", () => {
-    const html = renderToStaticMarkup(
-      <PartyStructuredData
-        party={{
-          [PartyField.Id]: "2" as never,
-          [PartyField.Name]: "Socialdemokraterna",
-          [PartyField.Short]: "Socialdemokraterna",
-          [PartyField.Abbr]: "S",
-          [PartyField.Sum]: 100000,
-          [PartyField.Color]: "#ec1f36",
-          [PartyField.Years]: ["2018", "2024"],
-        }}
-        countryConfig={{
-          id: TrackedCountry.sweden,
-          features: Features.None,
-          wikiCountry: "en",
-        }}
-        locale="en"
-        countryName="Sweden"
-      />,
-    );
-
-    expect(extractAllJsonLd(html)).toEqual([
-      {
-        "@context": "https://schema.org",
-        "@type": "PoliticalParty",
-        name: "Socialdemokraterna",
-        url: "https://donation.watch/en/sweden/party/2/timeline",
-        alternateName: ["S"],
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "DonationWatch",
-            item: "https://donation.watch/en",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Sweden",
-            item: "https://donation.watch/en/sweden",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Socialdemokraterna",
-            item: "https://donation.watch/en/sweden/party/2/timeline",
           },
         ],
       },

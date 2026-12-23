@@ -57,24 +57,27 @@
     "donors": "Ziedotāji"
   },
   "page_title": {
+    "country": "Ziedojumi politiskajām partijām: {country} – Partiju finansējums",
     "years": {
-      "description": "{partial, select, true {{year}: līdz šim {parties, plural, zero {{formattedParties} partijas valstī {country} saņēmušas} one {{formattedParties} partija valstī {country} saņēmusi} other {{formattedParties} partijas valstī {country} saņēmušas}} {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minAmount}.} other {{country}, {year}: {parties, plural, zero {{formattedParties} partijas saņēma} one {{formattedParties} partija saņēma} other {{formattedParties} partijas saņēma}} kopā {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minAmount}.}}",
+      "description": "{partial, select, true {{country}, {year}: līdz šim {parties, plural, zero {{formattedParties} partijas saņēmušas} one {{formattedParties} partija saņēmusi} other {{formattedParties} partijas saņēmušas}} {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minAmount}.} other {{country}, {year}: {parties, plural, zero {{formattedParties} partijas saņēma} one {{formattedParties} partija saņēma} other {{formattedParties} partijas saņēma}} kopā {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minAmount}.}}",
       "largest_donation": "Lielākais ziedojums: {amount} no {donor} partijai {party}.",
       "top_parties": "Lielākie saņēmēji: {parties}.",
-      "overview": "Politiskie ziedojumi {country} ({year}) – Gada pārskats un finansējums",
-      "changes": "Jaunākās izmaiņas politisko partiju ziedojumos {country} gadā {year}",
-      "donors": "Politisko partiju ziedotāju saraksts un lielākie ziedotāji {country} ({year})",
+      "overview": "Politiskie ziedojumi: {country} ({year}) – Gada pārskats un finansējums",
+      "changes": "Jaunākās izmaiņas politisko partiju ziedojumos: {country}, {year}",
+      "donors": "Politisko partiju ziedotāju saraksts un lielākie ziedotāji: {country} ({year})",
       "donors_description": "{partial, select, true {{country}, {year}: līdz šim partijas saņēmušas {sum} {donorCount, plural, zero {(ziedotāji: {formattedDonorCount})} one {(ziedotāji: {formattedDonorCount})} other {(ziedotāji: {formattedDonorCount})}}.} other {{country}, {year}: partijas saņēma {sum} {donorCount, plural, zero {(ziedotāji: {formattedDonorCount})} one {(ziedotāji: {formattedDonorCount})} other {(ziedotāji: {formattedDonorCount})}}.}}",
       "top_donors": "Lielākie ziedotāji: {donors}.",
-      "timeline": "Politisko partiju ziedojumu laika grafiks {country} gadā {year}",
-      "origin": "Ģeogrāfiskais politisko partiju ziedojumu pārskats {country} gadā {year}"
+      "timeline": "Politisko partiju ziedojumu laika grafiks: {country}, {year}",
+      "origin": "Ģeogrāfiskais politisko partiju ziedojumu pārskats: {country}, {year}"
     },
     "party": {
       "donors": "{party} Ziedotāju saraksts – {sum} ({country})",
+      "funding": "{party}: ziedojumi un finansējums – {sum} ({country})",
       "changes": "Jaunākās izmaiņas {party} ziedojumos ({country})",
       "timeline": "{party}: Finansējuma laika grafiks un ziedojumu vēsture ({country})",
       "origin": "{party} ziedojumu ģeogrāfiskais pārskats ({country})",
       "description": "{party} ({country}): {sum} no {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojuma} other {{formattedCount} ziedojumiem}} virs {minimumAmount} kopš {year}.",
+      "description_total": "{party} ({country}): {sum} publiskotos ziedojumos kopš {year}. gada.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} ziedojumos līdz šim {year}. gadā, {sum} kopš {firstYear}.} other {{party} ({country}): {yearSum} ziedojumos {year}. gadā, {sum} kopš {firstYear}.}}",
       "top_donors": "Lielākie ziedotāji: {donors}.",
       "top_donors_year": "Lielākie ziedotāji {year}. gadā: {donors}.",
@@ -94,6 +97,7 @@
     "filtered": "Filtrēts datu kopums"
   },
   "over_min_public_amount": "Ziedojumi virs {amount}",
+  "over_min_party_total": "Partiju gada kopsummas virs {amount}",
   "over_threshold": "{type, select, count {Tikai partijas ar ≥ {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojumu} other {{formattedCount} ziedojumiem}}} sum {Tikai partijas ar ≥ {sum}} other {Tikai partijas ar ≥ {count, plural, zero {{formattedCount} ziedojumiem} one {{formattedCount} ziedojumu} other {{formattedCount} ziedojumiem}} vai ≥ {sum}}}",
   "prelim_data": "{period} provizoriski",
   "common": {
@@ -424,8 +428,11 @@
   "party": {
     "donors": {
       "title": "Ziedotāji {party}",
+      "title_total": "Ziedojumi partijai {party}",
       "subtitle": "Kopējais publicēto individuālo ziedotāju ieguldījums partijai {party} {country}.",
+      "subtitle_total": "Publicētās ziedojumu kopsummas partijai {party} pa gadiem ({country}).",
       "summary": "Šī lapa prezentē visas oficiāli atklātās ziedojumus virs {minSum} partijai {party} kopš {minYear}, grupētus pēc ziedotājiem, lai parādītu kopējās iemaksas laika gaitā. Visi skaitļi ir balstīti uz oficiālajām atklāsmēm, ko publicējusi {source}, parādīti gan kā treemap vizuālajam salīdzinājumam, gan kā izvēršams pamatā esošo transakciju saraksts.",
+      "summary_total": "Šajā lapā ir redzamas publiskoto ziedojumu kopsummas partijai {party} kopš {minYear}. gada. Datos ir viena kopsumma par katru partiju un gadu. Tajos nav atsevišķu ziedojumu un ziedotāju vārdu. Avots: {source}.",
       "latest_year": "{partial, select, true {{year}. gadā līdz šim {party} ir saņēmusi {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}}.} other {{year}. gadā {party} saņēma {sum} no {count, plural, zero {{formattedCount} publiskotiem ziedojumiem} one {{formattedCount} publiskota ziedojuma} other {{formattedCount} publiskotiem ziedojumiem}}.}}",
       "latest_year_total": "{partial, select, true {{year}. gadā līdz šim {party} ir saņēmusi {sum} publiskotos ziedojumos.} other {{year}. gadā {party} saņēma {sum} publiskotos ziedojumos.}}",
       "latest_year_donors": "{partial, select, true {{count, plural, =1 {Lielākais ziedotājs {year}. gadā ir {donors}.} zero {Lielākie ziedotāji {year}. gadā ir {donors}.} one {Lielākie ziedotāji {year}. gadā ir {donors}.} other {Lielākie ziedotāji {year}. gadā ir {donors}.}}} other {{count, plural, =1 {Lielākais ziedotājs {year}. gadā bija {donors}.} zero {Lielākie ziedotāji {year}. gadā bija {donors}.} one {Lielākie ziedotāji {year}. gadā bija {donors}.} other {Lielākie ziedotāji {year}. gadā bija {donors}.}}}}",
@@ -433,8 +440,11 @@
     },
     "donor_list": {
       "title": "Lielākie {party} ziedotāji pēc kopējiem ieguldījumiem",
+      "title_total": "Ziedojumi partijai {party} pa gadiem, sākot ar lielāko kopsummu",
       "p0": "Iepazīstieties ar organizācijām un personām, kas ziedo {party}. Šis saraksts ir sakārtots pēc kopējās ziedotās summas un parāda gan kopējo summu, gan relatīvo procentuālo daļu no partijas kopējā finansējuma. Jebkuru ierakstu var izvērst, lai skatītu pilnu hronoloģisku individuālo ziedojumu vēsturi no konkrētā avota.",
-      "toc_title": "Lielākie ziedotāji"
+      "p0_total": "Katrs ieraksts ir viena gada kopsumma. Sarakstā ir redzama summa un tās daļa no visiem publiskotajiem ziedojumiem partijai {party}.",
+      "toc_title": "Lielākie ziedotāji",
+      "toc_title_total": "Pa gadiem"
     },
     "donor_types": {
       "title": "Ziedotāju veidi",
@@ -479,6 +489,13 @@
       "sum": {
         "q": "Cik {party} ir saņēmusi ziedojumos?",
         "a": "{party} ir saņēmusi kopumā {sum} ziedojumos no {count, plural, zero {{formattedCount} dokumentētiem ziedojumiem} one {{formattedCount} dokumentēta ziedojuma} other {{formattedCount} dokumentētiem ziedojumiem}}."
+      },
+      "sum_total": {
+        "a": "{party} kopš {minYear}. gada ir saņēmusi {sum} publiskotos ziedojumos."
+      },
+      "who_funds_total": {
+        "q": "Kas finansē {party}?",
+        "a": "Datos, no kuriem iegūtas šīs kopsummas, partijas {party} ziedotāji nav nosaukti. Tajos ir viena ziedojumu kopsumma par gadu. Valsts finansējums un biedru naudas šajā summā nav iekļautas."
       },
       "top_donors": {
         "q": "Kas finansē {party} un kas ir tās lielākie ziedotāji?",

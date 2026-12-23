@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import {
   DonationYearsTreemap,
@@ -34,8 +35,11 @@ export const PartyDonorsOverviewSection = () => {
   if (!stats) return null;
 
   const partyName = party[PartyField.Short];
-  const title = t("title", { party: partyName });
-  const subtitle = t("subtitle", {
+  const hasNamedDonors = hasFeature(country, Features.Donors);
+  const title = t(hasNamedDonors ? "title" : "title_total", {
+    party: partyName,
+  });
+  const subtitle = t(hasNamedDonors ? "subtitle" : "subtitle_total", {
     party: partyName,
     country: getCountryName(country, tCountries),
   });
@@ -77,12 +81,15 @@ export const PartyDonorsOverviewFallbackSection = ({
   const {
     meta: { party, unfilteredStats },
   } = usePartyDonations();
+  const country = useRequiredCountryConfig();
   const t = useTranslations("party.donors");
 
   return (
     <ArticleSection
       id={SECTION_ID}
-      title={t("title", { party: party[PartyField.Short] })}
+      title={t(hasFeature(country, Features.Donors) ? "title" : "title_total", {
+        party: party[PartyField.Short],
+      })}
     >
       <div className="mb-8 flex min-w-0 flex-col gap-6">
         {unfilteredStats ? (

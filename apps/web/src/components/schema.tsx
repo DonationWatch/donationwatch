@@ -22,7 +22,6 @@ import {
 import {
   getLongName,
   getPartyAlternateNames,
-  getPrimaryPartySubPage,
 } from "@donationwatch/core/utils/party";
 
 import { partyPath } from "@/utils/entity-routes";
@@ -187,13 +186,12 @@ export const PartyStructuredData = ({
   countryName,
 }: {
   party: Party;
-  countryConfig: Pick<CountryConfig, "id" | "features" | "wikiCountry">;
+  countryConfig: Pick<CountryConfig, "id" | "wikiCountry">;
   locale: ConstLocale;
   countryName: string;
 }) => {
   const partyLongName = getLongName(party);
-  const primarySubPage = getPrimaryPartySubPage(countryConfig);
-  const partyCanonicalUrl = `${BASE_URL}${partyPath(locale, countryConfig.id, party[PartyField.Id], primarySubPage)}`;
+  const partyCanonicalUrl = `${BASE_URL}${partyPath(locale, countryConfig.id, party[PartyField.Id], "donors")}`;
   const alternateNames = getPartyAlternateNames(party);
   const wikiPageId = party[PartyField.Wiki];
   const sameAs = wikiPageId

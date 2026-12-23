@@ -13,7 +13,6 @@ import {
   getLongName,
   getPartyAlternateNames,
   getPartyFullAndShortName,
-  getPrimaryPartySubPage,
   lastPartyStatsDonation,
   latestPartyStatsDonation,
   yearPartiesHaveDatedDonations,
@@ -170,20 +169,6 @@ describe("getLongName", () => {
     };
 
     expect(getLongName(party)).toBe("GOOD");
-  });
-});
-
-describe("getPrimaryPartySubPage", () => {
-  it("returns donors when Features.Donors is enabled", () => {
-    expect(getPrimaryPartySubPage({ features: Features.Donors })).toBe(
-      "donors",
-    );
-  });
-
-  it("returns timeline when Features.Donors is disabled", () => {
-    expect(getPrimaryPartySubPage({ features: Features.None })).toBe(
-      "timeline",
-    );
   });
 });
 

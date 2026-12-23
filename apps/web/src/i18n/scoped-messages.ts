@@ -56,6 +56,7 @@ export const LAYOUT_NAMESPACES = [
   "view_party",
   "faq",
   "over_min_public_amount",
+  "over_min_party_total",
   "over_threshold",
   "prelim_data",
   "donor_dialog",

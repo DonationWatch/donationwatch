@@ -57,24 +57,27 @@
     "donors": "Donatori"
   },
   "page_title": {
+    "country": "Donazioni ai partiti politici: {country} – Finanziamento dei partiti",
     "years": {
-      "description": "{partial, select, true {Finora nel {year}, {parties, plural, one {{formattedParties} partito in {country} ha ricevuto} other {{formattedParties} partiti in {country} hanno ricevuto}} {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minAmount}.} other {Nel {year}, in {country}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} un totale di {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minAmount}.}}",
+      "description": "{partial, select, true {{country}: Finora nel {year}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minAmount}.} other {{country}: Nel {year}, {parties, plural, one {{formattedParties} partito ha ricevuto} other {{formattedParties} partiti hanno ricevuto}} un totale di {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minAmount}.}}",
       "largest_donation": "Donazione più alta: {amount} da {donor} a {party}.",
       "top_parties": "Principali destinatari: {parties}.",
-      "overview": "Donazioni ai partiti politici in {country} ({year}) – Panoramica annuale e ripartizione",
-      "changes": "Variazioni recenti nelle donazioni ai partiti politici in {country} per il {year}",
-      "donors": "Elenco dei donatori dei partiti politici e principali finanziatori in {country} ({year})",
+      "overview": "Donazioni ai partiti politici: {country} ({year}) – Panoramica annuale e ripartizione",
+      "changes": "Variazioni recenti nelle donazioni ai partiti politici: {country}, {year}",
+      "donors": "Elenco dei donatori dei partiti politici e principali finanziatori: {country} ({year})",
       "donors_description": "{partial, select, true {Finora nel {year}, i partiti politici in {country} hanno ricevuto {sum} da {donorCount, plural, one {{formattedDonorCount} donatore} other {{formattedDonorCount} donatori}}.} other {Nel {year}, i partiti politici in {country} hanno ricevuto {sum} da {donorCount, plural, one {{formattedDonorCount} donatore} other {{formattedDonorCount} donatori}}.}}",
       "top_donors": "Principali donatori: {donors}.",
-      "timeline": "Cronologia delle donazioni ai partiti politici in {country} per il {year}",
-      "origin": "Panoramica geografica delle donazioni ai partiti in {country} per il {year}"
+      "timeline": "Cronologia delle donazioni ai partiti politici: {country}, {year}",
+      "origin": "Panoramica geografica delle donazioni ai partiti: {country}, {year}"
     },
     "party": {
       "donors": "Elenco dei donatori e finanziamenti di {party} – {sum} ({country})",
+      "funding": "{party}: donazioni e finanziamenti – {sum} ({country})",
       "changes": "Variazioni recenti nelle donazioni a {party} ({country})",
       "timeline": "Cronologia dei finanziamenti e storico delle donazioni di {party} ({country})",
       "origin": "Panoramica geografica delle donazioni a {party} ({country})",
       "description": "{party} ({country}): {sum} da {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} oltre {minimumAmount} dal {year}.",
+      "description_total": "{party} ({country}): {sum} in donazioni pubblicate dal {year}.",
       "description_latest": "{partial, select, true {{party} ({country}) ha ricevuto {yearSum} in donazioni finora nel {year} e {sum} dal {firstYear}.} other {{party} ({country}) ha ricevuto {yearSum} in donazioni nel {year} e {sum} dal {firstYear}.}}",
       "top_donors": "Principali donatori: {donors}.",
       "top_donors_year": "Principali donatori nel {year}: {donors}.",
@@ -94,6 +97,7 @@
     "filtered": "Dataset filtrato"
   },
   "over_min_public_amount": "Donazioni superiori a {amount}",
+  "over_min_party_total": "Totali annuali per partito superiori a {amount}",
   "over_threshold": "{type, select, count {Solo partiti ≥ {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}}} sum {Solo partiti ≥ {sum}} other {Solo partiti ≥ {count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni}} o ≥ {sum}}}",
   "prelim_data": "{period} dati preliminari",
   "common": {
@@ -414,8 +418,11 @@
   "party": {
     "donors": {
       "title": "Donatori di {party}",
+      "title_total": "Donazioni a {party}",
       "subtitle": "Totale dei contributi pubblicati da singoli donatori a {party} in {country}.",
+      "subtitle_total": "Totali annuali delle donazioni pubblicate per {party} ({country}).",
       "summary": "Questa pagina presenta tutte le donazioni ufficialmente pubblicate oltre {minSum} a {party} dal {minYear}, raggruppate per donatore per mostrare i contributi complessivi nel tempo. Tutti i dati si basano sulle dichiarazioni ufficiali pubblicate da {source}, presentate sia come treemap per il confronto visivo sia come elenco espandibile delle singole transazioni.",
+      "summary_total": "Questa pagina mostra i totali delle donazioni pubblicate per {party} dal {minYear}. I dati contengono un solo totale per partito e anno. Non riportano le singole donazioni né i nomi dei donatori. Fonte: {source}.",
       "latest_year": "{partial, select, true {Finora nel {year}, {party} ha ricevuto {sum} da {count, plural, one {{formattedCount} donazione pubblicata} other {{formattedCount} donazioni pubblicate}}.} other {Nel {year}, {party} ha ricevuto {sum} da {count, plural, one {{formattedCount} donazione pubblicata} other {{formattedCount} donazioni pubblicate}}.}}",
       "latest_year_total": "{partial, select, true {Finora nel {year}, {party} ha ricevuto {sum} in donazioni pubblicate.} other {Nel {year}, {party} ha ricevuto {sum} in donazioni pubblicate.}}",
       "latest_year_donors": "{partial, select, true {{count, plural, one {Il suo principale donatore nel {year} è {donors}.} other {I suoi principali donatori nel {year} sono {donors}.}}} other {{count, plural, one {Il suo principale donatore nel {year} è stato {donors}.} other {I suoi principali donatori nel {year} sono stati {donors}.}}}}",
@@ -423,8 +430,11 @@
     },
     "donor_list": {
       "title": "Principali donatori di {party} per contributi totali",
+      "title_total": "Donazioni a {party} per anno, dal totale più alto",
       "p0": "Esplora gli enti e le persone fisiche che finanziano {party}. L'elenco è ordinato per importo cumulativo donato e mostra sia la somma totale sia la quota percentuale sul finanziamento complessivo del partito. Espandi qualsiasi voce per consultare lo storico cronologico completo delle singole donazioni di quel donatore.",
-      "toc_title": "Principali donatori"
+      "p0_total": "Ogni voce è il totale di un anno. L'elenco mostra l'importo e la sua quota su tutte le donazioni pubblicate per {party}.",
+      "toc_title": "Principali donatori",
+      "toc_title_total": "Per anno"
     },
     "donor_types": {
       "title": "Tipi di donatori",
@@ -469,6 +479,13 @@
       "sum": {
         "q": "Quanto ha ricevuto {party} in donazioni?",
         "a": "{party} ha ricevuto {sum} in donazioni totali da {count, plural, one {{formattedCount} donazione documentata} other {{formattedCount} donazioni documentate}}."
+      },
+      "sum_total": {
+        "a": "{party} ha ricevuto {sum} in donazioni pubblicate dal {minYear}."
+      },
+      "who_funds_total": {
+        "q": "Chi finanzia {party}?",
+        "a": "I dati alla base di questi totali non indicano i donatori di {party}. Contengono un totale di donazioni per anno. I fondi pubblici e le quote associative non fanno parte di questo totale."
       },
       "top_donors": {
         "q": "Chi finanzia {party} e chi sono i suoi principali donatori?",

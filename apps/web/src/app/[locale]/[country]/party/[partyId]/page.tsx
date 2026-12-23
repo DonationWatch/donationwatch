@@ -1,11 +1,9 @@
 import type { ReceiverId } from "@donationwatch/core/types/donation";
 
-import { getPrimaryPartySubPage } from "@donationwatch/core/utils/party";
 import {
   isValidCountry,
   isValidLocale,
 } from "@donationwatch/core/utils/validate";
-import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { notFound, redirect } from "next/navigation";
 
 import { partyPath } from "@/utils/entity-routes";
@@ -18,16 +16,13 @@ export default async function PartyPage(
     return notFound();
   }
 
-  const countryConfig = await getCountryConfig(params.country);
-  const subPage = getPrimaryPartySubPage(countryConfig);
-
   // the party layout validates `partyId` (redirect or 404) for this segment
   redirect(
     partyPath(
       params.locale,
       params.country,
       params.partyId as ReceiverId,
-      subPage,
+      "donors",
     ),
   );
 }

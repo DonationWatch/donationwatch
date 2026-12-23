@@ -37,25 +37,32 @@ export const PartyDonorPageIntro = ({
   const country = useRequiredCountryConfig();
   const t = useTranslations();
   const browserBasedLocale = useBrowserBasedLocale();
+  const minYear = formatDonationDate(
+    browserBasedLocale,
+    stats.firstDonationDate,
+    "year",
+  );
 
   return (
     <div className="space-y-4">
       <PartyLatestYearSummary />
       <p>
-        {t("party.donors.summary", {
-          party: party[PartyField.Short],
-          minYear: formatDonationDate(
-            browserBasedLocale,
-            stats.firstDonationDate,
-            "year",
-          ),
-          minSum: formatCompactCountryCurrency(
-            browserBasedLocale,
-            country.minPublicDonationAmount,
-            country,
-          ),
-          source: country.source.name,
-        })}
+        {hasFeature(country, Features.Donors)
+          ? t("party.donors.summary", {
+              party: party[PartyField.Short],
+              minYear,
+              minSum: formatCompactCountryCurrency(
+                browserBasedLocale,
+                country.minPublicDonationAmount,
+                country,
+              ),
+              source: country.source.name,
+            })
+          : t("party.donors.summary_total", {
+              party: party[PartyField.Short],
+              minYear,
+              source: country.source.name,
+            })}
       </p>
     </div>
   );
@@ -84,10 +91,37 @@ export const PartyDonorPageFindings = ({
     frequentDonor,
   } = stats;
 
-  const faqData: {
-    question: string;
-    answer: ReactNode;
-  }[] = [
+  // Rows in countries without Features.Donors are yearly totals: no count, threshold or donor to name
+  if (!hasFeature(country, Features.Donors)) {
+    return (
+      <FindingsList
+        items={[
+          {
+            question: t("party.qa.sum.q", { party: party[PartyField.Short] }),
+            answer: t("party.qa.sum_total.a", {
+              party: party[PartyField.Short],
+              sum: formatCountryCurrency(browserBasedLocale, sum, country),
+              minYear: formatDonationDate(
+                browserBasedLocale,
+                firstDonationDate,
+                "year",
+              ),
+            }),
+          },
+          {
+            question: t("party.qa.who_funds_total.q", {
+              party: party[PartyField.Short],
+            }),
+            answer: t("party.qa.who_funds_total.a", {
+              party: party[PartyField.Short],
+            }),
+          },
+        ]}
+      />
+    );
+  }
+
+  const faqData: Finding[] = [
     {
       question: t("party.qa.sum.q", { party: party[PartyField.Short] }),
       answer: t("party.qa.sum.a", {
@@ -200,10 +234,21 @@ export const PartyDonorPageFindings = ({
       : undefined,
   ].filter(isNotNullandNotUndefined);
 
+  return <FindingsList items={faqData} />;
+};
+
+interface Finding {
+  question: string;
+  answer: ReactNode;
+}
+
+const FindingsList = ({ items }: { items: Finding[] }) => {
+  const t = useTranslations();
+
   return (
     <section aria-label={t("faq")}>
       <dl className="space-y-2">
-        {faqData.map((item, index) => (
+        {items.map((item, index) => (
           <div key={index} className="pb-3">
             <dt className="mb-2 font-medium">{item.question}</dt>
             <dd>{item.answer}</dd>

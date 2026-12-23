@@ -32,8 +32,6 @@ import {
   ArticleSectionTitle,
   ArticleSectionWrapper,
 } from "@/components/layout/article";
-import { PartyStructuredData } from "@/components/schema";
-import { generateAlternates } from "@/utils/meta";
 import { notFoundMetadata } from "@/utils/not-found-metadata";
 
 import {
@@ -74,18 +72,10 @@ export async function generateMetadata(
       party: partyDisplayName,
       country: countryName,
     }),
-    ...(hasFeature(countryConfig, Features.Donors)
-      ? {
-          robots: {
-            index: false,
-            follow: true,
-          },
-        }
-      : {
-          alternates: generateAlternates(
-            `${country}/party/${partyId}/timeline`,
-          ),
-        }),
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 export default async function TimelinePage(
@@ -139,112 +129,102 @@ export default async function TimelinePage(
   });
 
   return (
-    <>
-      {!hasFeature(countryConfig, Features.Donors) ? (
-        <PartyStructuredData
-          party={party}
-          countryConfig={countryConfig}
-          locale={locale}
-          countryName={countryName}
-        />
-      ) : null}
-      <Article>
-        <PartyRouteDonationsProvider party={party}>
-          <RouteDonationsGate
-            fallback={
-              <ArticleSectionWrapper id={"sec-timeline"}>
-                <ArticleSectionOneColumns>
-                  <ArticleSectionColumn>
-                    <ArticleSectionTitle
-                      id={"sec-timeline"}
-                      title={timelineTitle}
-                    />
-                    {hasDate ? <p>{timelineSummary}</p> : null}
-                    <RouteDonationsAlert className="mb-6" />
-                  </ArticleSectionColumn>
-                </ArticleSectionOneColumns>
-              </ArticleSectionWrapper>
-            }
-          >
-            {hasDate ? (
-              <ArticleSectionWrapper id={"sec-timeline"}>
-                <ArticleSectionOneColumns>
-                  <ArticleSectionColumn>
-                    <ArticleSectionTitle
-                      id={"sec-timeline"}
-                      title={timelineTitle}
-                    />
-                    <p>{timelineSummary}</p>
-                  </ArticleSectionColumn>
-                  <ArticleSectionColumn>
-                    <RouteDonationsReady
-                      fallback={
-                        <DonationSumChartLoading
-                          title={chartTitle}
-                          subtitle={chartSubtitle}
-                          years={countryConfig.years}
-                        />
-                      }
-                    >
-                      <PartyTimelineSumChart
-                        party={party}
-                        title={chartTitle}
-                        subtitle={chartSubtitle}
-                      />
-                    </RouteDonationsReady>
-                  </ArticleSectionColumn>
-                </ArticleSectionOneColumns>
-              </ArticleSectionWrapper>
-            ) : null}
-            <ArticleSectionWrapper id={"sec-per-year"}>
+    <Article>
+      <PartyRouteDonationsProvider party={party}>
+        <RouteDonationsGate
+          fallback={
+            <ArticleSectionWrapper id={"sec-timeline"}>
               <ArticleSectionOneColumns>
                 <ArticleSectionColumn>
-                  {hasDate ? (
-                    <ArticleSectionTitle
-                      id={"sec-per-year"}
-                      title={perYearTitle}
-                    />
-                  ) : (
-                    <ArticleSectionTitle
-                      id={"sec-timeline"}
-                      title={timelineTitle}
-                    />
-                  )}
-                  <p className="mb-6">
-                    {t("party.timeline.detail.per_year", {
-                      party: partyShort,
-                    })}
-                  </p>
-                  <RouteDonationsReady
-                    fallback={
-                      <div className="mb-6">
-                        <DonationPerMonthChartLoading
-                          title={perYearTitle}
-                          subtitle={perYearSubtitle}
-                          years={countryConfig.years}
-                        />
-                      </div>
-                    }
-                  >
-                    <PartyTimelinePerYearChart
-                      party={party}
-                      title={perYearTitle}
-                      subtitle={perYearSubtitle}
-                    />
-                  </RouteDonationsReady>
-                  <PartyTimelineYearList
-                    party={party}
-                    ssrYearSums={getSinglePartyYearAmounts(
-                      partyYearSums,
-                      party[PartyField.Id],
-                    )}
+                  <ArticleSectionTitle
+                    id={"sec-timeline"}
+                    title={timelineTitle}
                   />
+                  {hasDate ? <p>{timelineSummary}</p> : null}
+                  <RouteDonationsAlert className="mb-6" />
                 </ArticleSectionColumn>
               </ArticleSectionOneColumns>
             </ArticleSectionWrapper>
-          </RouteDonationsGate>
-        </PartyRouteDonationsProvider>
-      </Article>
-    </>
+          }
+        >
+          {hasDate ? (
+            <ArticleSectionWrapper id={"sec-timeline"}>
+              <ArticleSectionOneColumns>
+                <ArticleSectionColumn>
+                  <ArticleSectionTitle
+                    id={"sec-timeline"}
+                    title={timelineTitle}
+                  />
+                  <p>{timelineSummary}</p>
+                </ArticleSectionColumn>
+                <ArticleSectionColumn>
+                  <RouteDonationsReady
+                    fallback={
+                      <DonationSumChartLoading
+                        title={chartTitle}
+                        subtitle={chartSubtitle}
+                        years={countryConfig.years}
+                      />
+                    }
+                  >
+                    <PartyTimelineSumChart
+                      party={party}
+                      title={chartTitle}
+                      subtitle={chartSubtitle}
+                    />
+                  </RouteDonationsReady>
+                </ArticleSectionColumn>
+              </ArticleSectionOneColumns>
+            </ArticleSectionWrapper>
+          ) : null}
+          <ArticleSectionWrapper id={"sec-per-year"}>
+            <ArticleSectionOneColumns>
+              <ArticleSectionColumn>
+                {hasDate ? (
+                  <ArticleSectionTitle
+                    id={"sec-per-year"}
+                    title={perYearTitle}
+                  />
+                ) : (
+                  <ArticleSectionTitle
+                    id={"sec-timeline"}
+                    title={timelineTitle}
+                  />
+                )}
+                <p className="mb-6">
+                  {t("party.timeline.detail.per_year", {
+                    party: partyShort,
+                  })}
+                </p>
+                <RouteDonationsReady
+                  fallback={
+                    <div className="mb-6">
+                      <DonationPerMonthChartLoading
+                        title={perYearTitle}
+                        subtitle={perYearSubtitle}
+                        years={countryConfig.years}
+                      />
+                    </div>
+                  }
+                >
+                  <PartyTimelinePerYearChart
+                    party={party}
+                    title={perYearTitle}
+                    subtitle={perYearSubtitle}
+                  />
+                </RouteDonationsReady>
+                <PartyTimelineYearList
+                  party={party}
+                  ssrYearSums={getSinglePartyYearAmounts(
+                    partyYearSums,
+                    party[PartyField.Id],
+                  )}
+                />
+              </ArticleSectionColumn>
+            </ArticleSectionOneColumns>
+          </ArticleSectionWrapper>
+        </RouteDonationsGate>
+      </PartyRouteDonationsProvider>
+    </Article>
   );
 }

@@ -11,11 +11,6 @@ import { Features, hasFeature } from "./features";
 export const getLongName = (party: Party): string =>
   party[PartyField.Name] ?? party[PartyField.Short];
 
-export const getPrimaryPartySubPage = (
-  countryConfig: Pick<CountryConfig, "features">,
-): "donors" | "timeline" =>
-  hasFeature(countryConfig, Features.Donors) ? "donors" : "timeline";
-
 export const getPartyAlternateNames = (party: Party): string[] => {
   const longName = getLongName(party);
   return Array.from(

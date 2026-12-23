@@ -36,10 +36,11 @@ export async function generateMetadata(
   if (!isValidCountry(country)) return notFoundMetadata;
   setRequestLocale(locale);
 
-  const [t, tHome, tCountries, tRefCountries, countryConfig] =
+  const [t, tHome, tPageTitle, tCountries, tRefCountries, countryConfig] =
     await Promise.all([
       getTranslations({ locale }),
       getTranslations({ locale, namespace: "home" }),
+      getTranslations({ locale, namespace: "page_title" }),
       getTranslations({ locale, namespace: "countries" }),
       getTranslations({ locale, namespace: "ref_countries" }),
       getCountryConfig(country),
@@ -48,7 +49,7 @@ export async function generateMetadata(
   const countryName = getCountryName(countryConfig, tCountries);
   const title = {
     template: `%s | DonationWatch`,
-    default: `${t("title", { country: countryName })} | DonationWatch`,
+    default: `${tPageTitle("country", { country: countryName })} | DonationWatch`,
   };
 
   const description = `${tHome("hero.subtitle", {

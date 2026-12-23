@@ -2,6 +2,7 @@
 
 import { PartyField } from "@donationwatch/core/types/party";
 import { getCountryName } from "@donationwatch/core/utils/countries";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 
 import { RouteDonationsReady } from "@/components/donations/route-donations-context";
 import { DonorOverviewList } from "@/components/donors/donor-overview-list";
@@ -13,7 +14,7 @@ import { useClientTranslations as useTranslations } from "@/hooks/use-client-tra
 
 const SECTION_ID = "sec-donor-list";
 
-/** Searchable list of all donors to a party. */
+/** Searchable list of all donors to a party, or of its yearly totals when the data names no donors. */
 export const PartyDonorListSection = () => {
   const {
     state: { donations },
@@ -24,19 +25,22 @@ export const PartyDonorListSection = () => {
   const tCountries = useTranslations("countries");
 
   const partyName = party[PartyField.Short];
+  const hasNamedDonors = hasFeature(country, Features.Donors);
 
   return (
     <ArticleSection
       id={SECTION_ID}
-      title={t("title", { party: partyName })}
-      tocTitle={t("toc_title")}
+      title={t(hasNamedDonors ? "title" : "title_total", { party: partyName })}
+      tocTitle={t(hasNamedDonors ? "toc_title" : "toc_title_total")}
     >
       <div className="mb-8 flex min-w-0 flex-col gap-6">
         <p>
-          {t("p0", {
-            party: partyName,
-            country: getCountryName(country, tCountries),
-          })}
+          {hasNamedDonors
+            ? t("p0", {
+                party: partyName,
+                country: getCountryName(country, tCountries),
+              })
+            : t("p0_total", { party: partyName })}
         </p>
         <RouteDonationsReady fallback={<Loading heightClass="h-[400px]" />}>
           <DonorOverviewList

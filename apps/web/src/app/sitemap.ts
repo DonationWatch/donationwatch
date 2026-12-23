@@ -10,10 +10,7 @@ import { BASE_URL } from "@donationwatch/core/utils/config";
 import { COUNTRIES } from "@donationwatch/core/utils/countries";
 import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { CONST_LOCALES } from "@donationwatch/core/utils/locales";
-import {
-  getPrimaryPartySubPage,
-  lastPartyStatsDonation,
-} from "@donationwatch/core/utils/party";
+import { lastPartyStatsDonation } from "@donationwatch/core/utils/party";
 import { getPartiesSync } from "@donationwatch/data/config/parties";
 import { getBiggestDonors } from "@donationwatch/data/loader/biggest-donors";
 import { getBuild } from "@donationwatch/data/loader/build";
@@ -177,11 +174,9 @@ export default async function sitemap(props: {
                 },
               );
 
-              const primaryPartySubPage = getPrimaryPartySubPage(config);
-
               return [
                 {
-                  url: `${partiesBaseUrl}/${primaryPartySubPage}`,
+                  url: `${partiesBaseUrl}/donors`,
                   lastModified: clampLastModified(lastDonation, lastModified),
                 },
               ];

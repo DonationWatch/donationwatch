@@ -2,6 +2,7 @@
 
 import { isNotNullandNotUndefined } from "@donationwatch/core/utils/array";
 import { preliminaryPeriod } from "@donationwatch/core/utils/date";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import {
   formatCompactCountryCurrency,
   formatNumber,
@@ -350,13 +351,19 @@ const ExpandableCardFooter = ({
       }),
     },
     {
-      text: t("over_min_public_amount", {
-        amount: formatCompactCountryCurrency(
-          browserBasedLocale,
-          country.minPublicDonationAmount,
-          country,
-        ),
-      }),
+      // Without named donors, the minimum applies to a party's yearly total
+      text: t(
+        hasFeature(country, Features.Donors)
+          ? "over_min_public_amount"
+          : "over_min_party_total",
+        {
+          amount: formatCompactCountryCurrency(
+            browserBasedLocale,
+            country.minPublicDonationAmount,
+            country,
+          ),
+        },
+      ),
     },
     country.knownPartyRequirements
       ? {

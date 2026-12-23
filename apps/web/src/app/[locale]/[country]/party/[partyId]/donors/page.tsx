@@ -86,6 +86,8 @@ export async function generateMetadata(
   const firstYear = party[PartyField.Years]?.[0] ?? countryConfig.minYear;
   const countryName = getCountryName(countryConfig, tCountries);
 
+  // Without named donors, the rows are one total per party and year
+  const hasNamedDonors = hasFeature(countryConfig, Features.Donors);
   const latestYear = partyDonorStats[partyId]?.latestYear;
   const showLatestYear =
     latestYear !== undefined && latestYear.year !== String(firstYear);
@@ -112,26 +114,32 @@ export async function generateMetadata(
     formatTopDonorsSentence = (donors) =>
       tPageTitle("party.top_donors_year", { year: latestYear.year, donors });
   } else {
-    baseDescription = tPageTitle("party.description", {
-      year: firstYear,
-      party: partyDisplayName,
-      count,
-      formattedCount: formatNumber(locale, count),
-      minimumAmount: formatCompactCountryCurrency(
-        locale,
-        countryConfig.minPublicDonationAmount,
-        countryConfig,
-      ),
-      sum: formattedSum,
-      country: countryName,
-    });
+    baseDescription = hasNamedDonors
+      ? tPageTitle("party.description", {
+          year: firstYear,
+          party: partyDisplayName,
+          count,
+          formattedCount: formatNumber(locale, count),
+          minimumAmount: formatCompactCountryCurrency(
+            locale,
+            countryConfig.minPublicDonationAmount,
+            countryConfig,
+          ),
+          sum: formattedSum,
+          country: countryName,
+        })
+      : tPageTitle("party.description_total", {
+          year: firstYear,
+          party: partyDisplayName,
+          sum: formattedSum,
+          country: countryName,
+        });
     descriptionDonors = partyDonorStats[partyId]?.topDonors ?? [];
     formatTopDonorsSentence = (donors) =>
       tPageTitle("party.top_donors", { donors });
   }
 
-  const isIndexed = hasFeature(countryConfig, Features.Donors);
-  const formattedTopDonors = isIndexed
+  const formattedTopDonors = hasNamedDonors
     ? descriptionDonors
         .slice(0, 3)
         .map(
@@ -154,22 +162,13 @@ export async function generateMetadata(
   const description = `${baseDescription}${topDonorsSentence}`;
 
   return {
-    title: tPageTitle("party.donors", {
+    title: tPageTitle(hasNamedDonors ? "party.donors" : "party.funding", {
       party: partyDisplayName,
       sum: formattedSum,
       country: countryName,
     }),
     description,
-    ...(isIndexed
-      ? {
-          alternates: generateAlternates(`${country}/party/${partyId}/donors`),
-        }
-      : {
-          robots: {
-            index: false,
-            follow: true,
-          },
-        }),
+    alternates: generateAlternates(`${country}/party/${partyId}/donors`),
   };
 }
 
@@ -211,14 +210,12 @@ export default async function DonorPage(
 
   return (
     <>
-      {hasFeature(countryConfig, Features.Donors) ? (
-        <PartyStructuredData
-          party={party}
-          countryConfig={countryConfig}
-          locale={params.locale}
-          countryName={getCountryName(countryConfig, tCountries)}
-        />
-      ) : null}
+      <PartyStructuredData
+        party={party}
+        countryConfig={countryConfig}
+        locale={params.locale}
+        countryName={getCountryName(countryConfig, tCountries)}
+      />
       <Article>
         <PartyDonorsClientPage
           party={party}

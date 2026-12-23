@@ -57,24 +57,27 @@
     "donors": "Givere"
   },
   "page_title": {
+    "country": "Partidonasjoner: {country} – Partifinansiering",
     "years": {
-      "description": "{partial, select, true {{year}: så langt har {parties, plural, one {{formattedParties} parti i {country}} other {{formattedParties} partier i {country}}} mottatt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.} other {{year}: {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} i {country} mottok totalt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.}}",
+      "description": "{partial, select, true {{country}, {year}: så langt har {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} mottatt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.} other {{country}, {year}: {parties, plural, one {{formattedParties} parti} other {{formattedParties} partier}} mottok totalt {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minAmount}.}}",
       "largest_donation": "Største donasjon: {amount} fra {donor} til {party}.",
       "top_parties": "Største mottakere: {parties}.",
-      "overview": "Politiske donasjoner i {country} ({year}) – Årsoversikt og finansiering",
-      "changes": "Siste endringer i politiske partidonasjoner i {country} for {year}",
-      "donors": "Partidonorliste og største bidragsytere i {country} ({year})",
+      "overview": "Politiske donasjoner: {country} ({year}) – Årsoversikt og finansiering",
+      "changes": "Siste endringer i politiske partidonasjoner: {country}, {year}",
+      "donors": "Partidonorliste og største bidragsytere: {country} ({year})",
       "donors_description": "{partial, select, true {{year}: så langt har partier i {country} mottatt {sum} fra {donorCount, plural, one {{formattedDonorCount} giver} other {{formattedDonorCount} givere}}.} other {{year}: partier i {country} mottok {sum} fra {donorCount, plural, one {{formattedDonorCount} giver} other {{formattedDonorCount} givere}}.}}",
       "top_donors": "Største givere: {donors}.",
-      "timeline": "Tidslinje for politiske partidonasjoner i {country} for {year}",
-      "origin": "Geografisk oversikt over partidonasjoner i {country} for {year}"
+      "timeline": "Tidslinje for politiske partidonasjoner: {country}, {year}",
+      "origin": "Geografisk oversikt over partidonasjoner: {country}, {year}"
     },
     "party": {
       "donors": "{party} Giverliste – {sum} ({country})",
+      "funding": "{party}: donasjoner og finansiering – {sum} ({country})",
       "changes": "Siste endringer i donasjoner til {party} ({country})",
       "timeline": "{party}: Tidslinje for finansiering og donasjonshistorikk ({country})",
       "origin": "Geografisk oversikt over donasjoner til {party} ({country})",
       "description": "{party} ({country}): {sum} fra {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} over {minimumAmount} siden {year}.",
+      "description_total": "{party} ({country}): {sum} i offentliggjorte donasjoner siden {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} i donasjoner så langt i {year}, {sum} siden {firstYear}.} other {{party} ({country}): {yearSum} i donasjoner i {year}, {sum} siden {firstYear}.}}",
       "top_donors": "Største givere: {donors}.",
       "top_donors_year": "Største givere i {year}: {donors}.",
@@ -94,6 +97,7 @@
     "filtered": "Filtrert datasett"
   },
   "over_min_public_amount": "Donasjoner over {amount}",
+  "over_min_party_total": "Årssummer per parti over {amount}",
   "over_threshold": "{type, select, count {Bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}}} sum {Bare partier med ≥ {sum}} other {Bare partier med ≥ {count, plural, one {{formattedCount} donasjon} other {{formattedCount} donasjoner}} eller ≥ {sum}}}",
   "prelim_data": "{period} foreløpig",
   "common": {
@@ -424,8 +428,11 @@
   "party": {
     "donors": {
       "title": "Givere til {party}",
+      "title_total": "Donasjoner til {party}",
       "subtitle": "Totale publiserte bidrag fra givere til {party} i {country}.",
+      "subtitle_total": "Publiserte donasjonssummer for {party} per år ({country}).",
       "summary": "Denne siden viser alle offisielt offentliggjorte donasjoner over {minSum} til {party} siden {minYear}, gruppert etter giver for å vise totalbidrag over tid. Alle tall er basert på offisielle offentliggjøringer publisert av {source}, vist både som treemap for visuell sammenligning og som en utvidbar liste over de underliggende transaksjonene.",
+      "summary_total": "Denne siden viser summene av offentliggjorte donasjoner til {party} siden {minYear}. Dataene har én sum per parti og år. De inneholder ikke enkeltdonasjoner eller navn på givere. Kilde: {source}.",
       "latest_year": "{partial, select, true {Så langt i {year} har {party} mottatt {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}}.} other {I {year} mottok {party} {sum} fra {count, plural, one {{formattedCount} offentliggjort donasjon} other {{formattedCount} offentliggjorte donasjoner}}.}}",
       "latest_year_total": "{partial, select, true {Så langt i {year} har {party} mottatt {sum} i offentliggjorte donasjoner.} other {I {year} mottok {party} {sum} i offentliggjorte donasjoner.}}",
       "latest_year_donors": "{partial, select, true {{count, plural, one {Største giver i {year} er {donors}.} other {De største giverne i {year} er {donors}.}}} other {{count, plural, one {Største giver i {year} var {donors}.} other {De største giverne i {year} var {donors}.}}}}",
@@ -433,8 +440,11 @@
     },
     "donor_list": {
       "title": "Største givere til {party} etter totale bidrag",
+      "title_total": "Donasjoner til {party} per år, høyeste sum først",
       "p0": "Utforsk organisasjoner og enkeltpersoner som bidrar til {party}. Denne listen er sortert etter det kumulative beløpet som er donert, og viser både totalsummen og den relative prosentandelen av partiets samlede finansiering. Du kan utvide en hvilken som helst oppføring for å se en fullstendig kronologisk historikk over individuelle donasjoner fra den bestemte kilden.",
-      "toc_title": "Største givere"
+      "p0_total": "Hver oppføring er summen for ett år. Listen viser beløpet og andelen av alle offentliggjorte donasjoner til {party}.",
+      "toc_title": "Største givere",
+      "toc_title_total": "Per år"
     },
     "donor_types": {
       "title": "Givertyper",
@@ -479,6 +489,13 @@
       "sum": {
         "q": "Hvor mye har {party} mottatt i donasjoner?",
         "a": "{party} har mottatt totalt {sum} fra {count, plural, one {{formattedCount} dokumentert donasjon} other {{formattedCount} dokumenterte donasjoner}}."
+      },
+      "sum_total": {
+        "a": "{party} har mottatt {sum} i offentliggjorte donasjoner siden {minYear}."
+      },
+      "who_funds_total": {
+        "q": "Hvem finansierer {party}?",
+        "a": "Dataene bak disse summene oppgir ikke hvem som gir til {party}. De har én donasjonssum per år. Offentlig støtte og medlemskontingenter er ikke en del av denne summen."
       },
       "top_donors": {
         "q": "Hvem finansierer {party} og hvem er de største giverne?",

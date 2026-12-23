@@ -136,7 +136,9 @@ export default async function PartyLayout(
     {
       icon: UserRound,
       href: partyPath(locale, country, party[PartyField.Id], "donors"),
-      label: t("donors.title"),
+      label: hasFeature(countryConfig, Features.Donors)
+        ? t("donors.title")
+        : t("sidebar.donations"),
     },
     {
       icon: History,

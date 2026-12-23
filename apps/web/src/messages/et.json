@@ -57,24 +57,27 @@
     "donors": "Doonorid"
   },
   "page_title": {
+    "country": "Erakondade annetused: {country} – Erakondade rahastamine",
     "years": {
-      "description": "{partial, select, true {{year}: seni on {parties, plural, one {riigis {country} {formattedParties} erakond} other {riigis {country} {formattedParties} erakonda}} saanud {sum} {count, plural, one {{formattedCount} annetusest} other {{formattedCount} annetusest}} üle {minAmount}.} other {{country}, {year}: {parties, plural, one {{formattedParties} erakond sai} other {{formattedParties} erakonda said}} kokku {sum} {count, plural, one {{formattedCount} annetusest} other {{formattedCount} annetusest}} üle {minAmount}.}}",
+      "description": "{partial, select, true {{country}, {year}: seni on {parties, plural, one {{formattedParties} erakond} other {{formattedParties} erakonda}} saanud {sum} {count, plural, one {{formattedCount} annetusest} other {{formattedCount} annetusest}} üle {minAmount}.} other {{country}, {year}: {parties, plural, one {{formattedParties} erakond sai} other {{formattedParties} erakonda said}} kokku {sum} {count, plural, one {{formattedCount} annetusest} other {{formattedCount} annetusest}} üle {minAmount}.}}",
       "largest_donation": "Suurim annetus: {amount} annetajalt {donor} erakonnale {party}.",
       "top_parties": "Suurimad saajad: {parties}.",
-      "overview": "Poliitilised annetused {country} ({year}) – Aastaülevaade ja rahastamine",
-      "changes": "Viimased muudatused poliitiliste parteide annetustes {country} aastal {year}",
-      "donors": "Erakondade annetajate nimekiri ja suurimad toetajad riigis {country} ({year})",
+      "overview": "Poliitilised annetused: {country} ({year}) – Aastaülevaade ja rahastamine",
+      "changes": "Viimased muudatused erakondade annetustes: {country}, {year}",
+      "donors": "Erakondade annetajate nimekiri ja suurimad toetajad: {country} ({year})",
       "donors_description": "{partial, select, true {{country}, {year}: seni on erakonnad saanud {sum} {donorCount, plural, one {{formattedDonorCount} annetajalt} other {{formattedDonorCount} annetajalt}}.} other {{country}, {year}: erakonnad said kokku {sum} {donorCount, plural, one {{formattedDonorCount} annetajalt} other {{formattedDonorCount} annetajalt}}.}}",
       "top_donors": "Suurimad annetajad: {donors}.",
-      "timeline": "Ajaline joon poliitiliste parteide annetustest {country} aastal {year}",
-      "origin": "Geograafiline ülevaade parteiannetustest {country} aastal {year}"
+      "timeline": "Erakondade annetuste ajajoon: {country}, {year}",
+      "origin": "Geograafiline ülevaade erakondade annetustest: {country}, {year}"
     },
     "party": {
       "donors": "{party} Annetajate nimekiri – {sum} ({country})",
+      "funding": "{party}: annetused ja rahastamine – {sum} ({country})",
       "changes": "{party} annetuste viimased muudatused ({country})",
       "timeline": "{party}: Rahastamise ajajoon ja annetuste ajalugu ({country})",
       "origin": "{party} annetuste geograafiline ülevaade ({country})",
       "description": "{party} ({country}): {sum} ({count, plural, one {{formattedCount} annetus} other {{formattedCount} annetust}} üle {minimumAmount} alates {year}).",
+      "description_total": "{party} ({country}): {sum} avalikustatud annetusi alates {year}.",
       "description_latest": "{partial, select, true {{party} ({country}): {yearSum} annetustes seni aastal {year}, {sum} alates {firstYear}.} other {{party} ({country}): {yearSum} annetustes aastal {year}, {sum} alates {firstYear}.}}",
       "top_donors": "Suurimad annetajad: {donors}.",
       "top_donors_year": "Suurimad annetajad aastal {year}: {donors}.",
@@ -94,6 +97,7 @@
     "filtered": "Filtreeritud andmestik"
   },
   "over_min_public_amount": "Annetused üle {amount}",
+  "over_min_party_total": "Erakonna aastasummad üle {amount}",
   "over_threshold": "{type, select, count {Ainult erakonnad, kellel on ≥ {count, plural, one {{formattedCount} annetus} other {{formattedCount} annetust}}} sum {Ainult erakonnad, kellel on ≥ {sum}} other {Ainult erakonnad, kellel on ≥ {count, plural, one {{formattedCount} annetus} other {{formattedCount} annetust}} või ≥ {sum}}}",
   "prelim_data": "{period} andmed esialgsed",
   "common": {
@@ -424,8 +428,11 @@
   "party": {
     "donors": {
       "title": "{party} doonorid",
+      "title_total": "Annetused erakonnale {party}",
       "subtitle": "Kokku avaldatud individuaalsete annetajate panused erakonnale {party} riigis {country}.",
+      "subtitle_total": "Avaldatud annetuste aastasummad erakonnale {party} ({country}).",
       "summary": "See lehekülg esitab kõik ametlikult avalikustatud annetused üle {minSum} parteile {party} alates {minYear}, grupeerituna annetajate kaupa, et näidata kogupanuseid aja jooksul. Kõik arvud põhinevad ametlikel avalikustamistel, mille on avaldanud {source}, näidatud nii puukaardina visuaalseks võrdluseks kui ka laiendatava aluseks olevate tehingute loendina.",
+      "summary_total": "See leht näitab erakonna {party} avalikustatud annetuste summasid alates {minYear}. Andmetes on üks summa erakonna ja aasta kohta. Üksikuid annetusi ega annetajate nimesid andmetes ei ole. Allikas: {source}.",
       "latest_year": "{partial, select, true {Aastal {year} on {party} seni saanud {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}}.} other {Aastal {year} sai {party} {sum} {count, plural, one {{formattedCount} avalikustatud annetusest} other {{formattedCount} avalikustatud annetusest}}.}}",
       "latest_year_total": "{partial, select, true {Aastal {year} on {party} seni saanud {sum} avalikustatud annetustena.} other {Aastal {year} sai {party} {sum} avalikustatud annetustena.}}",
       "latest_year_donors": "{partial, select, true {{count, plural, one {Suurim annetaja aastal {year} on {donors}.} other {Suurimad annetajad aastal {year} on {donors}.}}} other {{count, plural, one {Suurim annetaja aastal {year} oli {donors}.} other {Suurimad annetajad aastal {year} olid {donors}.}}}}",
@@ -433,8 +440,11 @@
     },
     "donor_list": {
       "title": "Suurimad {party} toetajad koguannetuste järgi",
+      "title_total": "Annetused erakonnale {party} aastate kaupa, suurim summa eespool",
       "p0": "Tutvuge organisatsioonide ja isikutega, kes toetavad {party}. See nimekiri on järjestatud kumulatiivse annetuse summa alusel ning näitab nii kogusummat kui ka suhtelist protsenti partei üldisest rahastamisest. Iga kirjet saab laiendada, et vaadata täielikku kronoloogilist ajalugu konkreetsest allikast pärinevate üksikute annetuste kohta.",
-      "toc_title": "Suurimad annetajad"
+      "p0_total": "Iga kirje on ühe aasta summa. Loend näitab summat ja selle osakaalu kõigist erakonna {party} avalikustatud annetustest.",
+      "toc_title": "Suurimad annetajad",
+      "toc_title_total": "Aastate kaupa"
     },
     "donor_types": {
       "title": "Annetajate tüübid",
@@ -479,6 +489,13 @@
       "sum": {
         "q": "Kui palju on {party} annetusi saanud?",
         "a": "{party} on saanud kokku {sum} annetustes {count, plural, one {{formattedCount} dokumenteeritud annetusest} other {{formattedCount} dokumenteeritud annetusest}}."
+      },
+      "sum_total": {
+        "a": "{party} on alates {minYear} saanud {sum} avalikustatud annetustena."
+      },
+      "who_funds_total": {
+        "q": "Kes rahastab erakonda {party}?",
+        "a": "Nende summade aluseks olevad andmed ei nimeta erakonna {party} annetajaid. Neis on üks annetuste summa aasta kohta. Riiklik toetus ja liikmemaksud ei kuulu selle summa hulka."
       },
       "top_donors": {
         "q": "Kes rahastab erakonda {party} ja kes on selle suurimad toetajad?",

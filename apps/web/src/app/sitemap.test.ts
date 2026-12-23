@@ -7,13 +7,13 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 
 describe("sitemap", () => {
-  it("does not include /donors URLs for countries without donor feature (e.g. France)", async () => {
+  it("does not include period /donors URLs for countries without donor feature (e.g. France)", async () => {
     const urls = await sitemap({ id: Promise.resolve("en") });
     const locs = urls.map((entry) => entry.url);
 
     // France does not have the Donors feature
-    const franceDonorUrls = locs.filter(
-      (url) => url.includes("/france/") && url.endsWith("/donors"),
+    const franceDonorUrls = locs.filter((url) =>
+      /\/france\/[\d-]+\/donors$/.test(url),
     );
     expect(franceDonorUrls).toHaveLength(0);
 
@@ -49,7 +49,7 @@ describe("sitemap", () => {
     );
   });
 
-  it("excludes /changes, party /origin/overview, and /timeline (except for countries without Features.Donors) and clamps lastModified", async () => {
+  it("lists /donors as the only party page, excludes /changes, /timeline and party /origin/overview, and clamps lastModified", async () => {
     const urls = await sitemap({ id: Promise.resolve("en") });
     const locs = urls.map((entry) => entry.url);
 
@@ -60,29 +60,16 @@ describe("sitemap", () => {
       ),
     ).toHaveLength(0);
 
-    // Countries with Features.Donors should not include /timeline
-    expect(
-      locs.filter(
-        (url) => url.includes("/germany/") && url.endsWith("/timeline"),
-      ),
-    ).toHaveLength(0);
-    expect(
-      locs.filter(
-        (url) => url.includes("/unitedkingdom/") && url.endsWith("/timeline"),
-      ),
-    ).toHaveLength(0);
+    expect(locs.filter((url) => url.endsWith("/timeline"))).toHaveLength(0);
 
-    // Countries without Features.Donors (e.g. France, Sweden) keep /party/*/timeline as their primary party page
-    expect(
-      locs.filter(
-        (url) => url.includes("/france/party/") && url.endsWith("/timeline"),
-      ).length,
-    ).toBeGreaterThan(0);
-    expect(
-      locs.filter(
-        (url) => url.includes("/sweden/party/") && url.endsWith("/timeline"),
-      ).length,
-    ).toBeGreaterThan(0);
+    // Also for countries without Features.Donors (France, Sweden)
+    for (const country of ["germany", "unitedkingdom", "france", "sweden"]) {
+      const partyUrls = locs.filter((url) =>
+        url.includes(`/${country}/party/`),
+      );
+      expect(partyUrls.length).toBeGreaterThan(0);
+      expect(partyUrls.every((url) => url.endsWith("/donors"))).toBe(true);
+    }
 
     const minTimestamp = new Date("2026-11-22T00:00:00.000Z").getTime();
     for (const entry of urls) {

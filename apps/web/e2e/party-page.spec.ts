@@ -182,6 +182,15 @@ test.describe("Party page", () => {
       await expect(partyPage.donorConcentration).toHaveCount(0);
       await expect(partyPage.donorChurn).toHaveCount(0);
     });
+
+    await test.step("yearly totals are not presented as donors or single donations", async () => {
+      const main = page.locator("main");
+      await expect(
+        main.getByRole("heading", { name: "Donations to Socialdemokraterna" }),
+      ).not.toHaveCount(0);
+      await expect(main).toContainText("does not name the donors");
+      await expect(main).not.toContainText(/top donors|Donations over/i);
+    });
   });
 
   test("donor type section", async ({ page, baseURL, partyPage }) => {
@@ -290,14 +299,14 @@ test.describe("Party page", () => {
       await timelinePage.timelineChart.expectHasFeature();
     });
 
-    test("keeps /timeline indexed with alternates and noindexes /donors for countries without Features.Donors", async ({
+    test("indexes /donors and noindexes /timeline for countries without Features.Donors", async ({
       page,
       baseURL,
       meta,
       locale,
       partyPage,
     }) => {
-      await page.goto(`${baseURL}/sweden/party/2/timeline`);
+      await page.goto(`${baseURL}/sweden/party/2/donors`);
       await expect(partyPage.pageTitle).toBeVisible();
       await meta.expectConfigured(
         "Socialdemokraterna",
@@ -305,7 +314,7 @@ test.describe("Party page", () => {
       );
       await meta.expectIndexed();
 
-      await page.goto(`${baseURL}/sweden/party/2/donors`);
+      await page.goto(`${baseURL}/sweden/party/2/timeline`);
       await expect(partyPage.pageTitle).toBeVisible();
       await meta.expectConfiguredNoIndex(
         "Socialdemokraterna",
