@@ -20,11 +20,23 @@ vi.mock("unzipper", () => ({
   },
 }));
 
+import type { DonorReturn } from "./donor-returns";
+
 import { AuLoader, classifyDonorType } from "./au-loader";
 
 class TestableAuLoader extends AuLoader {
+  public donorReturns: DonorReturn[] = [];
+
+  protected override cachedDonorReturns() {
+    return Promise.resolve(this.donorReturns);
+  }
+
   public testNormalizeReceiver(receiver: string) {
     return this.normalizeReceiver(receiver);
+  }
+
+  public testNormalizeDonor(donor: string) {
+    return this.normalizeDonor(donor, { [AddressField.Country]: "AU" });
   }
 }
 
@@ -63,6 +75,34 @@ describe("AU loader extractYearData", () => {
 
     // Guard prevents duplicate extraction on subsequent years
     expect(await loader.extractYearData()).toEqual([]);
+  });
+
+  test("names the donor return only where the year and donor identify one", async () => {
+    mockCsvContent = [
+      "Financial Year,Donor Name,Recipient Name,Donation Date,Value",
+      "2024-25,ORYXIUM PTY LIMITED,Liberal Party of Australia,18/10/2024,900000",
+      "2021-22,ORYXIUM PTY LIMITED,Liberal Party of Australia,18/10/2021,550000",
+      '2024-25,"Farquhar, Scott",Climate 200,18/10/2024,1000',
+    ].join("\n");
+
+    const loader = new TestableAuLoader();
+    const donor = { financialYear: "2024-25", donorName: "Farquhar, Scott" };
+    loader.donorReturns = [
+      {
+        returnId: 83196,
+        financialYear: "2024-25",
+        donorName: "ORYXIUM PTY LIMITED",
+      },
+      { returnId: 1, ...donor },
+      { returnId: 2, ...donor },
+    ];
+    const result = await loader.extractYearData();
+
+    expect(result.map((row) => row[DonationField.SourceDocument])).toEqual([
+      "83196",
+      undefined,
+      undefined,
+    ]);
   });
 });
 
@@ -106,6 +146,32 @@ describe("AU loader normalizeReceiver", () => {
 
     expect(loader.testNormalizeReceiver(published)).toBe(receiver);
     expect(loader.parties[receiver]).toBeDefined();
+  });
+});
+
+describe("AU loader normalizeDonor", () => {
+  test.each([
+    ["Ramsay Health Care Limited", "Ramsay Health Care Ltd"],
+    ["Members Health Fund Alliance", "Members Health Fund Alliance"],
+    ["nib health funds limited", "nib health funds Ltd"],
+    [
+      "Blackwater Community Service Club Inc",
+      "Blackwater Community Service Club Inc",
+    ],
+  ])("keeps %s apart from the health unions", (published, donor) => {
+    expect(new TestableAuLoader().testNormalizeDonor(published)).toBe(donor);
+  });
+
+  test.each([
+    ["Health Services Union NSW", "Health Services Union (HSU)"],
+    [
+      "Health & Community Services Union Vic No. 2 HSU",
+      "Health and Community Services Union (HSU)",
+    ],
+    ["HACSU Vic No.2 Branch", "Health and Community Services Union (HSU)"],
+    ["United Workers Union", "United Workers Union (UWU)"],
+  ])("maps the union name %s to %s", (published, donor) => {
+    expect(new TestableAuLoader().testNormalizeDonor(published)).toBe(donor);
   });
 });
 

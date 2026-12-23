@@ -47,6 +47,8 @@ If you spot incorrect data (e.g., a donor name is garbled or a date is wrong):
 2.  Inspect the `transformRawDonation` or `normalizeDonor` methods.
 3.  Add specific rules to handle the edge case.
 
+A rule in `normalizeDonor` that matches too much puts donations under the wrong donor. `packages/data-pipeline/tests/donor-merges.test.ts` finds such merges: it fails when a source name and its donor have little in common. Correct the rule, or add the name to `REVIEWED_MERGES` in the test if both names are the same donor. The test does not find wrong merges of similar names.
+
 #### Updating Source URLs
 
 Some official government websites change their URLs frequently (e.g., yearly), while others use stable endpoints. If a loader fails with a 404 error:

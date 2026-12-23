@@ -129,6 +129,31 @@ describe("buildDonationRecord", () => {
     );
     expect(de.attribution).toMatch(/BT-Drs\. 21\/200\.$/);
 
+    const au = buildDonationRecord({
+      found: {
+        ...found,
+        country: TrackedCountry.australia,
+        donation: {
+          ...found.donation,
+          [DonationField.SourceDocument]: "83196",
+        },
+      },
+      countryConfig: {
+        ...ukConfig,
+        id: TrackedCountry.australia,
+        code: "AU",
+        features: 0,
+      } as CountryConfig,
+      locale: "en",
+      donorName: "x",
+      partyName: "y",
+    });
+    expect(au.sourceRef).toBe("AEC return 83196");
+    expect(au.sourceRefUrl).toBe(
+      "https://transparency.aec.gov.au/AnnualDonor/ReturnDetail?returnId=83196",
+    );
+    expect(au.attribution).toMatch(/by\/4\.0\/\)\. AEC return 83196\.$/);
+
     const uk = buildDonationRecord({
       found,
       countryConfig: ukConfig,

@@ -251,6 +251,124 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
   "Burnewang Pastoral Company Pty Ltd": [
     { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
   ],
+  "Whitehaven Coal Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "AGL Energy Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.RenewablesCleantech,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Tamboran Services PTY LTD": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "United Petroleum Unit Trust": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "APT Pipelines Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "Senex Energy Pty Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "Linc Energy Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "Empire Energy Group Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  "Beach Energy Ltd": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+  ],
+  // Coal railway of the Adani group
+  "Carmichael Rail Network Pty Ltd ATF Carmichael Rail Network Trust": [
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.core },
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.partial },
+  ],
+  "Glencore Australia Holdings Pty Ltd": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  "Minara Resources Pty Ltd": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+  ],
+  "Northern Star Resources Ltd": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+  ],
+  "Phosphate Resources Ltd": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+  ],
+  "PHOENIX LITHIUM PTY LTD": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+  ],
+  "Russell Mineral Equipment Pty Ltd": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Australian Resources & Energy Employer Association": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  // Former name of the Australian Resources & Energy Employer Association
+  "Australian Mines and Metals Association": [
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  "Squadron Energy Services Pty Ltd": [
+    { tag: PolicyInterestTag.RenewablesCleantech, role: AttributionRole.core },
+  ],
+  "Iberdrola Australia Ltd": [
+    { tag: PolicyInterestTag.RenewablesCleantech, role: AttributionRole.core },
+  ],
+  "ACCIONA ENERGY AUSTRALIA GLOBAL PTY LTD": [
+    { tag: PolicyInterestTag.RenewablesCleantech, role: AttributionRole.core },
+  ],
+  "CUBICO SUSTAINABLE INVESTMENTS AUSTRALIA PTY LTD": [
+    { tag: PolicyInterestTag.RenewablesCleantech, role: AttributionRole.core },
+  ],
+  "Green Energy Trading Pty Ltd": [
+    { tag: PolicyInterestTag.RenewablesCleantech, role: AttributionRole.core },
+  ],
+  "Smart Energy Council": [
+    { tag: PolicyInterestTag.RenewablesCleantech, role: AttributionRole.core },
+  ],
+  GrainCorp: [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "Viterra Operations Pty Ltd": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "CropLife Australia Ltd": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "Australian Forest Products Association": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "Leppington Pastoral Co Pty Ltd": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Australian Sugar Milling Council": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "Australian Southern Bluefin Tuna (SBT) Industry Association Ltd": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "Bindaree Beef Pty Ltd": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+  ],
+  "Thomas Foods International Pty Ltd": [
+    { tag: PolicyInterestTag.AgricultureForestry, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FoodSupermarkets, role: AttributionRole.partial },
+  ],
 
   // ==========================================
   // Domain 2: Built Environment
@@ -480,18 +598,163 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
   "Catsaras, Marcus": [
     { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
   ],
+  // Owned by fund manager Simon Fenwick and Elizabeth Fenwick
   "SILVER RIVER INVESTMENT HOLDINGS PTY LTD": [
-    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
-    {
-      tag: PolicyInterestTag.WealthSuperInsurance,
-      role: AttributionRole.partial,
-    },
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
   ],
   "Randazzo C & G Development": [
     { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
   ],
   "Randazzo Properties NT Pty Ltd": [
     { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  // Lodges its AEC returns on behalf of Ray White (Real Estate)
+  "Group Administration Australia Pty Ltd": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  // Lodged its 2016-17 AEC return on behalf of Australia Kingold Investment Development
+  "Hong Kong Kingson Investment Co., Ltd.": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  // Majority shareholder of Servcorp, see its annual reports
+  "Sovori Pty Ltd ATF The Sovori Trust": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  // Founder of Servcorp
+  "Moufarrige, Alfred": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  // Owner of Sugolena, https://publicintegrity.org.au/liberal-party-received-4-1m-in-donations-from-property-tycoons-company/
+  "Wakil AO, Isaac": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.partial,
+    },
+  ],
+  // Sam Kennard, Kennards Self Storage
+  "Siesta Holdings Australia Pty Ltd": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "PERRON GROUP TRUST": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "Bensons Property Group Pty Ltd": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "Metro Property Development Pty Ltd": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "WINGATE PROPERTIES": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "Aria Property Group": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "Brookfield Australia Investments Group": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.partial,
+    },
+  ],
+  "URBAN DEVELOPMENT INSTITUTE OF AUSTRALIA Ltd": [
+    { tag: PolicyInterestTag.PropertyDevelopment, role: AttributionRole.core },
+  ],
+  "J Hutchinson Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Prime Projects Construction Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "BGC (Australia) Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Simonds Group": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "B.M.D. Holdings Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Built Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "North West Constructions Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Laurence Lancini Constructions Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Shadforth's Civil Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Infrastructure Partnerships Australia Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Reece Australia Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConstructionInfrastructure,
+      role: AttributionRole.core,
+    },
+  ],
+  "Aurizon Holdings Ltd": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+  ],
+  "Qube Holdings Ltd": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+  ],
+  "Asciano Services Pty Ltd": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+  ],
+  "Cabcharge Australia Ltd": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+    { tag: PolicyInterestTag.CryptoFintech, role: AttributionRole.partial },
+  ],
+  "Taxi Council of Queensland Inc": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+  ],
+  "Kinetic Tco Pty Ltd": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+  ],
+  "Port of Newcastle Operations Pty Ltd": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
+  ],
+  "Port of Newcastle Operations Pty Ltd at Port of Newcastle Unit Trust": [
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.core },
   ],
 
   // ==========================================
@@ -742,7 +1005,7 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
       role: AttributionRole.partial,
     },
   ],
-  "COINBASE AUSTRALIA PTY LTD": [
+  "Coinbase Australia Pty Ltd": [
     { tag: PolicyInterestTag.CryptoFintech, role: AttributionRole.core },
   ],
   Coinbase: [
@@ -863,9 +1126,200 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
       role: AttributionRole.core,
     },
   ],
+  // Investment company of the Lowy family (Westfield), lodges its AEC returns on
+  // behalf of Oryxium Investments, https://theklaxon.com.au/c26q
   "ORYXIUM PTY Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
     {
-      tag: PolicyInterestTag.WealthSuperInsurance,
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.partial,
+    },
+  ],
+  // Lowy Family Group
+  "LFG Services Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.partial,
+    },
+  ],
+  // Owned by Elizabeth Fenwick
+  "Cartwright Investment Corp Pty Ltd ATF Burleigh Trust": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  // Co-founder of International Value Advisers
+  "Fenwick, Simon": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  // Lodges its AEC returns on behalf of Kin Group, the Geminder family office that controls Pact Group (packaging)
+  "Salvage Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.partial,
+    },
+  ],
+  // Washington H. Soul Pattinson, major shareholder of New Hope (coal)
+  "WHSP Holdings Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  // Fund manager Peter Cooper, https://michaelwest.com.au/the-billionaires-bankrolling-rightwing-astroturfer-advance-australia/
+  "PCI Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Consolidated Press Holdings Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Gowing Bros Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.PropertyDevelopment,
+      role: AttributionRole.partial,
+    },
+  ],
+  "AITKEN, ANGUS": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Aitken Mount Capital Partners": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "MA Financial Group Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "AMP Services Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Morgans Financial Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Patersons Securities Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Canaccord Genuity (Australia) Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Evans Dixon Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Pacific Equity Partners Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "HERRINGBONE ASSET MANAGEMENT": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Zurich Financial Services Australia Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Council of Australian Life Insurers (CALI)": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  "Employers Mutual SA Pty Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+  ],
+  HCF: [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.partial },
+  ],
+  // Industry bodies of the private health insurers
+  "Members Health Fund Alliance": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.partial },
+  ],
+  "Private Healthcare Australia Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.partial },
+  ],
+  "nib health funds Ltd": [
+    { tag: PolicyInterestTag.WealthSuperInsurance, role: AttributionRole.core },
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.partial },
+  ],
+  "Australian Secure Capital Fund Ltd": [
+    { tag: PolicyInterestTag.BankingLending, role: AttributionRole.core },
+  ],
+  "Competitive Home Loans (Australia) Pty Ltd": [
+    { tag: PolicyInterestTag.BankingLending, role: AttributionRole.core },
+  ],
+  "Afterpay Australia PTY LTD": [
+    { tag: PolicyInterestTag.CryptoFintech, role: AttributionRole.core },
+  ],
+  "BTC MARKETS PTY LTD": [
+    { tag: PolicyInterestTag.CryptoFintech, role: AttributionRole.core },
+  ],
+  "IMMUTABLE PTY LTD": [
+    { tag: PolicyInterestTag.CryptoFintech, role: AttributionRole.core },
+  ],
+  // Parent of APM Human Services (employment, disability and health services)
+  "Ancora Topco Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.partial },
+  ],
+  "Gilbert & Tobin": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "Corrs Chambers Westgarth": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "CPA Australia": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "The HMW Accounting and Financial Group Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "CapitalHill Advisory Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "SAS Consulting Group Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "Pyne and Partners Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "John Connolly and Partners Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "PremierState Consulting Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "BONDI PARTNERS AUSTRALIA PTY LTD": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
+      role: AttributionRole.core,
+    },
+  ],
+  "Next Level Holdings Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ConsultingAccountingLegal,
       role: AttributionRole.core,
     },
   ],
@@ -1093,6 +1547,85 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
       tag: PolicyInterestTag.ManufacturingAutomotive,
       role: AttributionRole.core,
     },
+  ],
+  "Tatts Group Ltd": [
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.core },
+  ],
+  "BetEasy Pty Ltd": [
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.core },
+  ],
+  "The Federal Group": [
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.core },
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "ALH Group Pty Ltd": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.partial },
+    { tag: PolicyInterestTag.AlcoholBeverages, role: AttributionRole.partial },
+  ],
+  "Queensland Hotels Association Union of Employers": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.partial },
+    { tag: PolicyInterestTag.AlcoholBeverages, role: AttributionRole.partial },
+  ],
+  "CANBERRA TRADESMEN'S UNION CLUB LTD": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.partial },
+  ],
+  "Sutherland District Trade Union club (Tradies)": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.partial },
+  ],
+  "Revesby Workers' Club Ltd": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.GamblingWagering, role: AttributionRole.partial },
+  ],
+  // Lodges its AEC returns on behalf of Spicers Retreats Hotels and Lodges
+  "Gainsdale Pty Ltd": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  // Owner of Coral Sea Marina Resort, former coal businessman
+  "Darrouzet, Paul": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  "Pondcote Pty Ltd ATF Darrouzet Family Trust": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  "City Lodge Motel Pty Ltd": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "Restaurant & Catering Industry Association of Australia": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "Aria Restaurant": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "Helloworld Services Pty Ltd": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "Iwasaki Sangyo Co. (Aust) Pty Ltd": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "Caravan Industry Association of Australia": [
+    { tag: PolicyInterestTag.HospitalityTourism, role: AttributionRole.core },
+  ],
+  "Brewers Association of Australia": [
+    { tag: PolicyInterestTag.AlcoholBeverages, role: AttributionRole.core },
+  ],
+  "Heaps Normal Pty Ltd": [
+    { tag: PolicyInterestTag.AlcoholBeverages, role: AttributionRole.core },
+  ],
+  // Financed by tobacco companies, https://www.tobaccotactics.org/article/Alliance-of-Australian-Retailers/
+  "Alliance of Australian Retailers Pty Ltd": [
+    { tag: PolicyInterestTag.TobaccoNicotine, role: AttributionRole.core },
+  ],
+  "Bertocchi Small Goods": [
+    { tag: PolicyInterestTag.FoodSupermarkets, role: AttributionRole.core },
+  ],
+  "PFD Food Services Pty Ltd": [
+    { tag: PolicyInterestTag.FoodSupermarkets, role: AttributionRole.core },
   ],
 
   // ==========================================
@@ -1381,6 +1914,150 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
     },
     { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.partial },
   ],
+  // Medical centre operator of Healius (formerly Primary Health Care)
+  "Idameneo (no.123) PTY LTD ATF The ARTLU UNIT TRUST": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Healthscope Operations Pty Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Sonic Healthcare Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Milstern Health Care Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Next Healthcare": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Merck Healthcare Pty Ltd": [
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.core },
+  ],
+  "Integrated Clinical Oncology Network Pty Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Epic Pharmacy Management Pty Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.partial },
+  ],
+  "Australian Private Hospitals Association": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Aspen Medical Pty Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Trilogy Care Pty Ltd": [
+    { tag: PolicyInterestTag.PrivateHealthCare, role: AttributionRole.core },
+  ],
+  "Blackmores Ltd": [
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.core },
+  ],
+  "Blackmore, Marcus": [
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.core },
+  ],
+  "Amgen Australia": [
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.core },
+  ],
+  "Boehringer Ingelheim Pty Ltd": [
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.core },
+  ],
+  "Eli Lilly Australia Pty Ltd": [
+    { tag: PolicyInterestTag.PharmaBiotech, role: AttributionRole.core },
+  ],
+  // Software for self-managed super funds
+  "BGL Corporate Solutions Pty Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.partial,
+    },
+  ],
+  // Founder of BGL Corporate Solutions
+  "Lesh, Ron": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.WealthSuperInsurance,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Airtasker Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+  ],
+  "Vocus Group Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+  ],
+  "Vocus Pty Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+  ],
+  "SAP Australia Pty Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+  ],
+  "Uber Australia Pty Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+    { tag: PolicyInterestTag.AviationTransport, role: AttributionRole.partial },
+  ],
+  "Airbnb Australia Pty Ltd": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.HospitalityTourism,
+      role: AttributionRole.partial,
+    },
+  ],
+  "AMAZON WEB SERVICES AUSTRALIA PTY LTD": [
+    { tag: PolicyInterestTag.TechTelecomPlatforms, role: AttributionRole.core },
+  ],
+  "Free TV Australia Ltd": [
+    { tag: PolicyInterestTag.MediaBroadcasting, role: AttributionRole.core },
+  ],
+  // Owner of Australian Capital Equity
+  "Stokes, Kerry": [
+    { tag: PolicyInterestTag.MediaBroadcasting, role: AttributionRole.core },
+    { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.partial },
+    { tag: PolicyInterestTag.FossilFuels, role: AttributionRole.partial },
+  ],
+  "Saab Australia Pty Ltd": [
+    { tag: PolicyInterestTag.DefenseAerospace, role: AttributionRole.core },
+  ],
+  "Austal Ltd": [
+    { tag: PolicyInterestTag.DefenseAerospace, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.partial,
+    },
+  ],
+  "Coogee Chemicals Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.core,
+    },
+  ],
+  "Voltex Electrical Accessories Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.core,
+    },
+  ],
+  // Former chairman of Gerard Industries (Clipsal)
+  "Gerard AO, Robert G": [
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.core,
+    },
+  ],
+  // Classic car dealer, see [2024] HCA 36
+  "Automotive Invest Pty Ltd": [
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.core,
+    },
+  ],
+  // Founder of Automotive Invest
+  "Denny, Anthony": [
+    {
+      tag: PolicyInterestTag.ManufacturingAutomotive,
+      role: AttributionRole.core,
+    },
+  ],
 
   // ==========================================
   // Domain 6: Labor & Advocacy
@@ -1641,6 +2318,57 @@ export const AUSTRALIAN_DONOR_INTERESTS_BY_NAME: Record<
   ],
   "Palmer, Clive Frederick": [
     { tag: PolicyInterestTag.MiningMetals, role: AttributionRole.core },
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Australian Institute of Marine and Power Engineers": [
+    { tag: PolicyInterestTag.TradeUnions, role: AttributionRole.core },
+  ],
+  "Combined Firearms Council of Victoria": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Sporting Shooters Association of Australia (WA) Inc": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Western Australian Shooting Association": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Firearm Dealers Association - Qld Inc": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Shooting Industry Foundation of Australia Ltd": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "European Climate Foundation": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Australian Alliance for Animals": [
+    {
+      tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
+      role: AttributionRole.core,
+    },
+  ],
+  "Reproductive Rights Queensland Pty Ltd": [
     {
       tag: PolicyInterestTag.IdeologicalIssueAdvocacy,
       role: AttributionRole.core,

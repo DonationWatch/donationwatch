@@ -57,8 +57,9 @@ export const enum DonationField {
   // Input of the donation's stable `txn_` id, see utils/entity-id.ts
   DuplicateIndex,
   // Official publication that lists the donation, where the source publishes
-  // one per row (e.g. the German "BT-Drs." number "20/14692"). Several
-  // donations can share a document, so this is not an id.
+  // one per row (e.g. the German "BT-Drs." number "20/14692" or the id of the
+  // Australian donor return). Several donations can share a document, so this
+  // is not an id.
   SourceDocument,
 }
 

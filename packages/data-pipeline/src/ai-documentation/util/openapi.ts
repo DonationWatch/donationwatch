@@ -541,7 +541,7 @@ export const buildOpenapiDocument = (): OpenAPIV3_1.Document => {
             [DonationField.SourceDocument]: {
               type: "string",
               description:
-                "SourceDocument: Official document that lists the donation, where the source publishes one per row (Germany: Bundestag printed paper number, BT-Drs.). Several donations can share one document.",
+                "SourceDocument: Official document that lists the donation, where the source publishes one per row (Germany: Bundestag printed paper number, BT-Drs.; Australia: ID of the AEC donor return). Several donations can share one document.",
               example: "20/14692",
             },
             [DonationField.Date]: {

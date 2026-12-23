@@ -68,6 +68,16 @@ describe("getHistory", () => {
     expect("originalReceiver" in result[1]).toBe(false);
   });
 
+  test("carries the source document only where the donation has one", () => {
+    const [withDocument, without] = getHistory(countryConfig, [
+      donations[1],
+      { ...donations[2], [DonationField.SourceDocument]: "20/14692" },
+    ]);
+
+    expect(withDocument.sourceDocument).toBe("20/14692");
+    expect("sourceDocument" in without).toBe(false);
+  });
+
   test("filters using explicit years override", () => {
     const result = getHistory(countryConfig, donations, ["2022"]);
     expect(result).toHaveLength(1);

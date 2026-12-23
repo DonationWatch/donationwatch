@@ -184,6 +184,12 @@ export const DonationHistoryTable = ({
     () => history.some((entry) => Boolean(entry.originalReceiver)),
     [history],
   );
+  const hasSourceLinks = useMemo(
+    () =>
+      hasFeature(country, Features.ExternalDonationIds) ||
+      history.some((entry) => Boolean(entry.sourceDocument)),
+    [country, history],
+  );
 
   const columns = useMemo<
     ColumnDef<typeof tableFeaturesConfig, HistoryEntry, unknown>[]
@@ -210,10 +216,11 @@ export const DonationHistoryTable = ({
                     country,
                   )}
                 </div>
-                {hasFeature(country, Features.ExternalDonationIds) ? (
+                {hasSourceLinks ? (
                   <ExternalDonationLink
                     countryConfig={country}
                     id={historyEntry.id}
+                    sourceDocument={historyEntry.sourceDocument}
                     className="text-muted-foreground inline-flex shrink-0 items-center hover:text-zinc-900 dark:hover:text-zinc-100"
                     title={tCommon("view_source")}
                     aria-label={tCommon("view_source")}
@@ -371,7 +378,7 @@ export const DonationHistoryTable = ({
           cell: (cell) =>
             formatCountryCurrency(browserBasedLocale, cell.getValue(), country),
         }),
-        hasFeature(country, Features.ExternalDonationIds)
+        hasSourceLinks
           ? columnHelper.accessor("id", {
               header: "",
               size: 50,
@@ -379,6 +386,7 @@ export const DonationHistoryTable = ({
                 <ExternalDonationLink
                   countryConfig={country}
                   id={cell.row.original.id}
+                  sourceDocument={cell.row.original.sourceDocument}
                   title={tCommon("view_source")}
                 >
                   <ExternalLink className={"m-1"} size={16} />
@@ -394,6 +402,7 @@ export const DonationHistoryTable = ({
     country,
     readonlyDonor,
     hasOriginalReceiver,
+    hasSourceLinks,
     t,
     tCommon,
   ]);

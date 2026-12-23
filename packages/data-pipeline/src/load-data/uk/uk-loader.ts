@@ -798,7 +798,6 @@ export class UkLoader extends DataLoader {
       return "Jeremy J Hosking";
     if (lower.includes("union of shop"))
       return "Union of Shop, Distributive and Allied Workers (USDAW)";
-    if (lower.startsWith("Lord David Sainsbury")) return "Lord David Sainsbury";
     if (lower.includes("electoral commission")) return "Electoral Commission";
 
     if (lower === "lord john d sainsbury") {

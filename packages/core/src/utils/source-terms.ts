@@ -99,7 +99,7 @@ export const SOURCE_TERMS: Record<TrackedCountry, SourceTerms> = {
       url: "https://www.aec.gov.au/footer/Copyright.htm",
     },
     attribution:
-      "© Commonwealth of Australia (Australian Electoral Commission), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "© Commonwealth of Australia (Australian Electoral Commission), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
   },
   // CINS gave DonationWatch permission, it does not extend to third parties
   [TrackedCountry.serbia]: {

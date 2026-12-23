@@ -20,6 +20,8 @@ export interface HistoryEntry {
   id: string;
   donationType?: DonationType;
   originalReceiver?: string;
+  // the official document that lists the donation, see `DonationField`
+  sourceDocument?: string;
   // only set for same-day duplicates; an input of the donation's `txn_` id
   duplicateIndex?: number;
 }
@@ -46,6 +48,9 @@ export const getHistory = (
       donationType: donation[DonationField.DonationType],
       ...(donation[DonationField.OriginalReceiver]
         ? { originalReceiver: donation[DonationField.OriginalReceiver] }
+        : undefined),
+      ...(donation[DonationField.SourceDocument]
+        ? { sourceDocument: donation[DonationField.SourceDocument] }
         : undefined),
       ...(donation[DonationField.DuplicateIndex] !== undefined
         ? { duplicateIndex: donation[DonationField.DuplicateIndex] }

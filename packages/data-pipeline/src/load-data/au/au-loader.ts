@@ -22,11 +22,13 @@ import path from "path";
 import unzipper from "unzipper";
 
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
+import type { DonorReturn } from "./donor-returns";
 
 import { DataLoader } from "../data-loader";
 import { containsWords, Deferred, RANDOM_COLOR_MARKER } from "../util";
 import { AUSTRALIAN_DONOR_INTERESTS_BY_NAME } from "./donor-interests";
 import { donorMeta } from "./donor-meta";
+import { createReturnIdLookup, fetchDonorReturns } from "./donor-returns";
 
 const isShortMatch = (short: string, string: string) => {
   string = string.toUpperCase();
@@ -847,6 +849,22 @@ export class AuLoader extends DataLoader {
     return path.join(this.cacheDir, `AllAnnualData.zip`);
   }
 
+  private donorReturnsCacheFile() {
+    return path.join(this.cacheDir, "donor-returns.json");
+  }
+
+  /** The cached donor returns, or none when they were never downloaded. */
+  protected async cachedDonorReturns(): Promise<DonorReturn[]> {
+    try {
+      return JSON.parse(
+        await fsPromises.readFile(this.donorReturnsCacheFile(), "utf8"),
+      ) as DonorReturn[];
+    } catch (error) {
+      this.error("No cached donor returns, donations get no return id", error);
+      return [];
+    }
+  }
+
   protected override normalizeReceiver(receiver: string): string {
     receiver = receiver.trim();
 
@@ -1218,6 +1236,17 @@ export class AuLoader extends DataLoader {
     const resBuf = await res.arrayBuffer();
 
     await fsPromises.writeFile(this.cacheFile(), Buffer.from(resBuf));
+
+    // Only the links to the returns need this list, so a failure keeps the
+    // previous list and does not stop the donations from loading.
+    try {
+      await fsPromises.writeFile(
+        this.donorReturnsCacheFile(),
+        JSON.stringify(await fetchDonorReturns()),
+      );
+    } catch (error) {
+      this.error("Unable to update the donor returns", error);
+    }
   }
 
   protected override normalizeDonor(
@@ -1449,9 +1478,6 @@ export class AuLoader extends DataLoader {
     if (lowerDonor.includes("united workers union")) {
       return "United Workers Union (UWU)";
     }
-    if (lowerDonor.includes("united workers union")) {
-      return "Health and Community Services Union (HSU)";
-    }
     if (lowerDonor.startsWith("association of mining and exploration")) {
       return "Association of Mining and Exploration Companies";
     }
@@ -1486,10 +1512,7 @@ export class AuLoader extends DataLoader {
     ) {
       return "National Union of Workers (NUW)";
     }
-    if (
-      lowerDonor.includes("community service") ||
-      lowerDonor.includes("health")
-    ) {
+    if (/\bhacsu\b|health (and|&) community services union/.test(lowerDonor)) {
       return "Health and Community Services Union (HSU)";
     }
 
@@ -1563,6 +1586,7 @@ export class AuLoader extends DataLoader {
 
     this.extractedOnce = true;
     const records: ExtractedYearData[] = [];
+    const findReturnId = createReturnIdLookup(await this.cachedDonorReturns());
 
     records.push(
       ...(await streamParseCsv(
@@ -1586,6 +1610,7 @@ export class AuLoader extends DataLoader {
           const donorType: DonorType | undefined = classifyDonorType(
             this.normalizeDonor(donor, address),
           );
+          const returnId = findReturnId(yearRange, donor);
 
           return {
             idx: `r${records.length}`,
@@ -1596,6 +1621,9 @@ export class AuLoader extends DataLoader {
             [DonationField.Receiver]: receiver as ReceiverId,
             ...(donorType !== undefined && {
               [DonationField.DonorType]: donorType,
+            }),
+            ...(returnId !== undefined && {
+              [DonationField.SourceDocument]: String(returnId),
             }),
           };
         },

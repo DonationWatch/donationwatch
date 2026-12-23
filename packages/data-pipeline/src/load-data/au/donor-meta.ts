@@ -151,7 +151,6 @@ export const donorMeta: DonorMetaSource = {
     [
       ["Nedigi Pty Ltd", RelationKind.company],
       ["Sixmilebridge Pty Ltd", RelationKind.company],
-      ["Nedigi Pty Ltd", RelationKind.company],
       ["Willimbury Pty Ltd", RelationKind.company],
     ],
 
@@ -162,6 +161,213 @@ export const donorMeta: DonorMetaSource = {
         RelationKind.company,
       ],
       ["Nioa, Elizabeth", RelationKind.family],
+    ],
+
+    // Lowy family
+    [
+      ["ORYXIUM PTY Ltd", RelationKind.company],
+      ["LFG Services Pty Ltd", RelationKind.company],
+    ],
+
+    // Fenwick family
+    [
+      ["SILVER RIVER INVESTMENT HOLDINGS PTY LTD", RelationKind.company],
+      ["Fenwick, Simon", RelationKind.owner],
+    ],
+
+    [
+      [
+        "Cartwright Investment Corp Pty Ltd ATF Burleigh Trust",
+        RelationKind.company,
+      ],
+      ["Fenwick, Simon", RelationKind.family],
+    ],
+
+    [
+      ["SILVER RIVER INVESTMENT HOLDINGS PTY LTD", RelationKind.company],
+      [
+        "Cartwright Investment Corp Pty Ltd ATF Burleigh Trust",
+        RelationKind.company,
+      ],
+    ],
+
+    [
+      ["Sugolena Pty Ltd", RelationKind.company],
+      ["SUGOLENA HOLDINGS PTY LTD", RelationKind.company],
+      ["Wakil AO, Isaac", RelationKind.owner],
+    ],
+
+    [
+      ["Keldoulis Investments Pty Ltd", RelationKind.company],
+      ["Keldoulis, Robert", RelationKind.owner],
+    ],
+
+    [
+      ["P Marks Investment Pty Ltd", RelationKind.company],
+      ["Marks, Paul", RelationKind.owner],
+    ],
+
+    [
+      ["Boundless Earth Ltd", RelationKind.company],
+      ["Cannon-Brookes, Michael", RelationKind.owner],
+    ],
+
+    [
+      [
+        "Tripple Ventures Pty Ltd ATF Tripple Ventures Unit Trust",
+        RelationKind.company,
+      ],
+      ["Tripple Extension Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Australian Capital Equity Pty Ltd", RelationKind.company],
+      ["Seven West Media Ltd", RelationKind.company],
+      ["Stokes, Kerry", RelationKind.owner],
+    ],
+
+    [
+      ["Pondcote Pty Ltd ATF Darrouzet Family Trust", RelationKind.company],
+      ["Darrouzet, Paul", RelationKind.owner],
+    ],
+
+    [
+      ["Besen Pty Ltd ATF Besen Trust", RelationKind.company],
+      ["Besen, Marcus", RelationKind.owner],
+    ],
+
+    [
+      ["Servcorp Administration Pty Ltd", RelationKind.company],
+      ["Sovori Pty Ltd ATF The Sovori Trust", RelationKind.company],
+      ["Moufarrige, Alfred", RelationKind.owner],
+    ],
+
+    [
+      ["BGL Corporate Solutions Pty Ltd", RelationKind.company],
+      ["Lesh, Ron", RelationKind.owner],
+    ],
+
+    [
+      ["Blackmores Ltd", RelationKind.company],
+      ["Blackmore, Marcus", RelationKind.owner],
+    ],
+
+    [
+      ["Aitken Mount Capital Partners", RelationKind.company],
+      ["AITKEN, ANGUS", RelationKind.owner],
+    ],
+
+    [
+      ["Automotive Invest Pty Ltd", RelationKind.company],
+      ["Denny, Anthony", RelationKind.owner],
+    ],
+
+    [
+      ["Endeavour Group", RelationKind.company],
+      ["ALH Group Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Adani Mining Pty Ltd", RelationKind.company],
+      [
+        "Carmichael Rail Network Pty Ltd ATF Carmichael Rail Network Trust",
+        RelationKind.company,
+      ],
+    ],
+
+    // Tatts merged into Tabcorp in 2017, which demerged The Lottery Corporation in 2022
+    [
+      ["TABCORP HOLDINGS Ltd", RelationKind.company],
+      ["Tatts Group Ltd", RelationKind.company],
+      ["The Lottery Corporation Ltd", RelationKind.company],
+    ],
+
+    // Linked by the "Lodged on behalf of" column of the AEC donor returns
+    [
+      ["Glencore Australia Holdings Pty Ltd", RelationKind.company],
+      ["Minara Resources Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Capital [b] Pty Ltd", RelationKind.company],
+      ["Great Latitude Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Integrated Clinical Oncology Network Pty Ltd", RelationKind.company],
+      ["Epic Pharmacy Management Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Navitas Pty Ltd", RelationKind.company],
+      ["Marron Group Holdings Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["PremierState Consulting Pty Ltd", RelationKind.company],
+      ["PremierNational Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Tamboran Services PTY LTD", RelationKind.company],
+      ["Tamboran Resources Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Vocus Group Ltd", RelationKind.company],
+      ["Vocus Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Amazon Commercial Services Pty Ltd", RelationKind.company],
+      ["AMAZON WEB SERVICES AUSTRALIA PTY LTD", RelationKind.company],
+    ],
+
+    [
+      ["Employers Mutual Management Pty Ltd", RelationKind.company],
+      ["Employers Mutual SA Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Ganra Pty Ltd", RelationKind.company],
+      ["Ilwella Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["AOT Group Ltd", RelationKind.company],
+      ["Burnewang Pastoral Company Pty Ltd", RelationKind.company],
+    ],
+
+    [
+      ["Jonwen Investments Pty Ltd", RelationKind.company],
+      ["Zupp Property Management", RelationKind.company],
+    ],
+
+    [
+      ["Australian Communities Foundation Ltd", RelationKind.organization],
+      ["Groundswell Giving", RelationKind.organization],
+    ],
+
+    // Same organization under two names
+    [
+      ["Port of Newcastle Operations Pty Ltd", RelationKind.company],
+      [
+        "Port of Newcastle Operations Pty Ltd at Port of Newcastle Unit Trust",
+        RelationKind.company,
+      ],
+    ],
+
+    [
+      [
+        "Australian Resources & Energy Employer Association",
+        RelationKind.organization,
+      ],
+      ["Australian Mines and Metals Association", RelationKind.organization],
+    ],
+
+    [
+      ["Independent Higher Education Australia", RelationKind.organization],
+      ["Independent Higher Education Australia Ltd", RelationKind.organization],
     ],
 
     // Sarina Russo

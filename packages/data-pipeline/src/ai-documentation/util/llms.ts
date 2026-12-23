@@ -66,7 +66,7 @@ Agents must map numeric keys to their human-readable equivalents using the OpenA
 - **${DonationField.DonorRegistrationNumber}**: \`DonorRegistrationNumber\` - Official corporate/entity registration number (e.g. UK Companies House CRN, Norwegian OrgNr, French SIREN).
 - **${DonationField.OriginalReceiverIndex}**: \`OriginalReceiverIndex\` - Optional pointer to the initial recipient committee/PAC in the \`originalReceivers\` array.
 - **${DonationField.DuplicateIndex}**: \`DuplicateIndex\` - Counts earlier rows with the same donor, party, date and amount (only present when > 0). Input of the donation's \`txn_\` ID.
-- **${DonationField.SourceDocument}**: \`SourceDocument\` - Optional official document that lists the donation, where the source publishes one per row (Germany: the Bundestag printed paper number, e.g. \`20/14692\` for BT-Drs. 20/14692). Several donations can share one document.
+- **${DonationField.SourceDocument}**: \`SourceDocument\` - Optional official document that lists the donation, where the source publishes one per row (Germany: the Bundestag printed paper number, e.g. \`20/14692\` for BT-Drs. 20/14692; Australia: the ID of the AEC donor return, e.g. \`83196\` for \`https://transparency.aec.gov.au/AnnualDonor/ReturnDetail?returnId=83196\`). Several donations can share one document.
 
 ### Donor Lookup:
 Donation files contain a top-level \`donors\` array. Match \`Donation[${DonationField.DonorIndex}]\` to \`donors[index]\` to resolve donor names and Beneficial Ownership (UBO) information. In \`by-donor\` shards each entry is \`[name, ubos, donorId]\` with the donor's \`dnr_\` ID.
