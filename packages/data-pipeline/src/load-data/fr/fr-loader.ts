@@ -17,7 +17,7 @@ import path from "path";
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { DataLoader } from "../data-loader";
-import { RANDOM_COLOR_MARKER } from "../util";
+import { exists, RANDOM_COLOR_MARKER } from "../util";
 import { donorMeta } from "./donor-meta";
 
 interface ReportRow {
@@ -543,6 +543,12 @@ export class FrLoader extends DataLoader {
 
   cacheFile(year: string, extension: "csv" | "xlsx" = "csv") {
     return path.join(this.cacheDir, `donations-${year}.${extension}`);
+  }
+
+  protected override async hasCachedYear(year: string): Promise<boolean> {
+    // an ods source is converted to csv
+    const extension = this.yearConfig[year]?.type === "xlsx" ? "xlsx" : "csv";
+    return exists(this.cacheFile(year, extension));
   }
 
   async loadYearDataToCache(year: string): Promise<void> {

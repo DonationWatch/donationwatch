@@ -17,6 +17,7 @@ import path from "path";
 import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { DataLoader } from "../data-loader";
+import { exists } from "../util";
 import { donorMeta } from "./donor-meta";
 
 export interface KnabPayment {
@@ -468,6 +469,15 @@ export class LvLoader extends DataLoader {
 
   cacheFile(yearTypeId: `${string}-${string}`) {
     return path.join(this.cacheDir, `donations-${yearTypeId}.json`);
+  }
+
+  protected override async hasCachedYear(year: string): Promise<boolean> {
+    const cached = await Promise.all(
+      Object.values(knabTypeMapping).map(({ knabTypeId }) =>
+        exists(this.cacheFile(`${year}-${knabTypeId}`)),
+      ),
+    );
+    return cached.every(Boolean);
   }
 
   async loadYearDataToCache(year: string): Promise<void> {

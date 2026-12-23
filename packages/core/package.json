@@ -6,7 +6,8 @@
   "exports": {
     "./types/*": "./src/types/*.ts",
     "./utils/*": "./src/utils/*.ts",
-    "./lib/*": "./src/lib/*.ts"
+    "./lib/*": "./src/lib/*.ts",
+    "./testing/*": "./src/testing/*.ts"
   },
   "scripts": {
     "test:unit": "vitest run",

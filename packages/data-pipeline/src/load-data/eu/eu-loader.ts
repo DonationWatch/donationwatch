@@ -357,6 +357,14 @@ export class EuLoader extends DataLoader {
     return path.join(this.cacheDir, `foundations-${year}.xlsx`);
   }
 
+  protected override async hasCachedYear(year: string): Promise<boolean> {
+    return (
+      year in fromPdfDonations ||
+      (await exists(this.partiesCacheFile(year))) ||
+      (await exists(this.foundationsCacheFile(year)))
+    );
+  }
+
   yearExtractors: Record<
     string,
     (year: string, sheets: ReturnType<typeof parse>) => ExtractedYearData[]

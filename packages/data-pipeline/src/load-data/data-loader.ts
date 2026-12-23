@@ -56,6 +56,7 @@ import {
 import { assertUniqueEntityIds, assignDuplicateIndexes } from "./entity-ids";
 import {
   assertNoDuplicateIds,
+  exists,
   generatePartyColor,
   RANDOM_COLOR_MARKER,
 } from "./util";
@@ -474,6 +475,29 @@ export abstract class DataLoader {
 
   public async prepareCache(): Promise<void> {
     await fs.mkdir(this.cacheDir, { recursive: true });
+  }
+
+  /**
+   * Whether the cache holds the source data of a year. Override when a loader
+   * does not keep a year in `cacheFile(year)` alone.
+   */
+  protected async hasCachedYear(year: string): Promise<boolean> {
+    return exists(this.cacheFile(year));
+  }
+
+  /**
+   * The years with published donations that the cache does not hold. A rebuild
+   * reads every year from the cache, so it would delete these donations.
+   */
+  public async publishedYearsWithoutCache(): Promise<string[]> {
+    const donations = parseJsonTsModule<Donation[]>(
+      await fs.readFile(this.donationsDataPath, "utf8"),
+    );
+    const missing: string[] = [];
+    for (const year of [...new Set(donations.map(donationYear))].toSorted()) {
+      if (!(await this.hasCachedYear(year))) missing.push(year);
+    }
+    return missing;
   }
 
   protected async cachedYearData(

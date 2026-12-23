@@ -1,3 +1,5 @@
+import assert from "node:assert";
+
 import { QUEUED_STAGE, serveCountryWorker } from "./country-workers";
 import { getLoader } from "./loaders";
 import { timeout } from "./util";
@@ -10,13 +12,15 @@ export interface LoadWorkerInput {
   processYears: string[];
   loadYears: string[];
   fetchFromRemote: boolean;
+  /** Fail when the cache has no data for a year with published donations. */
+  requireCache: boolean;
   verbose: boolean;
 }
 
 await serveCountryWorker<LoadWorkerInput, void>(
   async (
     country,
-    { processYears, loadYears, fetchFromRemote, verbose },
+    { processYears, loadYears, fetchFromRemote, requireCache, verbose },
     { reportStage, runExclusively },
   ) => {
     const loader = await getLoader(country);
@@ -47,6 +51,14 @@ await serveCountryWorker<LoadWorkerInput, void>(
             );
           }
         }
+      }
+
+      if (requireCache) {
+        const missing = await loader.publishedYearsWithoutCache();
+        assert(
+          missing.length === 0,
+          `The cache has no data for ${missing.join(", ")}, so a rebuild would delete the published donations of these years. Fill the cache first: --years=all`,
+        );
       }
 
       loader.stage = QUEUED_STAGE;

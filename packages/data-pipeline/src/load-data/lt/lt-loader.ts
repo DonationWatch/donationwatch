@@ -19,6 +19,7 @@ import type { ExtractedYearData, PartyConfig } from "../data-loader";
 
 import { parseLocaleAmount } from "../amount";
 import { DataLoader } from "../data-loader";
+import { exists } from "../util";
 import { donorMeta } from "./donor-meta";
 
 /**
@@ -589,22 +590,14 @@ export class LtLoader extends DataLoader {
 
   private allYearsDonations?: Promise<Map<string, ExtractedYearData[]>>;
 
-  private async exists(file: string): Promise<boolean> {
-    try {
-      await fs.access(file);
-      return true;
-    } catch {
-      return false;
-    }
+  protected override async hasCachedYear(year: string): Promise<boolean> {
+    return (
+      (await exists(this.cacheFile(year))) || (await exists(this.allYearsFile))
+    );
   }
 
   async loadYearDataToCache(year: string): Promise<void> {
-    if (
-      (await this.exists(this.cacheFile(year))) ||
-      (await this.exists(this.allYearsFile))
-    ) {
-      return;
-    }
+    if (await this.hasCachedYear(year)) return;
     this.warn(
       `No VRK export for ${year}: download "Politinės kampanijos finansavimo`,
       `apskaitos žiniaraščių duomenys" as CSV from ${LT_EXPORT_PAGE}`,
@@ -732,10 +725,10 @@ export class LtLoader extends DataLoader {
   }
 
   async extractYearData(year: string): Promise<ExtractedYearData[]> {
-    if (await this.exists(this.cacheFile(year))) {
+    if (await exists(this.cacheFile(year))) {
       return this.transformCsv(await this.cachedYearData(year), year);
     }
-    if (!(await this.exists(this.allYearsFile))) return [];
+    if (!(await exists(this.allYearsFile))) return [];
 
     // parse the large all-years export once for every year
     this.allYearsDonations ??= fs

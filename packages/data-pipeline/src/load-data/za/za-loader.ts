@@ -230,6 +230,13 @@ export class ZaLoader extends DataLoader {
     return path.join(this.cacheDir, `donations-${year}-${quarter}.xlsx`);
   }
 
+  // The quarters of a year are published one by one, so one is enough.
+  protected override async hasCachedYear(year: string): Promise<boolean> {
+    return [1, 2, 3, 4].some((quarter) =>
+      existsSync(this.cacheFile(year, quarter)),
+    );
+  }
+
   async loadYearDataToCache(year: string): Promise<void> {
     for (const quarter of [1, 2, 3, 4]) {
       const yearNumber = yearAlias[year];

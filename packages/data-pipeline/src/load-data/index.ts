@@ -15,6 +15,7 @@ import {
 const useCountries = await promptCountries("What country to load data for?");
 
 const FETCH_FROM_REMOTE = process.env.FETCH_FROM_REMOTE === "true";
+const requireCache = hasCliFlag("require-cache");
 const verbose = hasCliFlag("verbose");
 
 const formatElapsed = (since: number) => {
@@ -66,6 +67,7 @@ const main = async () => {
       processYears,
       loadYears,
       fetchFromRemote: FETCH_FROM_REMOTE,
+      requireCache,
       verbose,
     },
     onStage: (country, stage) => {
