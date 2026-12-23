@@ -164,6 +164,14 @@ export default async function sitemap(props: {
               url: `${BASE_URL}/${locale}/${country}/tools/compare`,
               lastModified,
             },
+            ...(hasFeature(config, Features.Donors)
+              ? [
+                  {
+                    url: `${BASE_URL}/${locale}/${country}/tools/soccer-fields`,
+                    lastModified,
+                  },
+                ]
+              : []),
             getPartiesSync(country).flatMap((party) => {
               const partiesBaseUrl = `${BASE_URL}${partyPath(locale, country, party[PartyField.Id])}`;
               const lastDonation = lastPartyStatsDonation(

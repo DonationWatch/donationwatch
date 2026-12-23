@@ -221,7 +221,7 @@ export const formatRelativeDate = (
 };
 
 const percentFormatter = createIntlCache(
-  (locale: BrowserBasedLocale | ImageLocale) =>
+  (locale: BrowserBasedLocale | ImageLocale | MetadataLocale) =>
     new Intl.NumberFormat(locale, {
       style: "percent",
       minimumFractionDigits: 0,
@@ -229,7 +229,7 @@ const percentFormatter = createIntlCache(
     }),
 );
 export const formatPercentFormat = (
-  locale: BrowserBasedLocale | ImageLocale,
+  locale: BrowserBasedLocale | ImageLocale | MetadataLocale,
   value: number,
 ) => {
   return percentFormatter(locale).format(value);

@@ -24,6 +24,7 @@
     "export": "Datu eksports",
     "bar_chart_race": "Joslu diagrammas sacensības",
     "compare_parties": "Salīdzināt partijas",
+    "soccer_fields": "Futbola laukumi",
     "support_us": "☕ Atbalstiet servera izmaksas",
     "enterprise": "Uzņēmuma API",
     "on_this_page": "Šajā lapā"
@@ -1177,6 +1178,7 @@
     "rendering": "Renderēšana... {percentage}",
     "no_data": "Atlasītajam diapazonam nav pieejami dati.",
     "note": "Lūdzu, ņemiet vērā: šī animācija tiek renderēta klienta pusē jūsu pārlūkprogrammā un dažās ierīcēs var būt resursietilpīga. Lejupielādējot video, automātiski tiks atskaņota visa animācija.",
+    "all_years": "Visi gadi",
     "individual_years": "Atsevišķi gadi",
     "animation_duration": "Animācijas ilgums",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Noņemt atlasi",
     "reset": "Atiestatīt",
     "parties": "Partijas",
+    "all_parties": "Visas partijas",
     "donation_types": "Ziedojumu veidi",
     "donor_types": "Ziedotāju veidi",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "Avots ierobežo savu ierakstu atkalizmantošanu, piemēram, komerciāliem mērķiem. Mūsu licence attiecas tikai uz to, ko pievieno DonationWatch. Jebkurai ierakstu atkalizmantošanai piemēro avota noteikumus.",
     "unverified": "Avots saviem ierakstiem nav publicējis licenci. Mūsu licence attiecas tikai uz to, ko pievieno DonationWatch. Pirms ierakstu atkalizmantošanas sazinieties ar avotu.",
     "credit": "Atkalizmantojot datus, norādiet šo atsauci uz avotu:"
+  },
+  "soccer_fields": {
+    "heading": "Ziedojumi futbola laukumos: {country}",
+    "description": "{country}: cik futbola laukumu nosedz publiskotie politiskie ziedojumi? Katrs ziedojums ir futbola bumbas, pilnas ar monētām, tās partijas krāsā, kas to saņēmusi.",
+    "lead": "Piepildiet futbola bumbas ar monētām un nolieciet tās blakus. Cik lielu daļu futbola laukuma tās nosedz?",
+    "note": "Vācijas ziņās platības bieži salīdzina ar futbola laukumiem. Šī lapa to pašu dara ar ziedojumiem. Salīdzinājums ir tikai jautrībai, bet summas ir no oficiālajām publikācijām.",
+    "total_label": {
+      "all": "Publiskotie ziedojumi virs {minAmount}, {years}",
+      "named": "Publiskotie ziedojumi virs {minAmount}, saņēmēji: {parties}, {years}",
+      "counted": "Publiskotie ziedojumi virs {minAmount}, {count, plural, zero {{formattedCount} partijas} one {{formattedCount} partija} other {{formattedCount} partijas}}, {years}"
+    },
+    "balls": "{count, plural, zero {{formattedCount} futbola bumbu} one {{formattedCount} futbola bumba} other {{formattedCount} futbola bumbas}}",
+    "area": {
+      "fields": "{count, plural, zero {{formattedCount} futbola laukumu} one {{formattedCount} futbola laukums} other {{formattedCount} futbola laukumi}}",
+      "field": "{share} no futbola laukuma",
+      "part": {
+        "penalty_area": "Tās nosedz {share} no soda laukuma.",
+        "goal_area": "Tās nosedz {share} no vārtu laukuma."
+      }
+    },
+    "view": {
+      "label": "Kārtot bumbas",
+      "mixed": "Visas kopā",
+      "parties": "Pa partijām"
+    },
+    "caption": {
+      "balls": "{count, plural, zero {Aptuveni {formattedCount} bumbu, katrā} one {{formattedCount} bumba, katrā} other {Aptuveni {formattedCount} bumbas, katrā}} ir aptuveni {ballValue} monētās ar vērtību {coin}.",
+      "mixed": "Katrs laukums ir viens ziedojums, sakārtots pēc apmēra.",
+      "parties": "Katrs laukums ir viens ziedojums, katras partijas lielākais ir pirmais.",
+      "bundled": "Summas zem {ballValue} dala bumbas."
+    },
+    "zoom": {
+      "in": "Tuvināt",
+      "out": "Tālināt"
+    },
+    "kick": "Spert",
+    "tidy": "Sakārtot",
+    "replay": "Izbērt vēlreiz",
+    "other_parties": "Citas partijas",
+    "card": {
+      "bundle": "Mazie ziedojumi, saņēmējs: {party}",
+      "bundle_text": "{count, plural, zero {{formattedCount} ziedojumu ir par maziem, lai piepildītu savu bumbu, tāpēc tie dala bumbas.} one {{formattedCount} ziedojums ir par mazu, lai piepildītu savu bumbu.} other {{formattedCount} ziedojumi ir par maziem, lai piepildītu savu bumbu, tāpēc tie dala bumbas.}}",
+      "unnamed": "Avots nenorāda ziedotāju",
+      "all": "Visi ziedojumi, {years}",
+      "open": "Atvērt ziedotāja lapu"
+    },
+    "measure": {
+      "title": "Kā tiek skaitītas bumbas",
+      "ball": "<law>Futbola bumbas</law> apkārtmērs ir aptuveni 69 cm. Monētas aizpilda aptuveni {share} no iekšējās telpas, pārējais ir gaiss (<packing>plakanu disku mērījumi</packing>). Noapaļojot tas ir aptuveni {ballValue} monētās ar vērtību {coin}.",
+      "field": "Laukumam ir izmērs, ko <size>iesaka FIFA</size>: {length} × {width} m. Tajā vienā kārtā blakus ietilpst aptuveni {balls} bumbu.",
+      "scope": "Tiek skaitītas tikai publiskotās summas. Valsts finansējuma un ziedojumu zem publiskošanas sliekšņa laukumā nav."
+    },
+    "excluding_state_funding": "Bez valsts finansējuma",
+    "unsupported": "Šī pārlūkprogramma nevar attēlot laukumu.",
+    "image_source": "Avots: {source}",
+    "hint": {
+      "mouse": "Velciet, lai stumtu bumbas. Ritenītis: tālummaiņa. Labā poga: pagriešana. Shift vai vidējā poga: pārvietošana.",
+      "touch": "Velciet uz sāniem, lai stumtu bumbas. Ar diviem pirkstiem pārvietojiet, tuviniet un pagrieziet."
+    },
+    "gizmo": {
+      "label": "Pagriezt kameru",
+      "top": "Skats no augšas",
+      "side": "Skats no sāna",
+      "other_side": "Skats no otra sāna",
+      "goal": "Skats no vārtiem",
+      "other_goal": "Skats no otriem vārtiem"
+    },
+    "half": {
+      "first": "Puse naudas",
+      "second": "Otra puse",
+      "largest": "{count, plural, zero {{formattedCount} lielāko ziedojumu} one {{formattedCount} lielākais ziedojums} other {{formattedCount} lielākie ziedojumi}}",
+      "others": "{count, plural, zero {{formattedCount} citu ziedojumu} one {{formattedCount} cits ziedojums} other {{formattedCount} citi ziedojumi}}"
+    },
+    "ball_key": "1 bumba = {ballValue}",
+    "person": "{height} m"
   }
 }

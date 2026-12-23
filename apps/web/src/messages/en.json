@@ -24,6 +24,7 @@
     "export": "Data export",
     "bar_chart_race": "Bar chart race",
     "compare_parties": "Compare parties",
+    "soccer_fields": "Soccer fields",
     "support_us": "☕ Support Server Costs",
     "enterprise": "Enterprise API",
     "on_this_page": "On this page"
@@ -1161,6 +1162,7 @@
     "rendering": "Rendering... {percentage}",
     "no_data": "No data available for the selected range.",
     "note": "Please note: This animation is rendered client-side in your browser and may be resource-intensive on some devices. Downloading the video will automatically play through the full animation.",
+    "all_years": "All years",
     "individual_years": "Individual years",
     "animation_duration": "Animation Duration",
     "duration_s": "{seconds}s",
@@ -1294,6 +1296,7 @@
     "select_none": "Select none",
     "reset": "Reset",
     "parties": "Parties",
+    "all_parties": "All parties",
     "donation_types": "Donation types",
     "donor_types": "Donor types",
     "years": {
@@ -1583,5 +1586,80 @@
     "restricted": "The source limits how its records may be reused, for example for commercial purposes. Our license covers only what DonationWatch adds. The source's terms apply to any reuse of the records.",
     "unverified": "The source does not publish a license for its records. Our license covers only what DonationWatch adds. Ask the source before reusing the records.",
     "credit": "If you reuse the data, include this credit line:"
+  },
+  "soccer_fields": {
+    "heading": "Donations in soccer fields: {country}",
+    "description": "How many soccer fields do the disclosed political donations in {country} cover? See each donation as soccer balls full of coins, in the color of the party that received it.",
+    "lead": "Fill soccer balls with coins and lay them side by side. How much of a soccer field do they cover?",
+    "note": "News in Germany often compares areas with soccer fields. This page does the same with donations. The comparison is just for fun, but the amounts come from the official publications.",
+    "total_label": {
+      "all": "Disclosed donations over {minAmount}, {years}",
+      "named": "Disclosed donations over {minAmount} to {parties}, {years}",
+      "counted": "Disclosed donations over {minAmount} to {count, plural, one {{formattedCount} party} other {{formattedCount} parties}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} soccer ball} other {{formattedCount} soccer balls}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} soccer field} other {{formattedCount} soccer fields}}",
+      "field": "{share} of a soccer field",
+      "part": {
+        "penalty_area": "They cover {share} of the penalty area.",
+        "goal_area": "They cover {share} of the goal area."
+      }
+    },
+    "view": {
+      "label": "Sort the balls",
+      "mixed": "All together",
+      "parties": "By party"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} ball holds} other {About {formattedCount} balls hold}} about {ballValue} each in {coin} coins.",
+      "mixed": "Each tile is one donation, sorted by size.",
+      "parties": "Each tile is one donation, the largest of each party first.",
+      "bundled": "Amounts below {ballValue} share balls."
+    },
+    "zoom": {
+      "in": "Zoom in",
+      "out": "Zoom out"
+    },
+    "kick": "Kick",
+    "tidy": "Tidy up",
+    "replay": "Pour again",
+    "other_parties": "Other parties",
+    "card": {
+      "bundle": "Small donations to {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} donation is too small to fill a ball of its own.} other {{formattedCount} donations are too small to fill a ball of their own, so they share balls.}}",
+      "unnamed": "The source names no donor",
+      "all": "All donations, {years}",
+      "open": "Open donor page"
+    },
+    "measure": {
+      "title": "How the balls are counted",
+      "ball": "<law>A soccer ball</law> is about 69 cm around. Coins fill about {share} of the space inside, and the rest is air (<packing>measurements for flat discs</packing>). This makes about {ballValue} in {coin} coins, rounded.",
+      "field": "The field has the size that <size>FIFA recommends</size>: {length} × {width} m. It holds about {balls} balls that lie side by side in one layer.",
+      "scope": "Only disclosed amounts count. State funding and donations below the disclosure threshold are not on the field."
+    },
+    "excluding_state_funding": "Excluding state funding",
+    "unsupported": "This browser cannot draw the field.",
+    "image_source": "Source: {source}",
+    "hint": {
+      "mouse": "Drag to push balls. Wheel: zoom. Right button: rotate. Shift or middle button: move.",
+      "touch": "Drag sideways to push balls. Use two fingers to move, zoom, and rotate."
+    },
+    "gizmo": {
+      "label": "Rotate the camera",
+      "top": "View from above",
+      "side": "View from the side",
+      "other_side": "View from the other side",
+      "goal": "View from the goal",
+      "other_goal": "View from the other goal"
+    },
+    "half": {
+      "first": "Half of the money",
+      "second": "The other half",
+      "largest": "{count, plural, one {{formattedCount} donation} other {{formattedCount} largest donations}}",
+      "others": "{count, plural, one {{formattedCount} other donation} other {{formattedCount} other donations}}"
+    },
+    "ball_key": "1 ball = {ballValue}",
+    "person": "{height} m"
   }
 }

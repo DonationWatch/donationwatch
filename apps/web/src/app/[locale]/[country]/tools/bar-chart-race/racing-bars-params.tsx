@@ -2,10 +2,14 @@
 
 import type { ReactNode } from "react";
 
-import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
+import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { createContext, use, useMemo } from "react";
 
 import { useRequiredCountryConfig } from "@/components/providers/country-provider";
+import {
+  useSelectedYears,
+  useYearRangeParams,
+} from "@/components/years/year-range-params";
 import { defaultYearRange } from "@/components/years/year-range-selector";
 
 export const GROUP_BY_OPTIONS = ["donor", "receiver"] as const;
@@ -46,15 +50,6 @@ export const useRacingBarsParams = (): RacingBarsParamsContextValue => {
   return ctx;
 };
 
-const useSelectedYears = (fromYear: string, toYear: string) => {
-  const { years } = useRequiredCountryConfig();
-  // String comparison works for "YYYY" format
-  return useMemo(
-    () => years.filter((year) => year >= fromYear && year <= toYear),
-    [years, fromYear, toYear],
-  );
-};
-
 /** Keeps the selection in the URL. Reads search params, so render it inside `<Suspense>`. */
 export const RacingBarsUrlParamsProvider = ({
   children,
@@ -62,16 +57,8 @@ export const RacingBarsUrlParamsProvider = ({
   children: ReactNode;
 }) => {
   const countryConfig = useRequiredCountryConfig();
-  const defaultRange = defaultYearRange(countryConfig);
-
-  const [fromYearParam, setFromYear] = useQueryState(
-    "from",
-    parseAsString.withDefault(defaultRange.from),
-  );
-  const [toYearParam, setToYear] = useQueryState(
-    "to",
-    parseAsString.withDefault(defaultRange.to),
-  );
+  const { fromYear, toYear, selectedYears, setFromYear, setToYear } =
+    useYearRangeParams(defaultYearRange(countryConfig));
   const [groupBy, setGroupBy] = useQueryState(
     "groupBy",
     parseAsStringLiteral(GROUP_BY_OPTIONS).withDefault("donor"),
@@ -80,15 +67,6 @@ export const RacingBarsUrlParamsProvider = ({
     "duration",
     parseAsStringLiteral(DURATION_OPTIONS).withDefault(DURATION_OPTIONS[0]),
   );
-
-  // Fall back to the full range when a param is not one of the country's years
-  const fromYear = countryConfig.years.includes(fromYearParam)
-    ? fromYearParam
-    : countryConfig.years[0];
-  const toYear = countryConfig.years.includes(toYearParam)
-    ? toYearParam
-    : countryConfig.years[countryConfig.years.length - 1];
-  const selectedYears = useSelectedYears(fromYear, toYear);
 
   const value = useMemo<RacingBarsParamsContextValue>(
     () => ({

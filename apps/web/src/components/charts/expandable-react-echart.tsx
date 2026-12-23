@@ -140,7 +140,8 @@ const ChartCardResetZoomTool = () => {
   );
 };
 
-const getChartCanvasHeight = (
+/** The height of a chart canvas; `screen` keeps the whole card in the viewport. */
+export const getChartCanvasHeight = (
   height: number,
   heightMode: ChartHeightMode,
 ): string => {

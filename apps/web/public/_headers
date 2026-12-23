@@ -29,5 +29,7 @@
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
 /favicon-dark.svg
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+
+# Requested with a `?v=<content hash>` query (`src/components/icons/sprite-href.ts`).
 /icons.svg
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800

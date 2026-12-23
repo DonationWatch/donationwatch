@@ -40,6 +40,10 @@
     <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path>
   </symbol>
 
+  <symbol id="lucide-football" viewBox="0 0 24 24">
+    <path d="m12 7.055-4.703 3.417-2.905-.944"></path><path d="m15.651 21.312 1.051-2.84-1.795-2.471 1.797-5.53L12 7.056V4"></path><path d="m16.702 18.472 3.026-.122"></path><path d="m16.704 10.472 2.905-.944.819-2.915"></path><path d="m19.609 9.528 2.376 1.877"></path><path d="m3.573 6.612.819 2.916-2.376 1.877"></path><path d="M7.297 10.472 9.094 16h5.813"></path><path d="m8.35 21.312-1.052-2.84-3.026-.122"></path><path d="m9.094 16-1.796 2.472"></path><path d="M9.48 2.32 12 4l2.52-1.68"></path><circle cx="12" cy="12" r="10"></circle>
+  </symbol>
+
   <symbol id="lucide-globe" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path>
   </symbol>
@@ -65,6 +69,6 @@
   </symbol>
 
   <symbol id="lucide-vote" viewBox="0 0 24 24">
-    <path d="m9 12 2 2 4-4"></path><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"></path><path d="M22 19H2"></path>
+    <path d="m9 12 2 2 4-4"></path><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z"></path><path d="M22 19H2"></path>
   </symbol>
 </svg>

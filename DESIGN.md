@@ -231,7 +231,7 @@ Icons are `lucide-react` line icons with `currentColor`: 16px inline with text a
 
 Motion **confirms state changes** and stays short, at most 300ms: use the `motion` tokens above for state changes (color and 1px button press), 90° chevron turns, and floating popovers; `@donationwatch/ui` primitives (dialogs, toasts) and the TOC indicator (300ms) keep their own. Loading uses the `Loading` spinner or `Skeleton`.
 
-Charts render with `animation: false` so figures appear at their final values. Scripted motion (smooth scroll, the 404 eyes) checks `prefers-reduced-motion` first.
+Charts render with `animation: false` so figures appear at their final values. Tools whose subject is motion (the bar chart race, the soccer fields) may animate longer. Scripted motion that starts without a press (smooth scroll, the 404 eyes, the falling soccer balls) checks `prefers-reduced-motion` first.
 
 ## Voice & Content Strategy
 

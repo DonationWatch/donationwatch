@@ -338,4 +338,45 @@ test.describe("Tools", () => {
       });
     });
   });
+
+  test.describe("Soccer fields", () => {
+    test.beforeEach(async ({ page, baseURL }) => {
+      await page.goto(`${baseURL}/germany/tools/soccer-fields`);
+    });
+
+    test(`it works`, async ({ page, accessibility, tools }) => {
+      const { soccerFieldsTool } = tools;
+      const param = (name: string) =>
+        new URL(page.url()).searchParams.get(name);
+
+      await expect(soccerFieldsTool.total).toBeVisible();
+      await expect(soccerFieldsTool.allPartiesButton).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await accessibility.check();
+
+      await test.step("Clicking individual year updates URL", async () => {
+        await soccerFieldsTool.individualYearButton(2023).click();
+
+        await expect.poll(() => param("from")).toBe("2023");
+        await expect.poll(() => param("to")).toBe("2023");
+      });
+
+      await test.step("Clicking parties updates URL", async () => {
+        await soccerFieldsTool.showAllPartiesButton.click();
+        await soccerFieldsTool.partyButton("SPD").click();
+        await expect.poll(() => param("parties")).toBe("SPD");
+
+        await soccerFieldsTool.allPartiesButton.click();
+        await expect.poll(() => param("parties")).toBeNull();
+      });
+
+      await test.step("Sorting by party updates URL", async () => {
+        await soccerFieldsTool.viewButton("parties").click();
+
+        await expect.poll(() => param("view")).toBe("parties");
+      });
+    });
+  });
 });

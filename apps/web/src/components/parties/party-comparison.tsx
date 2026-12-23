@@ -17,7 +17,6 @@ import {
   formatYearsRange,
 } from "@donationwatch/core/utils/formatter";
 import { sumBy } from "@donationwatch/core/utils/math";
-import { Button } from "@donationwatch/ui/components/button";
 import { Card } from "@donationwatch/ui/components/card";
 import { Trophy } from "lucide-react";
 
@@ -33,6 +32,7 @@ import {
   usePartyComparisonParams,
 } from "@/components/parties/party-comparison-params";
 import { PartyDot } from "@/components/parties/party-dot";
+import { PartySelector } from "@/components/parties/party-selector";
 import {
   useParties,
   useRequiredCountryConfig,
@@ -291,34 +291,16 @@ const PartyComparisonControls = () => {
     actions: { toggleParty, setFromYear, setToYear },
   } = usePartyComparisonParams();
   const countryConfig = useRequiredCountryConfig();
-  const tCompareParties = useTranslations("compare_parties");
-  const parties = useParties();
 
   return (
     <>
-      {/* Party Selector */}
-      <fieldset className="m-0 mb-6 border-0 p-0">
-        <legend className="mb-2 text-sm font-medium">
-          {tCompareParties("parties")}
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {parties.map((party) => {
-            const isSelected = selectedPartyIds.has(party[PartyField.Id]);
-            return (
-              <Button
-                variant={isSelected ? "default" : "outline"}
-                key={party[PartyField.Id]}
-                onClick={() => toggleParty(party[PartyField.Id])}
-                disabled={
-                  !isSelected && selectedPartyIds.size >= MAX_PARTY_SELECTION
-                }
-              >
-                <PartyDot party={party[PartyField.Id]} />
-              </Button>
-            );
-          })}
-        </div>
-      </fieldset>
+      <div className="mb-6">
+        <PartySelector
+          selectedPartyIds={selectedPartyIds}
+          toggleParty={toggleParty}
+          maxSelection={MAX_PARTY_SELECTION}
+        />
+      </div>
 
       {/* Year Filter */}
       <div className="mb-8">

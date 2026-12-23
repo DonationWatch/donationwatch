@@ -13,6 +13,7 @@ const LUCIDE_ICONS_TO_EXTRACT = [
   "ChevronDown",
   "ChevronRight",
   "FileSpreadsheet",
+  "Football",
   "Globe",
   "Info",
   "Scale",

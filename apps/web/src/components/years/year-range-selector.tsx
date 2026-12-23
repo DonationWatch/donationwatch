@@ -77,7 +77,7 @@ export const YearRangeSelector = ({
                 setToYear(countryConfig.years[countryConfig.years.length - 1]);
               }}
             >
-              All years
+              {tBarChartRace("all_years")}
             </Button>
           )}
           {countryConfig.legislativeYears?.map((years) => {

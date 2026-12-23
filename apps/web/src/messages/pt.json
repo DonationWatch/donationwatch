@@ -24,6 +24,7 @@
     "export": "Exportação de dados",
     "bar_chart_race": "Corrida de barras",
     "compare_parties": "Comparar partidos",
+    "soccer_fields": "Campos de futebol",
     "support_us": "☕ Apoie os custos do servidor",
     "enterprise": "API Enterprise",
     "on_this_page": "Nesta página"
@@ -1161,6 +1162,7 @@
     "rendering": "Renderizando... {percentage}",
     "no_data": "Nenhum dado disponível para o intervalo selecionado.",
     "note": "Observação: esta animação é renderizada localmente no seu navegador e pode exigir bastante desempenho em alguns dispositivos. Ao baixar o vídeo, a animação completa será reproduzida automaticamente.",
+    "all_years": "Todos os anos",
     "individual_years": "Anos individuais",
     "animation_duration": "Duração da animação",
     "duration_s": "{seconds}s",
@@ -1294,6 +1296,7 @@
     "select_none": "Desmarcar tudo",
     "reset": "Redefinir",
     "parties": "Partidos",
+    "all_parties": "Todos os partidos",
     "donation_types": "Tipos de doação",
     "donor_types": "Tipos de doador",
     "years": {
@@ -1583,5 +1586,80 @@
     "restricted": "A fonte restringe como seus registros podem ser reutilizados, por exemplo para fins comerciais. Nossa licença cobre apenas o que o DonationWatch acrescenta. Os termos da fonte se aplicam a qualquer reutilização dos registros.",
     "unverified": "A fonte não publica uma licença para seus registros. Nossa licença cobre apenas o que o DonationWatch acrescenta. Consulte a fonte antes de reutilizar os registros.",
     "credit": "Se você reutilizar os dados, inclua esta linha de crédito:"
+  },
+  "soccer_fields": {
+    "heading": "Doações em campos de futebol: {country}",
+    "description": "{country}: quantos campos de futebol as doações políticas divulgadas cobrem? Cada doação em bolas cheias de moedas, na cor do partido que a recebeu.",
+    "lead": "Encha bolas de futebol com moedas e coloque-as lado a lado. Quanto de um campo de futebol elas cobrem?",
+    "note": "Na Alemanha, as notícias costumam comparar áreas com campos de futebol. Esta página faz o mesmo com as doações. A comparação é só por diversão, mas os valores vêm das publicações oficiais.",
+    "total_label": {
+      "all": "Doações divulgadas acima de {minAmount}, {years}",
+      "named": "Doações divulgadas acima de {minAmount} recebidas por {parties}, {years}",
+      "counted": "Doações divulgadas acima de {minAmount} recebidas por {count, plural, one {{formattedCount} partido} other {{formattedCount} partidos}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} bola de futebol} other {{formattedCount} bolas de futebol}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} campo de futebol} other {{formattedCount} campos de futebol}}",
+      "field": "{share} de um campo de futebol",
+      "part": {
+        "penalty_area": "Elas cobrem {share} da grande área.",
+        "goal_area": "Elas cobrem {share} da pequena área."
+      }
+    },
+    "view": {
+      "label": "Organizar as bolas",
+      "mixed": "Todas juntas",
+      "parties": "Por partido"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} bola contém} other {Cerca de {formattedCount} bolas contêm, cada uma,}} cerca de {ballValue} em moedas de {coin}.",
+      "mixed": "Cada bloco é uma doação, em ordem de valor.",
+      "parties": "Cada bloco é uma doação, a maior de cada partido primeiro.",
+      "bundled": "Valores abaixo de {ballValue} dividem bolas."
+    },
+    "zoom": {
+      "in": "Ampliar",
+      "out": "Reduzir"
+    },
+    "kick": "Chutar",
+    "tidy": "Arrumar",
+    "replay": "Despejar de novo",
+    "other_parties": "Outros partidos",
+    "card": {
+      "bundle": "Pequenas doações para {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} doação é pequena demais para encher uma bola sozinha.} other {{formattedCount} doações são pequenas demais para encher uma bola sozinhas e, por isso, dividem bolas.}}",
+      "unnamed": "A fonte não informa o doador",
+      "all": "Todas as doações, {years}",
+      "open": "Abrir a página do doador"
+    },
+    "measure": {
+      "title": "Como as bolas são contadas",
+      "ball": "<law>Uma bola de futebol</law> tem cerca de 69 cm de circunferência. As moedas ocupam cerca de {share} do espaço interno, e o resto é ar (<packing>medições para discos planos</packing>). Isso dá cerca de {ballValue} em moedas de {coin}, em valor arredondado.",
+      "field": "O campo tem o tamanho que <size>a FIFA recomenda</size>: {length} × {width} m. Nele cabem cerca de {balls} bolas lado a lado em uma única camada.",
+      "scope": "Só contam os valores divulgados. O financiamento público e as doações abaixo do limite de divulgação não estão no campo."
+    },
+    "excluding_state_funding": "Sem o financiamento público",
+    "unsupported": "Este navegador não consegue mostrar o campo.",
+    "image_source": "Fonte: {source}",
+    "hint": {
+      "mouse": "Arraste para empurrar as bolas. Roda: zoom. Botão direito: girar. Shift ou botão do meio: mover.",
+      "touch": "Arraste para o lado para empurrar as bolas. Use dois dedos para mover, ampliar e girar."
+    },
+    "gizmo": {
+      "label": "Girar a câmera",
+      "top": "Vista de cima",
+      "side": "Vista lateral",
+      "other_side": "Vista do outro lado",
+      "goal": "Vista do gol",
+      "other_goal": "Vista do outro gol"
+    },
+    "half": {
+      "first": "Metade do dinheiro",
+      "second": "A outra metade",
+      "largest": "{count, plural, one {{formattedCount} doação} other {{formattedCount} maiores doações}}",
+      "others": "{count, plural, one {{formattedCount} outra doação} other {{formattedCount} outras doações}}"
+    },
+    "ball_key": "1 bola = {ballValue}",
+    "person": "{height} m"
   }
 }

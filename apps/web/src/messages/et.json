@@ -24,6 +24,7 @@
     "export": "Andmete eksport",
     "bar_chart_race": "Tulpdiagrammi võistlus",
     "compare_parties": "Võrdle erakondi",
+    "soccer_fields": "Jalgpalliväljakud",
     "support_us": "☕ Toeta serveri kulusid",
     "enterprise": "Ettevõtte API",
     "on_this_page": "Sellel lehel"
@@ -1177,6 +1178,7 @@
     "rendering": "Renderdamine... {percentage}",
     "no_data": "Valitud vahemiku kohta andmed puuduvad.",
     "note": "Palun pange tähele: see animatsioon renderdatakse teie brauseris kliendipoolel ja võib mõnes seadmes olla ressursimahukas. Video allalaadimine esitab automaatselt kogu animatsiooni.",
+    "all_years": "Kõik aastad",
     "individual_years": "Üksikud aastad",
     "animation_duration": "Animatsiooni kestus",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Tühista valik",
     "reset": "Lähtesta",
     "parties": "Erakonnad",
+    "all_parties": "Kõik erakonnad",
     "donation_types": "Annetuse tüübid",
     "donor_types": "Annetajate tüübid",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "Allikas piirab oma andmete taaskasutamist, näiteks ärilistel eesmärkidel. Meie litsents hõlmab ainult seda, mida DonationWatch lisab. Andmete igasugusel taaskasutamisel kehtivad allika tingimused.",
     "unverified": "Allikas ei ole oma andmetele litsentsi avaldanud. Meie litsents hõlmab ainult seda, mida DonationWatch lisab. Enne andmete taaskasutamist võtke ühendust allikaga.",
     "credit": "Andmete taaskasutamisel lisage see viide allikale:"
+  },
+  "soccer_fields": {
+    "heading": "Annetused jalgpalliväljakutes: {country}",
+    "description": "{country}: mitu jalgpalliväljakut katavad avalikustatud poliitilised annetused? Iga annetus on münte täis jalgpallidena annetuse saanud erakonna värvi.",
+    "lead": "Täitke jalgpallid müntidega ja asetage need kõrvuti. Kui suure osa jalgpalliväljakust need katavad?",
+    "note": "Saksamaa uudised võrdlevad pindalasid sageli jalgpalliväljakutega. See leht teeb sama annetustega. Võrdlus on vaid lõbu pärast, kuid summad pärinevad ametlikult avaldatud andmetest.",
+    "total_label": {
+      "all": "Avalikustatud annetused üle {minAmount}, {years}",
+      "named": "Avalikustatud annetused üle {minAmount}, saajad: {parties}, {years}",
+      "counted": "Avalikustatud annetused üle {minAmount}, {count, plural, one {{formattedCount} erakond} other {{formattedCount} erakonda}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} jalgpall} other {{formattedCount} jalgpalli}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} jalgpalliväljak} other {{formattedCount} jalgpalliväljakut}}",
+      "field": "{share} jalgpalliväljakust",
+      "part": {
+        "penalty_area": "Need katavad {share} karistusalast.",
+        "goal_area": "Need katavad {share} väravaalast."
+      }
+    },
+    "view": {
+      "label": "Sorteeri pallid",
+      "mixed": "Kõik koos",
+      "parties": "Erakonna järgi"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} pall mahutab} other {Umbes {formattedCount} palli mahutavad igaüks}} umbes {ballValue} müntides väärtusega {coin}.",
+      "mixed": "Iga ruut on üks annetus, järjestatud suuruse järgi.",
+      "parties": "Iga ruut on üks annetus, iga erakonna suurim on esimene.",
+      "bundled": "Alla {ballValue} summad jagavad palle."
+    },
+    "zoom": {
+      "in": "Suurenda",
+      "out": "Vähenda"
+    },
+    "kick": "Löö",
+    "tidy": "Korista",
+    "replay": "Vala uuesti",
+    "other_parties": "Teised erakonnad",
+    "card": {
+      "bundle": "Väikesed annetused, saaja: {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} annetus on liiga väike, et täita oma palli.} other {{formattedCount} annetust on liiga väikesed, et täita oma palli, seega jagavad need palle.}}",
+      "unnamed": "Allikas ei nimeta annetajat",
+      "all": "Kõik annetused, {years}",
+      "open": "Ava annetaja leht"
+    },
+    "measure": {
+      "title": "Kuidas palle loetakse",
+      "ball": "<law>Jalgpalli</law> ümbermõõt on umbes 69 cm. Mündid täidavad umbes {share} siseruumist ja ülejäänu on õhk (<packing>lamedate ketaste mõõtmised</packing>). See teeb ümardatult umbes {ballValue} müntides väärtusega {coin}.",
+      "field": "Väljak on sellise suurusega, nagu <size>FIFA soovitab</size>: {length} × {width} m. Sellele mahub umbes {balls} palli kõrvuti ühes kihis.",
+      "scope": "Arvesse lähevad ainult avalikustatud summad. Riigieelarvelist toetust ja avalikustamispiirist väiksemaid annetusi väljakul ei ole."
+    },
+    "excluding_state_funding": "Ilma riigieelarvelise toetuseta",
+    "unsupported": "See brauser ei saa väljakut kuvada.",
+    "image_source": "Allikas: {source}",
+    "hint": {
+      "mouse": "Lohista, et palle lükata. Hiireratas: suum. Parem nupp: pööra. Shift või keskmine nupp: liiguta.",
+      "touch": "Lohista külgsuunas, et palle lükata. Kasuta kahte sõrme, et liigutada, suumida ja pöörata."
+    },
+    "gizmo": {
+      "label": "Pööra kaamerat",
+      "top": "Vaade ülalt",
+      "side": "Vaade küljelt",
+      "other_side": "Vaade teiselt küljelt",
+      "goal": "Vaade väravast",
+      "other_goal": "Vaade teisest väravast"
+    },
+    "half": {
+      "first": "Pool rahast",
+      "second": "Teine pool",
+      "largest": "{count, plural, one {{formattedCount} annetus} other {{formattedCount} suurimat annetust}}",
+      "others": "{count, plural, one {{formattedCount} muu annetus} other {{formattedCount} muud annetust}}"
+    },
+    "ball_key": "1 pall = {ballValue}",
+    "person": "{height} m"
   }
 }

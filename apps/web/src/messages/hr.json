@@ -24,6 +24,7 @@
     "export": "Izvoz podataka",
     "bar_chart_race": "Utrka stupčastih grafikona",
     "compare_parties": "Usporedi stranke",
+    "soccer_fields": "Nogometna igrališta",
     "support_us": "☕ Podrži troškove poslužitelja",
     "enterprise": "API za poduzeća",
     "on_this_page": "Na ovoj stranici"
@@ -1177,6 +1178,7 @@
     "rendering": "Renderiranje... {percentage}",
     "no_data": "Nema dostupnih podataka za odabrani raspon.",
     "note": "Napomena: Ova se animacija renderira na strani klijenta u vašem pregledniku i na nekim uređajima može biti zahtjevna za resurse. Preuzimanje videozapisa automatski će reproducirati cijelu animaciju.",
+    "all_years": "Sve godine",
     "individual_years": "Pojedinačne godine",
     "animation_duration": "Trajanje animacije",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Poništi odabir",
     "reset": "Poništi",
     "parties": "Stranke",
+    "all_parties": "Sve stranke",
     "donation_types": "Vrste donacija",
     "donor_types": "Vrste donatora",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "Izvor ograničava ponovnu uporabu svojih zapisa, na primjer u komercijalne svrhe. Naša licenca pokriva samo ono što dodaje DonationWatch. Za svaku ponovnu uporabu zapisa vrijede uvjeti izvora.",
     "unverified": "Izvor ne objavljuje licencu za svoje zapise. Naša licenca pokriva samo ono što dodaje DonationWatch. Prije ponovne uporabe zapisa obratite se izvoru.",
     "credit": "Pri ponovnoj uporabi podataka navedite ovu napomenu o izvoru:"
+  },
+  "soccer_fields": {
+    "heading": "Donacije u nogometnim igralištima: {country}",
+    "description": "{country}: Koliko nogometnih igrališta prekrivaju objavljene političke donacije? Svaka donacija kao nogometne lopte pune kovanica, u boji stranke koja ju je primila.",
+    "lead": "Napunite nogometne lopte kovanicama i posložite ih jednu do druge. Koliki dio nogometnog igrališta prekrivaju?",
+    "note": "Vijesti u Njemačkoj često uspoređuju površine s nogometnim igralištima. Ova stranica to čini s donacijama. Usporedba je samo za zabavu, ali iznosi dolaze iz službenih objava.",
+    "total_label": {
+      "all": "Objavljene donacije iznad {minAmount}, {years}",
+      "named": "Objavljene donacije iznad {minAmount}, primatelji: {parties}, {years}",
+      "counted": "Objavljene donacije iznad {minAmount} za {count, plural, one {{formattedCount} stranku} few {{formattedCount} stranke} other {{formattedCount} stranaka}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} nogometna lopta} few {{formattedCount} nogometne lopte} other {{formattedCount} nogometnih lopti}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} nogometno igralište} few {{formattedCount} nogometna igrališta} other {{formattedCount} nogometnih igrališta}}",
+      "field": "{share} nogometnog igrališta",
+      "part": {
+        "penalty_area": "Prekrivaju {share} kaznenog prostora.",
+        "goal_area": "Prekrivaju {share} vratareva prostora."
+      }
+    },
+    "view": {
+      "label": "Razvrstaj lopte",
+      "mixed": "Sve zajedno",
+      "parties": "Po stranci"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} lopta sadrži} few {{formattedCount} lopte sadrže, svaka} other {Oko {formattedCount} lopti sadrži, svaka}} oko {ballValue} u kovanicama od {coin}.",
+      "mixed": "Svako je polje jedna donacija, poredano po iznosu.",
+      "parties": "Svako je polje jedna donacija, a najveća donacija svake stranke je prva.",
+      "bundled": "Iznosi ispod {ballValue} dijele lopte."
+    },
+    "zoom": {
+      "in": "Povećaj",
+      "out": "Smanji"
+    },
+    "kick": "Šutiraj",
+    "tidy": "Pospremi",
+    "replay": "Istresi ponovno",
+    "other_parties": "Ostale stranke",
+    "card": {
+      "bundle": "Male donacije, primatelj: {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} donacija premala je da bi napunila vlastitu loptu.} few {{formattedCount} donacije premale su da bi napunile vlastitu loptu pa dijele lopte.} other {{formattedCount} donacija premalo je da bi napunilo vlastitu loptu pa dijele lopte.}}",
+      "unnamed": "Izvor ne navodi donatora",
+      "all": "Sve donacije, {years}",
+      "open": "Otvori stranicu donatora"
+    },
+    "measure": {
+      "title": "Kako se broje lopte",
+      "ball": "<law>Nogometna lopta</law> ima opseg od oko 69 cm. Kovanice ispunjavaju oko {share} unutarnjeg prostora, a ostatak je zrak (<packing>mjerenja za plosnate diskove</packing>). To je zaokruženo oko {ballValue} u kovanicama od {coin}.",
+      "field": "Igralište ima dimenzije koje <size>preporučuje FIFA</size>: {length} × {width} m. Na njega stane oko {balls} lopti, jedna do druge u jednom sloju.",
+      "scope": "Računaju se samo objavljeni iznosi. Državno financiranje i donacije ispod praga objave nisu na igralištu."
+    },
+    "excluding_state_funding": "Bez državnog financiranja",
+    "unsupported": "Ovaj preglednik ne može prikazati igralište.",
+    "image_source": "Izvor: {source}",
+    "hint": {
+      "mouse": "Povucite za guranje lopti. Kotačić: zumiranje. Desna tipka: rotacija. Shift ili srednja tipka: pomicanje.",
+      "touch": "Povucite u stranu za guranje lopti. S dva prsta pomičite, zumirajte i rotirajte."
+    },
+    "gizmo": {
+      "label": "Rotiraj kameru",
+      "top": "Pogled odozgo",
+      "side": "Pogled sa strane",
+      "other_side": "Pogled s druge strane",
+      "goal": "Pogled od gola",
+      "other_goal": "Pogled od drugoga gola"
+    },
+    "half": {
+      "first": "Polovica novca",
+      "second": "Druga polovica",
+      "largest": "{count, plural, one {{formattedCount} najveća donacija} few {{formattedCount} najveće donacije} other {{formattedCount} najvećih donacija}}",
+      "others": "{count, plural, one {{formattedCount} druga donacija} few {{formattedCount} druge donacije} other {{formattedCount} drugih donacija}}"
+    },
+    "ball_key": "1 lopta = {ballValue}",
+    "person": "{height} m"
   }
 }

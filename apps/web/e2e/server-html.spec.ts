@@ -67,6 +67,9 @@ const PAGES: Record<string, PageCheck> = {
   },
   "[locale]/[country]/tools/compare": { path: `/${COUNTRY}/tools/compare` },
   "[locale]/[country]/tools/data": { path: `/${COUNTRY}/tools/data` },
+  "[locale]/[country]/tools/soccer-fields": {
+    path: `/${COUNTRY}/tools/soccer-fields`,
+  },
   "[locale]/[country]/donor/[donorId]": {
     path: `/${COUNTRY}/donor/${DONOR}`,
   },

@@ -24,6 +24,7 @@
     "export": "Exportation de données",
     "bar_chart_race": "Course de graphiques",
     "compare_parties": "Comparer les partis",
+    "soccer_fields": "Terrains de football",
     "support_us": "☕ Soutenir les coûts du serveur",
     "enterprise": "API d’entreprise",
     "on_this_page": "Sur cette page"
@@ -1161,6 +1162,7 @@
     "rendering": "Rendu en cours... {percentage}",
     "no_data": "Aucune donnée disponible pour la période sélectionnée.",
     "note": "Note : Cette animation est générée par votre navigateur et peut être gourmande en ressources. Le téléchargement lancera l'animation complète.",
+    "all_years": "Toutes les années",
     "individual_years": "Années individuelles",
     "animation_duration": "Durée de l'animation",
     "duration_s": "{seconds}s",
@@ -1294,6 +1296,7 @@
     "select_none": "Tout désélectionner",
     "reset": "Réinitialiser",
     "parties": "Partis",
+    "all_parties": "Tous les partis",
     "donation_types": "Types de dons",
     "donor_types": "Types de donateurs",
     "years": {
@@ -1583,5 +1586,80 @@
     "restricted": "La source limite la réutilisation de ses données, par exemple à des fins commerciales. Notre licence ne couvre que ce que DonationWatch ajoute. Les conditions de la source s'appliquent à toute réutilisation des données.",
     "unverified": "La source ne publie aucune licence pour ses données. Notre licence ne couvre que ce que DonationWatch ajoute. Il convient de consulter la source avant de réutiliser les données.",
     "credit": "En cas de réutilisation des données, cette mention doit être indiquée :"
+  },
+  "soccer_fields": {
+    "heading": "Les dons en terrains de football : {country}",
+    "description": "{country} : combien de terrains de football les dons politiques déclarés couvrent-ils ? Chaque don en ballons remplis de pièces, à la couleur du parti qui l'a reçu.",
+    "lead": "Remplissez des ballons de football de pièces et posez-les côte à côte. Quelle part d'un terrain couvrent-ils ?",
+    "note": "En Allemagne, la presse compare souvent les surfaces à des terrains de football. Cette page fait de même avec les dons. La comparaison est un clin d'œil, mais les montants viennent des publications officielles.",
+    "total_label": {
+      "all": "Dons déclarés supérieurs à {minAmount}, {years}",
+      "named": "Dons déclarés supérieurs à {minAmount} reçus par {parties}, {years}",
+      "counted": "Dons déclarés supérieurs à {minAmount} reçus par {count, plural, one {{formattedCount} parti} other {{formattedCount} partis}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} ballon de football} other {{formattedCount} ballons de football}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} terrain de football} other {{formattedCount} terrains de football}}",
+      "field": "{share} d'un terrain de football",
+      "part": {
+        "penalty_area": "Ils couvrent {share} de la surface de réparation.",
+        "goal_area": "Ils couvrent {share} de la surface de but."
+      }
+    },
+    "view": {
+      "label": "Trier les ballons",
+      "mixed": "Tous ensemble",
+      "parties": "Par parti"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} ballon contient} other {Environ {formattedCount} ballons contiennent chacun}} environ {ballValue} en pièces de {coin}.",
+      "mixed": "Chaque case est un don, trié par montant.",
+      "parties": "Chaque case est un don, le plus important de chaque parti en premier.",
+      "bundled": "Les montants inférieurs à {ballValue} partagent des ballons."
+    },
+    "zoom": {
+      "in": "Zoom avant",
+      "out": "Zoom arrière"
+    },
+    "kick": "Tirer",
+    "tidy": "Ranger",
+    "replay": "Verser à nouveau",
+    "other_parties": "Autres partis",
+    "card": {
+      "bundle": "Petits dons à {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} don est trop petit pour remplir son propre ballon.} other {{formattedCount} dons sont trop petits pour remplir leur propre ballon et partagent donc des ballons.}}",
+      "unnamed": "La source ne nomme aucun donateur",
+      "all": "Tous les dons, {years}",
+      "open": "Ouvrir la page du donateur"
+    },
+    "measure": {
+      "title": "Comment les ballons sont comptés",
+      "ball": "<law>Un ballon de football</law> a une circonférence d'environ 69 cm. Les pièces remplissent environ {share} de l'espace intérieur, le reste est de l'air (<packing>mesures pour des disques plats</packing>). Cela donne environ {ballValue} en pièces de {coin}, montant arrondi.",
+      "field": "Le terrain a la taille que <size>la FIFA recommande</size> : {length} × {width} m. Il contient environ {balls} ballons posés côte à côte sur une seule couche.",
+      "scope": "Seuls les montants déclarés comptent. Le financement public et les dons inférieurs au seuil de publication ne sont pas sur le terrain."
+    },
+    "excluding_state_funding": "Hors financement public",
+    "unsupported": "Ce navigateur ne peut pas afficher le terrain.",
+    "image_source": "Source : {source}",
+    "hint": {
+      "mouse": "Glisser : pousser les ballons. Molette : zoomer. Bouton droit : pivoter. Maj ou bouton du milieu : déplacer.",
+      "touch": "Glissez sur le côté pour pousser les ballons. Utilisez deux doigts pour déplacer, zoomer et pivoter."
+    },
+    "gizmo": {
+      "label": "Faire pivoter la caméra",
+      "top": "Vue du dessus",
+      "side": "Vue de côté",
+      "other_side": "Vue de l'autre côté",
+      "goal": "Vue depuis le but",
+      "other_goal": "Vue depuis l'autre but"
+    },
+    "half": {
+      "first": "La moitié de l'argent",
+      "second": "L'autre moitié",
+      "largest": "{count, plural, one {{formattedCount} don} other {{formattedCount} dons les plus importants}}",
+      "others": "{count, plural, one {{formattedCount} autre don} other {{formattedCount} autres dons}}"
+    },
+    "ball_key": "1 ballon = {ballValue}",
+    "person": "{height} m"
   }
 }

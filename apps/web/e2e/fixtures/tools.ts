@@ -146,17 +146,23 @@ class BarChartRaceTool extends YearRangeFilterTool {
   }
 }
 
-class ComparePartiesTool extends YearRangeFilterTool {
+class PartiesFilterTool extends YearRangeFilterTool {
   public get partiesFieldset() {
     return this.locator.locator("fieldset").filter({
-      has: this.locator
-        .page()
-        .getByText(this.translations("compare_parties.parties"), {
-          exact: true,
-        }),
+      has: this.locator.page().getByText(this.translations("filter.parties"), {
+        exact: true,
+      }),
     });
   }
 
+  public partyButton(short: string) {
+    return this.partiesFieldset.getByRole("button", {
+      name: short,
+    });
+  }
+}
+
+class ComparePartiesTool extends PartiesFilterTool {
   public get overviewSection() {
     return this.locator.locator("#sec-compare-overview").locator("..");
   }
@@ -178,10 +184,23 @@ class ComparePartiesTool extends YearRangeFilterTool {
       .locator("#sec-compare-overlapping-donors")
       .locator("..");
   }
+}
 
-  public partyButton(short: string) {
-    return this.partiesFieldset.getByRole("button", {
-      name: short,
+class SoccerFieldsTool extends PartiesFilterTool {
+  public readonly total = this.locator.getByTestId("soccer-fields-total");
+
+  public get allPartiesButton() {
+    return this.partyButton(this.translations("filter.all_parties"));
+  }
+
+  public get showAllPartiesButton() {
+    return this.partiesFieldset.getByRole("button", { expanded: false });
+  }
+
+  public viewButton(view: "mixed" | "parties") {
+    return this.locator.getByRole("button", {
+      name: this.translations(`soccer_fields.view.${view}`),
+      exact: true,
     });
   }
 }
@@ -196,6 +215,10 @@ export class Tools extends PageObject {
     this.props,
   );
   public readonly comparePartiesTool = new ComparePartiesTool(
+    this.page.getByRole("main"),
+    this.props,
+  );
+  public readonly soccerFieldsTool = new SoccerFieldsTool(
     this.page.getByRole("main"),
     this.props,
   );

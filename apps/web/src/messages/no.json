@@ -24,6 +24,7 @@
     "export": "Dataeksport",
     "bar_chart_race": "Søylediagram-kappløp",
     "compare_parties": "Sammenlign partier",
+    "soccer_fields": "Fotballbaner",
     "support_us": "☕ Støtt serverkostnader",
     "enterprise": "Bedrifts-API",
     "on_this_page": "På denne siden"
@@ -1177,6 +1178,7 @@
     "rendering": "Renderer... {percentage}",
     "no_data": "Ingen data tilgjengelig for det valgte spennet.",
     "note": "Vennligst merk: Denne animasjonen rendres på klientsiden i nettleseren din og kan være ressurskrevende på enkelte enheter. Nedlasting av videoen vil automatisk spille av hele animasjonen.",
+    "all_years": "Alle år",
     "individual_years": "Enkeltår",
     "animation_duration": "Animasjonsvarighet",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Velg ingen",
     "reset": "Tilbakestill",
     "parties": "Partier",
+    "all_parties": "Alle partier",
     "donation_types": "Donasjonstyper",
     "donor_types": "Donortyper",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "Kilden begrenser viderebruk av dataene sine, for eksempel til kommersielle formål. Lisensen vår dekker bare det DonationWatch legger til. Kildens vilkår gjelder for all viderebruk av dataene.",
     "unverified": "Kilden har ikke publisert noen lisens for dataene sine. Lisensen vår dekker bare det DonationWatch legger til. Kontakt kilden før dataene brukes videre.",
     "credit": "Ved viderebruk av dataene skal denne kildehenvisningen tas med:"
+  },
+  "soccer_fields": {
+    "heading": "Donasjoner i fotballbaner: {country}",
+    "description": "{country}: Hvor mange fotballbaner dekker de offentliggjorte politiske donasjonene? Hver donasjon som fotballer fulle av mynter, i fargen til partiet som mottok den.",
+    "lead": "Fyll fotballer med mynter og legg dem side om side. Hvor mye av en fotballbane dekker de?",
+    "note": "Nyheter i Tyskland sammenligner ofte arealer med fotballbaner. Denne siden gjør det samme med donasjoner. Sammenligningen er bare for moro skyld, men beløpene kommer fra de offisielle publikasjonene.",
+    "total_label": {
+      "all": "Offentliggjorte donasjoner over {minAmount}, {years}",
+      "named": "Offentliggjorte donasjoner over {minAmount} til {parties}, {years}",
+      "counted": "Offentliggjorte donasjoner over {minAmount} til {count, plural, one {{formattedCount} parti} other {{formattedCount} partier}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} fotball} other {{formattedCount} fotballer}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} fotballbane} other {{formattedCount} fotballbaner}}",
+      "field": "{share} av en fotballbane",
+      "part": {
+        "penalty_area": "De dekker {share} av straffefeltet.",
+        "goal_area": "De dekker {share} av målfeltet."
+      }
+    },
+    "view": {
+      "label": "Sorter ballene",
+      "mixed": "Alle sammen",
+      "parties": "Etter parti"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} ball rommer} other {Rundt {formattedCount} baller rommer hver}} rundt {ballValue} i mynter på {coin}.",
+      "mixed": "Hver rute er én donasjon, sortert etter størrelse.",
+      "parties": "Hver rute er én donasjon, med den største fra hvert parti først.",
+      "bundled": "Beløp under {ballValue} deler baller."
+    },
+    "zoom": {
+      "in": "Zoom inn",
+      "out": "Zoom ut"
+    },
+    "kick": "Spark",
+    "tidy": "Rydd opp",
+    "replay": "Hell ut på nytt",
+    "other_parties": "Andre partier",
+    "card": {
+      "bundle": "Små donasjoner til {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} donasjon er for liten til å fylle sin egen ball.} other {{formattedCount} donasjoner er for små til å fylle sin egen ball, så de deler baller.}}",
+      "unnamed": "Kilden oppgir ingen giver",
+      "all": "Alle donasjoner, {years}",
+      "open": "Åpne giversiden"
+    },
+    "measure": {
+      "title": "Slik telles ballene",
+      "ball": "<law>En fotball</law> har en omkrets på rundt 69 cm. Mynter fyller rundt {share} av plassen inni, og resten er luft (<packing>målinger for flate skiver</packing>). Det gir rundt {ballValue} i mynter på {coin}, avrundet.",
+      "field": "Banen har størrelsen som <size>FIFA anbefaler</size>: {length} × {width} m. Den rommer rundt {balls} baller som ligger side om side i ett lag.",
+      "scope": "Bare offentliggjorte beløp teller. Statlig partistøtte og donasjoner under offentliggjøringsgrensen ligger ikke på banen."
+    },
+    "excluding_state_funding": "Uten statlig partistøtte",
+    "unsupported": "Denne nettleseren kan ikke tegne banen.",
+    "image_source": "Kilde: {source}",
+    "hint": {
+      "mouse": "Dra for å skyve baller. Musehjul: zoom. Høyre knapp: roter. Shift eller midtre knapp: flytt.",
+      "touch": "Dra sidelengs for å skyve baller. Bruk to fingre for å flytte, zoome og rotere."
+    },
+    "gizmo": {
+      "label": "Roter kameraet",
+      "top": "Sett ovenfra",
+      "side": "Sett fra siden",
+      "other_side": "Sett fra den andre siden",
+      "goal": "Sett fra målet",
+      "other_goal": "Sett fra det andre målet"
+    },
+    "half": {
+      "first": "Halvparten av pengene",
+      "second": "Den andre halvparten",
+      "largest": "{count, plural, one {{formattedCount} donasjon} other {{formattedCount} største donasjoner}}",
+      "others": "{count, plural, one {{formattedCount} annen donasjon} other {{formattedCount} andre donasjoner}}"
+    },
+    "ball_key": "1 ball = {ballValue}",
+    "person": "{height} m"
   }
 }

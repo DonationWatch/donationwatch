@@ -41,6 +41,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "server-only": "file:../../stubs/server-only",
+    "three": "^0.187.0",
     "valibot": "catalog:"
   },
   "devDependencies": {
@@ -56,6 +57,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "catalog:",
     "babel-plugin-react-compiler": "^1.0.0",
     "cheerio": "^1.2.0",

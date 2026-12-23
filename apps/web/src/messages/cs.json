@@ -24,6 +24,7 @@
     "export": "Export dat",
     "bar_chart_race": "Závod sloupcových grafů",
     "compare_parties": "Porovnat strany",
+    "soccer_fields": "Fotbalová hřiště",
     "support_us": "☕ Podpořte provoz serveru",
     "enterprise": "Podnikové API",
     "on_this_page": "Na této stránce"
@@ -1177,6 +1178,7 @@
     "rendering": "Vykreslování... {percentage}",
     "no_data": "Pro vybraný rozsah nejsou k dispozici žádná data.",
     "note": "Upozornění: Tato animace se vykresluje na straně klienta ve vašem prohlížeči a na některých zařízeních může být náročná na prostředky. Stažení videa automaticky přehraje celou animaci.",
+    "all_years": "Všechny roky",
     "individual_years": "Jednotlivé roky",
     "animation_duration": "Délka animace",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Zrušit výběr",
     "reset": "Resetovat",
     "parties": "Strany",
+    "all_parties": "Všechny strany",
     "donation_types": "Typy darů",
     "donor_types": "Typy dárců",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "Zdroj omezuje další užití svých záznamů, například ke komerčním účelům. Naše licence se vztahuje jen na to, co přidává DonationWatch. Pro každé další užití záznamů platí podmínky zdroje.",
     "unverified": "Zdroj pro své záznamy nezveřejňuje žádnou licenci. Naše licence se vztahuje jen na to, co přidává DonationWatch. Před dalším užitím záznamů se obraťte na zdroj.",
     "credit": "Při dalším užití dat uveďte tento údaj o zdroji:"
+  },
+  "soccer_fields": {
+    "heading": "Dary ve fotbalových hřištích: {country}",
+    "description": "{country}: Kolik fotbalových hřišť pokryjí zveřejněné politické dary? Každý dar jako fotbalové míče plné mincí v barvě strany, která jej obdržela.",
+    "lead": "Naplňte fotbalové míče mincemi a položte je vedle sebe. Jak velkou část fotbalového hřiště pokryjí?",
+    "note": "Zprávy v Německu často přirovnávají plochy k fotbalovým hřištím. Tato stránka dělá totéž s dary. Srovnání je jen pro zábavu, ale částky pocházejí z oficiálně zveřejněných údajů.",
+    "total_label": {
+      "all": "Zveřejněné dary nad {minAmount}, {years}",
+      "named": "Zveřejněné dary nad {minAmount}, příjemci: {parties}, {years}",
+      "counted": "Zveřejněné dary nad {minAmount} pro {count, plural, one {{formattedCount} stranu} few {{formattedCount} strany} other {{formattedCount} stran}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} fotbalový míč} few {{formattedCount} fotbalové míče} other {{formattedCount} fotbalových míčů}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} fotbalové hřiště} few {{formattedCount} fotbalová hřiště} many {{formattedCount} fotbalového hřiště} other {{formattedCount} fotbalových hřišť}}",
+      "field": "{share} fotbalového hřiště",
+      "part": {
+        "penalty_area": "Pokrývají {share} pokutového území.",
+        "goal_area": "Pokrývají {share} brankového území."
+      }
+    },
+    "view": {
+      "label": "Seřadit míče",
+      "mixed": "Vše dohromady",
+      "parties": "Podle stran"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} míč obsahuje} few {{formattedCount} míče obsahují, každý} other {Přibližně {formattedCount} míčů obsahuje, každý}} asi {ballValue} v mincích po {coin}.",
+      "mixed": "Každé pole je jeden dar, seřazeno podle výše.",
+      "parties": "Každé pole je jeden dar, největší dar každé strany je první.",
+      "bundled": "Částky pod {ballValue} sdílejí míče."
+    },
+    "zoom": {
+      "in": "Přiblížit",
+      "out": "Oddálit"
+    },
+    "kick": "Vykopnout",
+    "tidy": "Uklidit",
+    "replay": "Vysypat znovu",
+    "other_parties": "Ostatní strany",
+    "card": {
+      "bundle": "Malé dary, příjemce: {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} dar je příliš malý na to, aby naplnil vlastní míč.} few {{formattedCount} dary jsou příliš malé na to, aby naplnily vlastní míč, a proto míče sdílejí.} other {{formattedCount} darů je příliš malých na to, aby naplnily vlastní míč, a proto míče sdílejí.}}",
+      "unnamed": "Zdroj neuvádí dárce",
+      "all": "Všechny dary, {years}",
+      "open": "Otevřít stránku dárce"
+    },
+    "measure": {
+      "title": "Jak se míče počítají",
+      "ball": "<law>Fotbalový míč</law> má obvod asi 69 cm. Mince vyplní asi {share} vnitřního prostoru, zbytek je vzduch (<packing>měření pro ploché disky</packing>). To je po zaokrouhlení asi {ballValue} v mincích po {coin}.",
+      "field": "Hřiště má rozměry, které <size>doporučuje FIFA</size>: {length} × {width} m. Vejde se na něj asi {balls} míčů vedle sebe v jedné vrstvě.",
+      "scope": "Počítají se jen zveřejněné částky. Státní financování a dary pod hranicí pro zveřejnění na hřišti nejsou."
+    },
+    "excluding_state_funding": "Bez státního financování",
+    "unsupported": "Tento prohlížeč neumí hřiště vykreslit.",
+    "image_source": "Zdroj: {source}",
+    "hint": {
+      "mouse": "Tažením posouváte míče. Kolečko: přiblížení. Pravé tlačítko: otáčení. Shift nebo prostřední tlačítko: posun.",
+      "touch": "Tažením do strany posouváte míče. Dvěma prsty posouváte, přibližujete a otáčíte pohled."
+    },
+    "gizmo": {
+      "label": "Otočit kameru",
+      "top": "Pohled shora",
+      "side": "Pohled z boku",
+      "other_side": "Pohled z druhé strany",
+      "goal": "Pohled od branky",
+      "other_goal": "Pohled od druhé branky"
+    },
+    "half": {
+      "first": "Polovina peněz",
+      "second": "Druhá polovina",
+      "largest": "{count, plural, one {{formattedCount} dar} few {{formattedCount} největší dary} other {{formattedCount} největších darů}}",
+      "others": "{count, plural, one {{formattedCount} další dar} few {{formattedCount} další dary} other {{formattedCount} dalších darů}}"
+    },
+    "ball_key": "1 míč = {ballValue}",
+    "person": "{height} m"
   }
 }

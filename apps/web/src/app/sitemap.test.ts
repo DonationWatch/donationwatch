@@ -1,5 +1,8 @@
 import { BASE_URL } from "@donationwatch/core/utils/config";
+import { COUNTRIES } from "@donationwatch/core/utils/countries";
+import { Features, hasFeature } from "@donationwatch/core/utils/features";
 import { CONST_LOCALES } from "@donationwatch/core/utils/locales";
+import { getCountryConfig } from "@donationwatch/data/queries/get-country-config";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -46,6 +49,26 @@ describe("sitemap", () => {
     );
     expect(locs).not.toContain(
       "https://donation.watch/en/europeanunion/tools/bar-chart-race",
+    );
+  });
+
+  it("lists soccer-fields only for countries with Features.Donors", async () => {
+    const urls = await sitemap({ id: Promise.resolve("en") });
+    const countries = [...COUNTRIES];
+    const listed = countries.filter((country) =>
+      urls.some(({ url }) =>
+        url.endsWith(`/en/${country}/tools/soccer-fields`),
+      ),
+    );
+    const configs = await Promise.all(
+      countries.map((country) => getCountryConfig(country)),
+    );
+
+    expect(listed).toContain("germany");
+    expect(listed).toEqual(
+      configs
+        .filter((config) => hasFeature(config, Features.Donors))
+        .map(({ id }) => id),
     );
   });
 

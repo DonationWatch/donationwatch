@@ -54,6 +54,7 @@ const CalendarDays = createLucideSpriteIcon("calendar-days");
 const ChartBarStacked = createLucideSpriteIcon("chart-bar-stacked");
 const ChevronRight = createLucideSpriteIcon("chevron-right");
 const FileSpreadsheet = createLucideSpriteIcon("file-spreadsheet");
+const Football = createLucideSpriteIcon("football");
 const Globe = createLucideSpriteIcon("globe");
 const Info = createLucideSpriteIcon("info");
 const Scale = createLucideSpriteIcon("scale");
@@ -287,6 +288,17 @@ function CountryConfigSidebarContent({
               <span>{t("navigation.compare_parties")}</span>
             </SidebarActiveMenuButton>
           </SidebarMenuItem>
+          {hasFeature(countryConfig, Features.Donors) ? (
+            <SidebarMenuItem>
+              <SidebarActiveMenuButton
+                activeHref={`/${locale}/${countryConfig.id}/tools/soccer-fields`}
+                href={`/${locale}/${countryConfig.id}/tools/soccer-fields`}
+              >
+                <Football />
+                <span>{t("navigation.soccer_fields")}</span>
+              </SidebarActiveMenuButton>
+            </SidebarMenuItem>
+          ) : null}
         </SidebarMenu>
       </SidebarGroup>
     </>

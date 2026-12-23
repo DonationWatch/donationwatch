@@ -24,6 +24,7 @@
     "export": "Datenexport",
     "bar_chart_race": "Balkendiagramm-Rennen",
     "compare_parties": "Parteien vergleichen",
+    "soccer_fields": "Fußballfelder",
     "support_us": "☕ Serverkosten unterstützen",
     "enterprise": "Unternehmens-API",
     "on_this_page": "Auf dieser Seite"
@@ -1177,6 +1178,7 @@
     "rendering": "Rendering... {percentage}",
     "no_data": "Für den ausgewählten Zeitraum sind keine Daten verfügbar.",
     "note": "Bitte beachten Sie: Diese Animation wird clientseitig in Ihrem Browser gerendert und kann auf manchen Geräten ressourcenintensiv sein. Beim Herunterladen des Videos wird die vollständige Animation automatisch abgespielt.",
+    "all_years": "Alle Jahre",
     "individual_years": "Einzelne Jahre",
     "animation_duration": "Animationsdauer",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Nichts auswählen",
     "reset": "Zurücksetzen",
     "parties": "Parteien",
+    "all_parties": "Alle Parteien",
     "donation_types": "Spendentypen",
     "donor_types": "Spenderarten",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "Die Quelle schränkt die Weiterverwendung ihrer Daten ein, zum Beispiel für kommerzielle Zwecke. Unsere Lizenz deckt nur ab, was DonationWatch hinzufügt. Für jede Weiterverwendung der Daten gelten die Bedingungen der Quelle.",
     "unverified": "Die Quelle veröffentlicht keine Lizenz für ihre Daten. Unsere Lizenz deckt nur ab, was DonationWatch hinzufügt. Vor einer Weiterverwendung der Daten sollte die Quelle gefragt werden.",
     "credit": "Bei Weiterverwendung der Daten ist dieser Quellenhinweis anzugeben:"
+  },
+  "soccer_fields": {
+    "heading": "Spenden in Fußballfeldern: {country}",
+    "description": "{country}: Wie viele Fußballfelder bedecken die offengelegten Parteispenden? Jede Spende als Fußbälle voller Münzen, in der Farbe der Partei, die sie erhalten hat.",
+    "lead": "Fußbälle mit Münzen füllen und nebeneinanderlegen: Wie viel von einem Fußballfeld bedecken sie?",
+    "note": "Nachrichten in Deutschland vergleichen Flächen gern mit Fußballfeldern. Diese Seite macht das mit Spenden. Der Vergleich ist nur zum Spaß, aber die Beträge stammen aus den amtlichen Veröffentlichungen.",
+    "total_label": {
+      "all": "Offengelegte Spenden über {minAmount}, {years}",
+      "named": "Offengelegte Spenden über {minAmount} an {parties}, {years}",
+      "counted": "Offengelegte Spenden über {minAmount} an {count, plural, one {{formattedCount} Partei} other {{formattedCount} Parteien}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} Fußball} other {{formattedCount} Fußbälle}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} Fußballfeld} other {{formattedCount} Fußballfelder}}",
+      "field": "{share} eines Fußballfelds",
+      "part": {
+        "penalty_area": "Sie bedecken {share} des Strafraums.",
+        "goal_area": "Sie bedecken {share} des Torraums."
+      }
+    },
+    "view": {
+      "label": "Bälle sortieren",
+      "mixed": "Alle zusammen",
+      "parties": "Nach Partei"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} Ball enthält} other {Rund {formattedCount} Bälle enthalten jeweils}} etwa {ballValue} in Münzen zu {coin}.",
+      "mixed": "Jede Fläche ist eine Spende, nach Größe sortiert.",
+      "parties": "Jede Fläche ist eine Spende, die größte jeder Partei zuerst.",
+      "bundled": "Beträge unter {ballValue} teilen sich Bälle."
+    },
+    "zoom": {
+      "in": "Vergrößern",
+      "out": "Verkleinern"
+    },
+    "kick": "Schießen",
+    "tidy": "Aufräumen",
+    "replay": "Neu ausschütten",
+    "other_parties": "Andere Parteien",
+    "card": {
+      "bundle": "Kleine Spenden an {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} Spende ist zu klein, um einen eigenen Ball zu füllen.} other {{formattedCount} Spenden sind zu klein, um einen eigenen Ball zu füllen, und teilen sich deshalb Bälle.}}",
+      "unnamed": "Die Quelle nennt keinen Spender",
+      "all": "Alle Spenden, {years}",
+      "open": "Spenderseite öffnen"
+    },
+    "measure": {
+      "title": "So werden die Bälle gezählt",
+      "ball": "<law>Ein Fußball</law> hat einen Umfang von etwa 69 cm. Münzen füllen etwa {share} des Innenraums, der Rest ist Luft (<packing>Messungen für flache Scheiben</packing>). Das ergibt gerundet etwa {ballValue} in Münzen zu {coin}.",
+      "field": "Das Feld hat die Größe, die <size>die FIFA empfiehlt</size>: {length} × {width} m. Darauf passen etwa {balls} Bälle, die in einer Schicht nebeneinanderliegen.",
+      "scope": "Nur offengelegte Beträge zählen. Staatliche Parteienfinanzierung und Spenden unter der Veröffentlichungsgrenze liegen nicht auf dem Feld."
+    },
+    "excluding_state_funding": "Ohne staatliche Parteienfinanzierung",
+    "unsupported": "Dieser Browser kann das Feld nicht darstellen.",
+    "image_source": "Quelle: {source}",
+    "hint": {
+      "mouse": "Ziehen: Bälle schieben. Mausrad: zoomen. Rechte Taste: drehen. Umschalt- oder mittlere Taste: verschieben.",
+      "touch": "Seitlich ziehen, um Bälle zu schieben. Mit zwei Fingern verschieben, zoomen und drehen."
+    },
+    "gizmo": {
+      "label": "Kamera drehen",
+      "top": "Ansicht von oben",
+      "side": "Ansicht von der Seite",
+      "other_side": "Ansicht von der anderen Seite",
+      "goal": "Ansicht vom Tor",
+      "other_goal": "Ansicht vom anderen Tor"
+    },
+    "half": {
+      "first": "Die Hälfte des Geldes",
+      "second": "Die andere Hälfte",
+      "largest": "{count, plural, one {{formattedCount} Spende} other {{formattedCount} größte Spenden}}",
+      "others": "{count, plural, one {{formattedCount} weitere Spende} other {{formattedCount} weitere Spenden}}"
+    },
+    "ball_key": "1 Ball = {ballValue}",
+    "person": "{height} m"
   }
 }

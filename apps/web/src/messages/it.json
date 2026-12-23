@@ -24,6 +24,7 @@
     "export": "Esportazione dati",
     "bar_chart_race": "Grafico a barre animato",
     "compare_parties": "Confronta i partiti",
+    "soccer_fields": "Campi da calcio",
     "support_us": "☕ Sostieni i costi del server",
     "enterprise": "API Enterprise",
     "on_this_page": "In questa pagina"
@@ -1161,6 +1162,7 @@
     "rendering": "Rendering... {percentage}",
     "no_data": "Nessun dato disponibile per l'intervallo selezionato.",
     "note": "Nota: questa animazione viene elaborata lato client nel browser e può richiedere molte risorse su alcuni dispositivi. Il download del video riprodurrà automaticamente l'intera animazione.",
+    "all_years": "Tutti gli anni",
     "individual_years": "Singoli anni",
     "animation_duration": "Durata animazione",
     "duration_s": "{seconds}s",
@@ -1294,6 +1296,7 @@
     "select_none": "Deseleziona tutto",
     "reset": "Ripristina",
     "parties": "Partiti",
+    "all_parties": "Tutti i partiti",
     "donation_types": "Tipi di donazione",
     "donor_types": "Tipi di donatore",
     "years": {
@@ -1583,5 +1586,80 @@
     "restricted": "La fonte limita il riutilizzo dei propri record, ad esempio per scopi commerciali. La nostra licenza copre solo ciò che aggiunge DonationWatch. Per qualsiasi riutilizzo dei record valgono i termini della fonte.",
     "unverified": "La fonte non pubblica una licenza per i propri record. La nostra licenza copre solo ciò che aggiunge DonationWatch. Contatta la fonte prima di riutilizzare i record.",
     "credit": "Se riutilizzi i dati, includi questa attribuzione:"
+  },
+  "soccer_fields": {
+    "heading": "Le donazioni in campi da calcio: {country}",
+    "description": "{country}: quanti campi da calcio coprono le donazioni politiche pubblicate? Ogni donazione in palloni pieni di monete, nel colore del partito che l'ha ricevuta.",
+    "lead": "Riempi dei palloni da calcio di monete e mettili uno accanto all'altro. Quanto di un campo da calcio coprono?",
+    "note": "In Germania, le notizie paragonano spesso le superfici a campi da calcio. Questa pagina fa lo stesso con le donazioni. Il confronto è solo per divertimento, ma gli importi provengono dalle pubblicazioni ufficiali.",
+    "total_label": {
+      "all": "Donazioni pubblicate superiori a {minAmount}, {years}",
+      "named": "Donazioni pubblicate superiori a {minAmount} ricevute da {parties}, {years}",
+      "counted": "Donazioni pubblicate superiori a {minAmount} ricevute da {count, plural, one {{formattedCount} partito} other {{formattedCount} partiti}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} pallone da calcio} other {{formattedCount} palloni da calcio}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} campo da calcio} other {{formattedCount} campi da calcio}}",
+      "field": "{share} di un campo da calcio",
+      "part": {
+        "penalty_area": "Coprono il {share} dell'area di rigore.",
+        "goal_area": "Coprono il {share} dell'area di porta."
+      }
+    },
+    "view": {
+      "label": "Ordina i palloni",
+      "mixed": "Tutti insieme",
+      "parties": "Per partito"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} pallone contiene} other {Circa {formattedCount} palloni contengono ciascuno}} circa {ballValue} in monete da {coin}.",
+      "mixed": "Ogni riquadro è una donazione, in ordine di importo.",
+      "parties": "Ogni riquadro è una donazione, a partire dalla maggiore di ogni partito.",
+      "bundled": "Gli importi inferiori a {ballValue} condividono i palloni."
+    },
+    "zoom": {
+      "in": "Ingrandisci",
+      "out": "Riduci"
+    },
+    "kick": "Calcia",
+    "tidy": "Riordina",
+    "replay": "Versa di nuovo",
+    "other_parties": "Altri partiti",
+    "card": {
+      "bundle": "Piccole donazioni a {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} donazione è troppo piccola per riempire un pallone da sola.} other {{formattedCount} donazioni sono troppo piccole per riempire un pallone da sole, quindi condividono i palloni.}}",
+      "unnamed": "La fonte non indica alcun donatore",
+      "all": "Tutte le donazioni, {years}",
+      "open": "Apri la pagina del donatore"
+    },
+    "measure": {
+      "title": "Come vengono contati i palloni",
+      "ball": "<law>Un pallone da calcio</law> ha una circonferenza di circa 69 cm. Le monete riempiono circa il {share} dello spazio interno, il resto è aria (<packing>misure per dischi piatti</packing>). Il risultato è di circa {ballValue} in monete da {coin}, arrotondato.",
+      "field": "Il campo ha le dimensioni che <size>la FIFA raccomanda</size>: {length} × {width} m. Contiene circa {balls} palloni, uno accanto all'altro in un solo strato.",
+      "scope": "Contano solo gli importi pubblicati. I finanziamenti pubblici e le donazioni sotto la soglia di pubblicazione non sono sul campo."
+    },
+    "excluding_state_funding": "Esclusi i finanziamenti pubblici",
+    "unsupported": "Questo browser non può mostrare il campo.",
+    "image_source": "Fonte: {source}",
+    "hint": {
+      "mouse": "Trascina: spingi i palloni. Rotellina: zoom. Tasto destro: ruota. Maiusc o tasto centrale: sposta.",
+      "touch": "Trascina di lato per spingere i palloni. Usa due dita per spostare, ingrandire e ruotare."
+    },
+    "gizmo": {
+      "label": "Ruota la visuale",
+      "top": "Vista dall'alto",
+      "side": "Vista laterale",
+      "other_side": "Vista dall'altro lato",
+      "goal": "Vista dalla porta",
+      "other_goal": "Vista dall'altra porta"
+    },
+    "half": {
+      "first": "Metà del denaro",
+      "second": "L'altra metà",
+      "largest": "{count, plural, one {{formattedCount} donazione} other {{formattedCount} donazioni maggiori}}",
+      "others": "{count, plural, one {{formattedCount} altra donazione} other {{formattedCount} altre donazioni}}"
+    },
+    "ball_key": "1 pallone = {ballValue}",
+    "person": "{height} m"
   }
 }

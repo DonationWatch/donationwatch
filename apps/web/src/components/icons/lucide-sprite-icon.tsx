@@ -1,5 +1,7 @@
 import type { SVGProps } from "react";
 
+import { spriteHref } from "./sprite-href";
+
 interface LucideSpriteIconProps extends SVGProps<SVGSVGElement> {
   name: string;
   size?: number;
@@ -25,7 +27,7 @@ export const LucideSpriteIcon = ({
       viewBox="0 0 24 24"
       {...props}
     >
-      <use href={`/icons.svg#lucide-${name}`} />
+      <use href={spriteHref(`lucide-${name}`)} />
     </svg>
   );
 };

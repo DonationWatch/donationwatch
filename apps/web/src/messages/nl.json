@@ -24,6 +24,7 @@
     "export": "Gegevensexport",
     "bar_chart_race": "Staafdiagramrace",
     "compare_parties": "Vergelijk partijen",
+    "soccer_fields": "Voetbalvelden",
     "support_us": "☕ Ondersteun serverkosten",
     "enterprise": "API voor ondernemingen",
     "on_this_page": "Op deze pagina"
@@ -1177,6 +1178,7 @@
     "rendering": "Renderen... {percentage}",
     "no_data": "Geen gegevens beschikbaar voor het geselecteerde bereik.",
     "note": "Let op: Deze animatie wordt client-side in je browser gerenderd en kan op sommige apparaten veel systeembronnen gebruiken. Het downloaden van de video speelt automatisch de volledige animatie af.",
+    "all_years": "Alle jaren",
     "individual_years": "Afzonderlijke jaren",
     "animation_duration": "Animatieduur",
     "duration_s": "{seconds}s",
@@ -1310,6 +1312,7 @@
     "select_none": "Niets selecteren",
     "reset": "Resetten",
     "parties": "Partijen",
+    "all_parties": "Alle partijen",
     "donation_types": "Donatietypen",
     "donor_types": "Donortypen",
     "years": {
@@ -1599,5 +1602,80 @@
     "restricted": "De bron beperkt het hergebruik van haar gegevens, bijvoorbeeld voor commerciële doeleinden. Onze licentie dekt alleen wat DonationWatch toevoegt. Voor elk hergebruik van de gegevens gelden de voorwaarden van de bron.",
     "unverified": "De bron publiceert geen licentie voor haar gegevens. Onze licentie dekt alleen wat DonationWatch toevoegt. Vraag de bron om toestemming vóór hergebruik van de gegevens.",
     "credit": "Vermeld bij hergebruik van de gegevens deze bronvermelding:"
+  },
+  "soccer_fields": {
+    "heading": "Donaties in voetbalvelden: {country}",
+    "description": "{country}: hoeveel voetbalvelden bedekken de openbaar gemaakte politieke donaties? Elke donatie als voetballen vol munten, in de kleur van de partij die de donatie ontving.",
+    "lead": "Vul voetballen met munten en leg ze naast elkaar. Hoeveel van een voetbalveld bedekken ze?",
+    "note": "Nieuwsberichten in Duitsland vergelijken oppervlakten vaak met voetbalvelden. Deze pagina doet hetzelfde met donaties. De vergelijking is alleen voor de lol, maar de bedragen komen uit de officiële publicaties.",
+    "total_label": {
+      "all": "Openbaar gemaakte donaties boven {minAmount}, {years}",
+      "named": "Openbaar gemaakte donaties boven {minAmount} aan {parties}, {years}",
+      "counted": "Openbaar gemaakte donaties boven {minAmount} aan {count, plural, one {{formattedCount} partij} other {{formattedCount} partijen}}, {years}"
+    },
+    "balls": "{count, plural, one {{formattedCount} voetbal} other {{formattedCount} voetballen}}",
+    "area": {
+      "fields": "{count, plural, one {{formattedCount} voetbalveld} other {{formattedCount} voetbalvelden}}",
+      "field": "{share} van een voetbalveld",
+      "part": {
+        "penalty_area": "Ze bedekken {share} van het strafschopgebied.",
+        "goal_area": "Ze bedekken {share} van het doelgebied."
+      }
+    },
+    "view": {
+      "label": "Ballen sorteren",
+      "mixed": "Alles samen",
+      "parties": "Per partij"
+    },
+    "caption": {
+      "balls": "{count, plural, one {{formattedCount} bal bevat} other {Ongeveer {formattedCount} ballen bevatten elk}} ongeveer {ballValue} in munten van {coin}.",
+      "mixed": "Elk vlak is één donatie, gesorteerd op grootte.",
+      "parties": "Elk vlak is één donatie, met de grootste van elke partij vooraan.",
+      "bundled": "Bedragen onder {ballValue} delen ballen."
+    },
+    "zoom": {
+      "in": "Inzoomen",
+      "out": "Uitzoomen"
+    },
+    "kick": "Schieten",
+    "tidy": "Opruimen",
+    "replay": "Opnieuw storten",
+    "other_parties": "Andere partijen",
+    "card": {
+      "bundle": "Kleine donaties aan {party}",
+      "bundle_text": "{count, plural, one {{formattedCount} donatie is te klein om een eigen bal te vullen.} other {{formattedCount} donaties zijn te klein om een eigen bal te vullen en delen daarom ballen.}}",
+      "unnamed": "De bron noemt geen donateur",
+      "all": "Alle donaties, {years}",
+      "open": "Donateurspagina openen"
+    },
+    "measure": {
+      "title": "Hoe de ballen worden geteld",
+      "ball": "<law>Een voetbal</law> heeft een omtrek van ongeveer 69 cm. Munten vullen ongeveer {share} van de ruimte binnenin, de rest is lucht (<packing>metingen voor platte schijven</packing>). Dat is afgerond ongeveer {ballValue} in munten van {coin}.",
+      "field": "Het veld heeft de afmetingen die <size>de FIFA aanbeveelt</size>: {length} × {width} m. Er passen ongeveer {balls} ballen op, naast elkaar in één laag.",
+      "scope": "Alleen openbaar gemaakte bedragen tellen mee. Overheidssubsidie en donaties onder de openbaarmakingsgrens liggen niet op het veld."
+    },
+    "excluding_state_funding": "Exclusief overheidssubsidie",
+    "unsupported": "Deze browser kan het veld niet weergeven.",
+    "image_source": "Bron: {source}",
+    "hint": {
+      "mouse": "Slepen: ballen duwen. Muiswiel: zoomen. Rechterknop: draaien. Shift of middelste knop: verplaatsen.",
+      "touch": "Sleep opzij om ballen te duwen. Gebruik twee vingers om te verplaatsen, te zoomen en te draaien."
+    },
+    "gizmo": {
+      "label": "Camera draaien",
+      "top": "Bovenaanzicht",
+      "side": "Zijaanzicht",
+      "other_side": "Aanzicht vanaf de andere kant",
+      "goal": "Aanzicht vanaf het doel",
+      "other_goal": "Aanzicht vanaf het andere doel"
+    },
+    "half": {
+      "first": "De helft van het geld",
+      "second": "De andere helft",
+      "largest": "{count, plural, one {{formattedCount} donatie} other {{formattedCount} grootste donaties}}",
+      "others": "{count, plural, one {{formattedCount} andere donatie} other {{formattedCount} andere donaties}}"
+    },
+    "ball_key": "1 bal = {ballValue}",
+    "person": "{height} m"
   }
 }
